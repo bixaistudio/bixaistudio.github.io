@@ -89,7 +89,7 @@ be edited later with real company specifics.
 3. Trust strip — "Respaldado por tecnología" + AWS mention (from logo's "powered by AWS")
 4. Services summary — 3 cards (Agentes de IA, Automatización de procesos, Datos &
    Analítica), each linking to the Services page
-5. Use cases teaser — 3 industry tiles (Retail, Servicios profesionales, Manufactura),
+5. Use cases teaser — 3 client tiles (Maver, Conatec Colombia, Passport Technology),
    linking to the Use Cases page
 6. Final CTA band — headline + "Hablemos" button
 7. Footer — copyright, nav links, LinkedIn placeholder
@@ -102,9 +102,23 @@ pyme, mirroring the "Core Expertise" structure from the PDF but rewritten for an
 audience instead of ASA's fintech/ATM focus.
 
 ### Casos de uso / Use Cases
-Card grid, one per industry (Retail, Servicios profesionales, Manufactura/Logística),
-each with a short "before → after" style blurb of how an AI agent or automation would
-help. Placeholder content, clearly generic until real client examples exist.
+Card grid of **real client work** (not generic placeholders) — three case studies, each
+with client name/link, sector, the problem, and what BixAI Studio built:
+
+1. **Maver** ([www.maver.com](https://www.maver.com)) — conversational AI agent for
+   call/contact centers, handling customer interactions for the contact center operation.
+2. **Conatec Colombia** — **ASIST**, an AI agent built for the wood industry
+   (madera/forestal sector).
+3. **Passport Technology** ([passporttechnology.com](https://passporttechnology.com)) —
+   machine learning models for anomaly detection and cash forecasting in ATMs (ATM money
+   forecasting), a fintech/ATM use case.
+
+Each case study card: client name (linked to their site where given), one-line sector
+tag, a short "problem → solution" description written from the public info available
+(no confidential details), and a subtle logo-mark placeholder if no client logo asset is
+provided. Exact wording to be drafted as professional placeholder copy the user can
+verify/tighten with each client before publishing (case studies naming real clients
+should be confirmed reusable before launch).
 
 ### Nosotros / About
 Mission statement, a short "why BixAI Studio" section, AWS partnership mention, and a
@@ -114,7 +128,7 @@ placeholder team section (structure ready for real names/photos later).
 Short pitch + a contact form (Name, Company, Email, Message) that submits via a
 `mailto:` link (no backend — pure static site, per user's choice) opening the visitor's
 email client pre-filled, plus a visible placeholder contact email
-(e.g. `hola@bixaistudio.com`, clearly marked as a placeholder to replace).
+(e.g. `eduardo.toledo@bixaistudio.com`, clearly marked as a placeholder to replace).
 
 ## Not in scope for this version
 
