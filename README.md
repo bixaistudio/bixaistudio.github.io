@@ -40,8 +40,9 @@ name must match exactly for a GitHub Pages *user site*).
 
 - ~~Contact email~~ — set to `eduardo.toledo@bixaistudio.com` (used in both
   contact forms and the direct-contact links).
-- Team member names/roles/photos in `es/nosotros.html` and `en/about.html`
-  (marked with an HTML comment).
+- ~~Team member names/roles~~ — real team added in `es/nosotros.html` and
+  `en/about.html` (Eduardo Toledo, Eliana Pinto, Andrés Guataquirá, Helberth
+  Espíndola, Paula Sánchez). Photos still pending — currently initials avatars.
 - LinkedIn URL in every page's footer (`https://www.linkedin.com/company/bixaistudio`).
 - Confirm you have permission to publicly name Maver, Conatec Colombia, and
   Passport Technology as clients in `es/casos-de-uso.html` / `en/use-cases.html`
