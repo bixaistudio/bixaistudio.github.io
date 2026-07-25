@@ -485,6 +485,7 @@ function initContactForm() {
     const labelName = form.dataset.labelName || "Name";
     const labelCompany = form.dataset.labelCompany || "Company";
     const labelEmail = form.dataset.labelEmail || "Email";
+    const labelMessage = form.dataset.labelMessage || "Message";
     const name = form.elements.name.value.trim();
     const company = form.elements.company.value.trim();
     const email = form.elements.email.value.trim();
@@ -495,6 +496,7 @@ function initContactForm() {
       `${labelCompany}: ${company}`,
       `${labelEmail}: ${email}`,
       "",
+      `${labelMessage}:`,
       message,
     ];
     const body = encodeURIComponent(bodyLines.join("\n"));
