@@ -149,10 +149,10 @@ if __name__ == "__main__":
     main()
 ```
 
-- [ ] **Step 4: Verify the checker runs clean on the current tree**
+- [ ] **Step 4: Verify the checker runs and correctly flags the not-yet-built pages**
 
 Run: `python tools/check_links.py`
-Expected: `Checked 1 HTML file(s) — no broken local links.`
+Expected: exit code `1`, reporting exactly two broken links — `index.html -> es/index.html` and `index.html -> en/index.html`. This is correct, expected behavior at this stage: `index.html` legitimately links forward to the ES/EN home pages, which don't exist until Task 5. The checker is meant to catch exactly this kind of gap; it will report zero broken links once Task 10 runs it against the complete site.
 
 - [ ] **Step 5: Commit**
 
