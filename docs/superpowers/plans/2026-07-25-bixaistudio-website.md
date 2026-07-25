@@ -1279,7 +1279,7 @@ git commit -m "Add ES/EN services pages"
 Open `http://localhost:8000/es/casos-de-uso.html` and `http://localhost:8000/en/use-cases.html`. Confirm all three case studies render with correct client names, and the Maver / Passport Technology external links open in a new tab.
 
 Run: `grep -o 'href="https://[^"]*"' es/casos-de-uso.html en/use-cases.html`
-Expected: 3 matches per file — `https://www.maver.com`, `https://passporttechnology.com`, and the footer's `https://www.linkedin.com/company/bixaistudio` (present on every page).
+Expected: 6 matches per file — the two Google Fonts `<link>` tags (`fonts.googleapis.com` preconnect and stylesheet) and the `fonts.gstatic.com` preconnect (present in every page's `<head>`), plus `https://www.maver.com`, `https://passporttechnology.com`, and the footer's `https://www.linkedin.com/company/bixaistudio` (also present on every page).
 
 - [ ] **Step 4: Commit**
 
