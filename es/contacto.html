@@ -1,0 +1,89 @@
+<!-- filename: es/contacto.html -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto — BixAI Studio</title>
+  <meta name="description" content="Agenda una llamada con BixAI Studio y descubre cómo la IA puede ayudar a tu pyme.">
+  <link rel="icon" type="image/png" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <meta property="og:title" content="Contacto — BixAI Studio">
+  <meta property="og:description" content="Agenda una llamada con BixAI Studio y descubre cómo la IA puede ayudar a tu pyme.">
+  <meta property="og:image" content="../assets/img/logo.jpg">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo"><img src="../assets/img/logo.jpg" alt="BixAI Studio" width="32" height="32">BixAI Studio</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav__menu" id="navMenu">
+        <a href="servicios.html">Servicios</a>
+        <a href="casos-de-uso.html">Casos de uso</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="../en/contact.html" class="nav__lang">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding-top:64px;">
+      <div class="container">
+        <div class="section__header" style="margin-bottom:48px;">
+          <div class="eyebrow">Contacto</div>
+          <h2>Hablemos</h2>
+          <p style="margin-top:16px;color:var(--text-muted);">Cuéntanos sobre tu negocio y qué te gustaría automatizar. Te contactaremos para agendar una llamada.</p>
+        </div>
+        <div class="contact-layout">
+          <!-- Este formulario abre el cliente de correo del visitante (mailto:), sin backend -->
+          <form data-contact-form data-contact-email="hola@bixaistudio.com" data-label-name="Nombre" data-label-company="Empresa" data-label-email="Email" data-label-message="Mensaje">
+            <div class="form-field">
+              <label for="name">Nombre</label>
+              <input id="name" name="name" type="text" required>
+            </div>
+            <div class="form-field">
+              <label for="company">Empresa</label>
+              <input id="company" name="company" type="text">
+            </div>
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required>
+            </div>
+            <div class="form-field">
+              <label for="message">Mensaje</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary">Enviar</button>
+          </form>
+          <div class="contact-direct">
+            <h3>Contacto directo</h3>
+            <!-- Marcador de posición: reemplazar por el correo real de la empresa -->
+            <p style="margin-top:12px;color:var(--text-muted);">Escríbenos directamente a <a href="mailto:hola@bixaistudio.com">hola@bixaistudio.com</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>© 2026 BixAI Studio</div>
+      <nav class="footer__links">
+        <a href="servicios.html">Servicios</a>
+        <a href="casos-de-uso.html">Casos de uso</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="https://www.linkedin.com/company/bixaistudio" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
