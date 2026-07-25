@@ -15,7 +15,7 @@ function initContactForm() {
   if (!form) return;
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const to = form.dataset.contactEmail || "hola@bixaistudio.com";
+    const to = form.dataset.contactEmail || "eduardo.toledo@bixaistudio.com";
     const labelName = form.dataset.labelName || "Name";
     const labelCompany = form.dataset.labelCompany || "Company";
     const labelEmail = form.dataset.labelEmail || "Email";

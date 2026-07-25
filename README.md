@@ -28,17 +28,18 @@ Then open `http://localhost:8000/`.
 
 ## Deployment (GitHub Pages)
 
-1. Push this repository to GitHub as `bixaistudio/bixaistudio.github.io`
-   (the repo name must match exactly for a GitHub Pages *user site*).
-2. In the repo's Settings → Pages, set Source to "Deploy from a branch",
+This repository is pushed to `bixaistudio/bixaistudio.github.io` (the repo
+name must match exactly for a GitHub Pages *user site*).
+
+1. In the repo's Settings → Pages, set Source to "Deploy from a branch",
    branch `main`, folder `/ (root)`.
-3. The site will be live at `https://bixaistudio.github.io/` within a few
+2. The site will be live at `https://bixaistudio.github.io/` within a few
    minutes.
 
 ## Before going live — placeholders to replace
 
-- Contact email `hola@bixaistudio.com` (used in both contact forms and the
-  direct-contact links) — search for it across `es/` and `en/`.
+- ~~Contact email~~ — set to `eduardo.toledo@bixaistudio.com` (used in both
+  contact forms and the direct-contact links).
 - Team member names/roles/photos in `es/nosotros.html` and `en/about.html`
   (marked with an HTML comment).
 - LinkedIn URL in every page's footer (`https://www.linkedin.com/company/bixaistudio`).
