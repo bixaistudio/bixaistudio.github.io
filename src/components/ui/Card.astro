@@ -1,0 +1,22 @@
+---
+interface Props {
+  as?: "div" | "a";
+  href?: string;
+}
+const { as = "div", href } = Astro.props;
+const Tag = as === "a" && href ? "a" : "div";
+---
+
+<Tag class:list={["card", { link: Tag === "a" }]} href={Tag === "a" ? href : undefined}>
+  <slot />
+</Tag>
+
+<style>
+  .card { display: block; padding: var(--space-5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); color: var(--text); text-decoration: none; }
+  .link:hover,
+  .link:focus-visible { border-color: var(--accent-a); box-shadow: 0 0 0 1px var(--accent-a), 0 0 24px -6px var(--accent-a); }
+  @media (prefers-reduced-motion: no-preference) {
+    .link { transition: border-color var(--dur-2) ease, box-shadow var(--dur-2) ease, transform var(--dur-2) ease; }
+    .link:hover { transform: translateY(-2px); }
+  }
+</style>

@@ -1,0 +1,16 @@
+---
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="proof">
+  {items.map((item) => <li>{item}</li>)}
+</ul>
+
+<style>
+  .proof { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3) var(--space-6); margin: 0; padding: var(--space-4); list-style: none; color: var(--text-muted); font-size: var(--step--1); font-weight: 500; }
+  li { display: inline-flex; align-items: center; gap: var(--space-2); }
+  li::before { content: ""; width: 0.4rem; height: 0.4rem; border-radius: var(--radius-pill); background: var(--gradient); }
+</style>

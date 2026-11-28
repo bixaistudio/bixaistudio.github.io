@@ -1,0 +1,43 @@
+import bot from "lucide-static/icons/bot.svg?raw";
+import network from "lucide-static/icons/network.svg?raw";
+import brain from "lucide-static/icons/brain.svg?raw";
+import database from "lucide-static/icons/database.svg?raw";
+import phone from "lucide-static/icons/phone.svg?raw";
+import graduationCap from "lucide-static/icons/graduation-cap.svg?raw";
+import shieldCheck from "lucide-static/icons/shield-check.svg?raw";
+import chart from "lucide-static/icons/chart-column.svg?raw";
+import workflow from "lucide-static/icons/workflow.svg?raw";
+import mail from "lucide-static/icons/mail.svg?raw";
+import link from "lucide-static/icons/link.svg?raw";
+
+const sources = {
+  bot,
+  network,
+  brain,
+  database,
+  phone,
+  "graduation-cap": graduationCap,
+  "shield-check": shieldCheck,
+  chart,
+  workflow,
+  mail,
+  link,
+} as const;
+
+export type IconName = keyof typeof sources;
+export const iconNames = Object.keys(sources) as IconName[];
+
+/** Extract the shape elements between the <svg> wrapper of a lucide file. */
+function inner(src: string): string {
+  const m = src.match(/<svg[^>]*>([\s\S]*?)<\/svg>/);
+  return m ? m[1].trim() : "";
+}
+
+/** Inline SVG markup for an icon; decorative (aria-hidden) and colored via currentColor. */
+export function iconSvg(name: IconName, size = 24): string {
+  const src = (sources as Record<string, string>)[name];
+  if (!src) throw new Error(`Unknown icon: ${String(name)}`);
+  const body = inner(src);
+  if (!body) throw new Error(`Icon has no content: ${name}`);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
+}

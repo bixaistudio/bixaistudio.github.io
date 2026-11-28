@@ -21,10 +21,16 @@ const ui: [string, string][] = [
   ["--focus", "--bg"],
 ];
 
+// Primary buttons paint --on-accent text over both stops of the (theme-independent) gradient.
+const gradientStops = ["#b3a6f7", "#7fe0d6"];
+
 for (const [name, t] of Object.entries(themes)) {
   describe(`${name} theme contrast`, () => {
     it.each(text)("%s on %s >= 4.5", (fg, bg) => {
       expect(contrast(t[fg], t[bg])).toBeGreaterThanOrEqual(4.5);
+    });
+    it.each(gradientStops)("--on-accent on gradient stop %s >= 4.5", (stop) => {
+      expect(contrast(t["--on-accent"], stop)).toBeGreaterThanOrEqual(4.5);
     });
     it.each(ui)("%s on %s >= 3", (fg, bg) => {
       expect(contrast(t[fg], t[bg])).toBeGreaterThanOrEqual(3);
