@@ -28,6 +28,13 @@ for (const c of cases) {
       await expect(page.locator("header a.cta")).toHaveText(c.cta);
     });
 
+    test("footer shows the current year and no raw placeholder", async ({ page }) => {
+      await page.goto(c.home);
+      const text = await page.locator("footer").innerText();
+      expect(text).toContain(String(new Date().getFullYear()));
+      expect(text).not.toContain("{year}");
+    });
+
     test("mobile menu hidden until toggled", async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 800 });
       await page.goto(c.home);

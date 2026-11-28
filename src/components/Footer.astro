@@ -1,4 +1,5 @@
 ---
+import { formatFooterRights } from "../lib/footer";
 import { localePath, site, t, type Locale, type RouteKey } from "../i18n";
 
 interface Props {
@@ -6,8 +7,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const dict = t(locale);
-const year = String(new Date().getFullYear());
-const rights = dict.footer.rights.replace(/\d{4}/, year);
+const rights = formatFooterRights(dict.footer.rights, new Date().getFullYear());
 const links: { key: RouteKey; label: string }[] = [
   { key: "solutions", label: dict.nav.solutions },
   { key: "conversaiq", label: dict.nav.products },
