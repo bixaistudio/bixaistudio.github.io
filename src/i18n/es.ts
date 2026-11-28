@@ -19,7 +19,7 @@ export const es = {
       eyebrow: "BixAI Studio",
       title: "IA que trabaja en tu operación: agentes, sistemas multiagente, machine learning y datos.",
       subtitle:
-        "Diseñamos, desplegamos y operamos soluciones de IA que mejoran resultados de negocio reales, de centros de contacto a fintech y salud.",
+        "Diseñamos, desplegamos y operamos soluciones de IA que mejoran resultados de negocio reales, de centros de contacto a fintech y educación en línea.",
       diagramLabel:
         "Diagrama animado: un agente planificador coordina agentes con herramientas, memoria y datos para entregar un resultado.",
     },
@@ -78,7 +78,7 @@ export const es = {
       title: "Preguntas frecuentes",
       items: [
         { q: "¿Qué tipo de empresas atienden?", a: "Trabajamos con negocios de distintos tamaños, desde equipos que dan sus primeros pasos con IA hasta áreas técnicas que ya operan modelos en producción." },
-        { q: "¿Cuánto tarda un primer proyecto?", a: "Un prototipo con datos reales suele estar listo en pocas semanas. El plazo exacto depende de la integración y de la calidad de los datos." },
+        { q: "¿Cuánto tarda un primer proyecto?", a: "Empezamos con un prototipo sobre datos reales. El plazo depende de la integración y de la calidad de los datos." },
         { q: "¿Mis datos están seguros?", a: "Construimos sobre AWS con controles de acceso, cifrado y, cuando aplica, redacción de datos personales antes de procesar." },
         { q: "¿Trabajan con nuestro equipo técnico?", a: "Sí. Podemos entregar la solución completa o trabajar junto a tu equipo, documentando la arquitectura y los modelos." },
         { q: "¿Cómo se mide el resultado?", a: "Definimos desde el inicio el indicador de negocio que queremos mover y lo medimos en producción, no solo en pruebas." },
@@ -210,7 +210,7 @@ export const es = {
     heading: "IA práctica, para negocios reales",
     intro: "En BixAI Studio creemos que la inteligencia artificial debe dar resultados medibles en la operación diaria. Ayudamos a empresas en Colombia y Latinoamérica a implementar agentes de IA, aprendizaje automático y datos de forma práctica y adaptada a su realidad.",
     values: [
-      { title: "Experiencia real", body: "Hemos implementado soluciones de IA para clientes de centros de contacto, fintech y salud, no solo demos de laboratorio." },
+      { title: "Experiencia real", body: "Hemos implementado soluciones de IA para clientes de centros de contacto, industria y fintech, no solo demos de laboratorio." },
       { title: "Respaldo tecnológico", body: "Construimos sobre infraestructura de AWS, con las prácticas de seguridad y escalabilidad que exige una operación real." },
       { title: "Enfoque práctico", body: "Nos enfocamos en implementación, no solo en consultoría teórica: nuestro objetivo es que la IA funcione en tu operación diaria." },
     ],

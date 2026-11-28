@@ -21,7 +21,7 @@ export const en = {
       eyebrow: "BixAI Studio",
       title: "AI that works in your operation: agents, multi-agent systems, machine learning and data.",
       subtitle:
-        "We design, deploy and run AI solutions that improve real business outcomes, from contact centers to fintech and healthcare.",
+        "We design, deploy and run AI solutions that improve real business outcomes, from contact centers to fintech and e-learning.",
       diagramLabel:
         "Animated diagram: a planner agent coordinates tool agents, memory and data to deliver a result.",
     },
@@ -80,7 +80,7 @@ export const en = {
       title: "Frequently asked questions",
       items: [
         { q: "What kinds of companies do you work with?", a: "Businesses of different sizes, from teams taking their first steps with AI to technical groups already running models in production." },
-        { q: "How long does a first project take?", a: "A prototype on real data is usually ready within a few weeks. The exact timeline depends on integration and data quality." },
+        { q: "How long does a first project take?", a: "We start with a prototype on real data. The timeline depends on integration and data quality." },
         { q: "Is my data safe?", a: "We build on AWS with access controls, encryption and, where it applies, redaction of personal data before processing." },
         { q: "Do you work with our technical team?", a: "Yes. We can deliver the full solution or work alongside your team, documenting the architecture and the models." },
         { q: "How do you measure the result?", a: "We define the business metric we want to move from day one and measure it in production, not just in tests." },
@@ -212,7 +212,7 @@ export const en = {
     heading: "Practical AI, for real businesses",
     intro: "At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We help companies across Colombia and Latin America implement AI agents, machine learning and data in a way that is practical and fits their reality.",
     values: [
-      { title: "Real experience", body: "We've implemented AI solutions for contact center, fintech and healthcare clients, not just lab demos." },
+      { title: "Real experience", body: "We've implemented AI solutions for contact center, industrial and fintech clients, not just lab demos." },
       { title: "Technology backing", body: "We build on AWS infrastructure, with the security and scalability practices a real operation demands." },
       { title: "Practical approach", body: "We focus on implementation, not just theoretical consulting: our goal is for AI to work in your daily operation." },
     ],
