@@ -54,4 +54,12 @@ describe("initMenu", () => {
     expect(btn.getAttribute("aria-expanded")).toBe("false");
     expect(list.hidden).toBe(true);
   });
+
+  it("is idempotent: a second init does not double-bind", () => {
+    const { btn, list } = setup();
+    initMenu(document.body);
+    btn.click();
+    expect(btn.getAttribute("aria-expanded")).toBe("true");
+    expect(list.hidden).toBe(false);
+  });
 });

@@ -2,7 +2,8 @@
 export function initMenu(root: ParentNode): void {
   const btn = root.querySelector<HTMLButtonElement>("[data-menu-toggle]");
   const list = root.querySelector<HTMLElement>("[data-menu-list]");
-  if (!btn || !list) return;
+  if (!btn || !list || btn.dataset.menuBound !== undefined) return;
+  btn.dataset.menuBound = "";
 
   const set = (open: boolean) => {
     btn.setAttribute("aria-expanded", String(open));

@@ -43,11 +43,38 @@ for (const c of cases) {
       await expect(toggle).toBeFocused();
     });
 
+    test("mobile CTA visible without opening the menu, no overflow", async ({ page }) => {
+      for (const width of [375, 320]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(c.home);
+        const cta = page.locator("header a.cta");
+        await expect(cta).toBeVisible();
+        await expect(cta).toHaveAttribute("href", c.locale === "es" ? "/es/contacto/" : "/en/contact/");
+        await expect(page.locator("[data-menu-list]")).toBeHidden();
+        const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+        expect(fits).toBe(true);
+      }
+    });
+
+    test("mobile menu closes on link click", async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 800 });
+      await page.goto(c.home);
+      await page.evaluate(() => document.addEventListener("click", (e) => e.preventDefault()));
+      const toggle = page.locator("[data-menu-toggle]");
+      await toggle.click();
+      await page.locator("[data-menu-list] a").first().click();
+      await expect(toggle).toHaveAttribute("aria-expanded", "false");
+      await expect(page.locator("[data-menu-list]")).toBeHidden();
+    });
+
+    // aria-current="page" on the active nav link cannot be asserted e2e yet: the only
+    // page (home) is not in the nav. Cover it once Task 8+ pages exist.
+
     test("nav links visible without JavaScript", async ({ browser }) => {
       const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 800 } });
       const page = await ctx.newPage();
       await page.goto(c.home);
-      const links = page.locator("[data-menu-list] a");
+      const links = page.locator("[data-menu-list] a:not(.lang-switch)");
       await expect(links).toHaveCount(5);
       for (let i = 0; i < 5; i++) await expect(links.nth(i)).toBeVisible();
       await ctx.close();

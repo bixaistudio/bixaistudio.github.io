@@ -46,128 +46,41 @@ const section = routeKey.startsWith("case-") ? "cases" : routeKey;
             <a href={localePath(l.key, locale)} aria-current={section === l.key ? "page" : undefined}>{l.label}</a>
           </li>
         ))}
+        <li><LanguageSwitcher locale={locale} routeKey={routeKey} /></li>
+        <li><ThemeToggle locale={locale} /></li>
       </ul>
     </nav>
 
-    <div class="tools">
-      <LanguageSwitcher locale={locale} routeKey={routeKey} />
-      <ThemeToggle locale={locale} />
-      <a class="cta" href={localePath("contact", locale)}>{dict.cta.primary}</a>
-    </div>
+    <a class="cta" href={localePath("contact", locale)}>{dict.cta.primary}</a>
   </div>
 </header>
 
 <style>
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-  }
-  .bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3) var(--space-4);
-    max-width: 80rem;
-    margin: 0 auto;
-    padding: var(--space-3) var(--space-4);
-  }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    color: var(--text);
-    font-family: var(--font-display);
-    font-weight: 700;
-    text-decoration: none;
-  }
-  .brand img {
-    border-radius: var(--radius-sm);
-  }
-  .nav {
-    order: 3;
-    flex-basis: 100%;
-  }
-  .menu-toggle {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    cursor: pointer;
-  }
-  :global(html.js) .menu-toggle {
-    display: inline-flex;
-  }
-  .menu-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-4);
-    margin: var(--space-2) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  :global(html.js) .menu-list:not([data-ready]) {
-    display: none;
-  }
-  .menu-list[hidden] {
-    display: none;
-  }
-  .menu-list a {
-    display: inline-block;
-    padding: var(--space-2) 0;
-    color: var(--text);
-    text-decoration: none;
-  }
-  .menu-list a:hover,
-  .menu-list a[aria-current="page"] {
-    color: var(--accent-a);
-    text-decoration: underline;
-    text-underline-offset: 0.35em;
-  }
-  .tools {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin-left: auto;
-  }
-  .cta {
-    display: none;
-    align-items: center;
-    height: 2.75rem;
-    padding: 0 var(--space-5);
-    background: var(--gradient);
-    color: var(--bg);
-    border-radius: var(--radius-pill);
-    font-weight: 600;
-    text-decoration: none;
-  }
-  @media (min-width: 48rem) {
-    .cta {
-      display: inline-flex;
-    }
-  }
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .bar { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); max-width: 80rem; margin: 0 auto; padding: var(--space-3) var(--space-4); }
+  .brand { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text); font-family: var(--font-display); font-weight: 700; text-decoration: none; }
+  .brand img { border-radius: var(--radius-sm); }
+  .cta { order: 1; margin-left: auto; display: inline-flex; align-items: center; height: 2.5rem; padding: 0 var(--space-4); background: var(--gradient); color: var(--bg); border-radius: var(--radius-pill); font-size: var(--step--1); font-weight: 600; white-space: nowrap; text-decoration: none; }
+  /* Without JS: links render as a wrapped list on their own row. */
+  .nav { order: 3; flex-basis: 100%; }
+  .menu-toggle { display: none; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-pill); cursor: pointer; }
+  .menu-list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; }
+  .menu-list a:not(.lang-switch) { display: inline-block; padding: var(--space-2) 0; color: var(--text); text-decoration: none; }
+  .menu-list a[aria-current="page"],
+  .menu-list a:not(.lang-switch):hover { color: var(--accent-a); text-decoration: underline; text-underline-offset: 0.35em; }
+  /* With JS on small screens: toggle in the bar, links in a dropdown panel. */
+  :global(html.js) .nav { order: 2; flex-basis: auto; }
+  :global(html.js) .menu-toggle { display: inline-flex; }
+  :global(html.js) .menu-list { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: flex-start; padding: var(--space-3) var(--space-4) var(--space-4); background: var(--surface); border-bottom: 1px solid var(--border); }
+  :global(html.js) .menu-list:not([data-ready]),
+  .menu-list[hidden] { display: none; }
   @media (min-width: 64rem) {
-    .nav {
-      order: 0;
-      flex-basis: auto;
-      margin-left: var(--space-5);
-    }
-    .menu-toggle,
-    :global(html.js) .menu-toggle {
-      display: none;
-    }
-    .menu-list,
-    .menu-list[hidden],
-    :global(html.js) .menu-list:not([data-ready]) {
-      display: flex;
-      margin: 0;
-    }
+    .nav,
+    :global(html.js) .nav { order: 0; flex-basis: auto; margin-left: var(--space-5); }
+    :global(html.js) .menu-toggle { display: none; }
+    :global(html.js) .menu-list,
+    :global(html.js) .menu-list:not([data-ready]),
+    .menu-list[hidden] { position: static; display: flex; flex-direction: row; align-items: center; padding: 0; background: none; border: 0; }
   }
 </style>
 

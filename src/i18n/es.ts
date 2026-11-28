@@ -9,6 +9,7 @@ export const es = {
     contact: "Contacto",
     language: "Idioma",
     switchTo: "English",
+    switchLabel: "English (EN)",
   },
   cta: {
     primary: "Agenda una llamada",
@@ -249,7 +250,7 @@ export const es = {
   },
   footer: {
     tagline: "IA práctica para negocios reales.",
-    rights: "© 2026 BixAI Studio",
+    rights: "© {year} BixAI Studio",
     linkedin: "LinkedIn",
     navLabel: "Pie de página",
   },
