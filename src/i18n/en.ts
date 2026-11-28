@@ -25,6 +25,14 @@ export const en = {
         "We design, deploy and run AI solutions that improve real business outcomes, from contact centers to fintech and e-learning.",
       diagramLabel:
         "Animated diagram: a planner agent coordinates tool agents, memory and data to deliver a result.",
+      diagram: {
+        planner: "Planner",
+        tools: "Tool agent",
+        memory: "Data & memory",
+        output: "Output",
+        caption:
+          "Diagram of a multi-agent system: a planner delegates to tool agents and a data/memory layer, which produce an output",
+      },
     },
     proof: {
       title: "Outcomes we aim for and deliver",

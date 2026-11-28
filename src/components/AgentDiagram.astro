@@ -1,0 +1,64 @@
+---
+import "../styles/agent-diagram.css";
+
+interface Props {
+  labels: { planner: string; tools: string; memory: string; output: string; caption: string };
+}
+const { labels } = Astro.props;
+
+// viewBox 720 x 320. Nodes: planner (left), three parallel nodes (middle), output (right).
+const mids = [
+  { y: 30, label: `${labels.tools} A`, kind: "agent" },
+  { y: 130, label: `${labels.tools} B`, kind: "agent" },
+  { y: 230, label: labels.memory, kind: "memory" },
+];
+const inEdges = mids.map((m) => `M140 160 C200 160 200 ${m.y + 30} 260 ${m.y + 30}`);
+const outEdges = mids.map((m) => `M460 ${m.y + 30} C520 ${m.y + 30} 520 160 580 160`);
+const edges = [...inEdges, ...outEdges];
+---
+
+<svg
+  class="agent-diagram"
+  data-agent-diagram
+  viewBox="0 0 720 320"
+  role="img"
+  aria-label={labels.caption}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <linearGradient id="agent-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="720" y2="0">
+      <stop offset="0" class="stop-a"></stop>
+      <stop offset="1" class="stop-b"></stop>
+    </linearGradient>
+    <pattern id="agent-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" class="grid-line"></path>
+    </pattern>
+  </defs>
+
+  <g aria-hidden="true">
+    <rect width="720" height="320" fill="url(#agent-grid)" class="grid"></rect>
+    {edges.map((d) => <path d={d} class="edge"></path>)}
+    {
+      edges.map((d, i) => (
+        <circle r="5" class="packet" style={`offset-path:path('${d}');--delay:${(i % 3) * 0.7 + (i > 2 ? 1.6 : 0)}s`}></circle>
+      ))
+    }
+  </g>
+
+  <g class="node node-planner">
+    <rect x="10" y="130" width="130" height="60" rx="12" class="node-box node-box-accent"></rect>
+    <text x="75" y="160" class="node-label" text-anchor="middle" dominant-baseline="central">{labels.planner}</text>
+  </g>
+  {
+    mids.map((m, i) => (
+      <g class={`node node-mid node-${m.kind}`} style={`--i:${i}`}>
+        <rect x="260" y={m.y} width="200" height="60" rx="12" class="node-box"></rect>
+        <text x="360" y={m.y + 30} class="node-label" text-anchor="middle" dominant-baseline="central">{m.label}</text>
+      </g>
+    ))
+  }
+  <g class="node node-output">
+    <rect x="580" y="130" width="130" height="60" rx="12" class="node-box node-box-accent"></rect>
+    <text x="645" y="160" class="node-label" text-anchor="middle" dominant-baseline="central">{labels.output}</text>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+.agent-diagram {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  color: var(--text);
+}
+.agent-diagram .stop-a { stop-color: var(--accent-a); }
+.agent-diagram .stop-b { stop-color: var(--accent-b); }
+.agent-diagram .grid { opacity: 0.35; }
+.agent-diagram .grid-line { fill: none; stroke: var(--border); stroke-width: 1; opacity: 0.5; }
+.agent-diagram .edge { fill: none; stroke: url(#agent-grad); stroke-width: 2; stroke-linecap: round; opacity: 0.75; }
+.agent-diagram .node-box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+.agent-diagram .node-box-accent { fill: var(--surface-2); stroke: url(#agent-grad); stroke-width: 2; }
+.agent-diagram .node-memory .node-box { stroke-dasharray: 6 4; }
+.agent-diagram .node-label { fill: currentColor; font-family: var(--font-display); font-size: 15px; font-weight: 600; }
+/* Packets are hidden in the static state; only shown when motion is allowed. */
+.agent-diagram .packet { fill: var(--accent-b); opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .agent-diagram .packet {
+    animation: agent-packet 3.6s linear infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  .agent-diagram .node-box {
+    animation: agent-pulse 4.8s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * 0.8s);
+  }
+  .agent-diagram .node-planner .node-box { animation-delay: 0s; }
+}
+
+@keyframes agent-packet {
+  0% { offset-distance: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes agent-pulse {
+  0%, 100% { stroke-opacity: 1; }
+  50% { stroke-opacity: 0.45; }
+}

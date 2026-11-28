@@ -25,6 +25,14 @@ export const es = {
         "Diseñamos, desplegamos y operamos soluciones de IA que mejoran resultados de negocio reales, de centros de contacto a fintech y educación en línea.",
       diagramLabel:
         "Diagrama animado: un agente planificador coordina agentes con herramientas, memoria y datos para entregar un resultado.",
+      diagram: {
+        planner: "Planificador",
+        tools: "Agente de herramientas",
+        memory: "Datos y memoria",
+        output: "Resultado",
+        caption:
+          "Diagrama de un sistema multiagente: un planificador delega en agentes de herramientas y una capa de datos y memoria, que producen un resultado",
+      },
     },
     proof: {
       title: "Resultados que buscamos y entregamos",
