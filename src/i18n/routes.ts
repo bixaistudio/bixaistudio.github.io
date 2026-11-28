@@ -1,0 +1,41 @@
+export type Locale = "es" | "en";
+export type RouteKey =
+  | "home"
+  | "solutions"
+  | "conversaiq"
+  | "cases"
+  | "case-maver"
+  | "case-passport"
+  | "case-convatec"
+  | "about"
+  | "contact";
+
+export const locales: Locale[] = ["es", "en"];
+export const defaultLocale: Locale = "es";
+
+export const site = {
+  url: "https://bixaistudio.github.io",
+  email: "eduardo.toledo@bixaistudio.com",
+  linkedin: "https://www.linkedin.com/company/bixaistudio",
+} as const;
+
+export const routes: Record<RouteKey, Record<Locale, string>> = {
+  home: { es: "", en: "" },
+  solutions: { es: "servicios", en: "services" },
+  conversaiq: { es: "productos/conversaiq", en: "products/conversaiq" },
+  cases: { es: "casos-de-uso", en: "use-cases" },
+  "case-maver": { es: "casos-de-uso/maver", en: "use-cases/maver" },
+  "case-passport": { es: "casos-de-uso/passport", en: "use-cases/passport" },
+  "case-convatec": { es: "casos-de-uso/convatec", en: "use-cases/convatec" },
+  about: { es: "nosotros", en: "about" },
+  contact: { es: "contacto", en: "contact" },
+};
+
+export function localePath(key: RouteKey, locale: Locale): string {
+  const seg = routes[key][locale];
+  return seg ? `/${locale}/${seg}/` : `/${locale}/`;
+}
+
+export function alternates(key: RouteKey): { locale: Locale; href: string }[] {
+  return locales.map((locale) => ({ locale, href: `${site.url}${localePath(key, locale)}` }));
+}
