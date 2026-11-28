@@ -23,8 +23,6 @@ export const en = {
       title: "AI that works in your operation: agents, multi-agent systems, machine learning and data.",
       subtitle:
         "We design, deploy and run AI solutions that improve real business outcomes, from contact centers to fintech and e-learning.",
-      diagramLabel:
-        "Animated diagram: a planner agent coordinates tool agents, memory and data to deliver a result.",
       diagram: {
         planner: "Planner",
         tools: "Tool agent",

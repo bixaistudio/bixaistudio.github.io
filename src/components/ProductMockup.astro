@@ -1,0 +1,49 @@
+---
+interface Props {
+  /** Visible caption, e.g. "Illustrative". */
+  caption: string;
+}
+const { caption } = Astro.props;
+// Invented, purely decorative shapes. No real data, no numerals.
+const bars = [38, 62, 48, 80, 56, 70, 90];
+const rows = [72, 54, 86, 40];
+---
+
+<figure class="mockup">
+  <div class="frame" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="body">
+      <div class="chart">
+        {bars.map((h) => <span style={`height:${h}%`}></span>)}
+      </div>
+      <div class="side">
+        <svg viewBox="0 0 36 36" class="ring">
+          <circle cx="18" cy="18" r="14" class="ring-bg"></circle>
+          <circle cx="18" cy="18" r="14" class="ring-fg" pathLength="100"></circle>
+        </svg>
+        <div class="rows">
+          {rows.map((w) => <span style={`width:${w}%`}></span>)}
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .mockup { margin: 0; display: grid; gap: var(--space-2); }
+  .frame { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); overflow: hidden; }
+  .bar { display: flex; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); background: var(--surface-2); }
+  .bar i { width: 0.6rem; height: 0.6rem; border-radius: var(--radius-pill); background: var(--border); }
+  .body { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--space-4); padding: var(--space-4); }
+  .chart { display: flex; align-items: flex-end; gap: var(--space-2); height: 7rem; padding: var(--space-2); border-radius: var(--radius-md); background: var(--surface-2); }
+  .chart span { flex: 1; border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: var(--gradient); }
+  .side { display: grid; gap: var(--space-3); align-content: start; }
+  .ring { width: 4rem; height: 4rem; transform: rotate(-90deg); }
+  .ring circle { fill: none; stroke-width: 4; }
+  .ring-bg { stroke: var(--border); }
+  .ring-fg { stroke: var(--accent-b); stroke-dasharray: 78 100; stroke-linecap: round; }
+  .rows { display: grid; gap: var(--space-2); }
+  .rows span { display: block; height: 0.5rem; border-radius: var(--radius-pill); background: var(--border); }
+  figcaption { color: var(--text-muted); font-size: var(--step--1); text-align: center; }
+</style>

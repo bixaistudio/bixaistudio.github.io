@@ -23,8 +23,6 @@ export const es = {
       title: "IA que trabaja en tu operación: agentes, sistemas multiagente, machine learning y datos.",
       subtitle:
         "Diseñamos, desplegamos y operamos soluciones de IA que mejoran resultados de negocio reales, de centros de contacto a fintech y educación en línea.",
-      diagramLabel:
-        "Diagrama animado: un agente planificador coordina agentes con herramientas, memoria y datos para entregar un resultado.",
       diagram: {
         planner: "Planificador",
         tools: "Agente de herramientas",

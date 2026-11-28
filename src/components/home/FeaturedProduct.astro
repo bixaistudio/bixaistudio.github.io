@@ -1,0 +1,36 @@
+---
+import Badge from "../ui/Badge.astro";
+import Button from "../ui/Button.astro";
+import ProductMockup from "../ProductMockup.astro";
+import { localePath, t, type Locale } from "../../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = t(locale);
+const p = dict.home.product;
+---
+
+<section id="product" class="section" aria-labelledby="product-title">
+  <div class="container panel">
+    <div class="copy">
+      <Badge tone="new">{p.badge}</Badge>
+      <h2 id="product-title">{p.title}</h2>
+      <p>{p.body}</p>
+      <div><Button href={localePath("conversaiq", locale)}>{dict.conversaiq.title}</Button></div>
+    </div>
+    <ProductMockup caption={p.illustrative} />
+  </div>
+</section>
+
+<style>
+  .section { padding-block: var(--space-8); background: var(--surface-2); border-block: 1px solid var(--border); }
+  .panel { display: grid; gap: var(--space-7); align-items: center; }
+  .copy { display: grid; gap: var(--space-4); justify-items: start; }
+  h2 { margin: 0; font-size: var(--step-3); }
+  p { margin: 0; color: var(--text-muted); font-size: var(--step-1); }
+  @media (min-width: 56rem) {
+    .panel { grid-template-columns: 1fr 1fr; }
+  }
+</style>

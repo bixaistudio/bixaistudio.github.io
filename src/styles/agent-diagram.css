@@ -9,11 +9,18 @@
 .agent-diagram .stop-b { stop-color: var(--accent-b); }
 .agent-diagram .grid { opacity: 0.35; }
 .agent-diagram .grid-line { fill: none; stroke: var(--border); stroke-width: 1; opacity: 0.5; }
-.agent-diagram .edge { fill: none; stroke: url(#agent-grad); stroke-width: 2; stroke-linecap: round; opacity: 0.75; }
+.agent-diagram .edge { fill: none; stroke-width: 2; stroke-linecap: round; opacity: 0.75; }
 .agent-diagram .node-box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
-.agent-diagram .node-box-accent { fill: var(--surface-2); stroke: url(#agent-grad); stroke-width: 2; }
+.agent-diagram .node-box-accent { fill: var(--surface-2); stroke-width: 2; }
 .agent-diagram .node-memory .node-box { stroke-dasharray: 6 4; }
 .agent-diagram .node-label { fill: currentColor; font-family: var(--font-display); font-size: 15px; font-weight: 600; }
+/* Two layouts: the narrow one keeps labels >= ~11px on small screens. Only one is displayed
+   (display:none also removes the other from the accessibility tree). */
+.agent-diagram-narrow { display: none; max-width: 22rem; margin-inline: auto; }
+@media (max-width: 40rem) {
+  .agent-diagram-wide { display: none; }
+  .agent-diagram-narrow { display: block; }
+}
 /* Packets are hidden in the static state; only shown when motion is allowed. */
 .agent-diagram .packet { fill: var(--accent-b); opacity: 0; }
 

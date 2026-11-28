@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-const SVG = 'svg[role="img"][data-agent-diagram]';
+// Two layouts exist (wide / narrow); only the visible one is in the a11y tree.
+const SVG = 'svg[role="img"][data-agent-diagram]:visible';
 const labels = {
   en: ["Planner", "Tool agent A", "Tool agent B", "Data & memory", "Output"],
   es: ["Planificador", "Agente de herramientas A", "Agente de herramientas B", "Datos y memoria", "Resultado"],
@@ -11,10 +12,7 @@ test.describe("agent diagram: reduced motion", () => {
   test("has no animations", async ({ page }) => {
     await page.goto("/en/");
     await expect(page.locator(SVG)).toBeVisible();
-    const count = await page.evaluate(
-      (sel) => document.querySelector(sel)!.getAnimations({ subtree: true }).length,
-      SVG,
-    );
+    const count = await page.locator(SVG).evaluate((el) => el.getAnimations({ subtree: true }).length);
     expect(count).toBe(0);
   });
 });
@@ -24,10 +22,8 @@ test.describe("agent diagram: motion allowed", () => {
   test("runs at least one animation", async ({ page }) => {
     await page.goto("/en/");
     await expect(page.locator(SVG)).toBeVisible();
-    const running = await page.evaluate(
-      (sel) =>
-        document.querySelector(sel)!.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length,
-      SVG,
+    const running = await page.locator(SVG).evaluate(
+      (el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length,
     );
     expect(running).toBeGreaterThan(0);
   });
