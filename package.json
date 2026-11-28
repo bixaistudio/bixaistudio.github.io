@@ -1,0 +1,36 @@
+{
+  "name": "bixaistudio.homepage",
+  "version": "1.0.0",
+  "description": "<!-- filename: README.md --> # BixAI Studio — Corporate Website",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test:e2e": "playwright test",
+    "check": "astro check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bixaistudio/bixaistudio.github.io.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/bixaistudio/bixaistudio.github.io/issues"
+  },
+  "homepage": "https://github.com/bixaistudio/bixaistudio.github.io#readme",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.1",
+    "jsdom": "^31.0.1",
+    "vitest": "^5.1.2"
+  }
+}
