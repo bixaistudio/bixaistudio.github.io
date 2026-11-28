@@ -1,0 +1,39 @@
+---
+import { localePath, t, type Locale, type RouteKey } from "../i18n";
+
+interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+}
+const { locale, routeKey } = Astro.props;
+const other: Locale = locale === "es" ? "en" : "es";
+const dict = t(locale);
+---
+
+<a
+  class="lang-switch"
+  href={localePath(routeKey, other)}
+  hreflang={other}
+  lang={other}
+  aria-label={`${dict.nav.language}: ${dict.nav.switchTo}`}
+>{other.toUpperCase()}</a>
+
+<style>
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    padding: 0 var(--space-3);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color var(--dur-1);
+  }
+  .lang-switch:hover {
+    border-color: var(--accent-a);
+  }
+</style>

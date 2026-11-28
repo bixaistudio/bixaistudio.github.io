@@ -1,0 +1,75 @@
+---
+import { localePath, site, t, type Locale, type RouteKey } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = t(locale);
+const year = String(new Date().getFullYear());
+const rights = dict.footer.rights.replace(/\d{4}/, year);
+const links: { key: RouteKey; label: string }[] = [
+  { key: "solutions", label: dict.nav.solutions },
+  { key: "conversaiq", label: dict.nav.products },
+  { key: "cases", label: dict.nav.cases },
+  { key: "about", label: dict.nav.about },
+  { key: "contact", label: dict.nav.contact },
+];
+---
+
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <p class="name">BixAI Studio</p>
+      <p class="tagline">{dict.footer.tagline}</p>
+    </div>
+    <nav aria-label={dict.footer.navLabel}>
+      <ul>
+        {links.map((l) => <li><a href={localePath(l.key, locale)}>{l.label}</a></li>)}
+        <li><a href={site.linkedin} target="_blank" rel="noopener">{dict.footer.linkedin}</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="rights">{rights}</p>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-9);
+    padding: var(--space-7) var(--space-4) var(--space-5);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-6);
+    max-width: 80rem;
+    margin: 0 auto;
+  }
+  .name {
+    color: var(--text);
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: inline-block;
+    padding: var(--space-2) 0;
+    color: var(--text);
+  }
+  .rights {
+    max-width: 80rem;
+    margin: var(--space-6) auto 0;
+    font-size: var(--step--1);
+  }
+</style>
