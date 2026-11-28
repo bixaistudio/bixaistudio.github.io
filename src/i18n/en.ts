@@ -53,12 +53,12 @@ export const en = {
     },
     clients: {
       title: "Real work for real clients",
-      subtitle: "Three areas where we already run AI in production.",
+      subtitle: "Three areas where our work has been applied.",
       readCase: "Read the case",
       items: [
         { client: "Maver", sector: "Contact centers", outcome: "A conversational agent and call auditing with ConversaIQ: shorter waits for customers and people freed up for complex cases." },
         { client: "Passport Technology", sector: "Fintech and ATM operations", outcome: "Analytics and agents for money-laundering detection, pricing, cash forecasting and defect detection." },
-        { client: "Convatec Colombia", sector: "E-learning", outcome: "A learning assistant that answers learners' questions about the courses, right when they ask." },
+        { client: "Convatec Colombia", sector: "E-learning", outcome: "An assistant on the e-learning platform that answers learners' questions about the courses offered." },
       ],
     },
     how: {
@@ -67,7 +67,7 @@ export const en = {
       steps: [
         { title: "Discover", body: "We understand your operation, your data and the outcome you want to move." },
         { title: "Prototype", body: "We test fast with real data to validate before investing more." },
-        { title: "Deploy", body: "We take the solution to production, integrated with your systems and secured." },
+        { title: "Deploy", body: "We take the solution to production, integrated with your systems." },
         { title: "Operate", body: "We monitor, measure and keep improving." },
       ],
     },
@@ -79,9 +79,9 @@ export const en = {
     faq: {
       title: "Frequently asked questions",
       items: [
-        { q: "What kinds of companies do you work with?", a: "Businesses of different sizes, from teams taking their first steps with AI to technical groups already running models in production." },
+        { q: "Who do you work with?", a: "Teams that want practical AI, machine learning and data work, from a first prototype to systems that need to run reliably." },
         { q: "How long does a first project take?", a: "We start with a prototype on real data. The timeline depends on integration and data quality." },
-        { q: "Is my data safe?", a: "We build on AWS with access controls, encryption and, where it applies, redaction of personal data before processing." },
+        { q: "Is my data safe?", a: "We design data handling together with you for your case. We go through the details in a conversation on the call." },
         { q: "Do you work with our technical team?", a: "Yes. We can deliver the full solution or work alongside your team, documenting the architecture and the models." },
         { q: "How do you measure the result?", a: "We define the business metric we want to move from day one and measure it in production, not just in tests." },
       ],
@@ -159,7 +159,7 @@ export const en = {
   cases: {
     index: {
       title: "Use cases",
-      subtitle: "Real projects where AI already works in production.",
+      subtitle: "Real projects where our work has been applied.",
       readCase: "Read the case",
     },
     labels: { problem: "The challenge", solution: "The solution", outcome: "The outcome", stack: "Technology", how: "How it works", back: "Back to use cases" },
@@ -168,9 +168,9 @@ export const en = {
       sector: "Contact centers",
       title: "Conversational agent and call auditing",
       summary: "An AI agent serves customers and ConversaIQ audits every call in the operation.",
-      problem: "Long waits for customers and a QA team that could only review a small sample of calls.",
+      problem: "A contact center operation needs shorter customer waits and a way to check compliance and quality across its calls.",
       solution: "A conversational agent resolves routine interactions and escalates complex cases to people. ConversaIQ scores compliance and quality on every call.",
-      outcome: "Shorter waits for customers, people freed up for complex cases and complete audit coverage.",
+      outcome: "An agent aimed at shorter waits for customers and people freed up for complex cases, and ConversaIQ to audit every call in the operation.",
       stack: ["AWS", "LLM", "Whisper", "Serverless"],
       sections: [
         { title: "Conversational agent", body: "Handles customer interactions and hands over to a person when the case calls for it.", how: "Language-model agent with tools into Maver's systems and human escalation." },
@@ -198,12 +198,12 @@ export const en = {
       sector: "E-learning",
       title: "Learning assistant",
       summary: "An assistant on Convatec's e-learning platform that answers learners' questions about the courses offered.",
-      problem: "Learners had questions about the available courses and relied on support staff to answer them.",
-      solution: "An assistant built into the e-learning platform answers learners' questions about the courses offered, right when they ask.",
-      outcome: "Faster answers for learners and less load on support and course staff.",
-      stack: ["AWS", "LLM"],
+      problem: "Learners on the e-learning platform need answers about the courses offered.",
+      solution: "An assistant on Convatec Colombia's e-learning platform answers learners' questions about the courses offered.",
+      outcome: "Learners get answers about the course offerings through the assistant.",
+      stack: [] as string[],
       sections: [
-        { title: "Assistant inside the platform", body: "Learners ask without leaving the platform and get answers about the courses offered.", how: "Language-model assistant grounded in the course catalog, deployed on AWS." },
+        { title: "Assistant inside the platform", body: "Learners ask on the platform and get answers about the courses offered.", how: "Assistant on Convatec Colombia's e-learning platform." },
       ],
     },
   },
@@ -267,7 +267,7 @@ export const en = {
     home: { title: "BixAI Studio | AI agents, machine learning and data", description: "We design and run AI agents, multi-agent systems, machine learning and MLOps for measurable business results." },
     solutions: { title: "Services | BixAI Studio", description: "AI agents, multi-agent systems, machine learning and data with MLOps: what we do and how it works." },
     conversaiq: { title: "ConversaIQ | Speech analytics | BixAI Studio", description: "Automatically audit compliance and quality on every call, with a human review queue and cost visibility." },
-    cases: { title: "Use cases | BixAI Studio", description: "AI projects in production for Maver, Passport Technology and Convatec Colombia." },
+    cases: { title: "Use cases | BixAI Studio", description: "AI projects for Maver, Passport Technology and Convatec Colombia." },
     "case-maver": { title: "Maver: conversational agent and ConversaIQ | BixAI Studio", description: "How an AI agent and call auditing with ConversaIQ improve a contact center operation." },
     "case-passport": { title: "Passport Technology: analytics and agents | BixAI Studio", description: "Money-laundering detection, dynamic pricing, cash forecasting and defect detection for ATMs." },
     "case-convatec": { title: "Convatec Colombia: learning assistant | BixAI Studio", description: "An assistant on the e-learning platform that answers learners' questions about the courses offered." },

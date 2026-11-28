@@ -55,4 +55,32 @@ describe("dictionaries", () => {
     expect(en.about.team.map((m) => m.initials)).toEqual(["ET", "EP", "AG", "HE", "PS"]);
     expect(es.about.team.map((m) => m.name)).toEqual(en.about.team.map((m) => m.name));
   });
+  it("uses the exact primary CTA labels", () => {
+    expect(en.cta.primary).toBe("Book a call");
+    expect(es.cta.primary).toBe("Agenda una llamada");
+  });
+  it("labels ConversaIQ mockups as illustrative", () => {
+    expect(en.conversaiq.illustrative).toBe("Illustrative");
+    expect(es.conversaiq.illustrative).toBe("Ilustrativo");
+    expect(en.conversaiq.mockupsNote).toMatch(/^Illustrative/);
+    expect(es.conversaiq.mockupsNote).toMatch(/^Ilustrativo/);
+    expect(en.home.product.illustrative).toBe("Illustrative");
+    expect(es.home.product.illustrative).toBe("Ilustrativo");
+  });
+  it("has required list lengths in both locales", () => {
+    for (const d of [es, en]) {
+      expect(d.home.pillars.items).toHaveLength(4);
+      expect(d.solutions.pillars).toHaveLength(4);
+      expect(d.about.team).toHaveLength(5);
+      expect(d.home.faq.items.length).toBeGreaterThanOrEqual(4);
+      expect(d.home.how.steps).toHaveLength(4);
+      expect(d.conversaiq.features).toHaveLength(6);
+      // case `stack` may be empty (Convatec): the UI must hide an empty stack
+      expect(Array.isArray(d.cases.convatec.stack)).toBe(true);
+    }
+  });
+  it("covers every route key in meta", () => {
+    for (const k of Object.keys(routes))
+      for (const d of [es, en]) expect(d.meta[k as keyof typeof routes].title.length).toBeGreaterThan(0);
+  });
 });

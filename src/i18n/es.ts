@@ -1,3 +1,5 @@
+import type { RouteKey } from "./routes";
+
 export const es = {
   nav: {
     solutions: "Servicios",
@@ -51,12 +53,12 @@ export const es = {
     },
     clients: {
       title: "Trabajo real con clientes reales",
-      subtitle: "Tres frentes donde ya operamos IA en producción.",
+      subtitle: "Tres frentes donde hemos aplicado nuestro trabajo.",
       readCase: "Leer el caso",
       items: [
         { client: "Maver", sector: "Centros de contacto", outcome: "Agente conversacional y auditoría de llamadas con ConversaIQ: menos espera para el cliente y personas libres para los casos complejos." },
         { client: "Passport Technology", sector: "Fintech y operación de cajeros", outcome: "Analítica y agentes para detectar lavado de activos, fijar precios, pronosticar efectivo y detectar fallas." },
-        { client: "Convatec Colombia", sector: "Educación en línea", outcome: "Asistente de aprendizaje que responde dudas de los alumnos sobre los cursos, en el momento en que las tienen." },
+        { client: "Convatec Colombia", sector: "Educación en línea", outcome: "Asistente en la plataforma de e-learning que responde las preguntas de los alumnos sobre los cursos ofrecidos." },
       ],
     },
     how: {
@@ -65,7 +67,7 @@ export const es = {
       steps: [
         { title: "Descubrir", body: "Entendemos tu operación, tus datos y el resultado que quieres mover." },
         { title: "Prototipar", body: "Probamos rápido con datos reales para validar antes de invertir más." },
-        { title: "Desplegar", body: "Llevamos la solución a producción, integrada a tus sistemas y con seguridad." },
+        { title: "Desplegar", body: "Llevamos la solución a producción, integrada a tus sistemas." },
         { title: "Operar", body: "Monitoreamos, medimos y mejoramos de forma continua." },
       ],
     },
@@ -77,9 +79,9 @@ export const es = {
     faq: {
       title: "Preguntas frecuentes",
       items: [
-        { q: "¿Qué tipo de empresas atienden?", a: "Trabajamos con negocios de distintos tamaños, desde equipos que dan sus primeros pasos con IA hasta áreas técnicas que ya operan modelos en producción." },
+        { q: "¿Con quién trabajan?", a: "Equipos que quieren IA, aprendizaje automático y datos aplicados de forma práctica, desde un primer prototipo hasta sistemas que deben funcionar de manera confiable." },
         { q: "¿Cuánto tarda un primer proyecto?", a: "Empezamos con un prototipo sobre datos reales. El plazo depende de la integración y de la calidad de los datos." },
-        { q: "¿Mis datos están seguros?", a: "Construimos sobre AWS con controles de acceso, cifrado y, cuando aplica, redacción de datos personales antes de procesar." },
+        { q: "¿Mis datos están seguros?", a: "Diseñamos el manejo de datos junto contigo según tu caso. Los detalles los vemos en una conversación durante la llamada." },
         { q: "¿Trabajan con nuestro equipo técnico?", a: "Sí. Podemos entregar la solución completa o trabajar junto a tu equipo, documentando la arquitectura y los modelos." },
         { q: "¿Cómo se mide el resultado?", a: "Definimos desde el inicio el indicador de negocio que queremos mover y lo medimos en producción, no solo en pruebas." },
       ],
@@ -99,7 +101,7 @@ export const es = {
         id: "agents",
         title: "Agentes de IA",
         outcome: "Atención y tareas repetitivas resueltas a cualquier hora, con personas dedicadas a lo que requiere criterio.",
-        how: "Agentes basados en modelos de lenguaje conectados a tus sistemas mediante herramientas, con memoria de contexto, guardas de seguridad y escalamiento a humanos.",
+        how: "Agentes basados en modelos de lenguaje conectados a tus sistemas mediante herramientas, con memoria de contexto, barreras de seguridad y escalamiento a humanos.",
         deliverables: ["Agente conversacional en tus canales", "Integración con CRM y sistemas internos", "Panel de supervisión y evaluación"],
       },
       {
@@ -107,7 +109,7 @@ export const es = {
         title: "Sistemas multiagente",
         outcome: "Procesos complejos de varios pasos que se resuelven solos y se verifican antes de llegar a una persona.",
         how: "Un agente planificador reparte el trabajo entre agentes especializados, con memoria compartida, verificación cruzada y escalamiento de veredictos inciertos.",
-        deliverables: ["Arquitectura de agentes y flujos", "Orquestación con LangGraph u otro marco", "Trazabilidad de cada decisión"],
+        deliverables: ["Arquitectura de agentes y flujos", "Orquestación con LangGraph u otro framework", "Trazabilidad de cada decisión"],
       },
       {
         id: "ml",
@@ -135,7 +137,7 @@ export const es = {
     features: [
       { title: "Campañas con su propia matriz", body: "Cada campaña define sus cláusulas y criterios de calidad." },
       { title: "Cola de revisión de calidad", body: "Las personas revisan solo lo incierto o crítico, con el resultado de la IA a la vista." },
-      { title: "Redacción de datos personales", body: "Se oculta la información sensible antes de evaluar y almacenar." },
+      { title: "Enmascaramiento de datos personales", body: "Se oculta la información sensible antes de evaluar y almacenar." },
       { title: "Acceso por roles", body: "Cada persona ve únicamente lo que su rol permite." },
       { title: "Visibilidad de costos", body: "Un panel muestra el costo por llamada, que es de centavos por llamada." },
       { title: "Serverless en AWS", body: "Escala con el volumen y no requiere administrar servidores." },
@@ -157,7 +159,7 @@ export const es = {
   cases: {
     index: {
       title: "Casos de uso",
-      subtitle: "Proyectos reales donde la IA ya trabaja en producción.",
+      subtitle: "Proyectos reales donde se ha aplicado nuestro trabajo.",
       readCase: "Leer el caso",
     },
     labels: { problem: "El reto", solution: "La solución", outcome: "El resultado", stack: "Tecnología", how: "Cómo funciona", back: "Volver a casos de uso" },
@@ -166,9 +168,9 @@ export const es = {
       sector: "Centros de contacto",
       title: "Agente conversacional y auditoría de llamadas",
       summary: "Un agente de IA atiende a los clientes y ConversaIQ audita cada llamada de la operación.",
-      problem: "Esperas largas en la atención y un equipo de calidad que solo alcanzaba a revisar una pequeña muestra de llamadas.",
+      problem: "Una operación de contact center necesita reducir las esperas de los clientes y revisar el cumplimiento y la calidad de sus llamadas.",
       solution: "Un agente conversacional resuelve las interacciones habituales y escala los casos complejos a personas. ConversaIQ evalúa cumplimiento y calidad de todas las llamadas.",
-      outcome: "Menos espera para los clientes, personas libres para los casos complejos y cobertura completa de auditoría.",
+      outcome: "Un agente orientado a menos espera para los clientes y a dejar a las personas libres para los casos complejos, y ConversaIQ para auditar todas las llamadas de la operación.",
       stack: ["AWS", "LLM", "Whisper", "Serverless"],
       sections: [
         { title: "Agente conversacional", body: "Atiende las interacciones con clientes y entrega a una persona cuando el caso lo requiere.", how: "Agente con modelo de lenguaje, herramientas hacia los sistemas de Maver y escalamiento a humanos." },
@@ -196,12 +198,12 @@ export const es = {
       sector: "Educación en línea",
       title: "Asistente de aprendizaje",
       summary: "Un asistente dentro de la plataforma de e-learning de Convatec que responde las preguntas de los alumnos sobre los cursos.",
-      problem: "Los alumnos tenían dudas sobre los cursos disponibles y dependían del personal de soporte para resolverlas.",
-      solution: "Un asistente integrado en la plataforma de e-learning responde en el momento las preguntas de los alumnos sobre los cursos que se ofrecen.",
-      outcome: "Respuestas más rápidas para los alumnos y menos carga para el personal de soporte y de cursos.",
-      stack: ["AWS", "LLM"],
+      problem: "Los alumnos de la plataforma de e-learning necesitan respuestas sobre los cursos que se ofrecen.",
+      solution: "Un asistente en la plataforma de e-learning de Convatec Colombia responde las preguntas de los alumnos sobre los cursos que se ofrecen.",
+      outcome: "Los alumnos obtienen respuestas sobre la oferta de cursos a través del asistente.",
+      stack: [] as string[],
       sections: [
-        { title: "Asistente dentro de la plataforma", body: "El alumno pregunta sin salir de la plataforma y recibe la respuesta sobre los cursos ofrecidos.", how: "Asistente con modelo de lenguaje alimentado con el catálogo de cursos, desplegado en AWS." },
+        { title: "Asistente dentro de la plataforma", body: "El alumno pregunta en la plataforma y recibe respuestas sobre los cursos ofrecidos.", how: "Asistente en la plataforma de e-learning de Convatec Colombia." },
       ],
     },
   },
@@ -265,11 +267,11 @@ export const es = {
     home: { title: "BixAI Studio | Agentes de IA, machine learning y datos", description: "Diseñamos y operamos agentes de IA, sistemas multiagente, aprendizaje automático y MLOps para resultados de negocio medibles." },
     solutions: { title: "Servicios | BixAI Studio", description: "Agentes de IA, sistemas multiagente, aprendizaje automático y datos con MLOps: qué hacemos y cómo funciona." },
     conversaiq: { title: "ConversaIQ | Analítica de voz | BixAI Studio", description: "Audita automáticamente el cumplimiento y la calidad de cada llamada, con cola de revisión humana y visibilidad de costos." },
-    cases: { title: "Casos de uso | BixAI Studio", description: "Proyectos de IA en producción para Maver, Passport Technology y Convatec Colombia." },
+    cases: { title: "Casos de uso | BixAI Studio", description: "Proyectos de IA para Maver, Passport Technology y Convatec Colombia." },
     "case-maver": { title: "Maver: agente conversacional y ConversaIQ | BixAI Studio", description: "Cómo un agente de IA y la auditoría de llamadas con ConversaIQ mejoran la operación de un centro de contacto." },
     "case-passport": { title: "Passport Technology: analítica y agentes | BixAI Studio", description: "Detección de lavado de activos, precios dinámicos, pronóstico de efectivo y detección de defectos para cajeros automáticos." },
     "case-convatec": { title: "Convatec Colombia: asistente de aprendizaje | BixAI Studio", description: "Un asistente en la plataforma de e-learning que responde las preguntas de los alumnos sobre los cursos." },
     about: { title: "Nosotros | BixAI Studio", description: "Conoce al equipo y el enfoque práctico de BixAI Studio para implementar IA en operaciones reales." },
     contact: { title: "Contacto | BixAI Studio", description: "Cuéntanos qué quieres automatizar y agenda una llamada con BixAI Studio." },
-  },
+  } as Record<RouteKey, { title: string; description: string }>,
 };
