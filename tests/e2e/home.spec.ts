@@ -76,7 +76,7 @@ for (const locale of ["en", "es"] as const) {
       const org = parsed.flat().find((j) => j["@type"] === "Organization");
       expect(org).toBeTruthy();
       expect(org.name).toBe("BixAI Studio");
-      expect(org.logo).toMatch(/^https:\/\/.+\/img\/logo\.jpg$/);
+      expect(org.logo).toMatch(/^https:\/\/.+\/img\/logo\.png$/);
       expect(org.sameAs).toContain("https://www.linkedin.com/company/bixaistudio");
     });
 
