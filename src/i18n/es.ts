@@ -149,6 +149,12 @@ export const es = {
       { title: "Visibilidad de costos", body: "Un panel muestra el costo por llamada, que es de centavos por llamada." },
       { title: "Serverless en AWS", body: "Escala con el volumen y no requiere administrar servidores." },
     ],
+    whatTitle: "Qué hace",
+    axes: {
+      compliance: { title: "Cumplimiento", body: "Cada llamada se revisa contra una matriz configurable de cláusulas obligatorias: consentimientos, avisos legales y datos que el asesor debe confirmar." },
+      quality: { title: "Calidad", body: "Cada llamada se evalúa con una rúbrica que cubre sentimiento, emoción, empatía y manejo de objeciones." },
+    },
+    mockupLabels: { campaign: "Campaña", clause: "Cláusula", agent: "Asesor", call: "Llamada" },
     howTitle: "Cómo funciona",
     howSteps: [
       "Cargas lotes de llamadas.",

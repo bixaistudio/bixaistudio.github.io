@@ -1,14 +1,16 @@
 ---
+interface Props { clause: string; agent: string; }
+const { clause, agent } = Astro.props;
 // Decorative and invented. Verdicts are symbols (accept / review / escalated), no copy.
 type V = "ok" | "review" | "esc";
 const symbol: Record<V, string> = { ok: "✓", review: "?", esc: "↑" };
 const rows: { clause: string; cells: V[] }[] = [
-  { clause: "Clause 1", cells: ["ok", "ok", "review", "ok"] },
-  { clause: "Clause 2", cells: ["ok", "esc", "ok", "ok"] },
-  { clause: "Clause 3", cells: ["review", "ok", "ok", "esc"] },
-  { clause: "Clause 4", cells: ["ok", "ok", "ok", "review"] },
+  { clause: `${clause} 1`, cells: ["ok", "ok", "review", "ok"] },
+  { clause: `${clause} 2`, cells: ["ok", "esc", "ok", "ok"] },
+  { clause: `${clause} 3`, cells: ["review", "ok", "ok", "esc"] },
+  { clause: `${clause} 4`, cells: ["ok", "ok", "ok", "review"] },
 ];
-const cols = ["Ag. 01", "Ag. 02", "Ag. 03", "Ag. 04"];
+const cols = ["01", "02", "03", "04"].map((n) => `${agent} ${n}`);
 ---
 
 <div class="mock">
@@ -28,7 +30,7 @@ const cols = ["Ag. 01", "Ag. 02", "Ag. 03", "Ag. 04"];
   .mock { display: grid; gap: var(--space-2); padding: var(--space-4); }
   .grid { display: grid; grid-template-columns: 4.5rem repeat(4, minmax(0, 1fr)); gap: var(--space-2); align-items: center; }
   small { color: var(--text-muted); font-size: var(--step--1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .head small { text-align: center; }
+  .head small { text-align: center; white-space: normal; overflow-wrap: anywhere; font-size: 0.7rem; line-height: 1.15; }
   .chip { display: grid; place-items: center; height: 1.75rem; border-radius: var(--radius-pill); font-weight: 700; font-size: var(--step--1); border: 1px solid var(--border); }
   .ok { background: var(--surface-2); color: var(--accent-b); border-color: var(--accent-b); }
   .review { background: var(--surface-2); color: var(--accent-a); border-color: var(--accent-a); }

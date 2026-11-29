@@ -51,9 +51,23 @@ const mockups = [
     <div class="actions"><Button href={contact}>{dict.cta.demo}</Button></div>
   </section>
 
+  <section class="section container" aria-labelledby="what-title">
+    <h2 id="what-title">{c.whatTitle}</h2>
+    <div class="axes">
+      {[c.axes.compliance, c.axes.quality].map((a) => (
+        <Card>
+          <div class="feat">
+            <h3>{a.title}</h3>
+            <p>{a.body}</p>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </section>
+
   <section class="section container" aria-labelledby="how-title">
     <h2 id="how-title">{c.howTitle}</h2>
-    <Steps items={c.howSteps.map((title) => ({ title }))} />
+    <Steps titleAs="p" items={c.howSteps.map((title) => ({ title }))} />
   </section>
 
   <section class="section container" aria-labelledby="feat-title">
@@ -81,9 +95,9 @@ const mockups = [
         <figure class="mockup-fig">
           <div class="frame" aria-hidden="true">
             <div class="bar"><i></i><i></i><i></i></div>
-            {m.key === "dashboard" && <DashboardMockup />}
-            {m.key === "matrix" && <ComplianceMatrixMockup />}
-            {m.key === "queue" && <QaQueueMockup />}
+            {m.key === "dashboard" && <DashboardMockup campaign={c.mockupLabels.campaign} />}
+            {m.key === "matrix" && <ComplianceMatrixMockup clause={c.mockupLabels.clause} agent={c.mockupLabels.agent} />}
+            {m.key === "queue" && <QaQueueMockup call={c.mockupLabels.call} />}
           </div>
           <figcaption><strong>{m.title}</strong> &middot; {c.illustrative}</figcaption>
         </figure>
@@ -104,6 +118,8 @@ const mockups = [
   .section > :global(h2), .note { margin: 0; }
   .section > :global(.steps) { max-width: 52rem; }
   .note { color: var(--text-muted); }
+  .axes { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+  .axes > :global(.card) { height: 100%; }
   .features { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
   .features li { display: grid; }
   .features li > :global(.card) { height: 100%; }

@@ -149,6 +149,12 @@ export const en = {
       { title: "Cost visibility", body: "A dashboard shows cost per call, which stays at pennies per call." },
       { title: "Serverless on AWS", body: "Scales with volume and needs no servers to manage." },
     ],
+    whatTitle: "What it does",
+    axes: {
+      compliance: { title: "Compliance", body: "Every call is checked against a configurable matrix of required clauses: consents, legal notices and data the advisor must confirm." },
+      quality: { title: "Quality", body: "Each call is evaluated against a rubric covering sentiment, emotion, empathy and objection handling." },
+    },
+    mockupLabels: { campaign: "Campaign", clause: "Clause", agent: "Agent", call: "Call" },
     howTitle: "How it works",
     howSteps: [
       "You upload batches of calls.",

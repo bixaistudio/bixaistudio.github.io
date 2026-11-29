@@ -14,6 +14,8 @@ for (const loc of ["es", "en"] as const) {
       await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator("main .badge", { hasText: c.badge }).first()).toBeVisible();
       await expect(page.locator("main .steps > li")).toHaveCount(4);
+      await expect(page.locator("main .steps h3")).toHaveCount(0);
+      await expect(page.locator("main .axes > .card")).toHaveCount(2);
       await expect(page.locator("main .features > li")).toHaveCount(6);
       const demo = page.locator("main .hero a.btn, main .hero a[href]").filter({ hasText: /demo/i }).first();
       await expect(demo).toHaveAttribute("href", c.contact);
@@ -28,6 +30,10 @@ for (const loc of ["es", "en"] as const) {
         await expect(figs.nth(i).locator('[aria-hidden="true"]').first()).toBeAttached();
       }
       await expect(page.locator("main img")).toHaveCount(0);
+      const mockText = (await page.locator("main .frame").allInnerTexts()).join(" ");
+      const bad = loc === "es" ? ["Clause", "Campaign", "Agent ", "Call "] : ["Cláusula", "Campaña", "Asesor", "Llamada"];
+      for (const w of bad) expect(mockText).not.toContain(w);
+      expect(mockText.length).toBeGreaterThan(20);
       const text = await page.locator("body").innerText();
       for (const f of FORBIDDEN) expect(text).not.toContain(f);
     });

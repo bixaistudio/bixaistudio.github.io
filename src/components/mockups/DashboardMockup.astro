@@ -1,7 +1,9 @@
 ---
 // Decorative and invented: tiles show placeholder dashes, the chart is shapes only.
+interface Props { campaign: string; }
+const { campaign } = Astro.props;
 const bars = [0.4, 0.62, 0.48, 0.78, 0.55, 0.7, 0.9];
-const tiles = ["Camp. A", "Camp. B", "Camp. C"];
+const tiles = ["A", "B", "C"].map((l) => `${campaign} ${l}`);
 ---
 
 <div class="mock">
@@ -21,8 +23,8 @@ const tiles = ["Camp. A", "Camp. B", "Camp. C"];
 <style>
   .mock { display: grid; gap: var(--space-3); padding: var(--space-4); }
   .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
-  .tile { display: grid; gap: var(--space-1); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); min-width: 0; }
-  .tile small { color: var(--text-muted); font-size: var(--step--1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tile { display: grid; gap: var(--space-1); padding: var(--space-2); border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); min-width: 0; }
+  .tile small { color: var(--text-muted); font-size: 0.72rem; overflow-wrap: break-word; line-height: 1.2; }
   .tile strong { font-family: var(--font-display); font-size: var(--step-1); color: var(--accent-a); }
   .chart { display: flex; align-items: flex-end; gap: var(--space-2); height: 6rem; padding: var(--space-2); border-radius: var(--radius-md); background: var(--surface-2); }
   .chart span { flex: 1; height: 100%; transform: scaleY(var(--v)); transform-origin: bottom; border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: var(--gradient); }

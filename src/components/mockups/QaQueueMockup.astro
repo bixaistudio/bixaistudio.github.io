@@ -1,13 +1,15 @@
 ---
+interface Props { call: string; }
+const { call } = Astro.props;
 // Decorative and invented. Status is a chip symbol, no copy.
 type S = "pending" | "review" | "done";
 const symbol: Record<S, string> = { pending: "…", review: "?", done: "✓" };
 const items: { n: string; s: S; w: number }[] = [
-  { n: "Call A-01", s: "review", w: 0.8 },
-  { n: "Call A-02", s: "pending", w: 0.6 },
-  { n: "Call B-01", s: "review", w: 0.7 },
-  { n: "Call B-02", s: "done", w: 0.5 },
-  { n: "Call C-01", s: "done", w: 0.65 },
+  { n: `${call} A 01`, s: "review", w: 0.8 },
+  { n: `${call} A 02`, s: "pending", w: 0.6 },
+  { n: `${call} B 01`, s: "review", w: 0.7 },
+  { n: `${call} B 02`, s: "done", w: 0.5 },
+  { n: `${call} C 01`, s: "done", w: 0.65 },
 ];
 ---
 
