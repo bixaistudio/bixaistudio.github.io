@@ -12,6 +12,7 @@ const { locale, routeKey } = Astro.props;
 const dict = t(locale);
 const links: { key: RouteKey; label: string }[] = [
   { key: "solutions", label: dict.nav.solutions },
+  { key: "assessment", label: dict.nav.start },
   { key: "conversaiq", label: dict.nav.products },
   { key: "cases", label: dict.nav.cases },
   { key: "about", label: dict.nav.about },
@@ -73,7 +74,8 @@ const section = routeKey.startsWith("case-") ? "cases" : routeKey;
   :global(html.js) .menu-list { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: flex-start; padding: var(--space-3) var(--space-4) var(--space-4); background: var(--surface); border-bottom: 1px solid var(--border); }
   :global(html.js) .menu-list:not([data-ready]),
   .menu-list[hidden] { display: none; }
-  @media (min-width: 64rem) {
+  /* Six links plus switcher, toggle and CTA need ~1070px (Spanish labels): collapse into the menu below 72rem. */
+  @media (min-width: 72rem) {
     .nav,
     :global(html.js) .nav { order: 0; flex-basis: auto; margin-left: var(--space-5); }
     :global(html.js) .menu-toggle { display: none; }

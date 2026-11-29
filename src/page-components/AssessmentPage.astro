@@ -1,0 +1,226 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/ui/Button.astro";
+import Accordion from "../components/ui/Accordion.astro";
+import CtaBand from "../components/ui/CtaBand.astro";
+import { ROI_INPUTS, ROI_YIELDS, roiScenario } from "../content/roiExample";
+import { localePath, site, t, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = t(locale);
+const a = dict.assessment;
+const meta = dict.meta.assessment;
+
+const nf = new Intl.NumberFormat(locale === "es" ? "es-CO" : "en-US");
+const inputsText = a.method.inputsTemplate
+  .replace("{tasks}", nf.format(ROI_INPUTS.tasksPerMonth))
+  .replace("{minutes}", String(ROI_INPUTS.minutesPerTask))
+  .replace("{rate}", String(ROI_INPUTS.loadedRatePerHour))
+  .replace("{project}", nf.format(ROI_INPUTS.projectCost))
+  .replace("{running}", nf.format(ROI_INPUTS.runningCostPerYear));
+
+const scenarios = (["conservative", "base", "optimistic"] as const).map((k) => {
+  const s = roiScenario(ROI_YIELDS[k]);
+  return {
+    key: k,
+    yield: `${Math.round(ROI_YIELDS[k] * 100)}%`,
+    net: nf.format(s.netBenefit),
+    payback: new Intl.NumberFormat(locale === "es" ? "es-CO" : "en-US", { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(s.paybackMonths),
+    roi: `${Math.round(s.firstYearRoi * 100)}%`,
+  };
+});
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: a.hero.eyebrow,
+    description: meta.description,
+    url: `${site.url}${localePath("assessment", locale)}`,
+    provider: { "@type": "Organization", name: "BixAI Studio", url: site.url },
+  },
+];
+---
+
+<BaseLayout locale={locale} routeKey="assessment" title={meta.title} description={meta.description} jsonLd={jsonLd}>
+  <header class="hero container">
+    <p class="eyebrow">{a.hero.eyebrow}</p>
+    <h1>{a.hero.title}</h1>
+    <p class="lead">{a.hero.lead}</p>
+    <div class="actions">
+      <Button href={localePath("contact", locale)}>{dict.cta.primary}</Button>
+      <p class="note">{a.hero.note}</p>
+    </div>
+  </header>
+
+  <section id="get" class="block container" aria-labelledby="get-title">
+    <h2 id="get-title">{a.getTitle}</h2>
+    <ul class="get">
+      {a.get.map((g) => (
+        <li>
+          <h3>{g.title}</h3>
+          <p>{g.body}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="timeline" class="block container" aria-labelledby="timeline-title">
+    <h2 id="timeline-title">{a.timeline.title}</h2>
+    <ol class="timeline">
+      {a.timeline.steps.map((s) => (
+        <li>
+          <span class="when">{s.when}</span>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="method" class="block container" aria-labelledby="method-title">
+    <h2 id="method-title">{a.method.title}</h2>
+    <p class="intro">{a.method.intro}</p>
+    <dl class="formulas">
+      {a.method.formulas.map((f) => (
+        <div>
+          <dt>{f.label}</dt>
+          <dd>{f.text}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h3 class="sub">{a.method.pitfallsTitle}</h3>
+    <ul class="pitfalls">
+      {a.method.pitfalls.map((p) => <li>{p}</li>)}
+    </ul>
+
+    <div class="lens">
+      <h3>{a.method.lensTitle}</h3>
+      <p>{a.method.lens}</p>
+    </div>
+
+    <div id="example" class="example">
+      <h3>
+        {a.method.exampleTitle}
+        <span class="badge">{a.method.illustrative}</span>
+      </h3>
+      <p class="inputs">{inputsText}</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">{a.method.exampleTitle} ({a.method.illustrative})</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">{a.method.exampleTitle}</span></th>
+              <th scope="col">{a.method.columns.conservative}</th>
+              <th scope="col">{a.method.columns.base}</th>
+              <th scope="col">{a.method.columns.optimistic}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">{a.method.rows.yield}</th>
+              {scenarios.map((s) => <td>{s.yield}</td>)}
+            </tr>
+            <tr>
+              <th scope="row">{a.method.rows.net}</th>
+              {scenarios.map((s) => <td>{s.net}</td>)}
+            </tr>
+            <tr>
+              <th scope="row">{a.method.rows.payback}</th>
+              {scenarios.map((s) => <td>{s.payback}</td>)}
+            </tr>
+            <tr>
+              <th scope="row">{a.method.rows.roi}</th>
+              {scenarios.map((s) => <td>{s.roi}</td>)}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclaimer">{a.method.disclaimer}</p>
+    </div>
+  </section>
+
+  <section id="fit" class="block container" aria-labelledby="fit-title">
+    <h2 id="fit-title">{a.fit.title}</h2>
+    <div class="fit-grid">
+      <div class="good">
+        <h3>{a.fit.goodTitle}</h3>
+        <ul class="good">
+          {a.fit.good.map((g) => <li>{g}</li>)}
+        </ul>
+      </div>
+      <div class="think">
+        <h3>{a.fit.thinkTitle}</h3>
+        <ul class="think">
+          {a.fit.think.map((g) => <li>{g}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="block container" aria-labelledby="faq-title">
+    <h2 id="faq-title">{a.faq.title}</h2>
+    <Accordion items={a.faq.items} />
+  </section>
+
+  <CtaBand heading={a.cta.title} body={a.cta.body} href={localePath("contact", locale)} label={dict.cta.primary} />
+</BaseLayout>
+
+<style>
+  .hero { padding-block: var(--space-8) var(--space-6); display: grid; gap: var(--space-4); max-width: 52rem; margin-inline: auto; justify-items: start; }
+  .eyebrow { margin: 0; color: var(--accent-a); font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; }
+  h1 { margin: 0; font-size: var(--step-4); max-width: 24ch; }
+  .lead { margin: 0; color: var(--text-muted); font-size: var(--step-1); max-width: 44rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+  .note { margin: 0; color: var(--text-muted); font-size: var(--step--1); }
+
+  .block { max-width: 52rem; margin-inline: auto; padding-block: var(--space-6); border-top: 1px solid var(--border); display: grid; gap: var(--space-4); }
+  .block h2 { margin: 0; }
+  h3 { margin: 0; font-size: var(--step-1); }
+  p { margin: 0; }
+
+  .get { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+  .get li { padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); display: grid; gap: var(--space-2); align-content: start; }
+  .get p { color: var(--text-muted); }
+
+  .timeline { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+  .timeline li { display: grid; gap: var(--space-2); padding-inline-start: var(--space-4); border-inline-start: 2px solid var(--accent-a); }
+  .when { color: var(--accent-a); font-family: var(--font-mono); font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.06em; }
+  .timeline p { color: var(--text-muted); }
+
+  .intro { color: var(--text-muted); font-size: var(--step-1); }
+  .formulas { margin: 0; display: grid; gap: var(--space-3); }
+  .formulas div { display: grid; gap: var(--space-1); padding: var(--space-3) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+  .formulas dt { font-weight: 600; }
+  .formulas dd { margin: 0; color: var(--text-muted); }
+  .sub { margin-top: var(--space-3); }
+  .pitfalls { margin: 0; padding-inline-start: var(--space-5); display: grid; gap: var(--space-2); }
+  .lens { padding: var(--space-4); border-radius: var(--radius-md); background: var(--surface-2); display: grid; gap: var(--space-2); }
+  .lens p { color: var(--text-muted); }
+
+  .example { display: grid; gap: var(--space-3); }
+  .example h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .badge { font-family: var(--font-mono); font-size: var(--step--1); font-weight: 600; padding: 0.15rem 0.6rem; border-radius: var(--radius-pill); border: 1px solid var(--accent-a); color: var(--accent-a); }
+  .inputs, .disclaimer { color: var(--text-muted); font-size: var(--step--1); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 30rem; }
+  th, td { padding: var(--space-3); border-bottom: 1px solid var(--border); text-align: end; }
+  thead th { color: var(--text-muted); font-weight: 600; }
+  tbody th { text-align: start; font-weight: 500; }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  .fit-grid { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+  .fit-grid > div { padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); display: grid; gap: var(--space-3); align-content: start; }
+  .fit-grid ul { margin: 0; padding-inline-start: var(--space-5); display: grid; gap: var(--space-2); }
+  .fit-grid .good { border-color: color-mix(in srgb, var(--accent-b) 55%, var(--border)); }
+
+  @media (min-width: 48rem) {
+    .get { grid-template-columns: repeat(2, 1fr); }
+    .timeline { grid-template-columns: repeat(3, 1fr); }
+    .fit-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
