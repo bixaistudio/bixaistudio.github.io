@@ -32,14 +32,14 @@ npm run build        # static site into dist/
 for manual checks). The e2e suite does not use loopback TCP: on the original Windows dev machine
 loopback connects stalled intermittently (reproducible without a browser), so tests fulfil requests
 from `dist/` via `context.route`. Lighthouse performance scores measured on that same machine were
-unreliable for the same reason; CI (Linux) is the reference.
+unreliable for the same reason; a Linux run or the deployed site is the reference.
 
 ### Lighthouse gate
 
-Accessibility, best-practices and SEO are `error` at >= 0.95. Performance is `warn` (>= 0.95, median of 3 runs)
-until validated on CI: the score was unreliable on the original Windows dev machine. Once the first CI run
-(use "Run workflow" on the Actions tab; the `lighthouse-results` artifact has the reports) is green, flip
-`categories:performance` to `error` in `lighthouserc.json`.
+Accessibility, best-practices and SEO are `error` at >= 0.95. Performance is `warn` (>= 0.95, median of 3 runs).
+A local run on 2026-11-29 (Windows dev machine) scored 0.70 on `/es/` and `/en/`, so it is still below
+target; local scores on this machine are unreliable. Validate on a Linux machine or the deployed
+site, and once it is consistently >= 0.95 flip `categories:performance` to `error` in `lighthouserc.json`.
 
 ## Content and pages
 
@@ -65,20 +65,25 @@ no "wound care" wording and no product name. ConversaIQ mockups are labelled ill
 ## Contact form
 
 `PUBLIC_FORM_ENDPOINT` is a build-time variable: a Formspree-style endpoint that accepts a JSON
-`POST`. Without it the form degrades to a `mailto:` link. For deployment, add it in GitHub:
-Settings > Secrets and variables > Actions > Variables > `PUBLIC_FORM_ENDPOINT`. For local runs:
-`PUBLIC_FORM_ENDPOINT=https://formspree.io/f/xxxx npm run build`. It is public by design; never
-put a secret in it.
+`POST`. Without it the form degrades to a `mailto:` link. Set it when building the site you publish:
+`PUBLIC_FORM_ENDPOINT=https://formspree.io/f/xxxx npm run build`. (If you use the optional CI workflow,
+add it as a repository variable under Settings > Secrets and variables > Actions > Variables.) It is
+public by design; never put a secret in it.
 
 ## Deployment
 
-`.github/workflows/deploy.yml` runs on push to `main` (and manually): type check, unit tests,
-build, built-site checks, Playwright e2e, Lighthouse, and only then deploys `dist/` to GitHub
-Pages. A failing test job (type check, unit, dist, http, e2e, or a Lighthouse error-level category) blocks
-the deploy; the Lighthouse performance warning does not.
+The live site is hosted on GitHub Pages under a separate account from this working repository, and
+it is **not** published through GitHub Actions or AWS. Do not change the Pages source of the live
+repository to "GitHub Actions": it would stop serving the current files.
 
-Owner action, once: repository Settings > Pages > Source = "GitHub Actions".
-**Do this BEFORE merging to main (Settings → Pages → Source = GitHub Actions), or the live site goes down.**
+To publish: run `npm ci && npm run build`, then copy the contents of `dist/` (including
+`.nojekyll`) into the branch or folder that the live Pages site serves, and push it there.
+
+Before publishing, run the checks locally: `npm run check`, `npm test`, `npm run test:e2e` and
+`npm run lhci` (see Tests).
+
+`.github/workflows/ci.yml` is a check-only pipeline (type check, unit tests, build, built-site
+checks, Playwright e2e, Lighthouse). It never deploys and needs no Pages or AWS configuration.
 
 ## Owner checklist
 
