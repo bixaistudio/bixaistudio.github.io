@@ -152,3 +152,86 @@ describe("initContactForm", () => {
     expect(status.querySelector('a[href^="mailto:"]')).not.toBeNull();
   });
 });
+
+describe("submitContact hardening", () => {
+  it("times out a never-resolving request and returns the fallback", async () => {
+    vi.useFakeTimers();
+    try {
+      const fetchFn = vi.fn((_u: string, init: RequestInit) => new Promise<Response>((_res, rej) => {
+        init.signal!.addEventListener("abort", () => rej(new DOMException("aborted", "AbortError")));
+      }));
+      const p = submitContact(data, { endpoint: "https://f.test/x", fetchFn: fetchFn as unknown as typeof fetch, email: EMAIL, timeoutMs: 50 });
+      await vi.advanceTimersByTimeAsync(60);
+      const res = await p;
+      expect(res.ok).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("encodes #, & and newlines in the mailto", async () => {
+    const res = await submitContact({ ...data, name: "A#B&C\nD" }, { email: EMAIL });
+    expect(res.ok).toBe(false);
+    if (!res.ok) {
+      expect(res.mailto).toContain(encodeURIComponent("A#B&C\nD"));
+      expect(res.mailto).toContain("%23");
+      expect(res.mailto).toContain("%26");
+      expect(res.mailto).toContain("%0A");
+      expect(res.mailto.split("?")[1].split("&")).toHaveLength(2);
+    }
+  });
+});
+
+describe("initContactForm behaviour", () => {
+  beforeEach(() => vi.restoreAllMocks());
+
+  it("failure never shows the success text", async () => {
+    const { form, fill, status } = setup();
+    vi.stubGlobal("fetch", vi.fn(() => Promise.reject(new Error("x"))));
+    initContactForm(form);
+    fill();
+    submit(form);
+    await vi.waitFor(() => expect(status.textContent).toContain("ERROR"));
+    expect(status.textContent).not.toContain("SUCCESS");
+  });
+
+  it("filled honeypot in the DOM skips fetch", async () => {
+    const { form, fill, set, status } = setup();
+    const f = vi.fn(ok);
+    vi.stubGlobal("fetch", f);
+    initContactForm(form);
+    fill();
+    set("website", "spam");
+    submit(form);
+    await vi.waitFor(() => expect(status.textContent).toContain("SUCCESS"));
+    expect(f).not.toHaveBeenCalled();
+  });
+
+  it("a second submit while one is in flight sends once", async () => {
+    const { form, fill } = setup();
+    let release!: (r: Response) => void;
+    const f = vi.fn(() => new Promise<Response>((r) => (release = r)));
+    vi.stubGlobal("fetch", f);
+    initContactForm(form);
+    fill();
+    submit(form);
+    submit(form);
+    expect(f).toHaveBeenCalledTimes(1);
+    release(new Response("{}", { status: 200 }));
+    await vi.waitFor(() => expect(form.querySelector<HTMLButtonElement>("[data-submit]")!.disabled).toBe(false));
+  });
+
+  it("typing clears the field error and restores a pre-existing aria-describedby", () => {
+    const { form } = setup();
+    form.querySelector("#f-name")!.setAttribute("aria-describedby", "hint");
+    initContactForm(form);
+    submit(form);
+    const name = form.querySelector<HTMLInputElement>("#f-name")!;
+    expect(name.getAttribute("aria-describedby")).toBe("hint f-name-error");
+    name.value = "A";
+    name.dispatchEvent(new Event("input", { bubbles: true }));
+    expect(name.getAttribute("aria-invalid")).toBeNull();
+    expect(name.getAttribute("aria-describedby")).toBe("hint");
+    expect(document.getElementById("f-name-error")).toBeNull();
+  });
+});

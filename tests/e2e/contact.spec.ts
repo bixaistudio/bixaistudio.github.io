@@ -2,9 +2,11 @@ import { expect, test } from "@playwright/test";
 
 const EMAIL = "eduardo.toledo@bixaistudio.com";
 const cases = [
-  { locale: "es", path: "/es/contacto/", other: "/en/contact/", labels: ["Nombre", "Empresa", "Email", "Mensaje"], send: "Enviar" },
-  { locale: "en", path: "/en/contact/", other: "/es/contacto/", labels: ["Name", "Company", "Email", "Message"], send: "Send" },
+  { locale: "es", path: "/es/contacto/", other: "/en/contact/", labels: ["Nombre", "Empresa", "Email", "Mensaje"], send: "Enviar", legend: "* obligatorio", error: "No pudimos enviar el mensaje", success: "Gracias" },
+  { locale: "en", path: "/en/contact/", other: "/es/contacto/", labels: ["Name", "Company", "Email", "Message"], send: "Send", legend: "* required", error: "We couldn't send your message", success: "Thank you" },
 ] as const;
+// Labels carry a visible aria-hidden "*"; match the label text prefix.
+const lab = (l: string) => new RegExp(`^${l}`);
 const forbidden = ["10–12", "10-12", "15%", "30%", "80%", "$0.09", "0.09"];
 
 for (const c of cases) {
@@ -12,33 +14,43 @@ for (const c of cases) {
     test("one h1; labels are associated with inputs", async ({ page }) => {
       await page.goto(c.path);
       await expect(page.locator("h1")).toHaveCount(1);
-      for (const l of c.labels) await expect(page.getByLabel(l, { exact: true })).toBeVisible();
-      await expect(page.getByLabel(c.labels[0], { exact: true })).toHaveAttribute("autocomplete", "name");
-      await expect(page.getByLabel(c.labels[1], { exact: true })).toHaveAttribute("autocomplete", "organization");
-      await expect(page.getByLabel(c.labels[2], { exact: true })).toHaveAttribute("autocomplete", "email");
+      for (const l of c.labels) await expect(page.getByLabel(lab(l))).toBeVisible();
+      await expect(page.getByLabel(lab(c.labels[0]))).toHaveAttribute("autocomplete", "name");
+      await expect(page.getByLabel(lab(c.labels[1]))).toHaveAttribute("autocomplete", "organization");
+      await expect(page.getByLabel(lab(c.labels[2]))).toHaveAttribute("autocomplete", "email");
+    });
+
+    test("required fields have a visible aria-hidden marker and a legend", async ({ page }) => {
+      await page.goto(c.path);
+      await expect(page.getByText(c.legend, { exact: true })).toBeVisible();
+      await expect(page.locator("label .req[aria-hidden='true']")).toHaveCount(3);
+      for (const id of ["contact-name", "contact-email", "contact-message"]) await expect(page.locator("#" + id)).toHaveAttribute("required", "");
+      await expect(page.locator("label[for='contact-company'] .req")).toHaveCount(0);
     });
 
     test("required validation shows inline errors and focuses the first", async ({ page }) => {
       await page.goto(c.path);
       await page.getByRole("button", { name: c.send }).click();
-      const name = page.getByLabel(c.labels[0], { exact: true });
+      const name = page.getByLabel(lab(c.labels[0]));
       await expect(name).toHaveAttribute("aria-invalid", "true");
       await expect(name).toBeFocused();
       await expect(page.locator(".field-error")).toHaveCount(3);
-      await expect(page.getByLabel(c.labels[1], { exact: true })).not.toHaveAttribute("aria-invalid", "true");
+      await expect(page.getByLabel(lab(c.labels[1]))).not.toHaveAttribute("aria-invalid", "true");
     });
 
     test("with no endpoint, a valid submit shows the mailto fallback and keeps values", async ({ page }) => {
       await page.goto(c.path);
-      await page.getByLabel(c.labels[0], { exact: true }).fill("Ana Pérez");
-      await page.getByLabel(c.labels[2], { exact: true }).fill("ana@acme.co");
-      await page.getByLabel(c.labels[3], { exact: true }).fill("Hola");
+      await page.getByLabel(lab(c.labels[0])).fill("Ana Pérez");
+      await page.getByLabel(lab(c.labels[2])).fill("ana@acme.co");
+      await page.getByLabel(lab(c.labels[3])).fill("Hola");
       await page.getByRole("button", { name: c.send }).click();
       const status = page.locator("[data-status]");
       await expect(status).toHaveAttribute("aria-live", "polite");
       const link = status.locator('a[href^="mailto:"]');
+      await expect(status).toContainText(c.error);
+      await expect(status).not.toContainText(c.success);
       await expect(link).toHaveAttribute("href", new RegExp(`^mailto:${EMAIL.replace(".", "\\.")}\\?`));
-      await expect(page.getByLabel(c.labels[0], { exact: true })).toHaveValue("Ana Pérez");
+      await expect(page.getByLabel(lab(c.labels[0]))).toHaveValue("Ana Pérez");
       await expect(page.getByRole("button", { name: c.send })).toBeEnabled();
     });
 
@@ -50,7 +62,7 @@ for (const c of cases) {
       await expect(hp).toHaveAttribute("aria-hidden", "true");
       const box = await hp.boundingBox();
       expect(box === null || box.x + box.width <= 0).toBe(true);
-      await page.getByLabel(c.labels[3], { exact: true }).focus();
+      await page.getByLabel(lab(c.labels[3])).focus();
       await page.keyboard.press("Tab");
       await expect(hp).not.toBeFocused();
     });

@@ -258,6 +258,7 @@ export const es = {
       required: "Este campo es obligatorio.",
       invalidEmail: "Ingresa un email válido.",
       subject: "Consulta desde el sitio web",
+      requiredLegend: "* obligatorio",
     },
     directTitle: "Contacto directo",
     directBody: "Escríbenos directamente a",
@@ -287,6 +288,6 @@ export const es = {
     "case-passport": { title: "Passport Technology: analítica y agentes | BixAI Studio", description: "Detección de lavado de activos, precios dinámicos, pronóstico de efectivo y detección de defectos para cajeros automáticos." },
     "case-convatec": { title: "Convatec Colombia: asistente de aprendizaje | BixAI Studio", description: "Un asistente en la plataforma de e-learning que responde las preguntas de los alumnos sobre los cursos." },
     about: { title: "Nosotros | BixAI Studio", description: "Conoce al equipo y el enfoque práctico de BixAI Studio para implementar IA en operaciones reales." },
-    contact: { title: "Contacto | BixAI Studio", description: "Cuéntanos qué quieres automatizar y agenda una llamada con BixAI Studio." },
+    contact: { title: "Contacto | BixAI Studio", description: "Contacta a BixAI Studio y cuéntanos sobre tu negocio y qué quieres automatizar." },
   } as Record<RouteKey, { title: string; description: string }>,
 };

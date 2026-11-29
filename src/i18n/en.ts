@@ -258,6 +258,7 @@ export const en = {
       required: "This field is required.",
       invalidEmail: "Enter a valid email address.",
       subject: "Website inquiry",
+      requiredLegend: "* required",
     },
     directTitle: "Direct contact",
     directBody: "Email us directly at",
@@ -287,6 +288,6 @@ export const en = {
     "case-passport": { title: "Passport Technology: analytics and agents | BixAI Studio", description: "Money-laundering detection, dynamic pricing, cash forecasting and defect detection for ATMs." },
     "case-convatec": { title: "Convatec Colombia: learning assistant | BixAI Studio", description: "An assistant on the e-learning platform that answers learners' questions about the courses offered." },
     about: { title: "About | BixAI Studio", description: "Meet the team and the practical approach BixAI Studio takes to putting AI into real operations." },
-    contact: { title: "Contact | BixAI Studio", description: "Tell us what you want to automate and book a call with BixAI Studio." },
+    contact: { title: "Contact | BixAI Studio", description: "Contact BixAI Studio and tell us about your business and what you want to automate." },
   },
 } satisfies Dictionary;
