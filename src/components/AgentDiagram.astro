@@ -59,7 +59,7 @@ const delay = (i: number) => `--delay:${(i % 3) * 0.7 + (i > 2 ? 1.6 : 0)}s`;
   <g aria-hidden="true">
     <rect width="720" height="320" fill={`url(#${idPrefix}-grid-w)`} class="grid"></rect>
     {wideEdges.map((d) => <path d={d} class="edge" stroke={`url(#${idPrefix}-grad-w)`}></path>)}
-    {wideEdges.map((d, i) => <circle r="5" class="packet" style={`offset-path:path('${d}');${delay(i)}`}></circle>)}
+    {wideEdges.map((d, i) => <path d={d} pathLength="100" class="packet" style={delay(i)}></path>)}
   </g>
 
   <g class="node node-planner">
@@ -101,7 +101,7 @@ const delay = (i: number) => `--delay:${(i % 3) * 0.7 + (i > 2 ? 1.6 : 0)}s`;
   <g aria-hidden="true">
     <rect width="300" height="390" fill={`url(#${idPrefix}-grid-n)`} class="grid"></rect>
     {narrowEdges.map((d) => <path d={d} class="edge" stroke={`url(#${idPrefix}-grad-n)`}></path>)}
-    {narrowEdges.map((d, i) => <circle r="5" class="packet" style={`offset-path:path('${d}');${delay(i)}`}></circle>)}
+    {narrowEdges.map((d, i) => <path d={d} pathLength="100" class="packet" style={delay(i)}></path>)}
   </g>
 
   <g class="node node-planner">

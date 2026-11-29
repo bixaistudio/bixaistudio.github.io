@@ -21,11 +21,23 @@
   .agent-diagram-wide { display: none; }
   .agent-diagram-narrow { display: block; }
 }
-/* Packets are hidden in the static state; only shown when motion is allowed. */
-.agent-diagram .packet { fill: var(--accent-b); opacity: 0; }
+/* Packets are a single round-capped dash travelling along a copy of the edge path (pathLength=100),
+   hidden in the static state and shown only when motion is allowed. Animating stroke-dashoffset
+   is far cheaper than the previous offset-path/offset-distance on circles, which kept the main
+   thread busy and dragged Lighthouse Total Blocking Time to seconds. */
+.agent-diagram .packet {
+  fill: none;
+  stroke: var(--accent-b);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 100;
+  stroke-dashoffset: 0;
+  opacity: 0;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .agent-diagram .packet {
+    opacity: 1;
     animation: agent-packet 3.6s linear infinite;
     animation-delay: var(--delay, 0s);
   }
@@ -37,10 +49,8 @@
 }
 
 @keyframes agent-packet {
-  0% { offset-distance: 0%; opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { offset-distance: 100%; opacity: 0; }
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -100; }
 }
 @keyframes agent-pulse {
   0%, 100% { stroke-opacity: 1; }

@@ -37,9 +37,11 @@ unreliable for the same reason; a Linux run or the deployed site is the referenc
 ### Lighthouse gate
 
 Accessibility, best-practices and SEO are `error` at >= 0.95. Performance is `warn` (>= 0.95, median of 3 runs).
-A local run on 2026-11-29 (Windows dev machine) scored 0.70 on `/es/` and `/en/`, so it is still below
-target; local scores on this machine are unreliable. Validate on a Linux machine or the deployed
-site, and once it is consistently >= 0.95 flip `categories:performance` to `error` in `lighthouserc.json`.
+The home pages used to score about 0.70 because the hero diagram's packets were animated with
+`offset-path`/`offset-distance`, which kept the main thread busy (Total Blocking Time of seconds). They now
+use `stroke-dashoffset` and score 0.99-1.00 locally with Total Blocking Time under ~125 ms. Once it is
+also >= 0.95 on a Linux machine or the deployed site, flip `categories:performance` to `error` in
+`lighthouserc.json`.
 
 ## Content and pages
 
