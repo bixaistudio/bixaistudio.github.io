@@ -242,9 +242,9 @@ export const es = {
     whyTitle: "Por qué BixAI Studio",
     teamTitle: "Nuestro equipo",
     team: [
-      { initials: "ET", name: "Eduardo Toledo", role: "CAIO" },
+      { initials: "ET", name: "Eduardo Toledo", role: "Chief AI Officer (CAIO) · Estrategia y Gobierno de IA" },
       { initials: "EP", name: "Eliana Pinto", role: "Gerente de Operaciones" },
-      { initials: "AG", name: "Andrés Guataquirá", role: "CTO" },
+      { initials: "AG", name: "Andrés Guataquirá", role: "Líder de Desarrollo de Software" },
       { initials: "HE", name: "Helberth Espíndola", role: "Arquitecto Senior" },
       { initials: "PS", name: "Paula Sánchez", role: "Directora de Big Data" },
     ],
