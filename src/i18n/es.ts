@@ -257,6 +257,7 @@ export const es = {
       error: "No pudimos enviar el mensaje. Inténtalo de nuevo o escríbenos por email.",
       required: "Este campo es obligatorio.",
       invalidEmail: "Ingresa un email válido.",
+      subject: "Consulta desde el sitio web",
     },
     directTitle: "Contacto directo",
     directBody: "Escríbenos directamente a",

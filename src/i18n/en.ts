@@ -257,6 +257,7 @@ export const en = {
       error: "We couldn't send your message. Please try again or email us directly.",
       required: "This field is required.",
       invalidEmail: "Enter a valid email address.",
+      subject: "Website inquiry",
     },
     directTitle: "Direct contact",
     directBody: "Email us directly at",

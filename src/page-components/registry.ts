@@ -5,6 +5,7 @@ import CasesIndexPage from "./CasesIndexPage.astro";
 import CaseDetailPage from "./CaseDetailPage.astro";
 import ConversaiqPage from "./ConversaiqPage.astro";
 import AboutPage from "./AboutPage.astro";
+import ContactPage from "./ContactPage.astro";
 
 /**
  * Route key -> page component. A later task registers its page by importing the
@@ -16,6 +17,7 @@ import AboutPage from "./AboutPage.astro";
 export const registry: Partial<Record<RouteKey, AstroComponentFactory>> = {
   solutions: SolutionsPage,
   about: AboutPage,
+  contact: ContactPage,
   cases: CasesIndexPage,
   conversaiq: ConversaiqPage,
   "case-maver": CaseDetailPage,
