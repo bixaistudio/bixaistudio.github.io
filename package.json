@@ -1,7 +1,7 @@
 {
   "name": "bixaistudio.homepage",
   "version": "1.0.0",
-  "description": "<!-- filename: README.md --> # BixAI Studio — Corporate Website",
+  "description": "BixAI Studio corporate website: bilingual (ES/EN) static site built with Astro.",
   "scripts": {
     "test": "vitest run --exclude tests/unit/dist.test.ts",
     "dev": "astro dev",
@@ -9,7 +9,9 @@
     "preview": "astro preview",
     "test:e2e": "playwright test",
     "test:dist": "npm run build && vitest run tests/unit/dist.test.ts",
-    "check": "astro check"
+    "check": "astro check",
+    "lhci": "npm run build && node tools/lhci.mjs",
+    "serve:dist": "node tools/serve-dist.mjs"
   },
   "repository": {
     "type": "git",
@@ -27,8 +29,7 @@
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@fontsource/space-grotesk": "^5.3.0",
     "astro": "^7.4.13",
-    "lucide-static": "^1.83.0",
-    "typescript": "^6.0.3"
+    "lucide-static": "^1.83.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
@@ -36,6 +37,7 @@
     "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.1",
     "jsdom": "^31.0.1",
+    "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   }
 }

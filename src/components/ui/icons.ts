@@ -1,3 +1,4 @@
+// Icons from Lucide (https://lucide.dev), ISC License. See THIRD_PARTY_NOTICES.md.
 import bot from "lucide-static/icons/bot.svg?raw";
 import network from "lucide-static/icons/network.svg?raw";
 import brain from "lucide-static/icons/brain.svg?raw";

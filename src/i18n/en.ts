@@ -81,7 +81,6 @@ export const en = {
     stack: {
       title: "Technology we use",
       subtitle: "Only tools we use on real projects.",
-      items: ["AWS", "MLflow", "DVC", "XGBoost", "BERT", "LangGraph", "Whisper"],
     },
     faq: {
       title: "Frequently asked questions",
@@ -230,7 +229,6 @@ export const en = {
       { title: "Practical approach", body: "We focus on implementation, not just theoretical consulting: our goal is for AI to work in your daily operation." },
     ],
     whyTitle: "Why BixAI Studio",
-    teamLabel: "Team",
     teamTitle: "Our team",
     team: [
       { initials: "ET", name: "Eduardo Toledo", role: "CAIO" },

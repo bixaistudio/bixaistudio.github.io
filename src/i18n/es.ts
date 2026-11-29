@@ -81,7 +81,6 @@ export const es = {
     stack: {
       title: "Tecnología que usamos",
       subtitle: "Solo herramientas que usamos en proyectos reales.",
-      items: ["AWS", "MLflow", "DVC", "XGBoost", "BERT", "LangGraph", "Whisper"],
     },
     faq: {
       title: "Preguntas frecuentes",
@@ -230,7 +229,6 @@ export const es = {
       { title: "Enfoque práctico", body: "Nos enfocamos en implementación, no solo en consultoría teórica: nuestro objetivo es que la IA funcione en tu operación diaria." },
     ],
     whyTitle: "Por qué BixAI Studio",
-    teamLabel: "Equipo",
     teamTitle: "Nuestro equipo",
     team: [
       { initials: "ET", name: "Eduardo Toledo", role: "CAIO" },
