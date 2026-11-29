@@ -4,7 +4,7 @@ import { registry, registeredKeys } from "../../page-components/registry";
 
 export function getStaticPaths() {
   // The file is named [page]; pagePaths calls that segment `slug`.
-  return registeredPaths(["solutions", "cases", "about", "contact"], registeredKeys).map(({ params: { locale, slug }, props }) => ({
+  return registeredPaths(["solutions", "assessment", "cases", "about", "contact"], registeredKeys).map(({ params: { locale, slug }, props }) => ({
     params: { locale, page: slug },
     props,
   }));

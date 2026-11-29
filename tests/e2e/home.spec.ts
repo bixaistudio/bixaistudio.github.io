@@ -5,12 +5,22 @@ const data = {
     pillars: ["AI Agents", "Multi-Agent Systems", "Machine Learning", "Data & MLOps", "AI Strategy & Governance"],
     cta: "Book a call",
     contact: "/en/contact/",
+    assessment: "/en/ai-assessment/",
+    assessmentCta: "See the AI Value Assessment",
+    proofWord: /payback/i,
+    startSteps: ["Assess", "Prove", "Scale"],
+    faqNew: ["How do we start?", "How do you justify the ROI?"],
     cases: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"],
   },
   es: {
     pillars: ["Agentes de IA", "Sistemas multiagente", "Aprendizaje automático", "Datos y MLOps", "Estrategia y gobierno de datos e IA"],
     cta: "Agenda una llamada",
     contact: "/es/contacto/",
+    assessment: "/es/diagnostico-ia/",
+    assessmentCta: "Ver el diagnóstico de valor en IA",
+    proofWord: /recuperación/i,
+    startSteps: ["Evaluar", "Demostrar", "Escalar"],
+    faqNew: ["¿Cómo empezamos?", "¿Cómo justifican el retorno de la inversión?"],
     cases: ["/es/casos-de-uso/maver/", "/es/casos-de-uso/passport/", "/es/casos-de-uso/convatec/"],
   },
 } as const;
@@ -49,10 +59,31 @@ for (const locale of ["en", "es"] as const) {
       expect(text).not.toMatch(/\d/);
     });
 
+    test("hero offers the assessment as the secondary action; primary stays Book a call", async ({ page }) => {
+      const actions = page.locator(".hero .actions");
+      await expect(actions.getByRole("link", { name: d.assessmentCta })).toHaveAttribute("href", d.assessment);
+      await expect(actions.getByRole("link", { name: d.cta })).toHaveAttribute("href", d.contact);
+    });
+
+    test("start-here band has three steps and links to the assessment", async ({ page }) => {
+      const band = page.locator("#start");
+      await expect(band.locator("ol > li")).toHaveCount(3);
+      for (const name of d.startSteps) await expect(band.locator("h3", { hasText: name })).toHaveCount(1);
+      await expect(band.locator(`a[href="${d.assessment}"]`)).toHaveCount(1);
+    });
+
+    test("proof bar names how value is measured", async ({ page }) => {
+      await expect(page.locator("#proof")).toContainText(d.proofWord);
+    });
+
+    test("FAQ includes the where-to-start and ROI questions", async ({ page }) => {
+      for (const q of d.faqNew) await expect(page.locator("#faq summary", { hasText: q })).toHaveCount(1);
+    });
+
     test("FAQ opens on click and on Enter", async ({ page }) => {
       const items = page.locator("#faq details");
       expect(await items.count()).toBeGreaterThanOrEqual(4);
-      expect(await items.count()).toBeLessThanOrEqual(6);
+      expect(await items.count()).toBeLessThanOrEqual(7);
       await items.nth(0).locator("summary").click();
       await expect(items.nth(0)).toHaveAttribute("open", "");
       await items.nth(1).locator("summary").focus();

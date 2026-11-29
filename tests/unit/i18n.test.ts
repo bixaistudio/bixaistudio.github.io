@@ -74,6 +74,10 @@ describe("dictionaries", () => {
       expect(d.about.team).toHaveLength(5);
       expect(d.home.faq.items.length).toBeGreaterThanOrEqual(4);
       expect(d.home.how.steps).toHaveLength(4);
+      expect(d.home.start.steps).toHaveLength(3);
+      expect(d.home.proof.items).toHaveLength(4);
+      expect(d.assessment.get).toHaveLength(6);
+      expect(d.assessment.timeline.steps).toHaveLength(3);
       expect(d.conversaiq.features).toHaveLength(6);
       // case `stack` may be empty (Convatec): the UI must hide an empty stack
       expect(Array.isArray(d.cases.convatec.stack)).toBe(true);

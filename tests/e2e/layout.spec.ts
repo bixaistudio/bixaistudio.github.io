@@ -79,8 +79,8 @@ for (const c of cases) {
       const page = await ctx.newPage();
       await page.goto(c.home);
       const links = page.locator("[data-menu-list] a:not(.lang-switch)");
-      await expect(links).toHaveCount(5);
-      for (let i = 0; i < 5; i++) await expect(links.nth(i)).toBeVisible();
+      await expect(links).toHaveCount(6);
+      for (let i = 0; i < 6; i++) await expect(links.nth(i)).toBeVisible();
       await ctx.close();
     });
   });

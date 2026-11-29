@@ -3,6 +3,7 @@ import type { RouteKey } from "./routes";
 export const es = {
   nav: {
     solutions: "Servicios",
+    start: "Cómo empezar",
     products: "Productos",
     cases: "Casos de uso",
     about: "Nosotros",
@@ -12,14 +13,15 @@ export const es = {
   cta: {
     primary: "Agenda una llamada",
     secondary: "Ver casos de uso",
+    assessment: "Ver el diagnóstico de valor en IA",
     demo: "Solicita una demo",
   },
   home: {
     hero: {
       eyebrow: "BixAI Studio",
-      title: "IA que trabaja en tu operación: agentes, sistemas multiagente, machine learning y datos.",
+      title: "¿No sabes por dónde empezar con IA? Encontramos los casos de uso que se pagan y luego los construimos.",
       subtitle:
-        "Diseñamos, desplegamos y operamos soluciones de IA que mejoran resultados de negocio reales, de centros de contacto a fintech y educación en línea.",
+        "Empieza con un diagnóstico corto que puntúa tus opciones por valor y riesgo, muestra el retorno en cifras que tu equipo financiero acepta y termina en una hoja de ruta. Luego lo diseñamos, lo desplegamos y lo operamos.",
       diagram: {
         planner: "Planificador",
         tools: "Agente de herramientas",
@@ -30,13 +32,18 @@ export const es = {
       },
     },
     proof: {
-      title: "Resultados que buscamos y entregamos",
-      items: [
-        "Mayores ingresos",
-        "Menos faltantes de efectivo",
-        "Detección temprana de fallas",
-        "Auditorías a centavos por llamada",
+      title: "Cómo medimos el valor",
+      items: ["Periodo de recuperación", "Costo por tarea", "Tiempo hasta el valor", "Retorno de inteligencia"],
+    },
+    start: {
+      title: "Empieza aquí, no con un proyecto grande",
+      body: "La mayoría de las empresas no necesita un gran programa de IA el primer día. Necesita saber qué caso de uso se paga primero.",
+      steps: [
+        { title: "Evaluar", body: "En 2 a 3 semanas puntuamos tus opciones y armamos el caso de negocio." },
+        { title: "Demostrar", body: "Construimos un piloto pequeño con tus datos reales y lo medimos contra la línea base." },
+        { title: "Escalar", body: "Llevamos lo que funciona a producción y seguimos midiendo el retorno." },
       ],
+      cta: "Ver cómo funciona el diagnóstico",
     },
     pillars: {
       title: "Cinco frentes, una sola operación",
@@ -70,7 +77,7 @@ export const es = {
       title: "Cómo trabajamos",
       subtitle: "Un proceso corto y medible, de la idea a la operación.",
       steps: [
-        { title: "Descubrir", body: "Entendemos tu operación, tus datos y el resultado que quieres mover." },
+        { title: "Descubrir", body: "Empieza con el diagnóstico de valor en IA: entendemos tu operación y tus datos, y qué resultado vale la pena mover." },
         { title: "Prototipar", body: "Probamos rápido con datos reales para validar antes de invertir más." },
         { title: "Desplegar", body: "Llevamos la solución a producción, integrada a tus sistemas." },
         { title: "Operar", body: "Monitoreamos, medimos y mejoramos de forma continua." },
@@ -88,6 +95,8 @@ export const es = {
         { q: "¿Mis datos están seguros?", a: "Diseñamos el manejo de datos junto contigo según tu caso. Los detalles los vemos en una conversación durante la llamada." },
         { q: "¿Trabajan con nuestro equipo técnico?", a: "Sí. Podemos entregar la solución completa o trabajar junto a tu equipo, documentando la arquitectura y los modelos." },
         { q: "¿Cómo se mide el resultado?", a: "Definimos desde el inicio el indicador de negocio que queremos mover y lo medimos en producción, no solo en pruebas." },
+        { q: "¿Cómo empezamos?", a: "Con el diagnóstico de valor en IA: una revisión de alcance fijo de dos a tres semanas que termina en una lista priorizada de casos de uso, un caso de negocio y una hoja de ruta." },
+        { q: "¿Cómo justifican el retorno de la inversión?", a: "Usamos las medidas que un equipo financiero ya acepta (periodo de recuperación, retorno de la inversión y costo por tarea), mostramos cada supuesto y damos un rango conservador, base y optimista. Nunca prometemos una sola cifra." },
       ],
     },
     ctaBand: {
@@ -98,6 +107,7 @@ export const es = {
   solutions: {
     title: "Servicios",
     subtitle: "Cinco frentes para llevar los datos y la IA a resultados de negocio.",
+    assessmentLink: "¿No sabes qué servicio necesitas? Empieza con el diagnóstico de valor en IA.",
     howLabel: "Cómo funciona",
     deliverablesLabel: "Entregables típicos",
     pillars: [
@@ -143,6 +153,85 @@ export const es = {
         ],
       },
     ],
+  },
+  assessment: {
+    hero: {
+      eyebrow: "Diagnóstico de valor en IA",
+      title: "¿No sabes por dónde empezar con IA? Empieza por una respuesta clara.",
+      lead: "Un diagnóstico de alcance fijo, de 2 a 3 semanas, que convierte el \"deberíamos hacer algo con IA\" en una lista priorizada de casos de uso, un caso de negocio para los mejores y una hoja de ruta que puedes defender ante tu equipo directivo.",
+      note: "Alcance fijo. Cotización bajo solicitud.",
+    },
+    getTitle: "Lo que recibes",
+    get: [
+      { title: "Un mapa de tus procesos candidatos", body: "Revisamos dónde se van hoy el tiempo y el dinero, y qué datos ya existen para apoyar la IA." },
+      { title: "Casos de uso puntuados por valor, factibilidad y riesgo", body: "Una lista priorizada para que el primer proyecto sea el correcto, no el que más ruido hace." },
+      { title: "Un caso de negocio para los dos o tres mejores", body: "Rango de recuperación de la inversión, costo por tarea y ROI, con cada supuesto escrito y en escenarios conservador, base y optimista." },
+      { title: "Una recomendación de primer proyecto", body: "Alcance, equipo, datos necesarios y cómo se ve un piloto exitoso, en palabras claras." },
+      { title: "Una revisión rápida de gobierno", body: "Calidad de datos, privacidad, riesgo y uso responsable: lo que conviene resolver antes de construir." },
+      { title: "Una presentación a la dirección", body: "Una sesión de trabajo para presentar los hallazgos y acordar el siguiente paso, incluida la opción de no avanzar." },
+    ],
+    timeline: {
+      title: "Cómo se desarrolla el diagnóstico",
+      steps: [
+        { when: "Semana 1", title: "Descubrir", body: "Entrevistas y revisión de procesos y datos con quienes los conocen." },
+        { when: "Semana 2", title: "Puntuar y dimensionar", body: "Puntuamos los casos de uso y armamos contigo el caso de negocio." },
+        { when: "Semana 3 (o antes)", title: "Decidir", body: "Presentación, hoja de ruta y una recomendación clara." },
+      ],
+    },
+    method: {
+      title: "Cómo calculamos el retorno",
+      intro: "Partimos de los números que un equipo financiero ya acepta y mostramos cada supuesto para que puedas cuestionarlo.",
+      formulas: [
+        { label: "Periodo de recuperación", text: "Costo del proyecto dividido por el beneficio neto anual, en meses." },
+        { label: "Retorno de la inversión (ROI)", text: "Beneficio neto menos costo del proyecto, dividido por el costo del proyecto." },
+        { label: "Costo por tarea", text: "Volumen de tareas por tiempo por tarea por costo horario total." },
+        { label: "Tiempo hasta el valor", text: "Semanas hasta el primer resultado medible en producción." },
+      ],
+      pitfallsTitle: "Errores que evitamos",
+      pitfalls: [
+        "Contar horas ahorradas que en realidad quedan como tiempo ocioso",
+        "Suponer que una tarea queda totalmente automatizada cuando una persona aún revisa parte",
+        "Ignorar costos de operación como licencias, nube y mantenimiento",
+      ],
+      lensTitle: "Más allá del ahorro directo: retorno de inteligencia",
+      lens: "Parte del valor no aparece como horas ahorradas: decisiones más rápidas y mejores, más capacidad con el mismo equipo, menos errores. Lo llamamos retorno de inteligencia. Lo describimos junto a las cifras financieras y nunca en lugar de ellas.",
+      exampleTitle: "Un ejemplo resuelto",
+      illustrative: "Ilustrativo",
+      inputsTemplate: "Cifras inventadas: {tasks} tareas al mes, {minutes} minutos cada una, USD {rate} por hora, USD {project} de costo del proyecto y USD {running} al año de operación.",
+      columns: { conservative: "Conservador", base: "Base", optimistic: "Optimista" },
+      rows: { yield: "Parte del trabajo automatizada", net: "Beneficio neto anual (USD)", payback: "Recuperación (meses)", roi: "ROI del primer año" },
+      disclaimer: "Solo ilustrativo. Tus cifras serán distintas y las reemplazamos por las tuyas.",
+    },
+    fit: {
+      title: "¿Es para ti?",
+      goodTitle: "Encaja cuando",
+      good: [
+        "Sabes que la IA importa, pero no por dónde empezar",
+        "Necesitas justificar la inversión ante la dirección o finanzas",
+        "Tienes datos en sistemas como un CRM, un ERP o una plataforma de llamadas",
+        "Quieres un primer proyecto claro, no una presentación estratégica larga",
+      ],
+      thinkTitle: "Piénsalo dos veces cuando",
+      think: [
+        "Ya tienes un caso de uso priorizado y solo necesitas construirlo",
+        "No puedes darnos acceso a responsables de procesos ni a datos",
+        "Quieres un retorno garantizado antes de cualquier análisis",
+        "Quieres ver la demo de una herramienta, no tomar una decisión",
+      ],
+    },
+    faq: {
+      title: "Preguntas sobre el diagnóstico",
+      items: [
+        { q: "¿Cuánto dura?", a: "Normalmente de dos a tres semanas, según qué tan pronto tengamos acceso a personas y datos." },
+        { q: "¿Qué necesitan de nosotros?", a: "Un patrocinador, unas horas con los responsables de los procesos y acceso de solo lectura a los datos o reportes necesarios para dimensionar la oportunidad." },
+        { q: "¿Y si los números no justifican un proyecto?", a: "Te lo decimos. Un \"todavía no\" claro y con razones es un resultado válido y te ahorra el costo de una construcción fallida." },
+        { q: "¿Qué pasa después?", a: "Puedes llevar la hoja de ruta a tu propio equipo o a otro proveedor, o pedirnos que construyamos el primer proyecto." },
+      ],
+    },
+    cta: {
+      title: "Encontremos dónde la IA se paga para ti",
+      body: "Agenda una llamada y confirmamos si el diagnóstico encaja con tu situación.",
+    },
   },
   conversaiq: {
     title: "ConversaIQ",
@@ -289,6 +378,7 @@ export const es = {
   meta: {
     home: { title: "BixAI Studio | Agentes de IA, machine learning y datos", description: "Diseñamos y operamos agentes de IA, sistemas multiagente, aprendizaje automático y MLOps para resultados de negocio medibles." },
     solutions: { title: "Servicios | BixAI Studio", description: "Agentes de IA, sistemas multiagente, aprendizaje automático, datos con MLOps y consultoría en estrategia y gobierno de datos e IA: qué hacemos y cómo funciona." },
+    assessment: { title: "Diagnóstico de valor en IA | BixAI Studio", description: "Un diagnóstico de alcance fijo, de 2 a 3 semanas, que identifica los casos de uso de IA que se pagan, con caso de negocio y hoja de ruta." },
     conversaiq: { title: "ConversaIQ | Analítica de voz | BixAI Studio", description: "Audita automáticamente el cumplimiento y la calidad de cada llamada, con cola de revisión humana y visibilidad de costos." },
     cases: { title: "Casos de uso | BixAI Studio", description: "Proyectos de IA para Maver, Passport Technology y Convatec Colombia." },
     "case-maver": { title: "Maver: agente conversacional y ConversaIQ | BixAI Studio", description: "Cómo un agente de IA y la auditoría de llamadas con ConversaIQ mejoran la operación de un centro de contacto." },

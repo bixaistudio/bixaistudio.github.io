@@ -3,6 +3,7 @@ import type { Dictionary } from "./index";
 export const en = {
   nav: {
     solutions: "Services",
+    start: "Start here",
     products: "Products",
     cases: "Use cases",
     about: "About",
@@ -12,14 +13,15 @@ export const en = {
   cta: {
     primary: "Book a call",
     secondary: "See use cases",
+    assessment: "See the AI Value Assessment",
     demo: "Request a demo",
   },
   home: {
     hero: {
       eyebrow: "BixAI Studio",
-      title: "AI that works in your operation: agents, multi-agent systems, machine learning and data.",
+      title: "Not sure where to start with AI? We find the use cases that pay back, then build them.",
       subtitle:
-        "We design, deploy and run AI solutions that improve real business outcomes, from contact centers to fintech and e-learning.",
+        "Start with a short assessment that scores your options by value and risk, shows the return in numbers your finance team trusts and ends in a roadmap. Then we design, deploy and run it.",
       diagram: {
         planner: "Planner",
         tools: "Tool agent",
@@ -30,13 +32,18 @@ export const en = {
       },
     },
     proof: {
-      title: "Outcomes we aim for and deliver",
-      items: [
-        "Higher revenue",
-        "Fewer cash-outs",
-        "Earlier defect detection",
-        "Audits at pennies per call",
+      title: "How we measure value",
+      items: ["Payback period", "Cost per task", "Time to value", "Return on intelligence"],
+    },
+    start: {
+      title: "Start here, not with a big project",
+      body: "Most companies do not need a large AI program on day one. They need to know which use case pays back first.",
+      steps: [
+        { title: "Assess", body: "In 2 to 3 weeks we score your options and build the business case." },
+        { title: "Prove", body: "We build a small pilot on your real data and measure it against the baseline." },
+        { title: "Scale", body: "We take what works to production and keep measuring the return." },
       ],
+      cta: "See how the assessment works",
     },
     pillars: {
       title: "Five capabilities, one operation",
@@ -70,7 +77,7 @@ export const en = {
       title: "How we work",
       subtitle: "A short, measurable process from idea to operation.",
       steps: [
-        { title: "Discover", body: "We understand your operation, your data and the outcome you want to move." },
+        { title: "Discover", body: "It starts with the AI Value Assessment: we understand your operation and data, and which outcome is worth moving." },
         { title: "Prototype", body: "We test fast with real data to validate before investing more." },
         { title: "Deploy", body: "We take the solution to production, integrated with your systems." },
         { title: "Operate", body: "We monitor, measure and keep improving." },
@@ -88,6 +95,8 @@ export const en = {
         { q: "Is my data safe?", a: "We design data handling together with you for your case. We go through the details in a conversation on the call." },
         { q: "Do you work with our technical team?", a: "Yes. We can deliver the full solution or work alongside your team, documenting the architecture and the models." },
         { q: "How do you measure the result?", a: "We define the business metric we want to move from day one and measure it in production, not just in tests." },
+        { q: "How do we start?", a: "With the AI Value Assessment: a fixed-scope review of two to three weeks that ends in a ranked list of use cases, a business case and a roadmap." },
+        { q: "How do you justify the ROI?", a: "We use the measures a finance team already trusts (payback period, return on investment and cost per task), show every assumption and give a conservative, base and optimistic range. We never promise a single number." },
       ],
     },
     ctaBand: {
@@ -98,6 +107,7 @@ export const en = {
   solutions: {
     title: "Services",
     subtitle: "Five capabilities to turn data and AI into business results.",
+    assessmentLink: "Not sure which service you need? Start with the AI Value Assessment.",
     howLabel: "How it works",
     deliverablesLabel: "Typical deliverables",
     pillars: [
@@ -143,6 +153,85 @@ export const en = {
         ],
       },
     ],
+  },
+  assessment: {
+    hero: {
+      eyebrow: "AI Value Assessment",
+      title: "Not sure where to start with AI? Start with a clear answer.",
+      lead: "A fixed-scope assessment of 2 to 3 weeks that turns \"we should do something with AI\" into a scored list of use cases, a business case for the best ones and a roadmap you can defend to your leadership team.",
+      note: "Fixed scope. Quote on request.",
+    },
+    getTitle: "What you get",
+    get: [
+      { title: "A map of your candidate processes", body: "We review where time and money go today and which data already exists to support AI." },
+      { title: "Use cases scored on value, feasibility and risk", body: "A ranked list so the first project is the right one, not the loudest one." },
+      { title: "A business case for the top two or three", body: "Payback range, cost per task and ROI, with every assumption written down and shown as conservative, base and optimistic." },
+      { title: "A recommended first project", body: "Scope, team, data needs and what a successful pilot looks like, in plain terms." },
+      { title: "A quick governance check", body: "Data quality, privacy, risk and responsible-use questions worth settling before you build." },
+      { title: "A leadership readout", body: "A working session to present the findings and agree the next step, including the option of not proceeding." },
+    ],
+    timeline: {
+      title: "How the assessment runs",
+      steps: [
+        { when: "Week 1", title: "Discover", body: "Interviews and a review of processes and data with the people who know them." },
+        { when: "Week 2", title: "Score and size", body: "We score the use cases and build the business case with you." },
+        { when: "Week 3 (or sooner)", title: "Decide", body: "Readout, roadmap and a clear recommendation." },
+      ],
+    },
+    method: {
+      title: "How we calculate return",
+      intro: "We start with the numbers a finance team already trusts, and show every assumption so you can challenge it.",
+      formulas: [
+        { label: "Payback period", text: "Project cost divided by annual net benefit, in months." },
+        { label: "Return on investment (ROI)", text: "Net benefit minus project cost, divided by project cost." },
+        { label: "Cost per task", text: "Task volume times time per task times loaded hourly cost." },
+        { label: "Time to value", text: "Weeks until the first measurable result in production." },
+      ],
+      pitfallsTitle: "Mistakes we avoid",
+      pitfalls: [
+        "Counting saved hours that simply become idle time",
+        "Assuming a task is fully automated when people still review part of it",
+        "Ignoring running costs such as licenses, cloud and maintenance",
+      ],
+      lensTitle: "Beyond direct savings: return on intelligence",
+      lens: "Some of the value does not show up as saved hours: faster and better decisions, more capacity from the same team, fewer errors. We call this return on intelligence. We describe it next to the financial numbers and never instead of them.",
+      exampleTitle: "A worked example",
+      illustrative: "Illustrative",
+      inputsTemplate: "Invented figures: {tasks} tasks a month, {minutes} minutes each, USD {rate} an hour, USD {project} to build and USD {running} a year to run.",
+      columns: { conservative: "Conservative", base: "Base", optimistic: "Optimistic" },
+      rows: { yield: "Share of the work automated", net: "Net annual benefit (USD)", payback: "Payback (months)", roi: "First-year ROI" },
+      disclaimer: "Illustrative only. Your numbers will differ, and we replace these with yours.",
+    },
+    fit: {
+      title: "Is this right for you?",
+      goodTitle: "A good fit when",
+      good: [
+        "You know AI matters but not where to start",
+        "You need to justify the spend to leadership or finance",
+        "You have data in systems such as a CRM, an ERP or a call platform",
+        "You want a clear first project, not a long strategy deck",
+      ],
+      thinkTitle: "Think twice when",
+      think: [
+        "You already have a prioritized use case and only need it built",
+        "You cannot give us access to process owners or data",
+        "You want a guaranteed return before any analysis",
+        "You want a tool demo, not a decision",
+      ],
+    },
+    faq: {
+      title: "Questions about the assessment",
+      items: [
+        { q: "How long does it take?", a: "Usually two to three weeks, depending on how quickly we get access to people and data." },
+        { q: "What do you need from us?", a: "A sponsor, a few hours with process owners and read-only access to the data or reports we need to size the opportunity." },
+        { q: "What if the numbers don't support a project?", a: "Then we tell you. A clear \"not yet\" with the reasons is a valid result and saves you the cost of a failed build." },
+        { q: "What happens afterwards?", a: "You can take the roadmap to your own team or another provider, or ask us to build the first project." },
+      ],
+    },
+    cta: {
+      title: "Let's find where AI pays back for you",
+      body: "Book a call and we will confirm whether the assessment fits your situation.",
+    },
   },
   conversaiq: {
     title: "ConversaIQ",
@@ -289,6 +378,7 @@ export const en = {
   meta: {
     home: { title: "BixAI Studio | AI agents, machine learning and data", description: "We design and run AI agents, multi-agent systems, machine learning and MLOps for measurable business results." },
     solutions: { title: "Services | BixAI Studio", description: "AI agents, multi-agent systems, machine learning, data with MLOps, and AI strategy and governance consulting: what we do and how it works." },
+    assessment: { title: "AI Value Assessment | BixAI Studio", description: "A fixed-scope assessment of 2 to 3 weeks that finds the AI use cases that pay back, with a business case and a roadmap." },
     conversaiq: { title: "ConversaIQ | Speech analytics | BixAI Studio", description: "Automatically audit compliance and quality on every call, with a human review queue and cost visibility." },
     cases: { title: "Use cases | BixAI Studio", description: "AI projects for Maver, Passport Technology and Convatec Colombia." },
     "case-maver": { title: "Maver: conversational agent and ConversaIQ | BixAI Studio", description: "How an AI agent and call auditing with ConversaIQ improve a contact center operation." },

@@ -2,8 +2,8 @@ import { expect, test } from "./fixtures";
 
 const ids = ["ai-agents", "multi-agent", "machine-learning", "data-mlops", "ai-strategy-governance"];
 const cases = [
-  { locale: "es", home: "/es/", path: "/es/servicios/", how: "Cómo funciona" },
-  { locale: "en", home: "/en/", path: "/en/services/", how: "How it works" },
+  { locale: "es", home: "/es/", path: "/es/servicios/", assessment: "/es/diagnostico-ia/", how: "Cómo funciona" },
+  { locale: "en", home: "/en/", path: "/en/services/", assessment: "/en/ai-assessment/", how: "How it works" },
 ] as const;
 
 for (const c of cases) {
@@ -13,6 +13,11 @@ for (const c of cases) {
       for (const id of ids) await expect(page.locator(`main section#${id}`)).toHaveCount(1);
       await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator("main section.pillar h2")).toHaveCount(5);
+    });
+
+    test("services page points to the assessment", async ({ page }) => {
+      await page.goto(c.path);
+      await expect(page.locator("main").locator(`a[href="${c.assessment}"]`).first()).toBeVisible();
     });
 
     test("each How it works opens with keyboard Enter", async ({ page }) => {
