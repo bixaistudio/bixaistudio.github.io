@@ -41,7 +41,7 @@ then offer an expandable / secondary "How it works" for technical readers.
 - **Public-claims rule (decided):** no hard client numbers. Passport and ConversaIQ figures are qualitative only (table below).
 - **Convatec (decided):** assistant on Convatec's e-learning platform that answers learners' questions about the courses offered. No "wound care" wording anywhere (ES or EN), including `Wounds ASSIST` naming unless the user confirms the product name is public — builder: use "Convatec Colombia — learning assistant" for now (my call).
 - Client names are published; client confirmation of reuse remains the owner's responsibility (carried over from original spec).
-- **Security:** the ConversaIQ folder contains a plaintext AWS key in its readme. Nothing from that folder is copied except what is listed under ConversaIQ content. Never read or reproduce secrets.
+- **Security:** never copy anything from the ConversaIQ source folder except what is listed under ConversaIQ content; never read or reproduce secrets.
 
 ## Approaches considered
 

@@ -224,7 +224,7 @@ export const es = {
     heading: "IA práctica, para negocios reales",
     intro: "En BixAI Studio creemos que la inteligencia artificial debe dar resultados medibles en la operación diaria. Ayudamos a empresas en Colombia y Latinoamérica a implementar agentes de IA, aprendizaje automático y datos de forma práctica y adaptada a su realidad.",
     values: [
-      { title: "Experiencia real", body: "Hemos implementado soluciones de IA para clientes de centros de contacto, industria y fintech, no solo demos de laboratorio." },
+      { title: "Experiencia real", body: "Hemos implementado soluciones de IA para clientes de centros de contacto, fintech y educación en línea, no solo demos de laboratorio." },
       { title: "Respaldo tecnológico", body: "Construimos sobre infraestructura de AWS, con las prácticas de seguridad y escalabilidad que exige una operación real." },
       { title: "Enfoque práctico", body: "Nos enfocamos en implementación, no solo en consultoría teórica: nuestro objetivo es que la IA funcione en tu operación diaria." },
     ],

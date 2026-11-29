@@ -22,17 +22,17 @@ npm run build        # static site into dist/
 | Command | What it runs |
 | --- | --- |
 | `npm run check` | `astro check` (types and template diagnostics) |
-| `npm test` | unit tests (Vitest), excludes the built-site suite |
+| `npm test` | unit tests (Vitest, node + jsdom); the built-site suites run via `test:dist` / `test:http` |
 | `npm run test:dist` | builds, then checks `dist/`: page set, SEO tags, hreflang, sitemap, redirects, internal links, forbidden claims |
 | `npm run test:e2e` | builds, then runs Playwright e2e and the axe sweep with pages fulfilled straight from `dist/` (`tests/e2e/fixtures.ts`) (every page, both themes, 320px, keyboard, reduced motion). Needs `npx playwright install chromium` once |
 | `npm run test:http` | builds, starts `tools/serve-dist.mjs` and checks real HTTP behaviour (status, content types, redirect, 404) |
-| `npm run lhci` | builds, then Lighthouse CI (mobile) on `/es/`, `/en/`, `/es/productos/conversaiq/`; every category must score >= 0.95 |
+| `npm run lhci` | builds, then Lighthouse CI (mobile) on `/es/`, `/en/`, `/es/productos/conversaiq/`; accessibility, best-practices and SEO must score >= 0.95 (error); performance is a warning until validated on CI (see Lighthouse gate) |
 
 `tools/serve-dist.mjs [port]` is a tiny static server over `dist/` (used by Lighthouse CI and handy
 for manual checks). The e2e suite does not use loopback TCP: on the original Windows dev machine
 loopback connects stalled intermittently (reproducible without a browser), so tests fulfil requests
 from `dist/` via `context.route`. Lighthouse performance scores measured on that same machine were
-unreliable for the same reason; CI (Linux) is the reference for the 0.95 gates.
+unreliable for the same reason; CI (Linux) is the reference.
 
 ### Lighthouse gate
 
@@ -74,9 +74,11 @@ put a secret in it.
 
 `.github/workflows/deploy.yml` runs on push to `main` (and manually): type check, unit tests,
 build, built-site checks, Playwright e2e, Lighthouse, and only then deploys `dist/` to GitHub
-Pages. A failure in any job blocks the deploy.
+Pages. A failing test job (type check, unit, dist, http, e2e, or a Lighthouse error-level category) blocks
+the deploy; the Lighthouse performance warning does not.
 
 Owner action, once: repository Settings > Pages > Source = "GitHub Actions".
+**Do this BEFORE merging to main (Settings → Pages → Source = GitHub Actions), or the live site goes down.**
 
 ## Owner checklist
 

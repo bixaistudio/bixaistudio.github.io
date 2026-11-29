@@ -224,7 +224,7 @@ export const en = {
     heading: "Practical AI, for real businesses",
     intro: "At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We help companies across Colombia and Latin America implement AI agents, machine learning and data in a way that is practical and fits their reality.",
     values: [
-      { title: "Real experience", body: "We've implemented AI solutions for contact center, industrial and fintech clients, not just lab demos." },
+      { title: "Real experience", body: "We've implemented AI solutions for contact center, fintech and e-learning clients, not just lab demos." },
       { title: "Technology backing", body: "We build on AWS infrastructure, with the security and scalability practices a real operation demands." },
       { title: "Practical approach", body: "We focus on implementation, not just theoretical consulting: our goal is for AI to work in your daily operation." },
     ],

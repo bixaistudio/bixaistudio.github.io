@@ -14,9 +14,9 @@
 
 - Site URL `https://bixaistudio.github.io`; no `base` path; GitHub Pages deploys via Actions; keep `.nojekyll`.
 - Locales: `es` (default) and `en`; both prefixed. Every page exists in both languages with identical dictionary keys.
-- **Public-claims rule:** no hard client or product numbers anywhere on the site. Forbidden strings in built HTML: `10–12`, `10-12`, `15%`, `30%`, `80%`, `$0.09`, `0.09`.
+- **Public-claims rule:** no hard client or product numbers anywhere on the site. The confidential client/product figures must not appear in built HTML (the forbidden-strings list lives only in `tests/unit/dist.test.ts`).
 - **Convatec rule:** no "wound"/"herida"/"Wounds ASSIST" anywhere. Case is "Convatec Colombia — learning assistant" (ES: "asistente de aprendizaje"): an assistant on Convatec's e-learning platform that answers learner questions about the courses offered.
-- ConversaIQ visuals are illustrative HTML/SVG mockups with invented data, labeled "Illustrative"/"Ilustrativo". No real screenshots, call data or report files. Never read or copy anything from `C:\dev\conversaIQ` beyond what the spec lists (the folder's `readme.md` holds a secret; do not open it).
+- ConversaIQ visuals are illustrative HTML/SVG mockups with invented data, labeled "Illustrative"/"Ilustrativo". No real screenshots, call data or report files. Never copy anything from the ConversaIQ source folder except what is listed under ConversaIQ content; never read or reproduce secrets.
 - Fonts self-hosted, `font-display: swap`. Icons are inline SVG. No analytics/tracking, no CMS/backend.
 - WCAG 2.2 AA in both themes; muted text >= 4.5:1; visible focus rings; skip link; one `h1` per page; `prefers-reduced-motion` disables all motion.
 - Primary CTA label everywhere: EN "Book a call", ES "Agenda una llamada".
