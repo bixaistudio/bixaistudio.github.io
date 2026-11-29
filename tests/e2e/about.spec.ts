@@ -2,16 +2,16 @@ import { expect, test } from "./fixtures";
 
 const team = {
   es: [
-    ["Eduardo Toledo", "CAIO"],
+    ["Eduardo Toledo", "Chief AI Officer (CAIO) · Estrategia y Gobierno de IA"],
     ["Eliana Pinto", "Gerente de Operaciones"],
-    ["Andrés Guataquirá", "CTO"],
+    ["Andrés Guataquirá", "Líder de Desarrollo de Software"],
     ["Helberth Espíndola", "Arquitecto Senior"],
     ["Paula Sánchez", "Directora de Big Data"],
   ],
   en: [
-    ["Eduardo Toledo", "CAIO"],
+    ["Eduardo Toledo", "Chief AI Officer (CAIO) · AI Strategy & Governance"],
     ["Eliana Pinto", "Operations Manager"],
-    ["Andrés Guataquirá", "CTO"],
+    ["Andrés Guataquirá", "Head of Software Development"],
     ["Helberth Espíndola", "Senior Architect"],
     ["Paula Sánchez", "Head of Big Data"],
   ],
