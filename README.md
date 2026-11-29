@@ -25,6 +25,7 @@ npm run build        # static site into dist/
 | `npm test` | unit tests (Vitest), excludes the built-site suite |
 | `npm run test:dist` | builds, then checks `dist/`: page set, SEO tags, hreflang, sitemap, redirects, internal links, forbidden claims |
 | `npm run test:e2e` | builds, then runs Playwright e2e and the axe sweep with pages fulfilled straight from `dist/` (`tests/e2e/fixtures.ts`) (every page, both themes, 320px, keyboard, reduced motion). Needs `npx playwright install chromium` once |
+| `npm run test:http` | builds, starts `tools/serve-dist.mjs` and checks real HTTP behaviour (status, content types, redirect, 404) |
 | `npm run lhci` | builds, then Lighthouse CI (mobile) on `/es/`, `/en/`, `/es/productos/conversaiq/`; every category must score >= 0.95 |
 
 `tools/serve-dist.mjs [port]` is a tiny static server over `dist/` (used by Lighthouse CI and handy
@@ -32,6 +33,13 @@ for manual checks). The e2e suite does not use loopback TCP: on the original Win
 loopback connects stalled intermittently (reproducible without a browser), so tests fulfil requests
 from `dist/` via `context.route`. Lighthouse performance scores measured on that same machine were
 unreliable for the same reason; CI (Linux) is the reference for the 0.95 gates.
+
+### Lighthouse gate
+
+Accessibility, best-practices and SEO are `error` at >= 0.95. Performance is `warn` (>= 0.95, median of 3 runs)
+until validated on CI: the score was unreliable on the original Windows dev machine. Once the first CI run
+(use "Run workflow" on the Actions tab; the `lighthouse-results` artifact has the reports) is green, flip
+`categories:performance` to `error` in `lighthouserc.json`.
 
 ## Content and pages
 

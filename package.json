@@ -3,12 +3,13 @@
   "version": "1.0.0",
   "description": "BixAI Studio corporate website: bilingual (ES/EN) static site built with Astro.",
   "scripts": {
-    "test": "vitest run --exclude tests/unit/dist.test.ts",
+    "test": "vitest run --project node --project dom",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "test:e2e": "playwright test",
-    "test:dist": "npm run build && vitest run tests/unit/dist.test.ts",
+    "test:dist": "npm run build && vitest run --project built tests/unit/dist.test.ts",
+    "test:http": "npm run build && vitest run --project built tests/unit/http-smoke.test.ts",
     "check": "astro check",
     "lhci": "npm run build && node tools/lhci.mjs",
     "serve:dist": "node tools/serve-dist.mjs"
