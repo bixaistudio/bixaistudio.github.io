@@ -1,6 +1,8 @@
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import type { RouteKey } from "../i18n";
 import SolutionsPage from "./SolutionsPage.astro";
+import CasesIndexPage from "./CasesIndexPage.astro";
+import CaseDetailPage from "./CaseDetailPage.astro";
 
 /**
  * Route key -> page component. A later task registers its page by importing the
@@ -11,6 +13,10 @@ import SolutionsPage from "./SolutionsPage.astro";
  */
 export const registry: Partial<Record<RouteKey, AstroComponentFactory>> = {
   solutions: SolutionsPage,
+  cases: CasesIndexPage,
+  "case-maver": CaseDetailPage,
+  "case-passport": CaseDetailPage,
+  "case-convatec": CaseDetailPage,
 };
 
 export const registeredKeys: ReadonlySet<RouteKey> = new Set(Object.keys(registry) as RouteKey[]);

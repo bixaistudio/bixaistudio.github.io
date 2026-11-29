@@ -9,4 +9,4 @@ const { locale, routeKey } = Astro.props as { locale: Locale; routeKey: RouteKey
 const Page = registry[routeKey]!;
 ---
 
-<Page locale={locale} />
+<Page locale={locale} routeKey={routeKey} />
