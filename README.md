@@ -54,8 +54,22 @@ deployed site, the error floor can be raised to 0.95.
   `[locale]/[section]/[item].astro`), add copy to both dictionaries, and add the new URL to
   `tests/unit/dist.test.ts` and `tests/e2e/a11y.spec.ts`.
 - Legacy flat URLs (`/es/servicios.html`, ...) are redirect stubs generated into `public/` by
-  `python tools/generate_redirects.py`. `tools/generate_favicon.py` and `tools/generate_og.py`
-  regenerate icons and the Open Graph image from `docs/logo_bixaistudio.jpg` (need Pillow).
+  `python tools/generate_redirects.py`.
+
+## Logo and brand assets
+
+The logo is a B drawn as one stroke: an arrow enters at the waist node, the path splits into two loops
+(purple above, cyan below) and meets again, the same idea as the hero diagram. It is defined once in
+`tools/generate_brand.py`, which writes the SVG lockups (`public/img/logo-{stacked,horizontal,compact,mark}-{dark,light}.svg`,
+lettering outlined so no font is needed), `public/img/favicon.svg` and the geometry used by
+`src/components/brand/Logo.astro` (the inline header logo, which follows the theme tokens).
+`node tools/render_brand.mjs` then renders the PNG favicons, touch icon, `logo.png` (Organization JSON-LD) and
+the Open Graph image.
+
+    pip install fonttools          # once
+    python tools/generate_brand.py && node tools/render_brand.mjs
+
+The previous logo (`docs/logo_bixaistudio.jpg`) is kept only as a reference.
 
 ## Public-claims rule
 

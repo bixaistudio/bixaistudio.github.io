@@ -2,6 +2,7 @@
 import { localePath, t, type Locale, type RouteKey } from "../i18n";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import ThemeToggle from "./ThemeToggle.astro";
+import Logo from "./brand/Logo.astro";
 
 interface Props {
   locale: Locale;
@@ -23,8 +24,7 @@ const section = routeKey.startsWith("case-") ? "cases" : routeKey;
 <header class="site-header">
   <div class="bar">
     <a class="brand" href={localePath("home", locale)} aria-label={dict.a11y.logoAlt}>
-      <img src="/img/logo-64.webp" alt="" width="32" height="32" />
-      <span>BixAI Studio</span>
+      <Logo variant="compact" height={34} idPrefix="nav-logo" />
     </a>
 
     <nav class="nav" aria-label={dict.a11y.mainNav} data-nav>
@@ -59,7 +59,6 @@ const section = routeKey.startsWith("case-") ? "cases" : routeKey;
   .site-header { position: sticky; top: 0; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--border); }
   .bar { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); max-width: 80rem; margin: 0 auto; padding: var(--space-3) var(--space-4); }
   .brand { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text); font-family: var(--font-display); font-weight: 700; text-decoration: none; }
-  .brand img { border-radius: var(--radius-sm); }
   .cta { order: 1; margin-left: auto; display: inline-flex; align-items: center; height: 2.5rem; padding: 0 var(--space-4); background: var(--gradient); color: var(--on-accent); border-radius: var(--radius-pill); font-size: var(--step--1); font-weight: 600; white-space: nowrap; text-decoration: none; }
   /* Without JS: links render as a wrapped list on their own row. */
   .nav { order: 3; flex-basis: 100%; }

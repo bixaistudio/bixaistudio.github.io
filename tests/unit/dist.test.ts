@@ -162,6 +162,14 @@ describe("sitemap and robots", () => {
     expect(read(join(DIST, "robots.txt"))).toContain(`Sitemap: ${SITE}/sitemap-index.xml`);
   });
   it("og-default.png is published", () => expect(existsSync(join(DIST, "img/og-default.png"))).toBe(true));
+  it("brand assets are published", () => {
+    for (const f of ["favicon.svg", "favicon-32.png", "favicon-192.png", "apple-touch-icon.png", "logo.png", "logo-stacked-dark.svg", "logo-compact-light.svg"]) {
+      expect(existsSync(join(DIST, "img", f)), f).toBe(true);
+    }
+  });
+  it("old logo files are gone", () => {
+    for (const f of ["logo.jpg", "logo-64.webp", "logo-192.webp"]) expect(existsSync(join(DIST, "img", f)), f).toBe(false);
+  });
 });
 
 describe("root page", () => {
