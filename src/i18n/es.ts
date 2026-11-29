@@ -13,14 +13,15 @@ export const es = {
   cta: {
     primary: "Agenda una llamada",
     secondary: "Ver casos de uso",
+    assessment: "Ver el diagnóstico de valor en IA",
     demo: "Solicita una demo",
   },
   home: {
     hero: {
       eyebrow: "BixAI Studio",
-      title: "IA que trabaja en tu operación: agentes, sistemas multiagente, machine learning y datos.",
+      title: "¿No sabes por dónde empezar con IA? Encontramos los casos de uso que se pagan y luego los construimos.",
       subtitle:
-        "Diseñamos, desplegamos y operamos soluciones de IA que mejoran resultados de negocio reales, de centros de contacto a fintech y educación en línea.",
+        "Empieza con un diagnóstico corto que puntúa tus opciones por valor y riesgo, muestra el retorno en cifras que tu equipo financiero acepta y termina en una hoja de ruta. Luego lo diseñamos, lo desplegamos y lo operamos.",
       diagram: {
         planner: "Planificador",
         tools: "Agente de herramientas",
@@ -31,13 +32,18 @@ export const es = {
       },
     },
     proof: {
-      title: "Resultados que buscamos y entregamos",
-      items: [
-        "Mayores ingresos",
-        "Menos faltantes de efectivo",
-        "Detección temprana de fallas",
-        "Auditorías a centavos por llamada",
+      title: "Cómo medimos el valor",
+      items: ["Periodo de recuperación", "Costo por tarea", "Tiempo hasta el valor", "Retorno de inteligencia"],
+    },
+    start: {
+      title: "Empieza aquí, no con un proyecto grande",
+      body: "La mayoría de las empresas no necesita un gran programa de IA el primer día. Necesita saber qué caso de uso se paga primero.",
+      steps: [
+        { title: "Evaluar", body: "En 2 a 3 semanas puntuamos tus opciones y armamos el caso de negocio." },
+        { title: "Demostrar", body: "Construimos un piloto pequeño con tus datos reales y lo medimos contra la línea base." },
+        { title: "Escalar", body: "Llevamos lo que funciona a producción y seguimos midiendo el retorno." },
       ],
+      cta: "Ver cómo funciona el diagnóstico",
     },
     pillars: {
       title: "Cinco frentes, una sola operación",
@@ -71,7 +77,7 @@ export const es = {
       title: "Cómo trabajamos",
       subtitle: "Un proceso corto y medible, de la idea a la operación.",
       steps: [
-        { title: "Descubrir", body: "Entendemos tu operación, tus datos y el resultado que quieres mover." },
+        { title: "Descubrir", body: "Empieza con el diagnóstico de valor en IA: entendemos tu operación y tus datos, y qué resultado vale la pena mover." },
         { title: "Prototipar", body: "Probamos rápido con datos reales para validar antes de invertir más." },
         { title: "Desplegar", body: "Llevamos la solución a producción, integrada a tus sistemas." },
         { title: "Operar", body: "Monitoreamos, medimos y mejoramos de forma continua." },
@@ -89,6 +95,8 @@ export const es = {
         { q: "¿Mis datos están seguros?", a: "Diseñamos el manejo de datos junto contigo según tu caso. Los detalles los vemos en una conversación durante la llamada." },
         { q: "¿Trabajan con nuestro equipo técnico?", a: "Sí. Podemos entregar la solución completa o trabajar junto a tu equipo, documentando la arquitectura y los modelos." },
         { q: "¿Cómo se mide el resultado?", a: "Definimos desde el inicio el indicador de negocio que queremos mover y lo medimos en producción, no solo en pruebas." },
+        { q: "¿Cómo empezamos?", a: "Con el diagnóstico de valor en IA: una revisión de alcance fijo de dos a tres semanas que termina en una lista priorizada de casos de uso, un caso de negocio y una hoja de ruta." },
+        { q: "¿Cómo justifican el retorno de la inversión?", a: "Usamos las medidas que un equipo financiero ya acepta (periodo de recuperación, retorno de la inversión y costo por tarea), mostramos cada supuesto y damos un rango conservador, base y optimista. Nunca prometemos una sola cifra." },
       ],
     },
     ctaBand: {
@@ -99,6 +107,7 @@ export const es = {
   solutions: {
     title: "Servicios",
     subtitle: "Cinco frentes para llevar los datos y la IA a resultados de negocio.",
+    assessmentLink: "¿No sabes qué servicio necesitas? Empieza con el diagnóstico de valor en IA.",
     howLabel: "Cómo funciona",
     deliverablesLabel: "Entregables típicos",
     pillars: [

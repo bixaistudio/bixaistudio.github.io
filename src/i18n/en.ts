@@ -13,14 +13,15 @@ export const en = {
   cta: {
     primary: "Book a call",
     secondary: "See use cases",
+    assessment: "See the AI Value Assessment",
     demo: "Request a demo",
   },
   home: {
     hero: {
       eyebrow: "BixAI Studio",
-      title: "AI that works in your operation: agents, multi-agent systems, machine learning and data.",
+      title: "Not sure where to start with AI? We find the use cases that pay back, then build them.",
       subtitle:
-        "We design, deploy and run AI solutions that improve real business outcomes, from contact centers to fintech and e-learning.",
+        "Start with a short assessment that scores your options by value and risk, shows the return in numbers your finance team trusts and ends in a roadmap. Then we design, deploy and run it.",
       diagram: {
         planner: "Planner",
         tools: "Tool agent",
@@ -31,13 +32,18 @@ export const en = {
       },
     },
     proof: {
-      title: "Outcomes we aim for and deliver",
-      items: [
-        "Higher revenue",
-        "Fewer cash-outs",
-        "Earlier defect detection",
-        "Audits at pennies per call",
+      title: "How we measure value",
+      items: ["Payback period", "Cost per task", "Time to value", "Return on intelligence"],
+    },
+    start: {
+      title: "Start here, not with a big project",
+      body: "Most companies do not need a large AI program on day one. They need to know which use case pays back first.",
+      steps: [
+        { title: "Assess", body: "In 2 to 3 weeks we score your options and build the business case." },
+        { title: "Prove", body: "We build a small pilot on your real data and measure it against the baseline." },
+        { title: "Scale", body: "We take what works to production and keep measuring the return." },
       ],
+      cta: "See how the assessment works",
     },
     pillars: {
       title: "Five capabilities, one operation",
@@ -71,7 +77,7 @@ export const en = {
       title: "How we work",
       subtitle: "A short, measurable process from idea to operation.",
       steps: [
-        { title: "Discover", body: "We understand your operation, your data and the outcome you want to move." },
+        { title: "Discover", body: "It starts with the AI Value Assessment: we understand your operation and data, and which outcome is worth moving." },
         { title: "Prototype", body: "We test fast with real data to validate before investing more." },
         { title: "Deploy", body: "We take the solution to production, integrated with your systems." },
         { title: "Operate", body: "We monitor, measure and keep improving." },
@@ -89,6 +95,8 @@ export const en = {
         { q: "Is my data safe?", a: "We design data handling together with you for your case. We go through the details in a conversation on the call." },
         { q: "Do you work with our technical team?", a: "Yes. We can deliver the full solution or work alongside your team, documenting the architecture and the models." },
         { q: "How do you measure the result?", a: "We define the business metric we want to move from day one and measure it in production, not just in tests." },
+        { q: "How do we start?", a: "With the AI Value Assessment: a fixed-scope review of two to three weeks that ends in a ranked list of use cases, a business case and a roadmap." },
+        { q: "How do you justify the ROI?", a: "We use the measures a finance team already trusts (payback period, return on investment and cost per task), show every assumption and give a conservative, base and optimistic range. We never promise a single number." },
       ],
     },
     ctaBand: {
@@ -99,6 +107,7 @@ export const en = {
   solutions: {
     title: "Services",
     subtitle: "Five capabilities to turn data and AI into business results.",
+    assessmentLink: "Not sure which service you need? Start with the AI Value Assessment.",
     howLabel: "How it works",
     deliverablesLabel: "Typical deliverables",
     pillars: [

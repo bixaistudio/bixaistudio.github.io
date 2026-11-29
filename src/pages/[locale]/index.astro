@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Hero from "../../components/home/Hero.astro";
 import Pillars from "../../components/home/Pillars.astro";
+import StartHere from "../../components/home/StartHere.astro";
 import FeaturedProduct from "../../components/home/FeaturedProduct.astro";
 import ClientWork from "../../components/home/ClientWork.astro";
 import HowWeWork from "../../components/home/HowWeWork.astro";
@@ -32,8 +33,9 @@ const jsonLd = [
 <BaseLayout locale={locale} routeKey="home" title={meta.title} description={meta.description} jsonLd={jsonLd}>
   <Hero locale={locale} />
   <section id="proof" aria-label={dict.home.proof.title}>
-    <ProofBar items={dict.home.proof.items} />
+    <ProofBar title={dict.home.proof.title} items={dict.home.proof.items} />
   </section>
+  <StartHere locale={locale} />
   <Pillars locale={locale} />
   <FeaturedProduct locale={locale} />
   <ClientWork locale={locale} />
