@@ -2,8 +2,8 @@ import { expect, test } from "./fixtures";
 
 const EMAIL = "eduardo.toledo@bixaistudio.com";
 const cases = [
-  { locale: "es", path: "/es/contacto/", other: "/en/contact/", labels: ["Nombre", "Empresa", "Email", "Mensaje"], send: "Enviar", legend: "* obligatorio", error: "No pudimos enviar el mensaje", success: "Gracias" },
-  { locale: "en", path: "/en/contact/", other: "/es/contacto/", labels: ["Name", "Company", "Email", "Message"], send: "Send", legend: "* required", error: "We couldn't send your message", success: "Thank you" },
+  { locale: "es", path: "/es/contacto/", other: "/en/contact/", labels: ["Nombre", "Empresa", "Email", "Mensaje"], send: "Enviar", legend: "* obligatorio", error: "No pudimos enviar el mensaje", success: "Gracias", mailOpened: "Abriendo tu aplicación de correo" },
+  { locale: "en", path: "/en/contact/", other: "/es/contacto/", labels: ["Name", "Company", "Email", "Message"], send: "Send", legend: "* required", error: "We couldn't send your message", success: "Thank you", mailOpened: "Opening your email app" },
 ] as const;
 // Labels carry a visible aria-hidden "*"; match the label text prefix.
 const lab = (l: string) => new RegExp(`^${l}`);
@@ -38,7 +38,7 @@ for (const c of cases) {
       await expect(page.getByLabel(lab(c.labels[1]))).not.toHaveAttribute("aria-invalid", "true");
     });
 
-    test("with no endpoint, a valid submit shows the mailto fallback and keeps values", async ({ page }) => {
+    test("with no endpoint, a valid submit opens the mail app with a neutral status and keeps values", async ({ page }) => {
       await page.goto(c.path);
       await page.getByLabel(lab(c.labels[0])).fill("Ana Pérez");
       await page.getByLabel(lab(c.labels[2])).fill("ana@acme.co");
@@ -47,11 +47,19 @@ for (const c of cases) {
       const status = page.locator("[data-status]");
       await expect(status).toHaveAttribute("aria-live", "polite");
       const link = status.locator('a[href^="mailto:"]');
-      await expect(status).toContainText(c.error);
+      await expect(status).toContainText(c.mailOpened);
+      await expect(status).not.toContainText(c.error);
       await expect(status).not.toContainText(c.success);
       await expect(link).toHaveAttribute("href", new RegExp(`^mailto:${EMAIL.replace(".", "\\.")}\\?`));
       await expect(page.getByLabel(lab(c.labels[0]))).toHaveValue("Ana Pérez");
       await expect(page.getByRole("button", { name: c.send })).toBeEnabled();
+    });
+
+    test("no-JS submit targets mailto, not a POST to the static host", async ({ page }) => {
+      await page.goto(c.path);
+      const form = page.locator("form[data-contact-form]");
+      await expect(form).toHaveAttribute("action", `mailto:${EMAIL}`);
+      await expect(form).toHaveAttribute("enctype", "text/plain");
     });
 
     test("honeypot is off-screen, not tabbable, aria-hidden", async ({ page }) => {

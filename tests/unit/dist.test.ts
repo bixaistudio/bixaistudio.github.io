@@ -113,6 +113,7 @@ describe.each(pages.map((p) => [urlOf(p), p]))("page %s", (url, file) => {
   it("has exactly one h1", () => expect((stripNonContent(html).match(/<h1[\s>]/g) ?? []).length).toBe(1));
   it("html lang matches folder", () => expect(html).toMatch(new RegExp(`<html[^>]*lang="${locale}"`)));
   it("visible text has no forbidden claims", () => expect(violations(visibleText(html))).toEqual([]));
+  it("renders no undefined / [object Object]", () => expect(visibleText(html)).not.toMatch(/undefined|\[object Object\]/));
   it("JSON-LD has no forbidden claims", () => {
     for (const b of jsonLdBlocks(html)) expect(violations(b)).toEqual([]);
   });

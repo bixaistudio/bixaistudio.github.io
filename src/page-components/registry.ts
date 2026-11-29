@@ -14,7 +14,7 @@ type PageComponent = (props: any) => unknown;
  * here and add ONE entry (plus its route key in the i18n route map); the route files pick it up.
  *  - single-segment keys (solutions, cases, about, contact) render via src/pages/[locale]/[page].astro
  *  - two-segment keys (conversaiq, case-*) render via src/pages/[locale]/[section]/[item].astro
- * Keys not listed here are not generated. Each component receives props { locale, routeKey }.
+ * Keys not listed here are not generated. Each component receives props { locale }.
  */
 export const registry: Partial<Record<RouteKey, PageComponent>> = {
   solutions: SolutionsPage,

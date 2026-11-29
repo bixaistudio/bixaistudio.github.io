@@ -18,7 +18,7 @@ export interface ContactOptions {
 }
 export type ContactResult = { ok: true } | { ok: false; mailto: string };
 
-function buildMailto(data: ContactData, opts: ContactOptions): string {
+export function buildMailto(data: ContactData, opts: ContactOptions): string {
   const l = opts.labels ?? {};
   const body = (["name", "company", "email", "message"] as const)
     .map((k) => `${l[k] ?? k}: ${data[k]}`)
@@ -139,6 +139,19 @@ export function initContactForm(form: HTMLFormElement): void {
     if (btn) btn.disabled = true;
     form.setAttribute("aria-busy", "true");
     say([d.sending ?? ""]);
+    if (!d.endpoint && !data.website) {
+      // No endpoint configured: mailto is the intended path, not an error.
+      form.removeAttribute("aria-busy");
+      if (btn) btn.disabled = false;
+      const mailto = buildMailto(data, { email: d.email ?? "", subject: d.subject, labels });
+      const a = document.createElement("a");
+      a.href = mailto;
+      a.textContent = d.email ?? "";
+      say([`${d.mailOpened ?? ""} `, a]);
+      status?.focus();
+      window.location.href = mailto;
+      return;
+    }
     const res = await submitContact(data, {
       endpoint: d.endpoint || undefined,
       email: d.email ?? "",

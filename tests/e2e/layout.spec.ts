@@ -74,9 +74,6 @@ for (const c of cases) {
       await expect(page.locator("[data-menu-list]")).toBeHidden();
     });
 
-    // aria-current="page" on the active nav link cannot be asserted e2e yet: the only
-    // page (home) is not in the nav. Cover it once Task 8+ pages exist.
-
     test("nav links visible without JavaScript", async ({ browser }) => {
       const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 800 } });
       const page = await ctx.newPage();

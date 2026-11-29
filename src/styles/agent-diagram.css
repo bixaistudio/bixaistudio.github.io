@@ -13,7 +13,7 @@
 .agent-diagram .node-box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
 .agent-diagram .node-box-accent { fill: var(--surface-2); stroke-width: 2; }
 .agent-diagram .node-memory .node-box { stroke-dasharray: 6 4; }
-.agent-diagram .node-label { fill: currentColor; font-family: var(--font-display); font-size: 15px; font-weight: 600; }
+.agent-diagram .node-label { fill: currentColor; font-family: var(--font-display); font-size: 15px; font-weight: 700; }
 /* Two layouts: the narrow one keeps labels >= ~11px on small screens. Only one is displayed
    (display:none also removes the other from the accessibility tree). */
 .agent-diagram-narrow { display: none; max-width: 22rem; margin-inline: auto; }

@@ -5,6 +5,8 @@ import { t, type Locale, type RouteKey } from "../i18n";
 import SeoHead from "../components/SeoHead.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+import headingFont from "@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url";
+import bodyFont from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
 
 interface Props {
   locale: Locale;
@@ -25,6 +27,8 @@ const inline = INLINE_THEME_SNIPPET + `document.documentElement.classList.add("j
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline set:html={inline}></script>
+    <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     <SeoHead locale={locale} routeKey={routeKey} title={title} description={description} ogImage={ogImage} jsonLd={jsonLd} />
     <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png" />

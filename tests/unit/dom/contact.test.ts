@@ -55,7 +55,7 @@ describe("submitContact", () => {
 function setup(endpoint = "https://f.test/x") {
   document.body.innerHTML = `
     <form novalidate data-endpoint="${endpoint}" data-email="${EMAIL}" data-required="REQ" data-invalid-email="BADMAIL"
-      data-sending="Sending" data-success="SUCCESS" data-error="ERROR" data-subject="SUBJ">
+      data-sending="Sending" data-success="SUCCESS" data-mail-opened="MAILOPEN" data-error="ERROR" data-subject="SUBJ">
       <label for="f-name">Name</label><input id="f-name" name="name" required>
       <label for="f-company">Company</label><input id="f-company" name="company">
       <label for="f-email">Email</label><input id="f-email" name="email" type="email" required>
@@ -142,6 +142,7 @@ describe("initContactForm", () => {
 
   it("without endpoint never fetches and shows the fallback", async () => {
     const { form, fill, status } = setup("");
+    vi.spyOn(console, "error").mockImplementation(() => {}); // jsdom: navigation to mailto: not implemented
     const f = vi.fn(ok);
     vi.stubGlobal("fetch", f);
     initContactForm(form);
@@ -150,6 +151,8 @@ describe("initContactForm", () => {
     await flush();
     expect(f).not.toHaveBeenCalled();
     expect(status.querySelector('a[href^="mailto:"]')).not.toBeNull();
+    expect(status.textContent).toContain("MAILOPEN");
+    expect(status.textContent).not.toContain("ERROR");
   });
 });
 

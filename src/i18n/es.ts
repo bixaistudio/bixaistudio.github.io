@@ -7,15 +7,12 @@ export const es = {
     cases: "Casos de uso",
     about: "Nosotros",
     contact: "Contacto",
-    language: "Idioma",
-    switchTo: "English",
     switchLabel: "English (EN)",
   },
   cta: {
     primary: "Agenda una llamada",
     secondary: "Ver casos de uso",
     demo: "Solicita una demo",
-    send: "Enviar",
   },
   home: {
     hero: {
@@ -251,6 +248,7 @@ export const es = {
       message: "Mensaje",
       send: "Enviar",
       sending: "Enviando…",
+      mailOpened: "Abriendo tu aplicación de correo para que envíes este mensaje.",
       success: "Gracias. Recibimos tu mensaje y te escribiremos pronto.",
       error: "No pudimos enviar el mensaje. Inténtalo de nuevo o escríbenos por email.",
       required: "Este campo es obligatorio.",
@@ -269,11 +267,8 @@ export const es = {
   },
   a11y: {
     skipLink: "Saltar al contenido",
-    themeToggle: "Cambiar tema claro u oscuro",
     themeLight: "Tema claro",
-    themeDark: "Tema oscuro",
     menuOpen: "Abrir menú",
-    menuClose: "Cerrar menú",
     mainNav: "Navegación principal",
     logoAlt: "BixAI Studio, inicio",
   },
