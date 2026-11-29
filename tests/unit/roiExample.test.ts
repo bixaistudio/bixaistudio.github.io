@@ -7,19 +7,19 @@ const r2 = (n: number) => Math.round(n * 100) / 100;
 describe("illustrative ROI example", () => {
   it("uses the invented round inputs", () => {
     expect(ROI_INPUTS).toEqual({ tasksPerMonth: 8000, minutesPerTask: 6, loadedRatePerHour: 8, projectCost: 30000, runningCostPerYear: 12000 });
-    expect(ROI_YIELDS).toEqual({ conservative: 0.6, base: 0.8, optimistic: 0.9 });
+    expect(ROI_YIELDS).toEqual({ conservative: 0.65, base: 0.75, optimistic: 0.9 });
   });
   it("base case", () => {
     const s = roiScenario(ROI_YIELDS.base);
-    expect(s.netBenefit).toBe(49440);
-    expect(r1(s.paybackMonths)).toBe(7.3);
-    expect(r2(s.firstYearRoi)).toBe(0.65);
+    expect(s.netBenefit).toBe(45600);
+    expect(r1(s.paybackMonths)).toBe(7.9);
+    expect(r2(s.firstYearRoi)).toBe(0.52);
   });
   it("conservative case", () => {
     const s = roiScenario(ROI_YIELDS.conservative);
-    expect(s.netBenefit).toBe(34080);
-    expect(r1(s.paybackMonths)).toBe(10.6);
-    expect(r2(s.firstYearRoi)).toBe(0.14);
+    expect(s.netBenefit).toBe(37920);
+    expect(r1(s.paybackMonths)).toBe(9.5);
+    expect(r2(s.firstYearRoi)).toBe(0.26);
   });
   it("optimistic case", () => {
     const s = roiScenario(ROI_YIELDS.optimistic);

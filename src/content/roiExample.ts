@@ -12,7 +12,7 @@ export const ROI_INPUTS = {
 } as const;
 
 /** Share of the work the solution handles end to end. */
-export const ROI_YIELDS = { conservative: 0.6, base: 0.8, optimistic: 0.9 } as const;
+export const ROI_YIELDS = { conservative: 0.65, base: 0.75, optimistic: 0.9 } as const;
 
 export interface RoiScenario {
   annualGross: number;
