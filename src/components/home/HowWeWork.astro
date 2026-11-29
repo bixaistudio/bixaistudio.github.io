@@ -1,0 +1,26 @@
+---
+import Steps from "../ui/Steps.astro";
+import { t, type Locale } from "../../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const h = t(locale).home.how;
+---
+
+<section id="how" class="section container" aria-labelledby="how-title">
+  <header>
+    <h2 id="how-title">{h.title}</h2>
+    <p>{h.subtitle}</p>
+  </header>
+  <Steps items={h.steps} />
+</section>
+
+<style>
+  .section { padding-block: var(--space-8); }
+  .section > :global(*) { max-width: 52rem; }
+  header { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
+  h2 { margin: 0; }
+  header p { margin: 0; color: var(--text-muted); font-size: var(--step-1); }
+</style>

@@ -1,0 +1,21 @@
+---
+import Accordion from "../ui/Accordion.astro";
+import { t, type Locale } from "../../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const f = t(locale).home.faq;
+---
+
+<section id="faq" class="section container" aria-labelledby="faq-title">
+  <h2 id="faq-title">{f.title}</h2>
+  <Accordion items={f.items} />
+</section>
+
+<style>
+  .section { padding-block: var(--space-8); }
+  .section > :global(*) { max-width: 52rem; }
+  h2 { margin: 0 0 var(--space-6); }
+</style>

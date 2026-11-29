@@ -1,0 +1,16 @@
+---
+import { registeredPaths, type Locale, type RouteKey } from "../../i18n";
+import { registry, registeredKeys } from "../../page-components/registry";
+
+export function getStaticPaths() {
+  // The file is named [page]; pagePaths calls that segment `slug`.
+  return registeredPaths(["solutions", "cases", "about", "contact"], registeredKeys).map(({ params: { locale, slug }, props }) => ({
+    params: { locale, page: slug },
+    props,
+  }));
+}
+const { locale, routeKey } = Astro.props as { locale: Locale; routeKey: RouteKey };
+const Page = registry[routeKey]!;
+---
+
+<Page locale={locale} />

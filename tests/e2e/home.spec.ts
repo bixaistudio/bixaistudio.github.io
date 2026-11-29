@@ -1,0 +1,96 @@
+import { expect, test } from "./fixtures";
+
+const data = {
+  en: {
+    pillars: ["AI Agents", "Multi-Agent Systems", "Machine Learning", "Data & MLOps"],
+    cta: "Book a call",
+    contact: "/en/contact/",
+    cases: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"],
+  },
+  es: {
+    pillars: ["Agentes de IA", "Sistemas multiagente", "Aprendizaje automático", "Datos y MLOps"],
+    cta: "Agenda una llamada",
+    contact: "/es/contacto/",
+    cases: ["/es/casos-de-uso/maver/", "/es/casos-de-uso/passport/", "/es/casos-de-uso/convatec/"],
+  },
+} as const;
+const STACK = ["AWS", "MLflow", "DVC", "XGBoost", "BERT", "LangGraph", "Whisper"];
+
+for (const locale of ["en", "es"] as const) {
+  test.describe(`home ${locale}`, () => {
+    const d = data[locale];
+    test.beforeEach(async ({ page }) => {
+      await page.goto(`/${locale}/`);
+    });
+
+    test("exactly one h1", async ({ page }) => {
+      await expect(page.locator("h1")).toHaveCount(1);
+    });
+
+    test("four pillar headings", async ({ page }) => {
+      for (const name of d.pillars) {
+        await expect(page.locator("#pillars h3", { hasText: name })).toHaveCount(1);
+      }
+    });
+
+    test("pillars link to solutions anchors", async ({ page }) => {
+      const hrefs = await page.locator("#pillars a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+      expect(hrefs.map((h) => h!.split("#")[1])).toEqual(["ai-agents", "multi-agent", "machine-learning", "data-mlops"]);
+    });
+
+    test("primary CTA links to contact", async ({ page }) => {
+      const cta = page.locator("main").getByRole("link", { name: d.cta }).first();
+      await expect(cta).toHaveAttribute("href", d.contact);
+    });
+
+    test("proof bar has no digits", async ({ page }) => {
+      const text = await page.locator("#proof").innerText();
+      expect(text.trim().length).toBeGreaterThan(0);
+      expect(text).not.toMatch(/\d/);
+    });
+
+    test("FAQ opens on click and on Enter", async ({ page }) => {
+      const items = page.locator("#faq details");
+      expect(await items.count()).toBeGreaterThanOrEqual(4);
+      expect(await items.count()).toBeLessThanOrEqual(6);
+      await items.nth(0).locator("summary").click();
+      await expect(items.nth(0)).toHaveAttribute("open", "");
+      await items.nth(1).locator("summary").focus();
+      await page.keyboard.press("Enter");
+      await expect(items.nth(1)).toHaveAttribute("open", "");
+    });
+
+    test("client cards link to the case routes", async ({ page }) => {
+      const hrefs = await page.locator("#clients a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+      expect(hrefs).toEqual([...d.cases]);
+    });
+
+    test("stack strip shows exactly the confirmed names", async ({ page }) => {
+      const names = await page.locator("#stack li").allInnerTexts();
+      expect(names.map((n) => n.trim())).toEqual(STACK);
+    });
+
+    test("Organization JSON-LD is parseable", async ({ page }) => {
+      const raw = await page.locator('script[type="application/ld+json"]').allTextContents();
+      const parsed = raw.map((r) => JSON.parse(r));
+      const org = parsed.flat().find((j) => j["@type"] === "Organization");
+      expect(org).toBeTruthy();
+      expect(org.name).toBe("BixAI Studio");
+      expect(org.logo).toMatch(/^https:\/\/.+\/img\/logo\.jpg$/);
+      expect(org.sameAs).toContain("https://www.linkedin.com/company/bixaistudio");
+    });
+
+    test("featured product links to ConversaIQ and mockup is labeled", async ({ page }) => {
+      const link = page.locator("#product a").first();
+      await expect(link).toHaveAttribute("href", locale === "en" ? "/en/products/conversaiq/" : "/es/productos/conversaiq/");
+      await expect(page.locator("#product")).toContainText(locale === "en" ? "Illustrative" : "Ilustrativo");
+    });
+
+    test("no horizontal overflow at 320px", async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 700 });
+      await page.goto(`/${locale}/`);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  });
+}

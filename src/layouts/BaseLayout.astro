@@ -1,0 +1,75 @@
+---
+import "../styles/global.css";
+import { INLINE_THEME_SNIPPET } from "../scripts/theme";
+import { t, type Locale, type RouteKey } from "../i18n";
+import SeoHead from "../components/SeoHead.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import headingFont from "@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url";
+import bodyFont from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
+// Used above the fold (bold body text, technical labels): preloaded so they do not swap in after
+// first paint and shift the whole page (CLS ~0.39 on /es/ in Lighthouse CI).
+import bodyBoldFont from "@fontsource/inter/files/inter-latin-600-normal.woff2?url";
+import monoFont from "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url";
+
+interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+  title: string;
+  description: string;
+  ogImage?: string;
+  jsonLd?: object[];
+}
+const { locale, routeKey, title, description, ogImage, jsonLd } = Astro.props;
+const dict = t(locale);
+const inline = INLINE_THEME_SNIPPET + `document.documentElement.classList.add("js");`;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline set:html={inline}></script>
+    <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyBoldFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monoFont} as="font" type="font/woff2" crossorigin />
+    <SeoHead locale={locale} routeKey={routeKey} title={title} description={description} ogImage={ogImage} jsonLd={jsonLd} />
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{dict.a11y.skipLink}</a>
+    <Nav locale={locale} routeKey={routeKey} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>
+
+<style is:global>
+  .skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: 0;
+    z-index: 100;
+    padding: var(--space-3) var(--space-4);
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--accent-a);
+    border-radius: var(--radius-sm);
+    transform: translateY(-120%);
+  }
+  .skip-link:focus {
+    transform: translateY(var(--space-2));
+  }
+  main {
+    scroll-margin-top: var(--header-h);
+  }
+  main:focus {
+    outline: none;
+  }
+</style>

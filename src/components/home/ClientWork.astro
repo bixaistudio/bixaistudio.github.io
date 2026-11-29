@@ -1,0 +1,48 @@
+---
+import Card from "../ui/Card.astro";
+import Badge from "../ui/Badge.astro";
+import { localePath, t, type Locale, type RouteKey } from "../../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = t(locale).home.clients;
+// Order matches home.clients.items.
+const routes: RouteKey[] = ["case-maver", "case-passport", "case-convatec"];
+---
+
+<section id="clients" class="section container" aria-labelledby="clients-title">
+  <header>
+    <h2 id="clients-title">{c.title}</h2>
+    <p>{c.subtitle}</p>
+  </header>
+  <div class="cards">
+    {c.items.map((item, i) => (
+      <Card as="a" href={localePath(routes[i], locale)}>
+        <div class="inner">
+          <Badge>{item.sector}</Badge>
+          <h3>{item.client}</h3>
+          <p>{item.outcome}</p>
+          <span class="more">{c.readCase} <span aria-hidden="true">→</span></span>
+        </div>
+      </Card>
+    ))}
+  </div>
+</section>
+
+<style>
+  .section { padding-block: var(--space-8); }
+  header { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); max-width: 44rem; }
+  h2 { margin: 0; }
+  header p { margin: 0; color: var(--text-muted); font-size: var(--step-1); }
+  .cards { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+  .cards > :global(.card) { height: 100%; }
+  .inner { display: grid; gap: var(--space-3); justify-items: start; align-content: start; }
+  h3 { margin: 0; font-size: var(--step-2); }
+  p { margin: 0; color: var(--text-muted); }
+  .more { color: var(--accent-a); font-weight: 600; }
+  @media (min-width: 56rem) {
+    .cards { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

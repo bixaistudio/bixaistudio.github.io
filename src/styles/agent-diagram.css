@@ -1,0 +1,58 @@
+.agent-diagram {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  color: var(--text);
+}
+.agent-diagram .stop-a { stop-color: var(--accent-a); }
+.agent-diagram .stop-b { stop-color: var(--accent-b); }
+.agent-diagram .grid { opacity: 0.35; }
+.agent-diagram .grid-line { fill: none; stroke: var(--border); stroke-width: 1; opacity: 0.5; }
+.agent-diagram .edge { fill: none; stroke-width: 2; stroke-linecap: round; opacity: 0.75; }
+.agent-diagram .node-box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+.agent-diagram .node-box-accent { fill: var(--surface-2); stroke-width: 2; }
+.agent-diagram .node-memory .node-box { stroke-dasharray: 6 4; }
+.agent-diagram .node-label { fill: currentColor; font-family: var(--font-display); font-size: 15px; font-weight: 700; }
+/* Two layouts: the narrow one keeps labels >= ~11px on small screens. Only one is displayed
+   (display:none also removes the other from the accessibility tree). */
+.agent-diagram-narrow { display: none; max-width: 22rem; margin-inline: auto; }
+@media (max-width: 40rem) {
+  .agent-diagram-wide { display: none; }
+  .agent-diagram-narrow { display: block; }
+}
+/* Packets are a single round-capped dash travelling along a copy of the edge path (pathLength=100),
+   hidden in the static state and shown only when motion is allowed. Animating stroke-dashoffset
+   is far cheaper than the previous offset-path/offset-distance on circles, which kept the main
+   thread busy and dragged Lighthouse Total Blocking Time to seconds. */
+.agent-diagram .packet {
+  fill: none;
+  stroke: var(--accent-b);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 100;
+  stroke-dashoffset: 0;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .agent-diagram .packet {
+    opacity: 1;
+    animation: agent-packet 3.6s linear infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  .agent-diagram .node-box {
+    animation: agent-pulse 4.8s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * 0.8s);
+  }
+  .agent-diagram .node-planner .node-box { animation-delay: 0s; }
+}
+
+@keyframes agent-packet {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -100; }
+}
+@keyframes agent-pulse {
+  0%, 100% { stroke-opacity: 1; }
+  50% { stroke-opacity: 0.45; }
+}

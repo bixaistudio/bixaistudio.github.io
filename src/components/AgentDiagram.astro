@@ -1,0 +1,123 @@
+---
+import "../styles/agent-diagram.css";
+
+interface Props {
+  labels: { planner: string; tools: string; memory: string; output: string; caption: string };
+  /** Prefix for SVG ids so several diagrams on one page never collide. */
+  idPrefix?: string;
+}
+const { labels, idPrefix = "agent" } = Astro.props;
+
+const names = {
+  planner: labels.planner,
+  a: `${labels.tools} A`,
+  b: `${labels.tools} B`,
+  memory: labels.memory,
+  output: labels.output,
+};
+
+// Wide variant: viewBox 720 x 320. Planner left, three parallel nodes middle, output right.
+const mids = [
+  { y: 30, label: names.a, kind: "agent" },
+  { y: 130, label: names.b, kind: "agent" },
+  { y: 230, label: names.memory, kind: "memory" },
+];
+const wideIn = mids.map((m) => `M140 160 C200 160 200 ${m.y + 30} 260 ${m.y + 30}`);
+const wideOut = mids.map((m) => `M460 ${m.y + 30} C520 ${m.y + 30} 520 160 580 160`);
+const wideEdges = [...wideIn, ...wideOut];
+
+// Narrow variant: viewBox 300 x 390, nodes stacked so labels render at ~14px on a 320px screen.
+const stack = [
+  { y: 95, label: names.a, kind: "agent" },
+  { y: 165, label: names.b, kind: "agent" },
+  { y: 235, label: names.memory, kind: "memory" },
+];
+const narrowIn = stack.map((m) => `M40 40 C4 40 4 ${m.y + 25} 40 ${m.y + 25}`);
+const narrowOut = stack.map((m, i) => `M260 ${m.y + 25} C${284 + i * 8} ${m.y + 25} ${284 + i * 8} 355 260 355`);
+const narrowEdges = [...narrowIn, ...narrowOut];
+const delay = (i: number) => `--delay:${(i % 3) * 0.7 + (i > 2 ? 1.6 : 0)}s`;
+---
+
+<svg
+  class="agent-diagram agent-diagram-wide"
+  data-agent-diagram
+  viewBox="0 0 720 320"
+  role="img"
+  aria-label={labels.caption}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <linearGradient id={`${idPrefix}-grad-w`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="720" y2="0">
+      <stop offset="0" class="stop-a"></stop>
+      <stop offset="1" class="stop-b"></stop>
+    </linearGradient>
+    <pattern id={`${idPrefix}-grid-w`} width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" class="grid-line"></path>
+    </pattern>
+  </defs>
+
+  <g aria-hidden="true">
+    <rect width="720" height="320" fill={`url(#${idPrefix}-grid-w)`} class="grid"></rect>
+    {wideEdges.map((d) => <path d={d} class="edge" stroke={`url(#${idPrefix}-grad-w)`}></path>)}
+    {wideEdges.map((d, i) => <path d={d} pathLength="100" class="packet" style={delay(i)}></path>)}
+  </g>
+
+  <g class="node node-planner">
+    <rect x="10" y="130" width="130" height="60" rx="12" class="node-box node-box-accent" style={`stroke:url(#${idPrefix}-grad-w)`}></rect>
+    <text x="75" y="160" class="node-label" text-anchor="middle" dominant-baseline="central">{names.planner}</text>
+  </g>
+  {
+    mids.map((m, i) => (
+      <g class={`node node-mid node-${m.kind}`} style={`--i:${i}`}>
+        <rect x="260" y={m.y} width="200" height="60" rx="12" class="node-box"></rect>
+        <text x="360" y={m.y + 30} class="node-label" text-anchor="middle" dominant-baseline="central">{m.label}</text>
+      </g>
+    ))
+  }
+  <g class="node node-output">
+    <rect x="580" y="130" width="130" height="60" rx="12" class="node-box node-box-accent" style={`stroke:url(#${idPrefix}-grad-w)`}></rect>
+    <text x="645" y="160" class="node-label" text-anchor="middle" dominant-baseline="central">{names.output}</text>
+  </g>
+</svg>
+
+<svg
+  class="agent-diagram agent-diagram-narrow"
+  data-agent-diagram
+  viewBox="0 0 300 390"
+  role="img"
+  aria-label={labels.caption}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <linearGradient id={`${idPrefix}-grad-n`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="0">
+      <stop offset="0" class="stop-a"></stop>
+      <stop offset="1" class="stop-b"></stop>
+    </linearGradient>
+    <pattern id={`${idPrefix}-grid-n`} width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" class="grid-line"></path>
+    </pattern>
+  </defs>
+
+  <g aria-hidden="true">
+    <rect width="300" height="390" fill={`url(#${idPrefix}-grid-n)`} class="grid"></rect>
+    {narrowEdges.map((d) => <path d={d} class="edge" stroke={`url(#${idPrefix}-grad-n)`}></path>)}
+    {narrowEdges.map((d, i) => <path d={d} pathLength="100" class="packet" style={delay(i)}></path>)}
+  </g>
+
+  <g class="node node-planner">
+    <rect x="40" y="15" width="220" height="50" rx="12" class="node-box node-box-accent" style={`stroke:url(#${idPrefix}-grad-n)`}></rect>
+    <text x="150" y="40" class="node-label" text-anchor="middle" dominant-baseline="central">{names.planner}</text>
+  </g>
+  {
+    stack.map((m, i) => (
+      <g class={`node node-mid node-${m.kind}`} style={`--i:${i}`}>
+        <rect x="40" y={m.y} width="220" height="50" rx="12" class="node-box"></rect>
+        <text x="150" y={m.y + 25} class="node-label" text-anchor="middle" dominant-baseline="central">{m.label}</text>
+      </g>
+    ))
+  }
+  <g class="node node-output">
+    <rect x="40" y="330" width="220" height="50" rx="12" class="node-box node-box-accent" style={`stroke:url(#${idPrefix}-grad-n)`}></rect>
+    <text x="150" y="355" class="node-label" text-anchor="middle" dominant-baseline="central">{names.output}</text>
+  </g>
+</svg>

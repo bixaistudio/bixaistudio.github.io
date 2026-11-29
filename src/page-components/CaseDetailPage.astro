@@ -1,0 +1,145 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Card from "../components/ui/Card.astro";
+import Badge from "../components/ui/Badge.astro";
+import CtaBand from "../components/ui/CtaBand.astro";
+import { localePath, site, t, type Locale, type RouteKey } from "../i18n";
+import { CLIENT_LINKS, caseKeyFromRoute, showStack } from "./caseHelpers";
+
+interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+}
+const { locale, routeKey } = Astro.props;
+const dict = t(locale);
+const caseKey = caseKeyFromRoute(routeKey);
+const c = dict.cases[caseKey];
+const labels = dict.cases.labels;
+const meta = dict.meta[routeKey as "case-maver" | "case-passport" | "case-convatec"];
+const link = CLIENT_LINKS[caseKey];
+const stack: readonly string[] = c.stack;
+const hasStack = showStack(stack);
+const sections = c.sections;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: c.title,
+    description: c.summary,
+    inLanguage: locale,
+    url: `${site.url}${localePath(routeKey, locale)}`,
+    about: { "@type": "Organization", name: "BixAI Studio", url: site.url },
+    provider: { "@type": "Organization", name: "BixAI Studio", url: site.url },
+  },
+];
+---
+
+<BaseLayout locale={locale} routeKey={routeKey} title={meta.title} description={meta.description} jsonLd={jsonLd}>
+  <article class="case container">
+    <a class="back" href={localePath("cases", locale)}>&larr; {labels.back}</a>
+    <header class="head">
+      <h1>{c.title}</h1>
+      <p class="meta">
+        <span class="client">{c.client}</span>
+        <Badge>{c.sector}</Badge>
+      </p>
+      {link && <p class="ext"><a href={link} target="_blank" rel="noopener noreferrer">{link.replace("https://", "")}</a></p>}
+    </header>
+
+    <section class="block" aria-labelledby="outcome-title">
+      <h2 id="outcome-title">{labels.outcome}</h2>
+      <p class="lead">{c.outcome}</p>
+    </section>
+
+    <section class="block" aria-labelledby="problem-title">
+      <h2 id="problem-title">{labels.problem}</h2>
+      <p>{c.problem}</p>
+    </section>
+
+    <section class="block" aria-labelledby="solution-title">
+      <h2 id="solution-title">{labels.solution}</h2>
+      <p>{c.solution}</p>
+    </section>
+
+    {caseKey === "passport" ? (
+      <div class="cards">
+        {sections.map((s) => (
+          <Card>
+            <div class="sec">
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+              <details class="how">
+                <summary>{labels.how}</summary>
+                <p>{s.how}</p>
+              </details>
+            </div>
+          </Card>
+        ))}
+      </div>
+    ) : (
+      <ul class="plain">
+        {sections.map((s) => (
+          <li>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+            <details class="how">
+              <summary>{labels.how}</summary>
+              <p>{s.how}</p>
+            </details>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    {hasStack && (
+      <section class="block" aria-labelledby="stack-title">
+        <h2 id="stack-title" class="stack-heading">{labels.stack}</h2>
+        <ul class="stack-chips">
+          {stack.map((s) => <li><Badge>{s}</Badge></li>)}
+        </ul>
+      </section>
+    )}
+
+    {caseKey === "maver" && (
+      <Card as="a" href={localePath("conversaiq", locale)}>
+        <div class="sec">
+          <h2 class="cross">{dict.conversaiq.title}</h2>
+          <p>{dict.conversaiq.tagline}</p>
+        </div>
+      </Card>
+    )}
+  </article>
+  <CtaBand
+    heading={dict.home.ctaBand.title}
+    body={dict.home.ctaBand.body}
+    href={localePath("contact", locale)}
+    label={dict.cta.primary}
+  />
+</BaseLayout>
+
+<style>
+  .case { max-width: 48rem; margin-inline: auto; padding-block: var(--space-6) var(--space-8); display: grid; gap: var(--space-6); }
+  .back { justify-self: start; color: var(--accent-a); text-decoration: none; font-weight: 600; }
+  .back:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+  .head { display: grid; gap: var(--space-3); }
+  h1 { margin: 0; overflow-wrap: anywhere; }
+  .meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .client { font-weight: 600; }
+  .ext { margin: 0; overflow-wrap: anywhere; }
+  .ext a { color: var(--accent-a); }
+  .block { display: grid; gap: var(--space-3); }
+  h2 { margin: 0; font-size: var(--step-2); }
+  .block p { margin: 0; }
+  .lead { font-size: var(--step-1); }
+  .cards { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .sec { display: grid; gap: var(--space-3); }
+  .sec h3, .plain h3 { margin: 0; font-size: var(--step-1); }
+  .sec p, .plain p { margin: 0; overflow-wrap: anywhere; }
+  .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
+  .plain li { display: grid; gap: var(--space-3); }
+  .how { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+  .how summary { cursor: pointer; padding: var(--space-2) var(--space-4); font-weight: 600; }
+  .how p { padding: 0 var(--space-4) var(--space-4); color: var(--text-muted); }
+  .stack-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .cross { font-size: var(--step-1); }
+</style>

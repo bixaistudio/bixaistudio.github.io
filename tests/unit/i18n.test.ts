@@ -1,0 +1,86 @@
+import { describe, expect, it } from "vitest";
+import { alternates, localePath, routes, t } from "../../src/i18n";
+import { es } from "../../src/i18n/es";
+import { en } from "../../src/i18n/en";
+
+function flatten(v: unknown, prefix = ""): [string, unknown][] {
+  if (typeof v === "string") return [[prefix, v]];
+  if (Array.isArray(v)) return v.flatMap((x, i) => flatten(x, `${prefix}[${i}]`));
+  if (v && typeof v === "object")
+    return Object.entries(v).flatMap(([k, x]) => flatten(x, prefix ? `${prefix}.${k}` : k));
+  return [[prefix, v]];
+}
+
+describe("routes", () => {
+  it("builds locale paths", () => {
+    expect(localePath("cases", "en")).toBe("/en/use-cases/");
+    expect(localePath("home", "es")).toBe("/es/");
+    expect(localePath("case-maver", "es")).toBe("/es/casos-de-uso/maver/");
+    expect(localePath("conversaiq", "en")).toBe("/en/products/conversaiq/");
+  });
+  it("has every route in both locales", () => {
+    for (const r of Object.values(routes)) expect(Object.keys(r).sort()).toEqual(["en", "es"]);
+  });
+  it("builds absolute hreflang alternates", () => {
+    expect(alternates("about")).toEqual([
+      { locale: "es", href: "https://bixaistudio.github.io/es/nosotros/" },
+      { locale: "en", href: "https://bixaistudio.github.io/en/about/" },
+    ]);
+  });
+});
+
+describe("dictionaries", () => {
+  it("t returns the right dictionary", () => {
+    expect(t("es")).toBe(es);
+    expect(t("en")).toBe(en);
+  });
+  it("have identical key sets", () => {
+    const keys = (d: unknown) => flatten(d).map(([k]) => k).sort();
+    expect(keys(en)).toEqual(keys(es));
+  });
+  it("have no empty or non-string values", () => {
+    for (const d of [es, en])
+      for (const [k, v] of flatten(d)) {
+        expect(typeof v, k).toBe("string");
+        expect((v as string).trim().length, k).toBeGreaterThan(0);
+      }
+  });
+  it("contain no forbidden content", () => {
+    const forbidden = [/wound|herida/i, /10[–-]12/, /15%/, /30%/, /80%/, /0\.09/];
+    for (const d of [es, en])
+      for (const [k, v] of flatten(d))
+        for (const re of forbidden) expect(re.test(v as string), `${k} matches ${re}`).toBe(false);
+  });
+  it("carries over the five team members", () => {
+    expect(en.about.team.map((m) => m.initials)).toEqual(["ET", "EP", "AG", "HE", "PS"]);
+    expect(es.about.team.map((m) => m.name)).toEqual(en.about.team.map((m) => m.name));
+  });
+  it("uses the exact primary CTA labels", () => {
+    expect(en.cta.primary).toBe("Book a call");
+    expect(es.cta.primary).toBe("Agenda una llamada");
+  });
+  it("labels ConversaIQ mockups as illustrative", () => {
+    expect(en.conversaiq.illustrative).toBe("Illustrative");
+    expect(es.conversaiq.illustrative).toBe("Ilustrativo");
+    expect(en.conversaiq.mockupsNote).toMatch(/^Illustrative/);
+    expect(es.conversaiq.mockupsNote).toMatch(/^Ilustrativo/);
+    expect(en.home.product.illustrative).toBe("Illustrative");
+    expect(es.home.product.illustrative).toBe("Ilustrativo");
+  });
+  it("has required list lengths in both locales", () => {
+    for (const d of [es, en]) {
+      expect(d.home.pillars.items).toHaveLength(4);
+      expect(d.solutions.pillars).toHaveLength(4);
+      expect(d.about.team).toHaveLength(5);
+      expect(d.home.faq.items.length).toBeGreaterThanOrEqual(4);
+      expect(d.home.how.steps).toHaveLength(4);
+      expect(d.conversaiq.features).toHaveLength(6);
+      // case `stack` may be empty (Convatec): the UI must hide an empty stack
+      expect(Array.isArray(d.cases.convatec.stack)).toBe(true);
+    }
+  });
+  it("covers every route key in meta", () => {
+    for (const k of Object.keys(routes))
+      for (const d of [es, en]) expect(d.meta[k as keyof typeof routes].title.length).toBeGreaterThan(0);
+  });
+});

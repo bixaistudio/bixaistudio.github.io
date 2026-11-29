@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Card from "../components/ui/Card.astro";
+import Badge from "../components/ui/Badge.astro";
+import CtaBand from "../components/ui/CtaBand.astro";
+import { localePath, t, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = t(locale);
+const c = dict.cases;
+const meta = dict.meta.cases;
+const items = [
+  { key: "case-maver", data: c.maver },
+  { key: "case-passport", data: c.passport },
+  { key: "case-convatec", data: c.convatec },
+] as const;
+---
+
+<BaseLayout locale={locale} routeKey="cases" title={meta.title} description={meta.description}>
+  <header class="page-head container">
+    <h1>{c.index.title}</h1>
+    <p>{c.index.subtitle}</p>
+  </header>
+  <ul class="grid container">
+    {items.map(({ key, data }) => (
+      <li>
+        <Card as="a" href={localePath(key, locale)}>
+          <div class="card-body">
+            <h2>{data.client}</h2>
+            <Badge>{data.sector}</Badge>
+            <p>{data.summary}</p>
+            <span class="read">{c.index.readCase}</span>
+          </div>
+        </Card>
+      </li>
+    ))}
+  </ul>
+  <CtaBand
+    heading={dict.home.ctaBand.title}
+    body={dict.home.ctaBand.body}
+    href={localePath("contact", locale)}
+    label={dict.cta.primary}
+  />
+</BaseLayout>
+
+<style>
+  .page-head { padding-block: var(--space-8) var(--space-4); display: grid; gap: var(--space-3); max-width: 48rem; margin-inline: auto; }
+  .page-head h1 { margin: 0; }
+  .page-head p { margin: 0; color: var(--text-muted); font-size: var(--step-1); }
+  .grid { list-style: none; margin-block: 0; padding: 0 0 var(--space-8); display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .card-body { display: grid; gap: var(--space-3); justify-items: start; }
+  h2 { margin: 0; font-size: var(--step-2); overflow-wrap: anywhere; }
+  p { margin: 0; color: var(--text-muted); }
+  .read { color: var(--accent-a); font-weight: 600; }
+</style>

@@ -1,0 +1,137 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Card from "../components/ui/Card.astro";
+import Badge from "../components/ui/Badge.astro";
+import Button from "../components/ui/Button.astro";
+import Steps from "../components/ui/Steps.astro";
+import Icon from "../components/ui/Icon.astro";
+import CtaBand from "../components/ui/CtaBand.astro";
+import DashboardMockup from "../components/mockups/DashboardMockup.astro";
+import ComplianceMatrixMockup from "../components/mockups/ComplianceMatrixMockup.astro";
+import QaQueueMockup from "../components/mockups/QaQueueMockup.astro";
+import type { IconName } from "../components/ui/icons";
+import { localePath, site, t, type Locale, type RouteKey } from "../i18n";
+
+interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+}
+const { locale, routeKey } = Astro.props;
+const dict = t(locale);
+const c = dict.conversaiq;
+const meta = dict.meta.conversaiq;
+const icons: IconName[] = ["list-checks", "clipboard-check", "eye-off", "users", "coins", "cloud"];
+const contact = localePath("contact", locale);
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: c.title,
+    description: meta.description,
+    applicationCategory: "BusinessApplication",
+    inLanguage: locale,
+    url: `${site.url}${localePath(routeKey, locale)}`,
+    provider: { "@type": "Organization", name: "BixAI Studio", url: site.url },
+  },
+];
+const mockups = [
+  { key: "dashboard", title: c.mockups.dashboard },
+  { key: "matrix", title: c.mockups.matrix },
+  { key: "queue", title: c.mockups.queue },
+] as const;
+---
+
+<BaseLayout locale={locale} routeKey={routeKey} title={meta.title} description={meta.description} jsonLd={jsonLd}>
+  <section class="hero container">
+    <Badge tone="new">{c.badge}</Badge>
+    <h1>{c.title}</h1>
+    <p class="tagline">{c.tagline}</p>
+    <p class="body">{c.body}</p>
+    <p class="built">{c.builtFor}</p>
+    <div class="actions"><Button href={contact}>{dict.cta.demo}</Button></div>
+  </section>
+
+  <section class="section container" aria-labelledby="what-title">
+    <h2 id="what-title">{c.whatTitle}</h2>
+    <div class="axes">
+      {[c.axes.compliance, c.axes.quality].map((a) => (
+        <Card>
+          <div class="feat">
+            <h3>{a.title}</h3>
+            <p>{a.body}</p>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="how-title">
+    <h2 id="how-title">{c.howTitle}</h2>
+    <Steps titleAs="p" items={c.howSteps.map((title) => ({ title }))} />
+  </section>
+
+  <section class="section container" aria-labelledby="feat-title">
+    <h2 id="feat-title">{c.featuresTitle}</h2>
+    <ul class="features">
+      {c.features.map((f, i) => (
+        <li>
+          <Card>
+            <div class="feat">
+              <span class="ico"><Icon name={icons[i]} size={24} /></span>
+              <h3>{f.title}</h3>
+              <p>{f.body}</p>
+            </div>
+          </Card>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section container" aria-labelledby="mock-title">
+    <h2 id="mock-title">{c.mockupsTitle}</h2>
+    <p class="note">{c.mockupsNote}</p>
+    <div class="mockups">
+      {mockups.map((m) => (
+        <figure class="mockup-fig">
+          <div class="frame" aria-hidden="true">
+            <div class="bar"><i></i><i></i><i></i></div>
+            {m.key === "dashboard" && <DashboardMockup campaign={c.mockupLabels.campaign} />}
+            {m.key === "matrix" && <ComplianceMatrixMockup clause={c.mockupLabels.clause} agent={c.mockupLabels.agent} />}
+            {m.key === "queue" && <QaQueueMockup call={c.mockupLabels.call} />}
+          </div>
+          <figcaption><strong>{m.title}</strong> &middot; {c.illustrative}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand heading={c.cta} body={c.ctaBody} href={contact} label={dict.cta.demo} />
+</BaseLayout>
+
+<style>
+  .hero { padding-block: var(--space-8) var(--space-6); display: grid; gap: var(--space-4); justify-items: start; max-width: 56rem; margin-inline: auto; }
+  h1 { margin: 0; font-size: var(--step-5); overflow-wrap: anywhere; }
+  .tagline { margin: 0; font-size: var(--step-2); font-family: var(--font-display); }
+  .body, .built { margin: 0; font-size: var(--step-1); color: var(--text-muted); }
+  .built { font-size: var(--step-0); font-weight: 600; color: var(--text); }
+  .section { padding-block: var(--space-7); display: grid; gap: var(--space-5); }
+  .section > :global(h2), .note { margin: 0; }
+  .section > :global(.steps) { max-width: 52rem; }
+  .note { color: var(--text-muted); }
+  .axes { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+  .axes > :global(.card) { height: 100%; }
+  .features { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .features li { display: grid; }
+  .features li > :global(.card) { height: 100%; }
+  .feat { display: grid; gap: var(--space-3); }
+  .feat h3 { margin: 0; font-size: var(--step-1); }
+  .feat p { margin: 0; color: var(--text-muted); }
+  .ico { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-md); background: var(--surface-2); color: var(--accent-a); }
+  .mockups { align-items: start; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+  .mockup-fig { margin: 0; display: grid; gap: var(--space-2); align-content: start; min-width: 0; }
+  .frame { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); overflow: hidden; }
+  .bar { display: flex; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); background: var(--surface-2); }
+  .bar i { width: 0.6rem; height: 0.6rem; border-radius: var(--radius-pill); background: var(--border); }
+  figcaption { color: var(--text-muted); font-size: var(--step--1); text-align: center; }
+  figcaption strong { color: var(--text); }
+</style>

@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Hero from "../../components/home/Hero.astro";
+import Pillars from "../../components/home/Pillars.astro";
+import FeaturedProduct from "../../components/home/FeaturedProduct.astro";
+import ClientWork from "../../components/home/ClientWork.astro";
+import HowWeWork from "../../components/home/HowWeWork.astro";
+import StackStrip from "../../components/home/StackStrip.astro";
+import Faq from "../../components/home/Faq.astro";
+import ProofBar from "../../components/ui/ProofBar.astro";
+import CtaBand from "../../components/ui/CtaBand.astro";
+import { locales, localePath, site, t, type Locale } from "../../i18n";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+const locale = Astro.params.locale as Locale;
+const dict = t(locale);
+const meta = dict.meta.home;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "BixAI Studio",
+    url: site.url,
+    logo: `${site.url}/img/logo.jpg`,
+    sameAs: [site.linkedin],
+  },
+];
+---
+
+<BaseLayout locale={locale} routeKey="home" title={meta.title} description={meta.description} jsonLd={jsonLd}>
+  <Hero locale={locale} />
+  <section id="proof" aria-label={dict.home.proof.title}>
+    <ProofBar items={dict.home.proof.items} />
+  </section>
+  <Pillars locale={locale} />
+  <FeaturedProduct locale={locale} />
+  <ClientWork locale={locale} />
+  <HowWeWork locale={locale} />
+  <StackStrip locale={locale} />
+  <Faq locale={locale} />
+  <CtaBand
+    heading={dict.home.ctaBand.title}
+    body={dict.home.ctaBand.body}
+    href={localePath("contact", locale)}
+    label={dict.cta.primary}
+  />
+</BaseLayout>

@@ -1,0 +1,31 @@
+---
+import { t, type Locale } from "../../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale).home.stack;
+// Only technologies the owner has confirmed are used on real projects.
+// OWNER MUST CONFIRM this list before launch; do not add names without confirmation.
+const CONFIRMED_STACK = ["AWS", "MLflow", "DVC", "XGBoost", "BERT", "LangGraph", "Whisper"];
+---
+
+<section id="stack" class="section" aria-labelledby="stack-title">
+  <div class="container">
+    <h2 id="stack-title">{s.title}</h2>
+    <p>{s.subtitle}</p>
+    <ul>
+      {CONFIRMED_STACK.map((name) => <li>{name}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .section { padding-block: var(--space-8); }
+  .container { display: grid; gap: var(--space-3); justify-items: center; text-align: center; }
+  h2 { margin: 0; font-size: var(--step-2); }
+  p { margin: 0; color: var(--text-muted); }
+  ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+  li { padding: var(--space-2) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--surface); font-family: var(--font-mono); font-size: var(--step--1); }
+</style>
