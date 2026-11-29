@@ -197,7 +197,7 @@ export const en = {
       lens: "Some of the value does not show up as saved hours: faster and better decisions, more capacity from the same team, fewer errors. We call this return on intelligence. We describe it next to the financial numbers and never instead of them.",
       exampleTitle: "A worked example",
       illustrative: "Illustrative",
-      inputsTemplate: "Invented figures: {tasks} tasks a month, {minutes} minutes each, USD {rate} an hour, USD {project} to build and USD {running} a year to run.",
+      inputsTemplate: "Invented figures for a small contact center on one channel with a lean team: {tasks} chat and WhatsApp contacts a month, {minutes} minutes each, {currency} {rate} per productive hour, {currency} {project} to build and {currency} {running} a year to run, of which {currency} {whatsapp} is WhatsApp fees. Illustrative rate: {fx} COP per USD.",
       columns: { conservative: "Conservative", base: "Base", optimistic: "Optimistic" },
       rows: { yield: "Share of the work automated", net: "Net annual benefit (USD)", payback: "Payback (months)", roi: "First-year ROI" },
       disclaimer: "Illustrative only. Your numbers will differ, and we replace these with yours.",

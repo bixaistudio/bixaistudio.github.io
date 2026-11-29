@@ -1,8 +1,8 @@
 import { expect, test } from "./fixtures";
 
 const cases = [
-  { locale: "es", path: "/es/diagnostico-ia/", other: "/en/ai-assessment/", contact: "/es/contacto/", cta: "Agenda una llamada", illustrative: "Ilustrativo" },
-  { locale: "en", path: "/en/ai-assessment/", other: "/es/diagnostico-ia/", contact: "/en/contact/", cta: "Book a call", illustrative: "Illustrative" },
+  { locale: "es", path: "/es/diagnostico-ia/", other: "/en/ai-assessment/", contact: "/es/contacto/", cta: "Agenda una llamada", illustrative: "Ilustrativo", basePayback: "10,3" },
+  { locale: "en", path: "/en/ai-assessment/", other: "/es/diagnostico-ia/", contact: "/en/contact/", cta: "Book a call", illustrative: "Illustrative", basePayback: "10.2" },
 ] as const;
 
 for (const c of cases) {
@@ -25,6 +25,13 @@ for (const c of cases) {
       await expect(ex).toContainText(c.illustrative);
       await expect(ex.locator("thead th")).toHaveCount(4); // label column + 3 scenarios
       await expect(ex.locator("tbody tr")).toHaveCount(4);
+    });
+
+    test("worked example uses the small WhatsApp scenario", async ({ page }) => {
+      const ex = page.locator("#example");
+      await expect(ex).toContainText("WhatsApp");
+      const paybackRow = ex.locator("tbody tr").nth(2);
+      await expect(paybackRow.locator("td").nth(1)).toHaveText(c.basePayback); // base column
     });
 
     test("primary CTA goes to contact", async ({ page }) => {

@@ -197,9 +197,9 @@ export const es = {
       lens: "Parte del valor no aparece como horas ahorradas: decisiones más rápidas y mejores, más capacidad con el mismo equipo, menos errores. Lo llamamos retorno de inteligencia. Lo describimos junto a las cifras financieras y nunca en lugar de ellas.",
       exampleTitle: "Un ejemplo resuelto",
       illustrative: "Ilustrativo",
-      inputsTemplate: "Cifras inventadas: {tasks} tareas al mes, {minutes} minutos cada una, USD {rate} por hora, USD {project} de costo del proyecto y USD {running} al año de operación.",
+      inputsTemplate: "Cifras inventadas para un centro de contacto pequeño de chat y WhatsApp, con un equipo reducido: {tasks} contactos al mes, {minutes} minutos cada uno, {currency} {rate} por hora productiva, {currency} {project} de costo del proyecto y {currency} {running} al año de operación, de los cuales {currency} {whatsapp} corresponden a WhatsApp. Tasa ilustrativa: {fx} COP por USD.",
       columns: { conservative: "Conservador", base: "Base", optimistic: "Optimista" },
-      rows: { yield: "Parte del trabajo automatizada", net: "Beneficio neto anual (USD)", payback: "Recuperación (meses)", roi: "ROI del primer año" },
+      rows: { yield: "Parte del trabajo automatizada", net: "Beneficio neto anual (COP)", payback: "Recuperación (meses)", roi: "ROI del primer año" },
       disclaimer: "Solo ilustrativo. Tus cifras serán distintas y las reemplazamos por las tuyas.",
     },
     fit: {
