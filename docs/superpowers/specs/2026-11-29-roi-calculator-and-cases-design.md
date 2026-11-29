@@ -24,7 +24,22 @@ that the approach has worked before, without us publishing client data. Both lea
 - Accessibility: labelled inputs, results in an `aria-live="polite"` region, keyboard only, no layout shift. Inputs validated (non-negative, payback shows "n/a" when net benefit <= 0).
 - Notes shown beside results: savings are cash only if headcount, overtime or outsourcing falls, otherwise redeployed capacity.
 
-## Colombian reference scenario (replaces the current worked example and seeds the defaults)
+## SMB-first presets (owner decision, 2026-11-29)
+A USD 40K price could scare SMBs, so the calculator has a size selector with two presets and defaults to **Small**.
+| | Small (default) | Medium |
+|---|---|---|
+| Contacts / month (chat and WhatsApp) | 5,000 | 20,000 |
+| Scope | one channel, FAQ and order/status questions, human handover | several flows |
+| Project cost | COP 40M (~USD 12K), lean team | COP 132M (~USD 40K) |
+| Running / year | COP 15M (12M maintenance+API+hosting, 3M WhatsApp) | COP 66M (54M + 12M) |
+Small base case: payback ~10.3 months, first-year ROI ~17%. Static note under the calculator: below roughly 2,000-3,000
+contacts a month a project like this usually takes more than two years to pay back (honest, builds trust).
+Copy states the Small project cost assumes a lean team (a freelancer plus a part-time lead or two developers for about 8 weeks);
+a full agency would cost roughly COP 64-125M. Colombian research (Nov 2026): WhatsApp fees are plausible at COP 1-2M/yr from Meta plus a
+provider margin; Meta had not published Colombia's service-message rate after 1 Oct 2026 (risk if priced like rest-of-LatAm); no Colombian
+SMB volume benchmark exists, so contacts/month is an explicit assumption.
+
+## Colombian reference scenario (Medium preset) (replaces the current worked example and seeds the defaults)
 Tier-1 chat and WhatsApp contact center, Spanish-only (owner confirmed: many customers ask via WhatsApp). All values are illustrative and rounded.
 | Input | Value | Basis |
 |---|---|---|
