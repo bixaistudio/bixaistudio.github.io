@@ -1,8 +1,8 @@
 import { expect, test } from "./fixtures";
 
 const cases = [
-  { locale: "es", path: "/es/diagnostico-ia/", other: "/en/ai-assessment/", contact: "/es/contacto/", cta: "Agenda una llamada", illustrative: "Ilustrativo", basePayback: "10,3", mediumPayback: "8,8" },
-  { locale: "en", path: "/en/ai-assessment/", other: "/es/diagnostico-ia/", contact: "/en/contact/", cta: "Book a call", illustrative: "Illustrative", basePayback: "10.2", mediumPayback: "8.8" },
+  { locale: "es", path: "/es/diagnostico-ia/", other: "/en/ai-assessment/", contact: "/es/contacto/", cta: "Agenda una llamada", illustrative: "Ilustrativo", basePayback: "10,3", mediumPayback: "8,8", caseSlugs: ["/es/casos-de-uso/maver/", "/es/casos-de-uso/passport/", "/es/casos-de-uso/convatec/"] },
+  { locale: "en", path: "/en/ai-assessment/", other: "/es/diagnostico-ia/", contact: "/en/contact/", cta: "Book a call", illustrative: "Illustrative", basePayback: "10.2", mediumPayback: "8.8", caseSlugs: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"] },
 ] as const;
 
 for (const c of cases) {
@@ -32,6 +32,18 @@ for (const c of cases) {
       await expect(ex).toContainText("WhatsApp");
       const paybackRow = ex.locator("tbody tr").nth(2);
       await expect(paybackRow.locator("td").nth(1)).toHaveText(c.basePayback); // base column
+    });
+
+    test("case cards: three qualitative cards linking to their cases", async ({ page }) => {
+      const sec = page.locator("#cases");
+      await expect(sec.locator("h2")).toHaveCount(1);
+      await expect(sec.locator("article")).toHaveCount(3);
+      for (const [i, slug] of c.caseSlugs.entries()) {
+        const link = sec.locator("article").nth(i).locator("a");
+        await expect(link).toHaveCount(1);
+        await expect(link).toHaveAttribute("href", slug);
+      }
+      expect(await sec.innerText()).not.toMatch(/\d/); // metric names and directions only, no figures
     });
 
     test("primary CTA goes to contact", async ({ page }) => {

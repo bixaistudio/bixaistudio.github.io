@@ -4,6 +4,7 @@ import Button from "../components/ui/Button.astro";
 import Accordion from "../components/ui/Accordion.astro";
 import CtaBand from "../components/ui/CtaBand.astro";
 import RoiCalculator from "../components/RoiCalculator.astro";
+import CaseProofCards from "../components/home/CaseProofCards.astro";
 import { ROI_FX, ROI_PRESETS, ROI_YIELDS, roiScenario } from "../content/roiExample";
 import { localePath, site, t, type Locale } from "../i18n";
 
@@ -153,6 +154,8 @@ const jsonLd = [
     </div>
     <RoiCalculator locale={locale} />
   </section>
+
+  <CaseProofCards locale={locale} />
 
   <section id="fit" class="block container" aria-labelledby="fit-title">
     <h2 id="fit-title">{a.fit.title}</h2>

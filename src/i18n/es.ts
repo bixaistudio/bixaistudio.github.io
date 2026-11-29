@@ -202,6 +202,27 @@ export const es = {
       rows: { yield: "Parte del trabajo automatizada", net: "Beneficio neto anual (COP)", payback: "Recuperación (meses)", roi: "ROI del primer año" },
       disclaimer: "Solo ilustrativo. Tus cifras serán distintas y las reemplazamos por las tuyas.",
     },
+    cases: {
+      title: "Dónde se ha aplicado este enfoque",
+      intro: "Proyectos reales, descritos sin cifras de clientes. Para cada uno decimos qué medimos, de modo que un resultado se pueda comprobar en vez de solo afirmarse.",
+      measuredLabel: "Qué medimos",
+      directionLabel: "Dirección del resultado",
+      cta: "Leer el caso",
+      items: {
+        maver: {
+          measured: ["Espera promedio del cliente", "Proporción de contactos resueltos sin una persona", "Proporción de llamadas auditadas"],
+          direction: "Orientado a menores esperas para los clientes y a liberar personas para los casos complejos.",
+        },
+        passport: {
+          measured: ["Ingreso por transacción", "Eventos de falta de efectivo", "Tiempo para detectar fallas"],
+          direction: "Mayores ingresos por transacción sin perder volumen, menos faltantes de efectivo y detección de fallas mucho más temprana.",
+        },
+        convatec: {
+          measured: ["Preguntas de estudiantes respondidas", "Carga del equipo de soporte", "Tiempo para obtener una respuesta"],
+          direction: "Los estudiantes obtienen respuestas sobre la oferta de cursos a través del asistente.",
+        },
+      },
+    },
     calculator: {
       title: "Pruébalo con tus propias cifras",
       intro: "Elige un tamaño, cambia cualquier cifra y mira la recuperación de la inversión y el retorno del primer año. Nada de lo que escribas sale de tu navegador.",

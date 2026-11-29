@@ -1,0 +1,51 @@
+---
+import { localePath, t, type Locale } from "../../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = t(locale);
+const c = dict.assessment.cases;
+const keys = ["maver", "passport", "convatec"] as const;
+---
+
+<section id="cases" class="block container" aria-labelledby="cases-title">
+  <h2 id="cases-title">{c.title}</h2>
+  <p class="intro">{c.intro}</p>
+  <div class="grid">
+    {keys.map((k) => (
+      <article>
+        <p class="sector">{dict.cases[k].sector}</p>
+        <h3>{dict.cases[k].client}</h3>
+        <p class="summary">{dict.cases[k].summary}</p>
+        <h4>{c.measuredLabel}</h4>
+        <ul>
+          {c.items[k].measured.map((m) => <li>{m}</li>)}
+        </ul>
+        <h4>{c.directionLabel}</h4>
+        <p class="direction">{c.items[k].direction}</p>
+        <a href={localePath(`case-${k}`, locale)}>{c.cta}<span class="sr-only">: {dict.cases[k].client}</span> →</a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .block { max-width: 52rem; margin-inline: auto; padding-block: var(--space-6); border-top: 1px solid var(--border); display: grid; gap: var(--space-4); }
+  h2, p { margin: 0; }
+  .intro { color: var(--text-muted); font-size: var(--step-1); }
+  .grid { display: grid; gap: var(--space-4); grid-template-columns: 1fr; min-width: 0; }
+  article { min-width: 0; padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); display: grid; gap: var(--space-2); align-content: start; }
+  .sector { color: var(--accent-a); font-family: var(--font-mono); font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.06em; }
+  h3 { margin: 0; font-size: var(--step-1); }
+  h4 { margin: var(--space-2) 0 0; font-size: var(--step--1); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .summary, .direction { color: var(--text-muted); }
+  ul { margin: 0; padding-inline-start: var(--space-5); display: grid; gap: var(--space-1); }
+  article a { margin-top: var(--space-2); font-weight: 600; color: var(--accent-a); min-height: 1.5rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  @media (min-width: 64rem) {
+    .block { max-width: 72rem; }
+    .grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

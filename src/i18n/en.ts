@@ -202,6 +202,27 @@ export const en = {
       rows: { yield: "Share of the work automated", net: "Net annual benefit (USD)", payback: "Payback (months)", roi: "First-year ROI" },
       disclaimer: "Illustrative only. Your numbers will differ, and we replace these with yours.",
     },
+    cases: {
+      title: "Where this approach has been applied",
+      intro: "Real projects, described without client figures. For each one we say what we measure, so a result can be checked rather than claimed.",
+      measuredLabel: "What we measure",
+      directionLabel: "Direction of the result",
+      cta: "Read the case",
+      items: {
+        maver: {
+          measured: ["Average customer wait", "Share of contacts resolved without a person", "Share of calls audited"],
+          direction: "Aimed at shorter waits for customers and people freed up for complex cases.",
+        },
+        passport: {
+          measured: ["Revenue per transaction", "Cash-out events", "Time to detect defects"],
+          direction: "Higher revenue per transaction without losing volume, fewer cash-outs and much earlier defect detection.",
+        },
+        convatec: {
+          measured: ["Learner questions answered", "Load on the support team", "Time to get an answer"],
+          direction: "Learners get answers about the course offerings through the assistant.",
+        },
+      },
+    },
     calculator: {
       title: "Try it with your own numbers",
       intro: "Pick a size, change any figure and see the payback and first-year return. Nothing you type leaves your browser.",
