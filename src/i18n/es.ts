@@ -39,7 +39,7 @@ export const es = {
       ],
     },
     pillars: {
-      title: "Cuatro frentes, una sola operación",
+      title: "Cinco frentes, una sola operación",
       subtitle: "Combinamos las piezas que cada proyecto necesita, sin forzarte a una sola tecnología.",
       learnMore: "Ver detalle",
       items: [
@@ -47,6 +47,7 @@ export const es = {
         { title: "Sistemas multiagente", body: "Equipos de agentes que se reparten el trabajo, se verifican entre sí y escalan a una persona cuando hace falta." },
         { title: "Aprendizaje automático", body: "Modelos que pronostican demanda, segmentan clientes y detectan anomalías." },
         { title: "Datos y MLOps", body: "Pipelines, seguimiento de experimentos y despliegue continuo para que los modelos sigan funcionando en producción." },
+        { title: "Estrategia y gobierno de datos e IA", body: "Consultoría para planear, organizar y gobernar tus datos e IA, de modo que la dirección decida con insumos confiables y las iniciativas se cumplan." },
       ],
     },
     product: {
@@ -96,7 +97,7 @@ export const es = {
   },
   solutions: {
     title: "Servicios",
-    subtitle: "Cuatro frentes para llevar la IA a resultados de negocio.",
+    subtitle: "Cinco frentes para llevar los datos y la IA a resultados de negocio.",
     howLabel: "Cómo funciona",
     deliverablesLabel: "Entregables típicos",
     pillars: [
@@ -127,6 +128,19 @@ export const es = {
         outcome: "Modelos que siguen funcionando y mejorando después del lanzamiento.",
         how: "Pipelines de datos, versionado con DVC, seguimiento con MLflow, despliegue y monitoreo continuos sobre AWS.",
         deliverables: ["Pipelines de datos reproducibles", "Registro y versionado de modelos", "Monitoreo y reentrenamiento"],
+      },
+      {
+        id: "ai-strategy-governance",
+        title: "Consultoría en estrategia, gestión y gobierno de datos e IA",
+        outcome: "Convertimos los datos y la IA en insumos confiables para la planeación de tu organización. Te acompañamos a definir qué priorizar, cómo organizarte y cómo gobernarlo, para que las iniciativas se cumplan.",
+        how: "Partimos de un diagnóstico, definimos la estrategia y su gobierno, y acompañamos la implementación. Como el mismo equipo construye y opera sistemas de IA y datos, las recomendaciones son viables técnicamente y no solo en papel.",
+        deliverables: [
+          "Diagnóstico de madurez en datos e IA y mapa de oportunidades priorizadas",
+          "Estrategia y hoja de ruta de datos, ML e IA alineada a los objetivos del negocio",
+          "Modelo operativo: roles, equipos, procesos y gestión del cambio",
+          "Marco de gobierno de datos e IA: políticas, responsables, calidad de datos, gestión de riesgos y uso responsable",
+          "Indicadores y tableros para planear y dar seguimiento a las iniciativas",
+        ],
       },
     ],
   },
@@ -274,7 +288,7 @@ export const es = {
   },
   meta: {
     home: { title: "BixAI Studio | Agentes de IA, machine learning y datos", description: "Diseñamos y operamos agentes de IA, sistemas multiagente, aprendizaje automático y MLOps para resultados de negocio medibles." },
-    solutions: { title: "Servicios | BixAI Studio", description: "Agentes de IA, sistemas multiagente, aprendizaje automático y datos con MLOps: qué hacemos y cómo funciona." },
+    solutions: { title: "Servicios | BixAI Studio", description: "Agentes de IA, sistemas multiagente, aprendizaje automático, datos con MLOps y consultoría en estrategia y gobierno de datos e IA: qué hacemos y cómo funciona." },
     conversaiq: { title: "ConversaIQ | Analítica de voz | BixAI Studio", description: "Audita automáticamente el cumplimiento y la calidad de cada llamada, con cola de revisión humana y visibilidad de costos." },
     cases: { title: "Casos de uso | BixAI Studio", description: "Proyectos de IA para Maver, Passport Technology y Convatec Colombia." },
     "case-maver": { title: "Maver: agente conversacional y ConversaIQ | BixAI Studio", description: "Cómo un agente de IA y la auditoría de llamadas con ConversaIQ mejoran la operación de un centro de contacto." },

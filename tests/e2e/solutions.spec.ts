@@ -1,6 +1,6 @@
 import { expect, test } from "./fixtures";
 
-const ids = ["ai-agents", "multi-agent", "machine-learning", "data-mlops"];
+const ids = ["ai-agents", "multi-agent", "machine-learning", "data-mlops", "ai-strategy-governance"];
 const cases = [
   { locale: "es", home: "/es/", path: "/es/servicios/", how: "Cómo funciona" },
   { locale: "en", home: "/en/", path: "/en/services/", how: "How it works" },
@@ -8,11 +8,11 @@ const cases = [
 
 for (const c of cases) {
   test.describe(`solutions ${c.locale}`, () => {
-    test("four sections with exact anchors, single h1", async ({ page }) => {
+    test("five sections with exact anchors, single h1", async ({ page }) => {
       await page.goto(c.path);
       for (const id of ids) await expect(page.locator(`main section#${id}`)).toHaveCount(1);
       await expect(page.locator("h1")).toHaveCount(1);
-      await expect(page.locator("main section.pillar h2")).toHaveCount(4);
+      await expect(page.locator("main section.pillar h2")).toHaveCount(5);
     });
 
     test("each How it works opens with keyboard Enter", async ({ page }) => {
@@ -30,7 +30,7 @@ for (const c of cases) {
     test("home pillar links reach existing anchors", async ({ page }) => {
       await page.goto(c.home);
       const n = await page.locator("#pillars a").count();
-      expect(n).toBe(4);
+      expect(n).toBe(5);
       for (let i = 0; i < n; i++) {
         await page.goto(c.home);
         await page.locator("#pillars a").nth(i).click();

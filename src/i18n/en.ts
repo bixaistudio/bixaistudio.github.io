@@ -39,7 +39,7 @@ export const en = {
       ],
     },
     pillars: {
-      title: "Four capabilities, one operation",
+      title: "Five capabilities, one operation",
       subtitle: "We combine the pieces each project needs, without locking you into a single technology.",
       learnMore: "See details",
       items: [
@@ -47,6 +47,7 @@ export const en = {
         { title: "Multi-Agent Systems", body: "Teams of agents that split the work, check each other and escalate to a person when needed." },
         { title: "Machine Learning", body: "Models that forecast demand, segment customers and detect anomalies." },
         { title: "Data & MLOps", body: "Pipelines, experiment tracking and continuous deployment so models keep working in production." },
+        { title: "AI Strategy & Governance", body: "Consulting to plan, organize and govern your data and AI, so leadership decides with reliable inputs and initiatives get delivered." },
       ],
     },
     product: {
@@ -96,7 +97,7 @@ export const en = {
   },
   solutions: {
     title: "Services",
-    subtitle: "Four capabilities to turn AI into business results.",
+    subtitle: "Five capabilities to turn data and AI into business results.",
     howLabel: "How it works",
     deliverablesLabel: "Typical deliverables",
     pillars: [
@@ -127,6 +128,19 @@ export const en = {
         outcome: "Models that keep working and keep improving after launch.",
         how: "Data pipelines, versioning with DVC, tracking with MLflow, and continuous deployment and monitoring on AWS.",
         deliverables: ["Reproducible data pipelines", "Model registry and versioning", "Monitoring and retraining"],
+      },
+      {
+        id: "ai-strategy-governance",
+        title: "Data & AI strategy, management and governance consulting",
+        outcome: "We turn data and AI into reliable inputs for your organization's planning. We help you decide what to prioritize, how to organize and how to govern it, so your initiatives get delivered.",
+        how: "We start with a diagnosis, define the strategy and its governance, and support the implementation. Because the same team builds and runs AI and data systems, the recommendations are technically feasible and not just on paper.",
+        deliverables: [
+          "Data and AI maturity assessment and prioritized opportunity map",
+          "Data, ML and AI strategy and roadmap aligned to business goals",
+          "Operating model: roles, teams, processes and change management",
+          "Data and AI governance framework: policies, owners, data quality, risk management and responsible use",
+          "Indicators and dashboards to plan and track initiatives",
+        ],
       },
     ],
   },
@@ -274,7 +288,7 @@ export const en = {
   },
   meta: {
     home: { title: "BixAI Studio | AI agents, machine learning and data", description: "We design and run AI agents, multi-agent systems, machine learning and MLOps for measurable business results." },
-    solutions: { title: "Services | BixAI Studio", description: "AI agents, multi-agent systems, machine learning and data with MLOps: what we do and how it works." },
+    solutions: { title: "Services | BixAI Studio", description: "AI agents, multi-agent systems, machine learning, data with MLOps, and AI strategy and governance consulting: what we do and how it works." },
     conversaiq: { title: "ConversaIQ | Speech analytics | BixAI Studio", description: "Automatically audit compliance and quality on every call, with a human review queue and cost visibility." },
     cases: { title: "Use cases | BixAI Studio", description: "AI projects for Maver, Passport Technology and Convatec Colombia." },
     "case-maver": { title: "Maver: conversational agent and ConversaIQ | BixAI Studio", description: "How an AI agent and call auditing with ConversaIQ improve a contact center operation." },

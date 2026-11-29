@@ -69,8 +69,8 @@ describe("dictionaries", () => {
   });
   it("has required list lengths in both locales", () => {
     for (const d of [es, en]) {
-      expect(d.home.pillars.items).toHaveLength(4);
-      expect(d.solutions.pillars).toHaveLength(4);
+      expect(d.home.pillars.items).toHaveLength(5);
+      expect(d.solutions.pillars).toHaveLength(5);
       expect(d.about.team).toHaveLength(5);
       expect(d.home.faq.items.length).toBeGreaterThanOrEqual(4);
       expect(d.home.how.steps).toHaveLength(4);

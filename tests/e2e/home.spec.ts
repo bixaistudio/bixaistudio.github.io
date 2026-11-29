@@ -2,13 +2,13 @@ import { expect, test } from "./fixtures";
 
 const data = {
   en: {
-    pillars: ["AI Agents", "Multi-Agent Systems", "Machine Learning", "Data & MLOps"],
+    pillars: ["AI Agents", "Multi-Agent Systems", "Machine Learning", "Data & MLOps", "AI Strategy & Governance"],
     cta: "Book a call",
     contact: "/en/contact/",
     cases: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"],
   },
   es: {
-    pillars: ["Agentes de IA", "Sistemas multiagente", "Aprendizaje automático", "Datos y MLOps"],
+    pillars: ["Agentes de IA", "Sistemas multiagente", "Aprendizaje automático", "Datos y MLOps", "Estrategia y gobierno de datos e IA"],
     cta: "Agenda una llamada",
     contact: "/es/contacto/",
     cases: ["/es/casos-de-uso/maver/", "/es/casos-de-uso/passport/", "/es/casos-de-uso/convatec/"],
@@ -27,7 +27,7 @@ for (const locale of ["en", "es"] as const) {
       await expect(page.locator("h1")).toHaveCount(1);
     });
 
-    test("four pillar headings", async ({ page }) => {
+    test("five pillar headings", async ({ page }) => {
       for (const name of d.pillars) {
         await expect(page.locator("#pillars h3", { hasText: name })).toHaveCount(1);
       }
@@ -35,7 +35,7 @@ for (const locale of ["en", "es"] as const) {
 
     test("pillars link to solutions anchors", async ({ page }) => {
       const hrefs = await page.locator("#pillars a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-      expect(hrefs.map((h) => h!.split("#")[1])).toEqual(["ai-agents", "multi-agent", "machine-learning", "data-mlops"]);
+      expect(hrefs.map((h) => h!.split("#")[1])).toEqual(["ai-agents", "multi-agent", "machine-learning", "data-mlops", "ai-strategy-governance"]);
     });
 
     test("primary CTA links to contact", async ({ page }) => {
