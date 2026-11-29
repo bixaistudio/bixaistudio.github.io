@@ -1,8 +1,8 @@
 import { expect, test } from "./fixtures";
 
 const cases = [
-  { locale: "es", path: "/es/diagnostico-ia/", other: "/en/ai-assessment/", contact: "/es/contacto/", cta: "Agenda una llamada", illustrative: "Ilustrativo" },
-  { locale: "en", path: "/en/ai-assessment/", other: "/es/diagnostico-ia/", contact: "/en/contact/", cta: "Book a call", illustrative: "Illustrative" },
+  { locale: "es", path: "/es/diagnostico-ia/", other: "/en/ai-assessment/", contact: "/es/contacto/", cta: "Agenda una llamada", illustrative: "Ilustrativo", basePayback: "10,3", mediumPayback: "8,8", caseSlugs: ["/es/casos-de-uso/maver/", "/es/casos-de-uso/passport/", "/es/casos-de-uso/convatec/"] },
+  { locale: "en", path: "/en/ai-assessment/", other: "/es/diagnostico-ia/", contact: "/en/contact/", cta: "Book a call", illustrative: "Illustrative", basePayback: "10.2", mediumPayback: "8.8", caseSlugs: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"] },
 ] as const;
 
 for (const c of cases) {
@@ -27,6 +27,26 @@ for (const c of cases) {
       await expect(ex.locator("tbody tr")).toHaveCount(4);
     });
 
+    test("worked example uses the small WhatsApp scenario", async ({ page }) => {
+      const ex = page.locator("#example");
+      await expect(ex).toContainText("WhatsApp");
+      const paybackRow = ex.locator("tbody tr").nth(2);
+      await expect(paybackRow.locator("td").nth(1)).toHaveText(c.basePayback); // base column
+    });
+
+    test("case cards: three qualitative cards linking to their cases", async ({ page }) => {
+      const sec = page.locator("#cases");
+      await expect(sec.locator("h2")).toHaveCount(1);
+      await expect(sec.locator("article")).toHaveCount(3);
+      for (const [i, slug] of c.caseSlugs.entries()) {
+        const link = sec.locator("article").nth(i).locator("a");
+        await expect(link).toHaveCount(1);
+        await expect(link).toHaveAttribute("href", slug);
+      }
+      expect(await sec.innerText()).not.toMatch(/we measure|medimos/i); // do not claim we measured what the cases do not state
+      expect(await sec.innerText()).not.toMatch(/\d/); // metric names and directions only, no figures
+    });
+
     test("primary CTA goes to contact", async ({ page }) => {
       const cta = page.locator("main").getByRole("link", { name: c.cta }).first();
       await expect(cta).toHaveAttribute("href", c.contact);
@@ -38,6 +58,62 @@ for (const c of cases) {
 
     test("nav marks this page as current", async ({ page }) => {
       await expect(page.locator('header nav a[aria-current="page"]')).toHaveAttribute("href", c.path);
+    });
+
+    test("calculator: hidden without JavaScript, example table still visible", async ({ browser }) => {
+      const ctx = await browser.newContext({ javaScriptEnabled: false });
+      const page = await ctx.newPage();
+      await page.goto(c.path);
+      await expect(page.locator("#calculator form")).toBeHidden();
+      await expect(page.locator("#calculator table")).toBeHidden(); // no empty results table without JS
+      await expect(page.locator("#calculator")).toBeHidden();
+      await expect(page.locator("#example table")).toBeVisible();
+      await ctx.close();
+    });
+
+    test("calculator: starts on the small preset and matches the example table", async ({ page }) => {
+      const form = page.locator("#calculator form");
+      await expect(form).toBeVisible();
+      await expect(form.locator('input[name="size"][value="small"]')).toBeChecked();
+      const base = page.locator('#calculator [data-out="payback"][data-case="base"]');
+      await expect(base).toHaveText(c.basePayback);
+      await expect(page.locator("#calculator [aria-live]")).toHaveCount(1);
+      await expect(page.locator("#calculator")).toContainText(c.illustrative); // results are labelled illustrative
+    });
+
+    test("calculator: editing volume recalculates; zero volume shows n/a", async ({ page }) => {
+      const base = page.locator('#calculator [data-out="payback"][data-case="base"]');
+      const before = await base.textContent();
+      await page.locator('#calculator input[name="tasksPerMonth"]').fill("20000");
+      await expect(base).not.toHaveText(before!);
+      await page.locator('#calculator input[name="tasksPerMonth"]').fill("0");
+      await expect(base).toHaveText("n/a");
+      await expect(page.locator("#calculator")).not.toContainText(/NaN|Infinity/);
+    });
+
+    test("calculator: medium size refills the fields", async ({ page }) => {
+      await page.locator('#calculator input[name="size"][value="medium"]').check();
+      await expect(page.locator('#calculator input[name="tasksPerMonth"]')).toHaveValue("20000");
+      await expect(page.locator('#calculator [data-out="payback"][data-case="base"]')).toHaveText(c.mediumPayback);
+    });
+
+    test("calculator: shows the minimum-volume note and every field is keyboard reachable", async ({ page }) => {
+      await expect(page.locator("#calculator .min-volume")).toBeVisible();
+      await page.locator('#calculator input[name="size"][value="small"]').focus();
+      const seen = new Set<string>();
+      for (let i = 0; i < 10; i++) {
+        await page.keyboard.press("Tab");
+        const name = await page.evaluate(() => (document.activeElement as HTMLInputElement | null)?.name ?? "");
+        if (name) seen.add(name);
+      }
+      for (const n of ["tasksPerMonth", "minutesPerTask", "ratePerHour", "projectCost", "runningCostPerYear", "whatsappCostPerYear"]) expect(seen.has(n), n).toBe(true);
+    });
+
+    test("calculator: huge numbers do not cause horizontal page scroll at 375px", async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 800 });
+      await page.locator('#calculator input[name="tasksPerMonth"]').fill("99999999999");
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
     });
 
     for (const width of [1024, 1280]) {

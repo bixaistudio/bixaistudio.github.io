@@ -3,7 +3,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/ui/Button.astro";
 import Accordion from "../components/ui/Accordion.astro";
 import CtaBand from "../components/ui/CtaBand.astro";
-import { ROI_INPUTS, ROI_YIELDS, roiScenario } from "../content/roiExample";
+import RoiCalculator from "../components/RoiCalculator.astro";
+import CaseProofCards from "../components/home/CaseProofCards.astro";
+import { ROI_FX, ROI_PRESETS, ROI_YIELDS, roiScenario } from "../content/roiExample";
 import { localePath, site, t, type Locale } from "../i18n";
 
 interface Props {
@@ -14,21 +16,29 @@ const dict = t(locale);
 const a = dict.assessment;
 const meta = dict.meta.assessment;
 
-const nf = new Intl.NumberFormat(locale === "es" ? "es-CO" : "en-US");
+const isEs = locale === "es";
+const inputs = ROI_PRESETS.small[isEs ? "cop" : "usd"];
+const currency = isEs ? "COP" : "USD";
+const tag = isEs ? "es-CO" : "en-US";
+const nf = new Intl.NumberFormat(tag, { maximumFractionDigits: 0 });
+const nf1 = new Intl.NumberFormat(tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 const inputsText = a.method.inputsTemplate
-  .replace("{tasks}", nf.format(ROI_INPUTS.tasksPerMonth))
-  .replace("{minutes}", String(ROI_INPUTS.minutesPerTask))
-  .replace("{rate}", String(ROI_INPUTS.loadedRatePerHour))
-  .replace("{project}", nf.format(ROI_INPUTS.projectCost))
-  .replace("{running}", nf.format(ROI_INPUTS.runningCostPerYear));
+  .replace("{tasks}", nf.format(inputs.tasksPerMonth))
+  .replace("{minutes}", String(inputs.minutesPerTask))
+  .replaceAll("{currency}", currency)
+  .replace("{rate}", new Intl.NumberFormat(tag, { maximumFractionDigits: 2 }).format(inputs.ratePerHour))
+  .replace("{project}", nf.format(inputs.projectCost))
+  .replace("{running}", nf.format(inputs.runningCostPerYear + inputs.whatsappCostPerYear))
+  .replace("{whatsapp}", nf.format(inputs.whatsappCostPerYear))
+  .replace("{fx}", nf.format(ROI_FX));
 
 const scenarios = (["conservative", "base", "optimistic"] as const).map((k) => {
-  const s = roiScenario(ROI_YIELDS[k]);
+  const s = roiScenario(inputs, ROI_YIELDS[k]);
   return {
     key: k,
     yield: `${Math.round(ROI_YIELDS[k] * 100)}%`,
     net: nf.format(s.netBenefit),
-    payback: new Intl.NumberFormat(locale === "es" ? "es-CO" : "en-US", { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(s.paybackMonths),
+    payback: s.paybackMonths === null ? "n/a" : nf1.format(s.paybackMonths),
     roi: `${Math.round(s.firstYearRoi * 100)}%`,
   };
 });
@@ -142,7 +152,10 @@ const jsonLd = [
       </div>
       <p class="disclaimer">{a.method.disclaimer}</p>
     </div>
+    <RoiCalculator locale={locale} />
   </section>
+
+  <CaseProofCards locale={locale} />
 
   <section id="fit" class="block container" aria-labelledby="fit-title">
     <h2 id="fit-title">{a.fit.title}</h2>

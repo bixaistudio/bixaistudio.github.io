@@ -1,0 +1,135 @@
+---
+import Button from "./ui/Button.astro";
+import { ROI_PRESETS } from "../content/roiExample";
+import { localePath, t, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = t(locale);
+const c = dict.assessment.calculator;
+const m = dict.assessment.method;
+const cur = locale === "es" ? "cop" : "usd";
+const small = ROI_PRESETS.small[cur];
+const medium = ROI_PRESETS.medium[cur];
+
+const fields = [
+  { name: "tasksPerMonth", label: c.fields.tasks, step: "1" },
+  { name: "minutesPerTask", label: c.fields.minutes, step: "any" },
+  { name: "ratePerHour", label: c.fields.rate, step: "any" },
+  { name: "projectCost", label: c.fields.project, step: "any" },
+  { name: "runningCostPerYear", label: c.fields.running, step: "any" },
+  { name: "whatsappCostPerYear", label: c.fields.whatsapp, step: "any" },
+] as const;
+const cases = ["conservative", "base", "optimistic"] as const;
+const outs = [
+  { key: "net", label: c.results.net },
+  { key: "payback", label: c.results.payback },
+  { key: "roi", label: c.results.roi },
+] as const;
+---
+
+<section
+  id="calculator"
+  class="calc"
+  hidden
+  aria-labelledby="calc-title"
+  data-calculator
+  data-locale={locale}
+  data-preset-small={JSON.stringify(small)}
+  data-preset-medium={JSON.stringify(medium)}
+>
+  <h3 id="calc-title">{c.title} <span class="badge">{m.illustrative}</span></h3>
+  <p class="intro">{c.intro}</p>
+
+  <form hidden data-calc-form>
+    <fieldset class="sizes">
+      <legend>{c.sizes.label}</legend>
+      <label><input type="radio" name="size" value="small" checked /> {c.sizes.small}</label>
+      <label><input type="radio" name="size" value="medium" /> {c.sizes.medium}</label>
+      <p class="hint">{c.sizes.smallHint} / {c.sizes.mediumHint}</p>
+    </fieldset>
+
+    <div class="fields">
+      {fields.map((f) => (
+        <label>
+          <span>{f.label}</span>
+          <input type="number" inputmode="decimal" min="0" step={f.step} name={f.name} value={small[f.name]} />
+        </label>
+      ))}
+    </div>
+  </form>
+
+  <div class="results" aria-live="polite">
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">{c.title}</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">{c.title}</span></th>
+            <th scope="col">{m.columns.conservative}</th>
+            <th scope="col">{m.columns.base}</th>
+            <th scope="col">{m.columns.optimistic}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {outs.map((o) => (
+            <tr>
+              <th scope="row">{o.label}</th>
+              {cases.map((k) => <td data-out={o.key} data-case={k}></td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="hint">{c.hint} {c.currencyNote}</p>
+  <ul class="notes">
+    <li>{c.channelNote}</li>
+    <li>{c.leanNote}</li>
+    <li>{c.cashNote}</li>
+    <li class="min-volume">{c.minVolumeNote}</li>
+  </ul>
+  <div class="cta"><Button href={localePath("contact", locale)}>{dict.cta.primary}</Button></div>
+</section>
+
+<style>
+  .calc[hidden] { display: none; }
+  .badge { margin-inline-start: var(--space-2); font-family: var(--font-mono); font-size: var(--step--1); font-weight: 600; padding: 0.15rem 0.6rem; border-radius: var(--radius-pill); border: 1px solid var(--accent-a); color: var(--accent-a); white-space: nowrap; }
+  .calc { min-width: 0; display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+  h3 { margin: 0; font-size: var(--step-1); }
+  p { margin: 0; }
+  .intro, .hint, .notes { color: var(--text-muted); }
+  .hint { font-size: var(--step--1); }
+  form { display: grid; gap: var(--space-4); }
+  form[hidden] { display: none; }
+  fieldset { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); align-items: center; }
+  legend { font-weight: 600; padding: 0; margin-bottom: var(--space-2); }
+  fieldset label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; }
+  .sizes .hint { flex-basis: 100%; }
+  .fields { display: grid; gap: var(--space-3); grid-template-columns: 1fr; }
+  .fields label { display: grid; gap: var(--space-1); }
+  .fields span { font-size: var(--step--1); color: var(--text-muted); }
+  input[type="number"] { min-height: 2.75rem; width: 100%; padding: 0 var(--space-3); background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-md); font: inherit; }
+  .results, .table-wrap { min-width: 0; max-width: 100%; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 30rem; }
+  th, td { padding: var(--space-3); border-bottom: 1px solid var(--border); text-align: end; }
+  thead th { color: var(--text-muted); font-weight: 600; }
+  tbody th { text-align: start; font-weight: 500; }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .notes { margin: 0; padding-inline-start: var(--space-5); display: grid; gap: var(--space-2); font-size: var(--step--1); }
+  .min-volume { color: var(--text); font-weight: 500; }
+  .cta { margin-top: var(--space-2); }
+  @media (min-width: 48rem) {
+    .fields { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+
+<script>
+  import { initRoiCalculator } from "../scripts/roiCalculator";
+
+  document.querySelectorAll<HTMLElement>("[data-calculator]").forEach(initRoiCalculator);
+</script>
