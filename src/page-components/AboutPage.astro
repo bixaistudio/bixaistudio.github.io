@@ -1,0 +1,100 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Card from "../components/ui/Card.astro";
+import Icon from "../components/ui/Icon.astro";
+import Steps from "../components/ui/Steps.astro";
+import CtaBand from "../components/ui/CtaBand.astro";
+import { localePath, site, t, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = t(locale);
+const a = dict.about;
+const how = dict.home.how;
+const meta = dict.meta.about;
+// Order matches about.values: real experience, technology backing, practical approach.
+const icons = ["clipboard-check", "cloud", "workflow"] as const;
+// Structured data stays organisation-level: no people's names.
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: meta.title,
+    description: meta.description,
+    inLanguage: locale,
+    url: `${site.url}${localePath("about", locale)}`,
+    about: {
+      "@type": "Organization",
+      name: "BixAI Studio",
+      url: site.url,
+      logo: `${site.url}/img/logo.jpg`,
+      sameAs: [site.linkedin],
+    },
+  },
+];
+---
+
+<BaseLayout locale={locale} routeKey="about" title={meta.title} description={meta.description} jsonLd={jsonLd}>
+  <header class="page-head container">
+    <h1>{a.title}</h1>
+    <p class="lead">{a.heading}</p>
+    <p class="intro">{a.intro}</p>
+  </header>
+
+  <section class="block container" aria-labelledby="why-title">
+    <h2 id="why-title">{a.whyTitle}</h2>
+    <div class="grid">
+      {a.values.map((v, i) => (
+        <Card>
+          <div class="why-card">
+            <span class="icon"><Icon name={icons[i]} size={28} /></span>
+            <h3>{v.title}</h3>
+            <p>{v.body}</p>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </section>
+
+  <section class="block container narrow" aria-labelledby="how-title">
+    <h2 id="how-title">{how.title}</h2>
+    <p class="sub">{how.subtitle}</p>
+    <Steps items={how.steps} />
+  </section>
+
+  <section class="block container" aria-labelledby="team-title">
+    <h2 id="team-title">{a.teamTitle}</h2>
+    <div class="grid team">
+      {a.team.map((m) => (
+        <Card>
+          <div class="team-card">
+            <span class="avatar" aria-hidden="true">{m.initials}</span>
+            <h3>{m.name}</h3>
+            <p>{m.role}</p>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand heading={a.ctaTitle} body={a.ctaBody} href={localePath("contact", locale)} label={dict.cta.primary} />
+</BaseLayout>
+
+<style>
+  .page-head { padding-block: var(--space-8) var(--space-4); display: grid; gap: var(--space-3); max-width: 48rem; margin-inline: auto; }
+  .page-head h1 { margin: 0; overflow-wrap: anywhere; }
+  .lead { margin: 0; font-size: var(--step-2); font-family: var(--font-display); font-weight: 600; overflow-wrap: anywhere; }
+  .intro { margin: 0; color: var(--text-muted); font-size: var(--step-1); }
+  .block { padding-block: var(--space-6); display: grid; gap: var(--space-5); }
+  .narrow { max-width: 48rem; margin-inline: auto; }
+  .block h2 { margin: 0; font-size: var(--step-2); overflow-wrap: anywhere; }
+  .sub { margin: 0; color: var(--text-muted); }
+  .grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .why-card, .team-card { display: grid; gap: var(--space-3); justify-items: start; }
+  .why-card h3, .team-card h3 { margin: 0; font-size: var(--step-1); overflow-wrap: anywhere; }
+  .why-card p, .team-card p { margin: 0; color: var(--text-muted); overflow-wrap: anywhere; }
+  .icon { display: inline-grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--radius-md); background: var(--surface-2); color: var(--accent-a); }
+  .avatar { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: var(--radius-pill); background: var(--gradient); color: var(--on-accent); font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); }
+</style>

@@ -229,6 +229,7 @@ export const en = {
       { title: "Technology backing", body: "We build on AWS infrastructure, with the security and scalability practices a real operation demands." },
       { title: "Practical approach", body: "We focus on implementation, not just theoretical consulting: our goal is for AI to work in your daily operation." },
     ],
+    whyTitle: "Why BixAI Studio",
     teamLabel: "Team",
     teamTitle: "Our team",
     team: [

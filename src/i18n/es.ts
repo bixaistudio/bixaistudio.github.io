@@ -229,6 +229,7 @@ export const es = {
       { title: "Respaldo tecnológico", body: "Construimos sobre infraestructura de AWS, con las prácticas de seguridad y escalabilidad que exige una operación real." },
       { title: "Enfoque práctico", body: "Nos enfocamos en implementación, no solo en consultoría teórica: nuestro objetivo es que la IA funcione en tu operación diaria." },
     ],
+    whyTitle: "Por qué BixAI Studio",
     teamLabel: "Equipo",
     teamTitle: "Nuestro equipo",
     team: [
