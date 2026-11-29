@@ -204,8 +204,8 @@ export const es = {
     },
     cases: {
       title: "Dónde se ha aplicado este enfoque",
-      intro: "Proyectos reales, descritos sin cifras de clientes. Para cada uno decimos qué medimos, de modo que un resultado se pueda comprobar en vez de solo afirmarse.",
-      measuredLabel: "Qué medimos",
+      intro: "Proyectos reales, descritos sin cifras de clientes. Para cada uno mostramos qué conviene medir, de modo que un resultado se pueda medir en vez de suponerse.",
+      measuredLabel: "Qué conviene medir",
       directionLabel: "Dirección del resultado",
       cta: "Leer el caso",
       items: {

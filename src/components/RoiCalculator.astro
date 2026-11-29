@@ -33,13 +33,14 @@ const outs = [
 <section
   id="calculator"
   class="calc"
+  hidden
   aria-labelledby="calc-title"
   data-calculator
   data-locale={locale}
   data-preset-small={JSON.stringify(small)}
   data-preset-medium={JSON.stringify(medium)}
 >
-  <h3 id="calc-title">{c.title}</h3>
+  <h3 id="calc-title">{c.title} <span class="badge">{m.illustrative}</span></h3>
   <p class="intro">{c.intro}</p>
 
   <form hidden data-calc-form>
@@ -95,6 +96,8 @@ const outs = [
 </section>
 
 <style>
+  .calc[hidden] { display: none; }
+  .badge { margin-inline-start: var(--space-2); font-family: var(--font-mono); font-size: var(--step--1); font-weight: 600; padding: 0.15rem 0.6rem; border-radius: var(--radius-pill); border: 1px solid var(--accent-a); color: var(--accent-a); white-space: nowrap; }
   .calc { min-width: 0; display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
   h3 { margin: 0; font-size: var(--step-1); }
   p { margin: 0; }

@@ -204,8 +204,8 @@ export const en = {
     },
     cases: {
       title: "Where this approach has been applied",
-      intro: "Real projects, described without client figures. For each one we say what we measure, so a result can be checked rather than claimed.",
-      measuredLabel: "What we measure",
+      intro: "Real projects, described without client figures. For each one we show what is worth measuring, so a result can be measured rather than assumed.",
+      measuredLabel: "What to measure",
       directionLabel: "Direction of the result",
       cta: "Read the case",
       items: {

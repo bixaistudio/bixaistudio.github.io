@@ -10,7 +10,7 @@ function mount(locale: "es" | "en") {
   const medium = ROI_PRESETS.medium[cur];
   const cases = ["conservative", "base", "optimistic"];
   document.body.innerHTML = `
-    <section data-calculator data-locale="${locale}" data-preset-small='${JSON.stringify(small)}' data-preset-medium='${JSON.stringify(medium)}'>
+    <section hidden data-calculator data-locale="${locale}" data-preset-small='${JSON.stringify(small)}' data-preset-medium='${JSON.stringify(medium)}'>
       <form hidden data-calc-form>
         <input type="radio" name="size" value="small" checked><input type="radio" name="size" value="medium">
         ${FIELDS.map((f) => `<input type="number" name="${f}" value="${small[f]}">`).join("")}
@@ -52,6 +52,7 @@ describe("initRoiCalculator", () => {
     const root = mount("es");
     initRoiCalculator(root);
     expect(root.querySelector("form")!.hasAttribute("hidden")).toBe(false);
+    expect(root.hasAttribute("hidden")).toBe(false); // whole section is revealed only when the script runs
     expect(out(root, "payback", "base")).toBe("10,3");
   });
 

@@ -43,6 +43,7 @@ for (const c of cases) {
         await expect(link).toHaveCount(1);
         await expect(link).toHaveAttribute("href", slug);
       }
+      expect(await sec.innerText()).not.toMatch(/we measure|medimos/i); // do not claim we measured what the cases do not state
       expect(await sec.innerText()).not.toMatch(/\d/); // metric names and directions only, no figures
     });
 
@@ -64,6 +65,8 @@ for (const c of cases) {
       const page = await ctx.newPage();
       await page.goto(c.path);
       await expect(page.locator("#calculator form")).toBeHidden();
+      await expect(page.locator("#calculator table")).toBeHidden(); // no empty results table without JS
+      await expect(page.locator("#calculator")).toBeHidden();
       await expect(page.locator("#example table")).toBeVisible();
       await ctx.close();
     });
@@ -75,6 +78,7 @@ for (const c of cases) {
       const base = page.locator('#calculator [data-out="payback"][data-case="base"]');
       await expect(base).toHaveText(c.basePayback);
       await expect(page.locator("#calculator [aria-live]")).toHaveCount(1);
+      await expect(page.locator("#calculator")).toContainText(c.illustrative); // results are labelled illustrative
     });
 
     test("calculator: editing volume recalculates; zero volume shows n/a", async ({ page }) => {

@@ -48,6 +48,7 @@ function fill(form: HTMLFormElement, preset: Partial<Record<(typeof FIELDS)[numb
 export function initRoiCalculator(root: HTMLElement): void {
   const form = root.querySelector<HTMLFormElement>("form[data-calc-form]");
   if (!form) return;
+  root.hidden = false;
   form.hidden = false;
   form.addEventListener("submit", (e) => e.preventDefault());
   form.addEventListener("input", () => render(root, form));
