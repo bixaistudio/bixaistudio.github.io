@@ -25,18 +25,20 @@ that the approach has worked before, without us publishing client data. Both lea
 - Notes shown beside results: savings are cash only if headcount, overtime or outsourcing falls, otherwise redeployed capacity.
 
 ## Colombian reference scenario (replaces the current worked example and seeds the defaults)
-Tier-1 chat/WhatsApp contact center, Spanish-only. All values are illustrative and rounded.
+Tier-1 chat and WhatsApp contact center, Spanish-only (owner confirmed: many customers ask via WhatsApp). All values are illustrative and rounded.
 | Input | Value | Basis |
 |---|---|---|
 | In-scope contacts / month | 20,000 | estimate, not sourced |
 | Minutes per contact | 8 | MetricNet 2023 voice/chat ~8-11 min (not LatAm) |
 | Loaded cost / productive hour | COP 22,000 (~USD 6.7) | est. salary COP 2.0M x 1.40 + transport, 42 h week (Ley 2101), ~77% productive; 2026 SMMLV COP 1,750,905 |
 | Project cost | COP 130M (~USD 40K) | top of USD 15-40K pilot range, global vendor blogs |
-| Running cost / year | COP 66M (~USD 20K) | ~20% maintenance + API/hosting, vendor blogs |
+| Running cost / year | COP 66M (~USD 20K) | ~20% maintenance + API/hosting, vendor blogs; WhatsApp Business per-conversation fees are a separate labelled line (illustrative, Meta Colombia pricing not verified) |
 | Share automated | 20% / 35% / 50% | estimates; Gartner warns only ~1 in 4 CX AI cases return ROI |
 Expected (to be asserted by tests): base payback ~8.6 months, first-year ROI ~39%; conservative ~21 months, negative first-year ROI; optimistic ~5.4 months, ~120%.
 The base lands near the ~13-month average payback reported for Colombia (IDC/Microsoft, older study). The guard-banned figures
 (10-12, 15%, 30%, 80%, 0.09) must not appear.
+
+Owner decision: weaker inputs stay as labelled illustrative estimates, no sources on the site; the gap is intentional, to prompt the visitor to enter their own numbers.
 
 ## Evidence quality (be honest in the PR)
 Weak or unsourced: contacts per month, Spanish-only agent salary, containment rates, all build/run costs (global vendor blogs),
