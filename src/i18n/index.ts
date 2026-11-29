@@ -11,3 +11,4 @@ const dictionaries: Record<Locale, Dictionary> = { es, en };
 export function t(locale: Locale): Dictionary {
   return dictionaries[locale];
 }
+export * from "./pagePaths";

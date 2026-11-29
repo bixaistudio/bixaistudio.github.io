@@ -105,7 +105,7 @@ export const es = {
     deliverablesLabel: "Entregables típicos",
     pillars: [
       {
-        id: "agents",
+        id: "ai-agents",
         title: "Agentes de IA",
         outcome: "Atención y tareas repetitivas resueltas a cualquier hora, con personas dedicadas a lo que requiere criterio.",
         how: "Agentes basados en modelos de lenguaje conectados a tus sistemas mediante herramientas, con memoria de contexto, barreras de seguridad y escalamiento a humanos.",
@@ -119,14 +119,14 @@ export const es = {
         deliverables: ["Arquitectura de agentes y flujos", "Orquestación con LangGraph u otro framework", "Trazabilidad de cada decisión"],
       },
       {
-        id: "ml",
+        id: "machine-learning",
         title: "Aprendizaje automático",
         outcome: "Decisiones basadas en pronósticos y patrones: demanda, precios, riesgos y anomalías.",
         how: "Ingeniería de variables, modelos supervisados y no supervisados (por ejemplo XGBoost, KMeans, N-BEATS, BERT) validados con métricas ligadas al negocio.",
         deliverables: ["Modelos entrenados y validados", "Documentación de variables y métricas", "Integración con tus procesos"],
       },
       {
-        id: "mlops",
+        id: "data-mlops",
         title: "Datos y MLOps",
         outcome: "Modelos que siguen funcionando y mejorando después del lanzamiento.",
         how: "Pipelines de datos, versionado con DVC, seguimiento con MLflow, despliegue y monitoreo continuos sobre AWS.",

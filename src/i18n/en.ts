@@ -105,7 +105,7 @@ export const en = {
     deliverablesLabel: "Typical deliverables",
     pillars: [
       {
-        id: "agents",
+        id: "ai-agents",
         title: "AI Agents",
         outcome: "Support and repetitive tasks handled around the clock, with your people focused on work that needs judgment.",
         how: "Language-model agents connected to your systems through tools, with context memory, safety guardrails and human escalation.",
@@ -119,14 +119,14 @@ export const en = {
         deliverables: ["Agent architecture and workflows", "Orchestration with LangGraph or another framework", "Traceability for every decision"],
       },
       {
-        id: "ml",
+        id: "machine-learning",
         title: "Machine Learning",
         outcome: "Decisions driven by forecasts and patterns: demand, pricing, risk and anomalies.",
         how: "Feature engineering and supervised and unsupervised models (for example XGBoost, KMeans, N-BEATS, BERT) validated against business-linked metrics.",
         deliverables: ["Trained and validated models", "Feature and metric documentation", "Integration with your processes"],
       },
       {
-        id: "mlops",
+        id: "data-mlops",
         title: "Data & MLOps",
         outcome: "Models that keep working and keep improving after launch.",
         how: "Data pipelines, versioning with DVC, tracking with MLflow, and continuous deployment and monitoring on AWS.",
