@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "description": "<!-- filename: README.md --> # BixAI Studio — Corporate Website",
   "scripts": {
-    "test": "vitest run",
+    "test": "vitest run --exclude tests/unit/dist.test.ts",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "test:e2e": "playwright test",
+    "test:dist": "npm run build && vitest run tests/unit/dist.test.ts",
     "check": "astro check"
   },
   "repository": {

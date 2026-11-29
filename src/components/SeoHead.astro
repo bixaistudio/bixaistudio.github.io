@@ -10,7 +10,7 @@ interface Props {
   ogImage?: string;
   jsonLd?: object[];
 }
-const { locale, routeKey, title, description, ogImage = `${site.url}/img/logo.jpg`, jsonLd = [] } = Astro.props;
+const { locale, routeKey, title, description, ogImage = `${site.url}/img/og-default.png`, jsonLd = [] } = Astro.props;
 const canonical = `${site.url}${localePath(routeKey, locale)}`;
 const alts = alternates(routeKey);
 const xDefault = alts.find((a) => a.locale === "es")!.href;
@@ -28,6 +28,8 @@ const ogLocale = locale === "es" ? "es_ES" : "en_US";
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta property="og:locale" content={ogLocale} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
