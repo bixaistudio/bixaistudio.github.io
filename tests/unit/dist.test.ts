@@ -31,14 +31,27 @@ function walk(dir: string): string[] {
 const rel = (p: string) => p.slice(DIST.length).replace(/\\/g, "/");
 const read = (p: string) => readFileSync(p, "utf8");
 
-/** Visible text only: drops script/style/comments and all tags (incl. attribute values). */
-function visibleText(html: string): string {
+const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", percnt: "%", ndash: "\u2013", mdash: "\u2014" };
+function decodeEntities(t: string): string {
+  return t
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&([a-z]+);/gi, (m, n) => NAMED[n.toLowerCase()] ?? m);
+}
+
+/** HTML without script/style/comments (tags kept). */
+function stripNonContent(html: string): string {
   return html
     .replace(/<script\b[\s\S]*?<\/script\s*>/gi, " ")
     .replace(/<style\b[\s\S]*?<\/style\s*>/gi, " ")
-    .replace(/<!--[\s\S]*?-->/g, " ")
-    .replace(/<\/?[a-zA-Z][^>"']*(?:(?:"[^"]*"|'[^']*')[^>"']*)*>/g, " ")
-    .replace(/&nbsp;/g, " ");
+    .replace(/<!--[\s\S]*?-->/g, " ");
+}
+
+/** Visible text only: drops script/style/comments and all tags (incl. attribute values). */
+function visibleText(html: string): string {
+  return decodeEntities(
+    stripNonContent(html).replace(/<\/?[a-zA-Z][^>"']*(?:(?:"[^"]*"|'[^']*')[^>"']*)*>/g, " "),
+  );
 }
 function jsonLdBlocks(html: string): string[] {
   return [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
@@ -70,6 +83,9 @@ describe("visibleText self-test", () => {
     expect(violations(visibleText(sample))).toEqual(["30%"]);
     expect(violations(visibleText(`<a title="a>b 15%">ok</a>`))).toEqual([]);
   });
+  it("decodes numeric and named entities before scanning", () => {
+    expect(violations(visibleText("<p>15&#37; and 80&percnt; and 30&#x25;</p>"))).toEqual(["15%", "30%", "80%"]);
+  });
   it("catches wound words in visible text", () => {
     expect(violations(visibleText("<p>Herida</p>"))).toEqual(["Herida"]);
   });
@@ -94,7 +110,7 @@ describe.each(pages.map((p) => [urlOf(p), p]))("page %s", (url, file) => {
     for (const l of ["es", "en", "x-default"]) expect(html).toContain(`hreflang="${l}"`);
   });
   it("has absolute og:image", () => expect(html).toMatch(/property="og:image" content="https:\/\//));
-  it("has exactly one h1", () => expect((html.match(/<h1[\s>]/g) ?? []).length).toBe(1));
+  it("has exactly one h1", () => expect((stripNonContent(html).match(/<h1[\s>]/g) ?? []).length).toBe(1));
   it("html lang matches folder", () => expect(html).toMatch(new RegExp(`<html[^>]*lang="${locale}"`)));
   it("visible text has no forbidden claims", () => expect(violations(visibleText(html))).toEqual([]));
   it("JSON-LD has no forbidden claims", () => {
@@ -134,8 +150,10 @@ describe("legacy URLs", () => {
 describe("sitemap and robots", () => {
   it("sitemap lists every page", () => {
     expect(existsSync(join(DIST, "sitemap-index.xml"))).toBe(true);
-    const files = readdirSync(DIST).filter((f) => /^sitemap-\d+\.xml$/.test(f));
+    const index = read(join(DIST, "sitemap-index.xml"));
+    const files = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(SITE + "/", ""));
     expect(files.length).toBeGreaterThan(0);
+    for (const f of files) expect(existsSync(join(DIST, f)), f).toBe(true);
     const xml = files.map((f) => read(join(DIST, f))).join("\n");
     for (const p of pages) expect(xml, urlOf(p)).toContain(`<loc>${SITE}${urlOf(p)}</loc>`);
   });

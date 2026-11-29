@@ -10,7 +10,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "docs" / "logo_bixaistudio.jpg"
-OUT_DIR = ROOT / "assets" / "img"
+OUT_DIR = ROOT / "public" / "img"
 
 # Corrected bounding box of the mark in the 1254x1254 source image.
 # Original box (227, 109, 1027, 909) captured the wordmark text below the mark.

@@ -5,6 +5,7 @@
 Astro's `redirects` with build.format "directory" would emit /es/servicios.html/index.html,
 so the old flat URLs are produced as real files instead. /es/index.html and /en/index.html
 are not stubbed: they are the same file as the localized home page (canonical -> /es/, /en/).
+Stubs keep canonical + meta refresh (no noindex, so link equity transfers).
 
     python tools/generate_redirects.py
 """
@@ -26,8 +27,8 @@ TEMPLATE = """<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Redirecting&hellip;</title>
-<meta name="robots" content="noindex">
 <link rel="canonical" href="{site}{to}">
 <meta http-equiv="refresh" content="0; url={to}">
 </head>
@@ -37,8 +38,13 @@ TEMPLATE = """<!doctype html>
 </html>
 """
 
-for src, to in REDIRECTS.items():
-    out = ROOT / "public" / src
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(TEMPLATE.format(lang=src[:2], site=SITE, to=to), encoding="utf-8", newline="\n")
-    print("wrote", out.relative_to(ROOT))
+def main():
+    for src, to in REDIRECTS.items():
+        out = ROOT / "public" / src
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(TEMPLATE.format(lang=src[:2], site=SITE, to=to), encoding="utf-8", newline="\n")
+        print("wrote", out.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    main()

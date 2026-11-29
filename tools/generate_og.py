@@ -12,14 +12,13 @@ SRC = ROOT / "docs" / "logo_bixaistudio.jpg"
 OUT = ROOT / "public" / "img" / "og-default.png"
 
 W, H = 1200, 630
-BG = (7, 6, 13)  # --bg #07060d
 A = (179, 166, 247)  # --accent-a #b3a6f7
 B = (127, 224, 214)  # --accent-b #7fe0d6
 
 
 def main():
     logo = Image.open(SRC).convert("RGB")
-    # Use the logo's own background colour so no square edge shows, and drop the
+    # Use the logo's own background colour (4,4,14, visually equal to --bg #07060d) so no square edge shows, and drop the
     # "powered by aws" line at the bottom of the source.
     bg = logo.getpixel((4, 4))
     img = Image.new("RGB", (W, H), bg)
