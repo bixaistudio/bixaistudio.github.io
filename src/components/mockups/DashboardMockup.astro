@@ -1,0 +1,31 @@
+---
+// Decorative and invented: tiles show placeholder dashes, the chart is shapes only.
+const bars = [0.4, 0.62, 0.48, 0.78, 0.55, 0.7, 0.9];
+const tiles = ["Camp. A", "Camp. B", "Camp. C"];
+---
+
+<div class="mock">
+  <div class="tiles">
+    {tiles.map((n) => (
+      <div class="tile"><small>{n}</small><strong>&mdash;</strong></div>
+    ))}
+  </div>
+  <div class="chart">
+    {bars.map((v) => <span style={`--v:${v}`}></span>)}
+  </div>
+  <svg class="line" viewBox="0 0 120 30" preserveAspectRatio="none">
+    <polyline points="0,24 20,18 40,21 60,10 80,14 100,6 120,9" />
+  </svg>
+</div>
+
+<style>
+  .mock { display: grid; gap: var(--space-3); padding: var(--space-4); }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+  .tile { display: grid; gap: var(--space-1); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); min-width: 0; }
+  .tile small { color: var(--text-muted); font-size: var(--step--1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tile strong { font-family: var(--font-display); font-size: var(--step-1); color: var(--accent-a); }
+  .chart { display: flex; align-items: flex-end; gap: var(--space-2); height: 6rem; padding: var(--space-2); border-radius: var(--radius-md); background: var(--surface-2); }
+  .chart span { flex: 1; height: 100%; transform: scaleY(var(--v)); transform-origin: bottom; border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: var(--gradient); }
+  .line { width: 100%; height: 2.5rem; }
+  .line polyline { fill: none; stroke: var(--accent-b); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+</style>

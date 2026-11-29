@@ -1,0 +1,36 @@
+---
+// Decorative and invented. Status is a chip symbol, no copy.
+type S = "pending" | "review" | "done";
+const symbol: Record<S, string> = { pending: "…", review: "?", done: "✓" };
+const items: { n: string; s: S; w: number }[] = [
+  { n: "Call A-01", s: "review", w: 0.8 },
+  { n: "Call A-02", s: "pending", w: 0.6 },
+  { n: "Call B-01", s: "review", w: 0.7 },
+  { n: "Call B-02", s: "done", w: 0.5 },
+  { n: "Call C-01", s: "done", w: 0.65 },
+];
+---
+
+<ul class="mock">
+  {items.map((i) => (
+    <li>
+      <span class={`chip ${i.s}`}>{symbol[i.s]}</span>
+      <div class="meta">
+        <small>{i.n}</small>
+        <span class="bar" style={`--w:${i.w}`}></span>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .mock { list-style: none; margin: 0; display: grid; gap: var(--space-2); padding: var(--space-4); }
+  li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); align-items: center; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); }
+  .meta { display: grid; gap: var(--space-1); min-width: 0; }
+  small { color: var(--text-muted); font-size: var(--step--1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar { display: block; height: 0.4rem; width: 100%; border-radius: var(--radius-pill); background: var(--border); transform: scaleX(var(--w)); transform-origin: left; }
+  .chip { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: var(--radius-pill); font-weight: 700; font-size: var(--step--1); border: 1px solid var(--border); }
+  .pending { color: var(--text-muted); }
+  .review { color: var(--accent-a); border-color: var(--accent-a); }
+  .done { color: var(--accent-b); border-color: var(--accent-b); }
+</style>

@@ -9,6 +9,12 @@ import chart from "lucide-static/icons/chart-column.svg?raw";
 import workflow from "lucide-static/icons/workflow.svg?raw";
 import mail from "lucide-static/icons/mail.svg?raw";
 import link from "lucide-static/icons/link.svg?raw";
+import listChecks from "lucide-static/icons/list-checks.svg?raw";
+import eyeOff from "lucide-static/icons/eye-off.svg?raw";
+import users from "lucide-static/icons/users.svg?raw";
+import coins from "lucide-static/icons/coins.svg?raw";
+import cloud from "lucide-static/icons/cloud.svg?raw";
+import clipboardCheck from "lucide-static/icons/clipboard-check.svg?raw";
 
 const sources = {
   bot,
@@ -22,6 +28,12 @@ const sources = {
   workflow,
   mail,
   link,
+  "list-checks": listChecks,
+  "eye-off": eyeOff,
+  users,
+  coins,
+  cloud,
+  "clipboard-check": clipboardCheck,
 } as const;
 
 export type IconName = keyof typeof sources;
