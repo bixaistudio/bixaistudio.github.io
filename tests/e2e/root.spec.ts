@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 test("root without JS shows both language links", async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });

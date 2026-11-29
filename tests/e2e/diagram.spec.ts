@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 // Two layouts exist (wide / narrow); only the visible one is in the a11y tree.
 const SVG = 'svg[role="img"][data-agent-diagram]:visible';

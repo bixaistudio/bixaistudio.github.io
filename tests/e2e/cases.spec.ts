@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 const L = {
   es: { index: "/es/casos-de-uso/", other: "/en/use-cases/", base: "/es/casos-de-uso/", cq: "/es/productos/conversaiq/" },

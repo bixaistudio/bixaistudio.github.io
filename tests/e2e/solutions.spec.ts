@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 const ids = ["ai-agents", "multi-agent", "machine-learning", "data-mlops"];
 const cases = [

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 const L = {
   es: { url: "/es/productos/conversaiq/", other: "/en/products/conversaiq/", badge: "Nuevo", ill: "Ilustrativo", contact: "/es/contacto/", maver: "/es/casos-de-uso/maver/" },
