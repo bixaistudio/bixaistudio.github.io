@@ -26,7 +26,7 @@ npm run build        # static site into dist/
 | `npm run test:dist` | builds, then checks `dist/`: page set, SEO tags, hreflang, sitemap, redirects, internal links, forbidden claims |
 | `npm run test:e2e` | builds, then runs Playwright e2e and the axe sweep with pages fulfilled straight from `dist/` (`tests/e2e/fixtures.ts`) (every page, both themes, 320px, keyboard, reduced motion). Needs `npx playwright install chromium` once |
 | `npm run test:http` | builds, starts `tools/serve-dist.mjs` and checks real HTTP behaviour (status, content types, redirect, 404) |
-| `npm run lhci` | builds, then Lighthouse CI (mobile) on `/es/`, `/en/`, `/es/productos/conversaiq/`; accessibility, best-practices and SEO must score >= 0.95 (error); performance is a warning until validated on CI (see Lighthouse gate) |
+| `npm run lhci` | builds, then Lighthouse CI (mobile) on `/es/`, `/en/`, `/es/productos/conversaiq/`; accessibility, best-practices and SEO must score >= 0.95 (error); performance must score >= 0.9 (error) and warns below 0.95 (see Lighthouse gate) |
 
 `tools/serve-dist.mjs [port]` is a tiny static server over `dist/` (used by Lighthouse CI and handy
 for manual checks). The e2e suite does not use loopback TCP: on the original Windows dev machine
@@ -36,12 +36,13 @@ unreliable for the same reason; a Linux run or the deployed site is the referenc
 
 ### Lighthouse gate
 
-Accessibility, best-practices and SEO are `error` at >= 0.95. Performance is `warn` (>= 0.95, median of 3 runs).
+Accessibility, best-practices and SEO are `error` at >= 0.95. Performance is `error` below 0.9 and `warn`
+below 0.95 (median of 3 runs); the 0.9 floor leaves margin for run-to-run noise, since `lighthouserc.json`
+needs `assertMatrix` to hold both thresholds.
 The home pages used to score about 0.70 because the hero diagram's packets were animated with
 `offset-path`/`offset-distance`, which kept the main thread busy (Total Blocking Time of seconds). They now
-use `stroke-dashoffset` and score 0.99-1.00 locally with Total Blocking Time under ~125 ms. Once it is
-also >= 0.95 on a Linux machine or the deployed site, flip `categories:performance` to `error` in
-`lighthouserc.json`.
+use `stroke-dashoffset` and score 0.99-1.00 locally with Total Blocking Time under ~125 ms. If it also holds on a Linux machine or the
+deployed site, the error floor can be raised to 0.95.
 
 ## Content and pages
 
