@@ -1,8 +1,8 @@
 import { expect, test } from "./fixtures";
 
 const cases = [
-  { locale: "es", home: "/es/", otherHome: "/en/", cta: "Agenda una llamada", greeting: "Hola BixAI Studio, quiero hablar sobre IA para mi negocio.", pages: ["/es/", "/es/servicios/", "/es/diagnostico-ia/", "/es/contacto/"] },
-  { locale: "en", home: "/en/", otherHome: "/es/", cta: "Book a call", greeting: "Hi BixAI Studio, I'd like to talk about AI for my business.", pages: ["/en/", "/en/services/", "/en/ai-assessment/", "/en/contact/"] },
+  { locale: "es", home: "/es/", otherHome: "/en/", cta: "Agenda una llamada", greeting: "Hola BixAI Studio, quiero hablar sobre IA para mi negocio.", pages: ["/es/", "/es/servicios/", "/es/diagnostico-ia/", "/es/asistente-whatsapp/", "/es/casos-de-uso/maver/", "/es/contacto/"], noBand: ["/es/contacto/"] },
+  { locale: "en", home: "/en/", otherHome: "/es/", cta: "Book a call", greeting: "Hi BixAI Studio, I'd like to talk about AI for my business.", pages: ["/en/", "/en/services/", "/en/ai-assessment/", "/en/whatsapp-assistant/", "/en/use-cases/maver/", "/en/contact/"], noBand: ["/en/contact/"] },
 ] as const;
 
 for (const c of cases) {
@@ -43,6 +43,7 @@ for (const c of cases) {
         await expect(foot).toHaveAttribute("target", "_blank");
         await expect(foot).toHaveAttribute("rel", /noopener/);
         const bands = page.locator(".cta-band");
+        if (!(c.noBand as readonly string[]).includes(path)) expect(await bands.count(), path).toBeGreaterThanOrEqual(1);
         for (let i = 0; i < (await bands.count()); i++) {
           const href = await bands.nth(i).locator('a[href^="https://wa.me/573166182161"]').getAttribute("href");
           expect(href, path).not.toBeNull();

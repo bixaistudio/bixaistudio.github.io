@@ -119,7 +119,7 @@ export const es = {
     faq: {
       title: "Preguntas sobre asistentes de WhatsApp",
       items: [
-        { q: "¿Quién paga las tarifas de WhatsApp?", a: "Meta cobra las tarifas de mensajería de WhatsApp Business directamente a la cuenta de tu empresa. Dependen del tipo y el volumen de conversaciones, por eso van como una línea aparte en la calculadora y en la cotización." },
+        { q: "¿Quién paga las tarifas de WhatsApp?", a: "Meta cobra las tarifas de mensajería de WhatsApp Business, directamente o a través de tu proveedor de WhatsApp. Dependen del tipo y la cantidad de mensajes y cambian con el tiempo, por eso van como una línea aparte en la calculadora y en la cotización, revisadas con las tarifas vigentes de Meta." },
         { q: "¿Qué pasa cuando el asistente no sabe responder?", a: "Pasa la conversación a una persona de tu equipo, con el contexto que lleva. El piloto mide con qué frecuencia ocurre." },
         { q: "¿Y los datos de nuestros clientes?", a: "Antes de empezar el piloto acordamos contigo qué datos puede usar el asistente y dónde se guardan. Revisamos los detalles en la llamada." },
         { q: "¿Y si el piloto muestra una proporción por debajo del punto de equilibrio?", a: "Te lo decimos, con las cifras. Un no claro es un resultado válido y cuesta mucho menos que una construcción completa que no se paga." },
@@ -129,7 +129,7 @@ export const es = {
   },
   offers: {
     title: "Cómo trabajar con nosotros: tres pasos",
-    intro: "Empieza pequeño y avanza solo cuando las cifras lo respalden. Lo que pagas en un paso se abona al siguiente, así nunca pagas dos veces por lo que ya aprendiste.",
+    intro: "Empieza pequeño y avanza solo cuando las cifras lo respalden. Si continúas dentro de 3 meses, lo que pagaste por el diagnóstico se abona al piloto, y el piloto a la construcción, para que no pagues dos veces por lo que ya aprendiste.",
     steps: [
       { key: "assess", name: "Evaluar", duration: "2 a 3 semanas", body: "Puntuamos tus casos de uso por valor, viabilidad y riesgo, y armamos el caso de negocio y la hoja de ruta.", credit: "El valor se abona al piloto si continúas dentro de 3 meses." },
       { key: "pilot", name: "Piloto", duration: "4 a 6 semanas", body: "Un canal y tus preguntas más frecuentes, con clientes reales. Medimos la proporción resuelta frente a tu punto de equilibrio y cerramos con un sí o un no claro.", credit: "El valor se abona a la construcción si continúas dentro de 3 meses." },

@@ -119,7 +119,7 @@ export const en = {
     faq: {
       title: "Questions about WhatsApp assistants",
       items: [
-        { q: "Who pays the WhatsApp fees?", a: "Meta charges WhatsApp Business messaging fees directly to your business account. They depend on the type and volume of conversations, so they are a separate line in the calculator and in the quote." },
+        { q: "Who pays the WhatsApp fees?", a: "Meta charges WhatsApp Business messaging fees, either directly or through your WhatsApp provider. They depend on the type and number of messages and change over time, so they are a separate line in the calculator and in the quote, checked against Meta's current rates." },
         { q: "What happens when the assistant cannot answer?", a: "It hands the conversation to a person on your team, with the context so far. The pilot measures how often that happens." },
         { q: "What about our customers' data?", a: "Before the pilot starts, we agree with you which data the assistant may use and where it is stored. We go through the details on the call." },
         { q: "What if the pilot shows a share below the break-even?", a: "Then we tell you, with the numbers. A clear no-go is a valid result and costs far less than a full build that does not pay off." },
@@ -129,7 +129,7 @@ export const en = {
   },
   offers: {
     title: "How to work with us: three steps",
-    intro: "Start small and only go further when the numbers say so. What you pay in one step is credited to the next, so you never pay twice for what you already learned.",
+    intro: "Start small and only go further when the numbers say so. If you continue within 3 months, what you paid for the assessment is credited to the pilot, and the pilot to the build, so you do not pay twice for what you already learned.",
     steps: [
       { key: "assess", name: "Assess", duration: "2 to 3 weeks", body: "We score your use cases on value, feasibility and risk, and build the business case and the roadmap.", credit: "Fee credited to the pilot if you continue within 3 months." },
       { key: "pilot", name: "Pilot", duration: "4 to 6 weeks", body: "One channel and your most frequent questions, with real customers. We measure the share resolved against your break-even and end with a clear go or no-go.", credit: "Fee credited to the build if you continue within 3 months." },
