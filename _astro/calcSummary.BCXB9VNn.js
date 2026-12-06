@@ -1,0 +1,1 @@
+var e=`bixai:calc-summary`;function t(e,t){return e.replace(/\{(\w+)\}/g,(e,n)=>n in t?t[n]:e)}export{t as n,e as t};
