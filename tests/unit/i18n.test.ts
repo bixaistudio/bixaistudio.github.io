@@ -79,7 +79,10 @@ describe("dictionaries", () => {
       expect(d.assessment.get).toHaveLength(6);
       expect(d.assessment.timeline.steps).toHaveLength(3);
       expect(Object.keys(d.assessment.calculator.fields)).toEqual(Object.keys(es.assessment.calculator.fields));
-      expect(Object.keys(d.assessment.calculator.fields)).toHaveLength(6);
+      expect(Object.keys(d.assessment.calculator.fields)).toHaveLength(7);
+      for (const k of ["headline", "run", "year3"] as const) expect(d.assessment.calculator.breakEven[k]).toContain("{share}");
+      expect(d.assessment.calculator.costPerContact).toContain("{amount}");
+      expect(d.assessment.method.inputsTemplate).toContain("{review}");
       for (const k of ["maver", "passport", "convatec"] as const) expect(d.assessment.cases.items[k].measured).toHaveLength(3);
       expect(d.conversaiq.features).toHaveLength(6);
       // case `stack` may be empty (Convatec): the UI must hide an empty stack

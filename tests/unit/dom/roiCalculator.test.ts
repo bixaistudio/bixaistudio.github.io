@@ -3,25 +3,33 @@ import { initRoiCalculator, readInputs } from "../../../src/scripts/roiCalculato
 import { ROI_PRESETS } from "../../../src/content/roiExample";
 
 const FIELDS = ["tasksPerMonth", "minutesPerTask", "ratePerHour", "projectCost", "runningCostPerYear", "whatsappCostPerYear", "reviewCostPerYear"] as const;
+const CASES = ["conservative", "base", "optimistic"] as const;
+const OUTS = ["share", "position", "net", "threeYear", "payback", "roi"] as const;
+const TXT = { na: "NA_TXT", above: "POS_ABOVE", at: "POS_AT", below: "POS_BELOW" };
 
 function mount(locale: "es" | "en") {
   const cur = locale === "es" ? "cop" : "usd";
   const small = ROI_PRESETS.small[cur];
   const medium = ROI_PRESETS.medium[cur];
-  const cases = ["conservative", "base", "optimistic"];
+  const be = (key: string, label: string) =>
+    `<p data-out="${key}" data-template="${label} {share}" data-over="${label} OVER_TXT"></p>`;
   document.body.innerHTML = `
-    <section hidden data-calculator data-locale="${locale}" data-preset-small='${JSON.stringify(small)}' data-preset-medium='${JSON.stringify(medium)}'>
+    <section hidden data-calculator data-locale="${locale}" data-na="${TXT.na}" data-pos-above="${TXT.above}" data-pos-at="${TXT.at}" data-pos-below="${TXT.below}"
+      data-preset-small='${JSON.stringify(small)}' data-preset-medium='${JSON.stringify(medium)}'>
       <form hidden data-calc-form>
         <input type="radio" name="size" value="small" checked><input type="radio" name="size" value="medium">
         ${FIELDS.map((f) => `<input type="number" name="${f}" value="${small[f]}">`).join("")}
       </form>
       <div aria-live="polite">
-        ${["net", "payback", "roi"].map((o) => cases.map((c) => `<span data-out="${o}" data-case="${c}"></span>`).join("")).join("")}
+        ${be("be-headline", "HEAD")}${be("be-run", "RUN")}${be("be-year3", "Y3")}
+        <p data-out="costPerContact" data-template="COST {amount}"></p>
+        ${OUTS.map((o) => CASES.map((c) => `<span data-out="${o}" data-case="${c}"></span>`).join("")).join("")}
       </div>
     </section>`;
   return document.querySelector<HTMLElement>("[data-calculator]")!;
 }
 const out = (root: HTMLElement, o: string, c: string) => root.querySelector(`[data-out="${o}"][data-case="${c}"]`)!.textContent;
+const line = (root: HTMLElement, o: string) => root.querySelector(`[data-out="${o}"]`)!.textContent;
 const set = (root: HTMLElement, name: string, value: string) => {
   const el = root.querySelector<HTMLInputElement>(`input[name="${name}"]`)!;
   el.value = value;
@@ -40,6 +48,7 @@ describe("readInputs", () => {
     expect(v.minutesPerTask).toBe(0);
     expect(v.ratePerHour).toBe(0);
     expect(v.projectCost).toBe(ROI_PRESETS.small.cop.projectCost);
+    expect(v.reviewCostPerYear).toBe(ROI_PRESETS.small.cop.reviewCostPerYear);
   });
 });
 
@@ -60,16 +69,48 @@ describe("initRoiCalculator", () => {
     const root = mount("en");
     initRoiCalculator(root);
     expect(out(root, "payback", "base")).toBe("11.6");
+    expect(line(root, "be-headline")).toMatch(/^HEAD 35\s?%$/);
   });
 
-  it("shows n/a and never NaN or Infinity when volume is zero", () => {
+  it("leads with break-even, rounded up", () => {
+    const root = mount("es");
+    initRoiCalculator(root);
+    expect(line(root, "be-headline")).toMatch(/^HEAD 35\s?%$/);
+    expect(line(root, "be-run")).toMatch(/^RUN 12\s?%$/);
+    expect(line(root, "be-year3")).toMatch(/^Y3 20\s?%$/);
+  });
+
+  it("places each scenario against the year-1 line honestly", () => {
+    const root = mount("es");
+    initRoiCalculator(root);
+    expect(out(root, "position", "conservative")).toBe(TXT.below);
+    expect(out(root, "position", "base")).toBe(TXT.at);
+    expect(out(root, "position", "optimistic")).toBe(TXT.above);
+  });
+
+  it("shows share, 3-year net and cost per contact", () => {
+    const root = mount("es");
+    initRoiCalculator(root);
+    expect(out(root, "share", "base")).toMatch(/^35\s?%$/);
+    expect(out(root, "threeYear", "base")).toBe("81.800.000");
+    expect(line(root, "costPerContact")).toContain("2.933");
+  });
+
+  it("shows the n/a text and never NaN or Infinity when volume is zero", () => {
     const root = mount("es");
     initRoiCalculator(root);
     set(root, "tasksPerMonth", "0");
-    for (const c of ["conservative", "base", "optimistic"]) {
-      expect(out(root, "payback", c)).toBe("n/a");
-    }
+    for (const c of CASES) expect(out(root, "payback", c)).toBe(TXT.na);
+    for (const o of ["be-headline", "be-run", "be-year3"]) expect(line(root, o)).toBe(TXT.na);
     expect(root.textContent).not.toMatch(/NaN|Infinity/);
+  });
+
+  it("says over 100% when costs exceed what the contacts cost today", () => {
+    const root = mount("es");
+    initRoiCalculator(root);
+    set(root, "tasksPerMonth", "100");
+    expect(line(root, "be-headline")).toBe("HEAD OVER_TXT");
+    for (const c of CASES) expect(out(root, "position", c)).toBe(TXT.below);
   });
 
   it("switching to medium refills the fields and recalculates", () => {
@@ -79,6 +120,8 @@ describe("initRoiCalculator", () => {
     medium.checked = true;
     medium.dispatchEvent(new Event("change", { bubbles: true }));
     expect(root.querySelector<HTMLInputElement>('input[name="tasksPerMonth"]')!.value).toBe(String(ROI_PRESETS.medium.cop.tasksPerMonth));
+    expect(root.querySelector<HTMLInputElement>('input[name="reviewCostPerYear"]')!.value).toBe(String(ROI_PRESETS.medium.cop.reviewCostPerYear));
     expect(out(root, "payback", "base")).toBe("9,8");
+    expect(line(root, "be-headline")).toMatch(/^HEAD 31\s?%$/);
   });
 });
