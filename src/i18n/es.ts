@@ -41,6 +41,7 @@ export const es = {
       title: "Empieza aquí, no con un proyecto grande",
       body: "La mayoría de las empresas no necesita un gran programa de IA el primer día. Necesita saber qué caso de uso se paga primero.",
       cta: "Ver cómo funciona el diagnóstico",
+      whatsappLink: "¿Piensas en un asistente de WhatsApp? Haz las cuentas.",
     },
     pillars: {
       title: "Cinco frentes, una sola operación",
@@ -101,6 +102,31 @@ export const es = {
       body: "Agenda una llamada y cuéntanos qué te gustaría automatizar o predecir.",
     },
   },
+  whatsappPage: {
+    hero: {
+      eyebrow: "Asistente para WhatsApp y chat",
+      title: "Tu equipo responde las mismas preguntas por WhatsApp todo el día. ¿Se pagaría un asistente?",
+      lead: "Ingresa tu volumen y cualquier cotización, nuestra o de otro proveedor, y mira la proporción mínima de contactos que un asistente debe resolver para pagarse. Luego medimos la proporción real con un piloto corto.",
+    },
+    how: {
+      title: "Cómo funciona",
+      steps: [
+        { title: "Haz las cuentas", body: "Usa la calculadora con tu volumen y una cotización. El punto de equilibrio te dice qué debe lograr el asistente." },
+        { title: "Piloto en un canal", body: "En 4 a 6 semanas ponemos un asistente en WhatsApp para tus preguntas más frecuentes, con traspaso a una persona, y medimos la proporción que de verdad resuelve." },
+        { title: "Decide con evidencia", body: "Si la proporción medida supera tu punto de equilibrio, lo llevamos a producción. Si no, te detienes con una respuesta clara." },
+      ],
+    },
+    faq: {
+      title: "Preguntas sobre asistentes de WhatsApp",
+      items: [
+        { q: "¿Quién paga las tarifas de WhatsApp?", a: "Meta cobra las tarifas de mensajería de WhatsApp Business directamente a la cuenta de tu empresa. Dependen del tipo y el volumen de conversaciones, por eso van como una línea aparte en la calculadora y en la cotización." },
+        { q: "¿Qué pasa cuando el asistente no sabe responder?", a: "Pasa la conversación a una persona de tu equipo, con el contexto que lleva. El piloto mide con qué frecuencia ocurre." },
+        { q: "¿Y los datos de nuestros clientes?", a: "Antes de empezar el piloto acordamos contigo qué datos puede usar el asistente y dónde se guardan. Revisamos los detalles en la llamada." },
+        { q: "¿Y si el piloto muestra una proporción por debajo del punto de equilibrio?", a: "Te lo decimos, con las cifras. Un no claro es un resultado válido y cuesta mucho menos que una construcción completa que no se paga." },
+      ],
+    },
+    cta: { title: "¿Quieres probarlo en tu WhatsApp?", body: "Escríbenos por WhatsApp o agenda una llamada. Trae tus cifras de la calculadora." },
+  },
   offers: {
     title: "Cómo trabajar con nosotros: tres pasos",
     intro: "Empieza pequeño y avanza solo cuando las cifras lo respalden. Lo que pagas en un paso se abona al siguiente, así nunca pagas dos veces por lo que ya aprendiste.",
@@ -111,6 +137,7 @@ export const es = {
     ],
   },
   solutions: {
+    agentsLandingLink: "¿Piensas en un asistente de WhatsApp? Mira si se paga.",
     title: "Servicios",
     subtitle: "Cinco frentes para llevar los datos y la IA a resultados de negocio.",
     assessmentLink: "¿No sabes qué servicio necesitas? Empieza con el diagnóstico de valor en IA.",
@@ -161,6 +188,7 @@ export const es = {
     ],
   },
   assessment: {
+    calculatorLink: { title: "Pruébalo con tus propias cifras", body: "Nuestra calculadora de punto de equilibrio para asistentes de WhatsApp y chat muestra qué proporción de los contactos debe resolver un asistente para pagar una cotización.", cta: "Abrir la calculadora" },
     hero: {
       eyebrow: "Diagnóstico de valor en IA",
       title: "¿No sabes por dónde empezar con IA? Empieza por una respuesta clara.",
@@ -451,6 +479,7 @@ export const es = {
     logoAlt: "BixAI Studio, inicio",
   },
   meta: {
+    whatsapp: { title: "Asistente de WhatsApp: ¿se paga? | BixAI Studio", description: "Ingresa una cotización y mira qué proporción de los contactos de WhatsApp y chat debe resolver un asistente de IA para pagarse. Luego pruébalo con un piloto de 4 a 6 semanas." },
     home: { title: "BixAI Studio | Agentes de IA, machine learning y datos", description: "Diseñamos y operamos agentes de IA, sistemas multiagente, aprendizaje automático y MLOps para resultados de negocio medibles." },
     solutions: { title: "Servicios | BixAI Studio", description: "Agentes de IA, sistemas multiagente, aprendizaje automático, datos con MLOps y consultoría en estrategia y gobierno de datos e IA: qué hacemos y cómo funciona." },
     assessment: { title: "Diagnóstico de valor en IA | BixAI Studio", description: "Un diagnóstico de alcance fijo, de 2 a 3 semanas, que identifica los casos de uso de IA que se pagan, con caso de negocio y hoja de ruta." },

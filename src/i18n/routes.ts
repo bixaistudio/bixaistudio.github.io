@@ -3,6 +3,7 @@ export type RouteKey =
   | "home"
   | "solutions"
   | "assessment"
+  | "whatsapp"
   | "conversaiq"
   | "cases"
   | "case-maver"
@@ -27,6 +28,7 @@ export const routes: Record<RouteKey, Record<Locale, string>> = {
   home: { es: "", en: "" },
   solutions: { es: "servicios", en: "services" },
   assessment: { es: "diagnostico-ia", en: "ai-assessment" },
+  whatsapp: { es: "asistente-whatsapp", en: "whatsapp-assistant" },
   conversaiq: { es: "productos/conversaiq", en: "products/conversaiq" },
   cases: { es: "casos-de-uso", en: "use-cases" },
   "case-maver": { es: "casos-de-uso/maver", en: "use-cases/maver" },

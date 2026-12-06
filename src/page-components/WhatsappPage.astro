@@ -1,0 +1,75 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/ui/Button.astro";
+import Accordion from "../components/ui/Accordion.astro";
+import CtaBand from "../components/ui/CtaBand.astro";
+import Steps from "../components/ui/Steps.astro";
+import RoiCalculator from "../components/RoiCalculator.astro";
+import OfferLadder from "../components/OfferLadder.astro";
+import { whatsappHref } from "../lib/whatsapp";
+import { localePath, site, t, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = t(locale);
+const w = dict.whatsappPage;
+const meta = dict.meta.whatsapp;
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: w.hero.eyebrow,
+    description: meta.description,
+    url: `${site.url}${localePath("whatsapp", locale)}`,
+    provider: { "@type": "Organization", name: "BixAI Studio", url: site.url },
+  },
+];
+---
+
+<BaseLayout locale={locale} routeKey="whatsapp" title={meta.title} description={meta.description} jsonLd={jsonLd}>
+  <header class="hero container">
+    <p class="eyebrow">{w.hero.eyebrow}</p>
+    <h1>{w.hero.title}</h1>
+    <p class="lead">{w.hero.lead}</p>
+    <div class="actions">
+      <Button href={whatsappHref(dict.cta.whatsappGreeting)} external>{dict.cta.whatsapp}</Button>
+      <Button href={localePath("contact", locale)} variant="secondary">{dict.cta.primary}</Button>
+    </div>
+  </header>
+
+  <div class="block container">
+    <RoiCalculator locale={locale} titleAs="h2" />
+  </div>
+
+  <section id="offers" class="block container" aria-labelledby="offers-title">
+    <h2 id="offers-title">{dict.offers.title}</h2>
+    <p class="intro">{dict.offers.intro}</p>
+    <OfferLadder locale={locale} />
+  </section>
+
+  <section id="how" class="block container" aria-labelledby="how-title">
+    <h2 id="how-title">{w.how.title}</h2>
+    <Steps items={w.how.steps} />
+  </section>
+
+  <section id="faq" class="block container" aria-labelledby="faq-title">
+    <h2 id="faq-title">{w.faq.title}</h2>
+    <Accordion items={w.faq.items} />
+  </section>
+
+  <CtaBand locale={locale} heading={w.cta.title} body={w.cta.body} href={localePath("contact", locale)} label={dict.cta.primary} />
+</BaseLayout>
+
+<style>
+  .hero { padding-block: var(--space-8) var(--space-6); display: grid; gap: var(--space-4); max-width: 52rem; margin-inline: auto; justify-items: start; }
+  .eyebrow { margin: 0; color: var(--accent-a); font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; }
+  h1 { margin: 0; font-size: var(--step-4); max-width: 28ch; }
+  .lead { margin: 0; color: var(--text-muted); font-size: var(--step-1); max-width: 44rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+  .block { max-width: 52rem; margin-inline: auto; padding-block: var(--space-6); border-top: 1px solid var(--border); display: grid; gap: var(--space-4); min-width: 0; }
+  .block h2 { margin: 0; }
+  .intro { margin: 0; color: var(--text-muted); font-size: var(--step-1); }
+</style>

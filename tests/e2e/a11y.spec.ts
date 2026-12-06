@@ -5,8 +5,8 @@ import { expect, test } from "./fixtures";
 
 // Every page in the built sitemap (the first test guards the list), root redirect page included.
 const LOCALIZED = [
-  ["", "servicios/", "casos-de-uso/", "casos-de-uso/maver/", "casos-de-uso/passport/", "casos-de-uso/convatec/", "productos/conversaiq/", "nosotros/", "contacto/", "diagnostico-ia/"].map((s) => "/es/" + s),
-  ["", "services/", "use-cases/", "use-cases/maver/", "use-cases/passport/", "use-cases/convatec/", "products/conversaiq/", "about/", "contact/", "ai-assessment/"].map((s) => "/en/" + s),
+  ["", "servicios/", "casos-de-uso/", "casos-de-uso/maver/", "casos-de-uso/passport/", "casos-de-uso/convatec/", "productos/conversaiq/", "nosotros/", "contacto/", "diagnostico-ia/", "asistente-whatsapp/"].map((s) => "/es/" + s),
+  ["", "services/", "use-cases/", "use-cases/maver/", "use-cases/passport/", "use-cases/convatec/", "products/conversaiq/", "about/", "contact/", "ai-assessment/", "whatsapp-assistant/"].map((s) => "/en/" + s),
 ].flat();
 const URLS = ["/", ...LOCALIZED];
 const THEMES = ["dark", "light"] as const;

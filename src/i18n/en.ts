@@ -41,6 +41,7 @@ export const en = {
       title: "Start here, not with a big project",
       body: "Most companies do not need a large AI program on day one. They need to know which use case pays back first.",
       cta: "See how the assessment works",
+      whatsappLink: "Thinking of a WhatsApp assistant? Run the numbers.",
     },
     pillars: {
       title: "Five capabilities, one operation",
@@ -101,6 +102,31 @@ export const en = {
       body: "Book a call and tell us what you'd like to automate or predict.",
     },
   },
+  whatsappPage: {
+    hero: {
+      eyebrow: "WhatsApp and chat assistant",
+      title: "Your team answers the same questions on WhatsApp all day. Would an assistant pay off?",
+      lead: "Enter your volume and any quote, ours or another provider's, and see the minimum share of contacts an assistant must resolve to pay for itself. Then we measure the real share with a short pilot.",
+    },
+    how: {
+      title: "How it works",
+      steps: [
+        { title: "Run the numbers", body: "Use the calculator with your volume and a quote. The break-even tells you what the assistant must achieve." },
+        { title: "Pilot on one channel", body: "In 4 to 6 weeks we put an assistant on WhatsApp for your most frequent questions, with handover to a person, and measure the share it really resolves." },
+        { title: "Decide with evidence", body: "If the measured share clears your break-even, we take it to production. If not, you stop with a clear answer." },
+      ],
+    },
+    faq: {
+      title: "Questions about WhatsApp assistants",
+      items: [
+        { q: "Who pays the WhatsApp fees?", a: "Meta charges WhatsApp Business messaging fees directly to your business account. They depend on the type and volume of conversations, so they are a separate line in the calculator and in the quote." },
+        { q: "What happens when the assistant cannot answer?", a: "It hands the conversation to a person on your team, with the context so far. The pilot measures how often that happens." },
+        { q: "What about our customers' data?", a: "Before the pilot starts, we agree with you which data the assistant may use and where it is stored. We go through the details on the call." },
+        { q: "What if the pilot shows a share below the break-even?", a: "Then we tell you, with the numbers. A clear no-go is a valid result and costs far less than a full build that does not pay off." },
+      ],
+    },
+    cta: { title: "Want to test it on your WhatsApp?", body: "Write to us on WhatsApp or book a call. Bring your numbers from the calculator." },
+  },
   offers: {
     title: "How to work with us: three steps",
     intro: "Start small and only go further when the numbers say so. What you pay in one step is credited to the next, so you never pay twice for what you already learned.",
@@ -111,6 +137,7 @@ export const en = {
     ],
   },
   solutions: {
+    agentsLandingLink: "Thinking of a WhatsApp assistant? See whether it pays off.",
     title: "Services",
     subtitle: "Five capabilities to turn data and AI into business results.",
     assessmentLink: "Not sure which service you need? Start with the AI Value Assessment.",
@@ -161,6 +188,7 @@ export const en = {
     ],
   },
   assessment: {
+    calculatorLink: { title: "Try it with your own numbers", body: "Our break-even calculator for WhatsApp and chat assistants shows what share of contacts an assistant must resolve to pay off a quote.", cta: "Open the calculator" },
     hero: {
       eyebrow: "AI Value Assessment",
       title: "Not sure where to start with AI? Start with a clear answer.",
@@ -451,6 +479,7 @@ export const en = {
     logoAlt: "BixAI Studio, home",
   },
   meta: {
+    whatsapp: { title: "WhatsApp assistant: does it pay off? | BixAI Studio", description: "Enter a quote and see what share of WhatsApp and chat contacts an AI assistant must resolve to pay off. Then test it with a 4 to 6 week pilot." },
     home: { title: "BixAI Studio | AI agents, machine learning and data", description: "We design and run AI agents, multi-agent systems, machine learning and MLOps for measurable business results." },
     solutions: { title: "Services | BixAI Studio", description: "AI agents, multi-agent systems, machine learning, data with MLOps, and AI strategy and governance consulting: what we do and how it works." },
     assessment: { title: "AI Value Assessment | BixAI Studio", description: "A fixed-scope assessment of 2 to 3 weeks that finds the AI use cases that pay back, with a business case and a roadmap." },

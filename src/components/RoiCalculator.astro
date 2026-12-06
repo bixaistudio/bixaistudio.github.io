@@ -5,8 +5,12 @@ import { localePath, t, type Locale } from "../i18n";
 
 interface Props {
   locale: Locale;
+  /** h2 when the calculator is a top-level section of its page; the break-even heading follows one level below. */
+  titleAs?: "h2" | "h3";
 }
-const { locale } = Astro.props;
+const { locale, titleAs = "h3" } = Astro.props;
+const Title = titleAs;
+const Sub = titleAs === "h2" ? "h3" : "h4";
 const dict = t(locale);
 const c = dict.assessment.calculator;
 const m = dict.assessment.method;
@@ -56,7 +60,7 @@ const outs = [
   data-preset-small={JSON.stringify(small)}
   data-preset-medium={JSON.stringify(medium)}
 >
-  <h3 id="calc-title">{c.title} <span class="badge">{m.illustrative}</span></h3>
+  <Title id="calc-title" class="title">{c.title} <span class="badge">{m.illustrative}</span></Title>
   <p class="intro">{c.intro}</p>
 
   <form hidden data-calc-form>
@@ -82,7 +86,7 @@ const outs = [
 
   <div class="results" aria-live="polite">
     <div class="breakeven">
-      <h4>{b.title}</h4>
+      <Sub class="be-title">{b.title}</Sub>
       <p class="headline" data-out="be-headline" data-template={b.headline} data-over={b.headlineOver}></p>
       <p data-out="be-run" data-template={b.run} data-over={b.runOver}></p>
       <p data-out="be-year3" data-template={b.year3} data-over={b.year3Over}></p>
@@ -126,7 +130,7 @@ const outs = [
   .calc[hidden] { display: none; }
   .badge { margin-inline-start: var(--space-2); font-family: var(--font-mono); font-size: var(--step--1); font-weight: 600; padding: 0.15rem 0.6rem; border-radius: var(--radius-pill); border: 1px solid var(--accent-a); color: var(--accent-a); white-space: nowrap; }
   .calc { min-width: 0; display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
-  h3 { margin: 0; font-size: var(--step-1); }
+  .title { margin: 0; font-size: var(--step-1); }
   p { margin: 0; }
   .intro, .hint, .notes { color: var(--text-muted); }
   .hint { font-size: var(--step--1); }
@@ -154,7 +158,7 @@ const outs = [
   .fields small { font-size: var(--step--1); color: var(--text-muted); }
   .results { display: grid; gap: var(--space-3); }
   .breakeven { display: grid; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--accent-a); border-radius: var(--radius-md); }
-  .breakeven h4 { margin: 0; font-size: var(--step--1); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .breakeven .be-title { margin: 0; font-size: var(--step--1); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
   .breakeven .headline { font-size: var(--step-1); font-weight: 600; color: var(--text); }
   .breakeven p, .cost { color: var(--text-muted); }
   .fine { font-size: var(--step--1); }

@@ -16,6 +16,7 @@ const s = t(locale).home.start;
     <p>{s.body}</p>
   </header>
   <OfferLadder locale={locale} />
+  <p class="wa"><a href={localePath("whatsapp", locale)}>{s.whatsappLink}</a></p>
   <div class="more">
     <Button href={localePath("assessment", locale)} variant="secondary">{s.cta}</Button>
   </div>
@@ -28,4 +29,6 @@ const s = t(locale).home.start;
   h2 { margin: 0; }
   header p { margin: 0; color: var(--text-muted); font-size: var(--step-1); }
   .more { margin-top: var(--space-5); }
+  .wa { margin: var(--space-4) 0 0; }
+  .wa a { font-weight: 600; color: var(--accent-a); }
 </style>
