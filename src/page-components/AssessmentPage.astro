@@ -28,8 +28,9 @@ const inputsText = a.method.inputsTemplate
   .replaceAll("{currency}", currency)
   .replace("{rate}", new Intl.NumberFormat(tag, { maximumFractionDigits: 2 }).format(inputs.ratePerHour))
   .replace("{project}", nf.format(inputs.projectCost))
-  .replace("{running}", nf.format(inputs.runningCostPerYear + inputs.whatsappCostPerYear))
+  .replace("{running}", nf.format(inputs.runningCostPerYear + inputs.whatsappCostPerYear + inputs.reviewCostPerYear))
   .replace("{whatsapp}", nf.format(inputs.whatsappCostPerYear))
+  .replace("{review}", nf.format(inputs.reviewCostPerYear))
   .replace("{fx}", nf.format(ROI_FX));
 
 const scenarios = (["conservative", "base", "optimistic"] as const).map((k) => {
@@ -38,7 +39,7 @@ const scenarios = (["conservative", "base", "optimistic"] as const).map((k) => {
     key: k,
     yield: `${Math.round(ROI_YIELDS[k] * 100)}%`,
     net: nf.format(s.netBenefit),
-    payback: s.paybackMonths === null ? "n/a" : nf1.format(s.paybackMonths),
+    payback: s.paybackMonths === null ? a.calculator.results.na : nf1.format(s.paybackMonths),
     roi: `${Math.round(s.firstYearRoi * 100)}%`,
   };
 });

@@ -21,10 +21,22 @@ const fields = [
   { name: "projectCost", label: c.fields.project, step: "any" },
   { name: "runningCostPerYear", label: c.fields.running, step: "any" },
   { name: "whatsappCostPerYear", label: c.fields.whatsapp, step: "any" },
+  { name: "reviewCostPerYear", label: c.fields.review, step: "any" },
 ] as const;
+const hints: Partial<Record<(typeof fields)[number]["name"], string>> = {
+  projectCost: c.fieldHints.project,
+  runningCostPerYear: c.fieldHints.running,
+  whatsappCostPerYear: c.fieldHints.whatsapp,
+  reviewCostPerYear: c.fieldHints.review,
+};
 const cases = ["conservative", "base", "optimistic"] as const;
+const currency = locale === "es" ? "COP" : "USD";
+const b = c.breakEven;
 const outs = [
+  { key: "share", label: c.results.share },
+  { key: "position", label: c.results.position },
   { key: "net", label: c.results.net },
+  { key: "threeYear", label: c.results.threeYear },
   { key: "payback", label: c.results.payback },
   { key: "roi", label: c.results.roi },
 ] as const;
@@ -37,6 +49,10 @@ const outs = [
   aria-labelledby="calc-title"
   data-calculator
   data-locale={locale}
+  data-na={c.results.na}
+  data-pos-above={c.positions.above}
+  data-pos-at={c.positions.at}
+  data-pos-below={c.positions.below}
   data-preset-small={JSON.stringify(small)}
   data-preset-medium={JSON.stringify(medium)}
 >
@@ -53,15 +69,26 @@ const outs = [
 
     <div class="fields">
       {fields.map((f) => (
-        <label>
-          <span>{f.label}</span>
-          <input type="number" inputmode="decimal" min="0" step={f.step} name={f.name} value={small[f.name]} />
-        </label>
+        <div class="field">
+          <label>
+            <span>{f.label}</span>
+            <input type="number" inputmode="decimal" min="0" step={f.step} name={f.name} value={small[f.name]} aria-describedby={hints[f.name] ? `hint-${f.name}` : undefined} />
+          </label>
+          {hints[f.name] && <small id={`hint-${f.name}`}>{hints[f.name]}</small>}
+        </div>
       ))}
     </div>
   </form>
 
   <div class="results" aria-live="polite">
+    <div class="breakeven">
+      <h4>{b.title}</h4>
+      <p class="headline" data-out="be-headline" data-template={b.headline} data-over={b.headlineOver}></p>
+      <p data-out="be-run" data-template={b.run} data-over={b.runOver}></p>
+      <p data-out="be-year3" data-template={b.year3} data-over={b.year3Over}></p>
+      <p class="fine">{b.resolvedDef} {b.ramp}</p>
+    </div>
+    <p class="cost" data-out="costPerContact" data-template={c.costPerContact.replace("{currency}", currency)}></p>
     <div class="table-wrap">
       <table>
         <caption class="sr-only">{c.title}</caption>
@@ -123,6 +150,14 @@ const outs = [
   .notes { margin: 0; padding-inline-start: var(--space-5); display: grid; gap: var(--space-2); font-size: var(--step--1); }
   .min-volume { color: var(--text); font-weight: 500; }
   .cta { margin-top: var(--space-2); }
+  .field { display: grid; gap: var(--space-1); }
+  .fields small { font-size: var(--step--1); color: var(--text-muted); }
+  .results { display: grid; gap: var(--space-3); }
+  .breakeven { display: grid; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--accent-a); border-radius: var(--radius-md); }
+  .breakeven h4 { margin: 0; font-size: var(--step--1); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .breakeven .headline { font-size: var(--step-1); font-weight: 600; color: var(--text); }
+  .breakeven p, .cost { color: var(--text-muted); }
+  .fine { font-size: var(--step--1); }
   @media (min-width: 48rem) {
     .fields { grid-template-columns: repeat(2, 1fr); }
   }

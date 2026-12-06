@@ -1,6 +1,6 @@
-import { ROI_YIELDS, roiScenario, type RoiInputs } from "../content/roiExample";
+import { ROI_YIELDS, breakEven, costPerContact, linePosition, minShareLabel, roiScenario, type RoiInputs } from "../content/roiExample";
 
-const FIELDS = ["tasksPerMonth", "minutesPerTask", "ratePerHour", "projectCost", "runningCostPerYear", "whatsappCostPerYear"] as const;
+const FIELDS = ["tasksPerMonth", "minutesPerTask", "ratePerHour", "projectCost", "runningCostPerYear", "whatsappCostPerYear", "reviewCostPerYear"] as const;
 const CASES = ["conservative", "base", "optimistic"] as const;
 
 /** Reads the form's numeric fields. Blank, non-numeric or negative values become 0. */
@@ -17,23 +17,53 @@ export function readInputs(form: HTMLFormElement): RoiInputs {
     projectCost: get("projectCost"),
     runningCostPerYear: get("runningCostPerYear"),
     whatsappCostPerYear: get("whatsappCostPerYear"),
+    reviewCostPerYear: get("reviewCostPerYear"),
   };
 }
 
 function render(root: HTMLElement, form: HTMLFormElement): void {
   const tag = root.dataset.locale === "es" ? "es-CO" : "en-US";
   const money = new Intl.NumberFormat(tag, { maximumFractionDigits: 0 });
+  const small = new Intl.NumberFormat(tag, { maximumFractionDigits: 2 });
   const one = new Intl.NumberFormat(tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const na = root.dataset.na ?? "n/a";
+  const pct = (n: number) => `${n}%`;
+  /** Absurd inputs can overflow to Infinity or NaN: show the n/a text instead. */
+  const fin = (n: number, f: (v: number) => string) => (Number.isFinite(n) ? f(n) : na);
   const inputs = readInputs(form);
-  for (const c of CASES) {
-    const s = roiScenario(inputs, ROI_YIELDS[c]);
+  const be = breakEven(inputs);
+
+  const line = (out: string, share: number | undefined) => {
+    const el = root.querySelector<HTMLElement>(`[data-out="${out}"]`);
+    if (!el) return;
+    if (share === undefined || !Number.isFinite(share)) el.textContent = na;
+    else if (share > 1) el.textContent = el.dataset.over ?? na;
+    else el.textContent = (el.dataset.template ?? "{share}").replace("{share}", pct(minShareLabel(share)));
+  };
+  line("be-headline", be?.year1Share);
+  line("be-run", be?.runCostShare);
+  line("be-year3", be?.year3Share);
+
+  const cost = root.querySelector<HTMLElement>('[data-out="costPerContact"]');
+  if (cost) {
+    const c = costPerContact(inputs);
+    cost.textContent = (cost.dataset.template ?? "{amount}").replace("{amount}", Number.isFinite(c) ? (c < 100 ? small : money).format(c) : na);
+  }
+
+  for (const k of CASES) {
+    const s = roiScenario(inputs, ROI_YIELDS[k]);
     const set = (out: string, text: string) => {
-      const el = root.querySelector(`[data-out="${out}"][data-case="${c}"]`);
+      const el = root.querySelector(`[data-out="${out}"][data-case="${k}"]`);
       if (el) el.textContent = text;
     };
-    set("net", money.format(s.netBenefit));
-    set("payback", s.paybackMonths === null ? "n/a" : one.format(s.paybackMonths));
-    set("roi", `${Math.round(s.firstYearRoi * 100)}%`);
+    const pos = linePosition(ROI_YIELDS[k], be ? be.year1Share : null);
+    set("share", pct(Math.round(ROI_YIELDS[k] * 100)));
+    const lineOk = be !== null && Number.isFinite(be.year1Share);
+    set("position", lineOk ? (root.getAttribute(`data-pos-${pos}`) ?? pos) : na);
+    set("net", fin(s.netBenefit, (v) => money.format(v)));
+    set("threeYear", fin(s.threeYearNet, (v) => money.format(v)));
+    set("payback", s.paybackMonths === null ? na : fin(s.paybackMonths, (v) => one.format(v)));
+    set("roi", fin(s.firstYearRoi, (v) => pct(Math.round(v * 100))));
   }
 }
 
