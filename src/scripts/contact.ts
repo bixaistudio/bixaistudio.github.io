@@ -1,3 +1,5 @@
+import { CALC_SUMMARY_KEY } from "../lib/calcSummary";
+
 export interface ContactData {
   name: string;
   company: string;
@@ -52,9 +54,23 @@ export async function submitContact(data: ContactData, opts: ContactOptions): Pr
 const FIELDS = ["name", "company", "email", "message"] as const;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** Puts the calculator summary (if the visitor chose to send it) into an empty message, once. */
+export function prefillFromCalculator(form: HTMLFormElement): void {
+  const msg = form.elements.namedItem("message") as HTMLTextAreaElement | null;
+  try {
+    const summary = sessionStorage.getItem(CALC_SUMMARY_KEY);
+    if (summary === null) return;
+    sessionStorage.removeItem(CALC_SUMMARY_KEY);
+    if (msg && !msg.value.trim()) msg.value = summary;
+  } catch {
+    // Storage blocked: nothing to pre-fill.
+  }
+}
+
 export function initContactForm(form: HTMLFormElement): void {
   if (form.dataset.contactBound !== undefined) return;
   form.dataset.contactBound = "";
+  prefillFromCalculator(form);
 
   const d = form.dataset;
   const status = form.querySelector<HTMLElement>("[data-status]");

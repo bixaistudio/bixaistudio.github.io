@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { initContactForm, submitContact } from "../../../src/scripts/contact";
+import { CALC_SUMMARY_KEY } from "../../../src/lib/calcSummary";
 
 const EMAIL = "eduardo.toledo@bixaistudio.com";
 const data = { name: "Ana Pérez", company: "Acme", email: "ana@acme.co", message: "Hola & gracias", website: "" };
@@ -236,5 +237,36 @@ describe("initContactForm behaviour", () => {
     expect(name.getAttribute("aria-invalid")).toBeNull();
     expect(name.getAttribute("aria-describedby")).toBe("hint");
     expect(document.getElementById("f-name-error")).toBeNull();
+  });
+});
+
+describe("prefill from the calculator", () => {
+  const form = (message = "") => {
+    document.body.innerHTML = `<form data-contact-form><textarea name="message">${message}</textarea><div data-status></div><button data-submit>s</button></form>`;
+    return document.querySelector<HTMLFormElement>("form")!;
+  };
+  beforeEach(() => sessionStorage.clear());
+
+  it("fills an empty message once and clears the stored summary", () => {
+    sessionStorage.setItem(CALC_SUMMARY_KEY, "SUM numbers");
+    const f = form();
+    initContactForm(f);
+    expect((f.elements.namedItem("message") as HTMLTextAreaElement).value).toBe("SUM numbers");
+    expect(sessionStorage.getItem(CALC_SUMMARY_KEY)).toBeNull();
+  });
+
+  it("never overwrites what the visitor already typed", () => {
+    sessionStorage.setItem(CALC_SUMMARY_KEY, "SUM numbers");
+    const f = form("my own words");
+    initContactForm(f);
+    expect((f.elements.namedItem("message") as HTMLTextAreaElement).value).toBe("my own words");
+  });
+
+  it("ignores blocked storage", () => {
+    const spy = vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new Error("blocked");
+    });
+    expect(() => initContactForm(form())).not.toThrow();
+    spy.mockRestore();
   });
 });

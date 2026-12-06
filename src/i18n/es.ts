@@ -259,7 +259,7 @@ export const es = {
     },
     calculator: {
       title: "Pruébalo con tus propias cifras",
-      intro: "Ingresa una cotización, nuestra o de otro proveedor, y mira qué proporción de los contactos debe resolver el asistente para que se pague. Nada de lo que escribas sale de tu navegador.",
+      intro: "Ingresa una cotización, nuestra o de otro proveedor, y mira qué proporción de los contactos debe resolver el asistente para que se pague. Nada sale de tu navegador hasta que decidas enviarlo.",
       hint: "Las cifras iniciales son ilustrativas. Reemplázalas por las tuyas.",
       sizes: {
         label: "Tamaño",
@@ -296,6 +296,12 @@ export const es = {
         year3Over: "Ni resolviendo todos los contactos se recupera en 3 años.",
         resolvedDef: "Resuelto significa que el cliente obtuvo la respuesta sin una persona y no volvió a escribir por lo mismo. Los clientes que se rinden no cuentan.",
         ramp: "El primer año supone esa proporción desde el primer mes. Los proyectos reales arrancan de forma gradual, por eso un piloto corto mide la proporción real antes de comprometer más.",
+      },
+      send: {
+        title: "¿Quieres que revisemos estas cifras?",
+        whatsapp: "Enviarlas por WhatsApp",
+        form: "Enviarlas por el formulario",
+        summary: "Mis cifras de la calculadora: {tasks} contactos al mes, {minutes} minutos cada uno, cerca de {costPerContact} por contacto. Cotización: {project} de construcción y {runCost} al año de operación. Punto de equilibrio del primer año: {breakEven}.",
       },
       costPerContact: "Hoy un contacto cuesta cerca de {currency} {amount} en tiempo de personas.",
       cashNote: "Estos ahorros solo son dinero en caja si baja la nómina, las horas extra o la tercerización. Si no, son capacidad que tu equipo puede usar en otro trabajo.",

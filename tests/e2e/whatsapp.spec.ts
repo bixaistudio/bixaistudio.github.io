@@ -1,8 +1,8 @@
 import { expect, test } from "./fixtures";
 
 const cases = [
-  { locale: "es", path: "/es/asistente-whatsapp/", other: "/en/whatsapp-assistant/", illustrative: "Ilustrativo", basePayback: "11,8", mediumPayback: "9,8", na: "No aplica", at: "En la línea", projectLabel: "Costo del proyecto (COP)", ladder: ["Evaluar", "Piloto", "Construir y operar"] },
-  { locale: "en", path: "/en/whatsapp-assistant/", other: "/es/asistente-whatsapp/", illustrative: "Illustrative", basePayback: "11.6", mediumPayback: "9.8", na: "n/a", at: "At the line", projectLabel: "Project cost (USD)", ladder: ["Assess", "Pilot", "Build & run"] },
+  { locale: "es", path: "/es/asistente-whatsapp/", contact: "/es/contacto/", summaryStart: "Mis cifras de la calculadora: 5.000 contactos", other: "/en/whatsapp-assistant/", illustrative: "Ilustrativo", basePayback: "11,8", mediumPayback: "9,8", na: "No aplica", at: "En la línea", projectLabel: "Costo del proyecto (COP)", ladder: ["Evaluar", "Piloto", "Construir y operar"] },
+  { locale: "en", path: "/en/whatsapp-assistant/", contact: "/en/contact/", summaryStart: "My numbers from the calculator: 5,000 contacts", other: "/es/asistente-whatsapp/", illustrative: "Illustrative", basePayback: "11.6", mediumPayback: "9.8", na: "n/a", at: "At the line", projectLabel: "Project cost (USD)", ladder: ["Assess", "Pilot", "Build & run"] },
 ] as const;
 
 for (const c of cases) {
@@ -19,6 +19,17 @@ for (const c of cases) {
       await expect(page.locator("#faq details")).toHaveCount(4);
       const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
       expect(ld.some((t) => JSON.parse(t).some?.((x: { "@type": string }) => x["@type"] === "Service") || JSON.parse(t)["@type"] === "Service")).toBe(true);
+    });
+
+    test("send your numbers: WhatsApp link and contact-form hand-off", async ({ page }) => {
+      const wa = page.locator('#calculator a[data-send="whatsapp"]');
+      const text = new URL((await wa.getAttribute("href"))!).searchParams.get("text")!;
+      expect(text.startsWith(c.summaryStart)).toBe(true);
+      await page.locator('#calculator a[data-send="form"]').click();
+      await expect(page).toHaveURL(new RegExp(`${c.contact}$`));
+      await expect(page.locator('textarea[name="message"]')).toHaveValue(text);
+      await page.reload();
+      await expect(page.locator('textarea[name="message"]')).toHaveValue(""); // used once
     });
 
     test("language switcher lands on the translated landing page", async ({ page }) => {

@@ -2,6 +2,7 @@
 import Button from "./ui/Button.astro";
 import { ROI_PRESETS } from "../content/roiExample";
 import { localePath, t, type Locale } from "../i18n";
+import { whatsappHref } from "../lib/whatsapp";
 
 interface Props {
   locale: Locale;
@@ -54,6 +55,8 @@ const outs = [
   data-calculator
   data-locale={locale}
   data-na={c.results.na}
+  data-currency={currency}
+  data-summary={c.send.summary}
   data-pos-above={c.positions.above}
   data-pos-at={c.positions.at}
   data-pos-below={c.positions.below}
@@ -116,6 +119,13 @@ const outs = [
     </div>
   </div>
 
+  <div class="send">
+    <p class="send-title">{c.send.title}</p>
+    <div class="send-actions">
+      <a class="btn-send" data-send="whatsapp" href={whatsappHref()} target="_blank" rel="noopener">{c.send.whatsapp}</a>
+      <a class="btn-send secondary" data-send="form" href={localePath("contact", locale)}>{c.send.form}</a>
+    </div>
+  </div>
   <p class="hint">{c.hint} {c.currencyNote}</p>
   <ul class="notes">
     <li>{c.channelNote}</li>
@@ -154,6 +164,11 @@ const outs = [
   .notes { margin: 0; padding-inline-start: var(--space-5); display: grid; gap: var(--space-2); font-size: var(--step--1); }
   .min-volume { color: var(--text); font-weight: 500; }
   .cta { margin-top: var(--space-2); }
+  .send { display: grid; gap: var(--space-2); }
+  .send-title { font-weight: 600; }
+  .send-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .btn-send { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--space-4); border-radius: var(--radius-pill); border: 1px solid transparent; background: var(--gradient); color: var(--on-accent); font-weight: 600; text-decoration: none; }
+  .btn-send.secondary { border-color: var(--accent-a); background: transparent; color: var(--accent-a); }
   .field { display: grid; gap: var(--space-1); }
   .fields small { font-size: var(--step--1); color: var(--text-muted); }
   .results { display: grid; gap: var(--space-3); }

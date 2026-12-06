@@ -259,7 +259,7 @@ export const en = {
     },
     calculator: {
       title: "Try it with your own numbers",
-      intro: "Enter a quote, ours or another provider's, and see what share of contacts the assistant must resolve for it to pay off. Nothing you type leaves your browser.",
+      intro: "Enter a quote, ours or another provider's, and see what share of contacts the assistant must resolve for it to pay off. Nothing leaves your browser until you choose to send it.",
       hint: "The starting figures are illustrative. Replace them with yours.",
       sizes: {
         label: "Size",
@@ -296,6 +296,12 @@ export const en = {
         year3Over: "Even resolving every contact would not pay off within 3 years.",
         resolvedDef: "Resolved means the customer got the answer without a person and did not come back about the same thing. Customers who give up do not count.",
         ramp: "Year 1 assumes that share from the first month. Real projects ramp up, so a short pilot measures the real share before you commit to more.",
+      },
+      send: {
+        title: "Want us to look at these numbers?",
+        whatsapp: "Send them by WhatsApp",
+        form: "Send them through the form",
+        summary: "My numbers from the calculator: {tasks} contacts a month, {minutes} minutes each, about {costPerContact} per contact. Quote: {project} to build and {runCost} a year to run. Year-1 break-even: {breakEven}.",
       },
       costPerContact: "Today one contact costs about {currency} {amount} in people time.",
       cashNote: "These savings are only cash if headcount, overtime or outsourcing goes down. Otherwise they are capacity your team can use for other work.",
