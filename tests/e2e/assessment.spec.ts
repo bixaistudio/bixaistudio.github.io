@@ -1,8 +1,8 @@
 import { expect, test } from "./fixtures";
 
 const cases = [
-  { locale: "es", path: "/es/diagnostico-ia/", other: "/en/ai-assessment/", contact: "/es/contacto/", cta: "Agenda una llamada", illustrative: "Ilustrativo", basePayback: "10,3", mediumPayback: "8,8", caseSlugs: ["/es/casos-de-uso/maver/", "/es/casos-de-uso/passport/", "/es/casos-de-uso/convatec/"] },
-  { locale: "en", path: "/en/ai-assessment/", other: "/es/diagnostico-ia/", contact: "/en/contact/", cta: "Book a call", illustrative: "Illustrative", basePayback: "10.2", mediumPayback: "8.8", caseSlugs: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"] },
+  { locale: "es", path: "/es/diagnostico-ia/", other: "/en/ai-assessment/", contact: "/es/contacto/", cta: "Agenda una llamada", illustrative: "Ilustrativo", basePayback: "11,8", mediumPayback: "9,8", na: "No aplica", caseSlugs: ["/es/casos-de-uso/maver/", "/es/casos-de-uso/passport/", "/es/casos-de-uso/convatec/"] },
+  { locale: "en", path: "/en/ai-assessment/", other: "/es/diagnostico-ia/", contact: "/en/contact/", cta: "Book a call", illustrative: "Illustrative", basePayback: "11.6", mediumPayback: "9.8", na: "n/a", caseSlugs: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"] },
 ] as const;
 
 for (const c of cases) {
@@ -87,8 +87,16 @@ for (const c of cases) {
       await page.locator('#calculator input[name="tasksPerMonth"]').fill("20000");
       await expect(base).not.toHaveText(before!);
       await page.locator('#calculator input[name="tasksPerMonth"]').fill("0");
-      await expect(base).toHaveText("n/a");
+      await expect(base).toHaveText(c.na);
       await expect(page.locator("#calculator")).not.toContainText(/NaN|Infinity/);
+    });
+
+    test("calculator: leads with the year-1 break-even and an honest position", async ({ page }) => {
+      const headline = page.locator('#calculator [data-out="be-headline"]');
+      await expect(headline).toBeVisible();
+      await expect(headline).toContainText(/35\s?%/);
+      await expect(page.locator('#calculator [data-out="position"][data-case="base"]')).not.toBeEmpty();
+      await expect(page.locator('#calculator input[name="reviewCostPerYear"]')).toBeVisible();
     });
 
     test("calculator: medium size refills the fields", async ({ page }) => {
@@ -106,7 +114,7 @@ for (const c of cases) {
         const name = await page.evaluate(() => (document.activeElement as HTMLInputElement | null)?.name ?? "");
         if (name) seen.add(name);
       }
-      for (const n of ["tasksPerMonth", "minutesPerTask", "ratePerHour", "projectCost", "runningCostPerYear", "whatsappCostPerYear"]) expect(seen.has(n), n).toBe(true);
+      for (const n of ["tasksPerMonth", "minutesPerTask", "ratePerHour", "projectCost", "runningCostPerYear", "whatsappCostPerYear", "reviewCostPerYear"]) expect(seen.has(n), n).toBe(true);
     });
 
     test("calculator: huge numbers do not cause horizontal page scroll at 375px", async ({ page }) => {
