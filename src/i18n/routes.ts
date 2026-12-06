@@ -18,6 +18,9 @@ export const site = {
   url: "https://bixaistudio.github.io",
   email: "eduardo.toledo@bixaistudio.com",
   linkedin: "https://www.linkedin.com/company/bixaistudio",
+  /** WhatsApp number in wa.me format (country code, no plus or spaces). */
+  whatsapp: "573166182161",
+  whatsappDisplay: "+57 316 6182161",
 } as const;
 
 export const routes: Record<RouteKey, Record<Locale, string>> = {

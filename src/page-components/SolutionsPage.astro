@@ -46,7 +46,7 @@ const jsonLd = s.pillars.map((p) => ({
       </details>
     </section>
   ))}
-  <CtaBand
+  <CtaBand locale={locale}
     heading={dict.home.ctaBand.title}
     body={dict.home.ctaBand.body}
     href={localePath("contact", locale)}

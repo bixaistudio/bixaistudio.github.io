@@ -1,8 +1,8 @@
 import { expect, test } from "./fixtures";
 
 const cases = [
-  { locale: "es", home: "/es/", otherHome: "/en/", cta: "Agenda una llamada" },
-  { locale: "en", home: "/en/", otherHome: "/es/", cta: "Book a call" },
+  { locale: "es", home: "/es/", otherHome: "/en/", cta: "Agenda una llamada", greeting: "Hola BixAI Studio, quiero hablar sobre IA para mi negocio.", pages: ["/es/", "/es/servicios/", "/es/diagnostico-ia/", "/es/contacto/"] },
+  { locale: "en", home: "/en/", otherHome: "/es/", cta: "Book a call", greeting: "Hi BixAI Studio, I'd like to talk about AI for my business.", pages: ["/en/", "/en/services/", "/en/ai-assessment/", "/en/contact/"] },
 ] as const;
 
 for (const c of cases) {
@@ -33,6 +33,22 @@ for (const c of cases) {
       const text = await page.locator("footer").innerText();
       expect(text).toContain(String(new Date().getFullYear()));
       expect(text).not.toContain("{year}");
+    });
+
+    test("WhatsApp link in the footer and every CTA band, with the locale greeting", async ({ page }) => {
+      for (const path of c.pages) {
+        await page.goto(path);
+        const foot = page.locator('footer a[href^="https://wa.me/573166182161"]');
+        await expect(foot, path).toHaveCount(1);
+        await expect(foot).toHaveAttribute("target", "_blank");
+        await expect(foot).toHaveAttribute("rel", /noopener/);
+        const bands = page.locator(".cta-band");
+        for (let i = 0; i < (await bands.count()); i++) {
+          const href = await bands.nth(i).locator('a[href^="https://wa.me/573166182161"]').getAttribute("href");
+          expect(href, path).not.toBeNull();
+          expect(new URL(href!).searchParams.get("text")).toBe(c.greeting);
+        }
+      }
     });
 
     test("mobile menu hidden until toggled", async ({ page }) => {

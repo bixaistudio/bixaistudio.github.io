@@ -181,7 +181,7 @@ const jsonLd = [
     <Accordion items={a.faq.items} />
   </section>
 
-  <CtaBand heading={a.cta.title} body={a.cta.body} href={localePath("contact", locale)} label={dict.cta.primary} />
+  <CtaBand locale={locale} heading={a.cta.title} body={a.cta.body} href={localePath("contact", locale)} label={dict.cta.primary} />
 </BaseLayout>
 
 <style>

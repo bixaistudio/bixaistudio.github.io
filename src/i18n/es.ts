@@ -15,6 +15,8 @@ export const es = {
     secondary: "Ver casos de uso",
     assessment: "Ver el diagnóstico de valor en IA",
     demo: "Solicita una demo",
+    whatsapp: "Escríbenos por WhatsApp",
+    whatsappGreeting: "Hola BixAI Studio, quiero hablar sobre IA para mi negocio.",
   },
   home: {
     hero: {
@@ -428,6 +430,8 @@ export const es = {
     },
     directTitle: "Contacto directo",
     directBody: "Escríbenos directamente a",
+    whatsappTitle: "WhatsApp",
+    whatsappBody: "¿Prefieres chatear? Escríbenos por WhatsApp:",
   },
   footer: {
     tagline: "IA práctica para negocios reales.",
