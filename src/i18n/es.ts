@@ -40,11 +40,6 @@ export const es = {
     start: {
       title: "Empieza aquí, no con un proyecto grande",
       body: "La mayoría de las empresas no necesita un gran programa de IA el primer día. Necesita saber qué caso de uso se paga primero.",
-      steps: [
-        { title: "Evaluar", body: "En 2 a 3 semanas puntuamos tus opciones y armamos el caso de negocio." },
-        { title: "Demostrar", body: "Construimos un piloto pequeño con tus datos reales y lo medimos contra la línea base." },
-        { title: "Escalar", body: "Llevamos lo que funciona a producción y seguimos midiendo el retorno." },
-      ],
       cta: "Ver cómo funciona el diagnóstico",
     },
     pillars: {
@@ -106,6 +101,15 @@ export const es = {
       body: "Agenda una llamada y cuéntanos qué te gustaría automatizar o predecir.",
     },
   },
+  offers: {
+    title: "Cómo trabajar con nosotros: tres pasos",
+    intro: "Empieza pequeño y avanza solo cuando las cifras lo respalden. Lo que pagas en un paso se abona al siguiente, así nunca pagas dos veces por lo que ya aprendiste.",
+    steps: [
+      { key: "assess", name: "Evaluar", duration: "2 a 3 semanas", body: "Puntuamos tus casos de uso por valor, viabilidad y riesgo, y armamos el caso de negocio y la hoja de ruta.", credit: "El valor se abona al piloto si continúas dentro de 3 meses." },
+      { key: "pilot", name: "Piloto", duration: "4 a 6 semanas", body: "Un canal y tus preguntas más frecuentes, con clientes reales. Medimos la proporción resuelta frente a tu punto de equilibrio y cerramos con un sí o un no claro.", credit: "El valor se abona a la construcción si continúas dentro de 3 meses." },
+      { key: "build", name: "Construir y operar", duration: "Continuo", body: "Lo llevamos a producción, lo conectamos con tus sistemas, lo operamos mes a mes y seguimos midiendo el retorno." },
+    ],
+  },
   solutions: {
     title: "Servicios",
     subtitle: "Cinco frentes para llevar los datos y la IA a resultados de negocio.",
@@ -144,7 +148,7 @@ export const es = {
       {
         id: "ai-strategy-governance",
         title: "Consultoría en estrategia, gestión y gobierno de datos e IA",
-        outcome: "Convertimos los datos y la IA en insumos confiables para la planeación de tu organización. Te acompañamos a definir qué priorizar, cómo organizarte y cómo gobernarlo, para que las iniciativas se cumplan.",
+        outcome: "Convertimos los datos y la IA en insumos confiables para la planeación de tu organización. Te acompañamos a definir qué priorizar, cómo organizarte y cómo gobernarlo, para que las iniciativas se cumplan. Es un trabajo más amplio que el Diagnóstico de valor en IA, que suele ser el primer paso.",
         how: "Partimos de un diagnóstico, definimos la estrategia y su gobierno, y acompañamos la implementación. Como el mismo equipo construye y opera sistemas de IA y datos, las recomendaciones son viables técnicamente y no solo en papel.",
         deliverables: [
           "Diagnóstico de madurez en datos e IA y mapa de oportunidades priorizadas",

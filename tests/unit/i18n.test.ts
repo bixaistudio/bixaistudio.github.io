@@ -74,7 +74,9 @@ describe("dictionaries", () => {
       expect(d.about.team).toHaveLength(5);
       expect(d.home.faq.items.length).toBeGreaterThanOrEqual(4);
       expect(d.home.how.steps).toHaveLength(4);
-      expect(d.home.start.steps).toHaveLength(3);
+      expect(d.offers.steps.map((s) => s.key)).toEqual(["assess", "pilot", "build"]);
+      expect(d.offers.steps.map((s) => "credit" in s)).toEqual([true, true, false]); // only assess and pilot fees are credited forward
+      expect(JSON.stringify(d.offers)).not.toMatch(/\$|COP\s?\d|USD\s?\d/); // no prices on the ladder
       expect(d.home.proof.items).toHaveLength(4);
       expect(d.assessment.get).toHaveLength(6);
       expect(d.assessment.timeline.steps).toHaveLength(3);

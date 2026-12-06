@@ -1,5 +1,5 @@
 ---
-import Steps from "../ui/Steps.astro";
+import OfferLadder from "../OfferLadder.astro";
 import Button from "../ui/Button.astro";
 import { localePath, t, type Locale } from "../../i18n";
 
@@ -15,7 +15,7 @@ const s = t(locale).home.start;
     <h2 id="start-title">{s.title}</h2>
     <p>{s.body}</p>
   </header>
-  <Steps items={s.steps} />
+  <OfferLadder locale={locale} />
   <div class="more">
     <Button href={localePath("assessment", locale)} variant="secondary">{s.cta}</Button>
   </div>

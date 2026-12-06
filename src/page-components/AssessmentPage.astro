@@ -5,6 +5,7 @@ import Accordion from "../components/ui/Accordion.astro";
 import CtaBand from "../components/ui/CtaBand.astro";
 import RoiCalculator from "../components/RoiCalculator.astro";
 import CaseProofCards from "../components/home/CaseProofCards.astro";
+import OfferLadder from "../components/OfferLadder.astro";
 import { ROI_FX, ROI_PRESETS, ROI_YIELDS, roiScenario } from "../content/roiExample";
 import { localePath, site, t, type Locale } from "../i18n";
 
@@ -90,6 +91,12 @@ const jsonLd = [
         </li>
       ))}
     </ol>
+  </section>
+
+  <section id="offers" class="block container" aria-labelledby="offers-title">
+    <h2 id="offers-title">{dict.offers.title}</h2>
+    <p class="intro">{dict.offers.intro}</p>
+    <OfferLadder locale={locale} />
   </section>
 
   <section id="method" class="block container" aria-labelledby="method-title">

@@ -1,8 +1,8 @@
 import { expect, test } from "./fixtures";
 
 const cases = [
-  { locale: "es", path: "/es/diagnostico-ia/", other: "/en/ai-assessment/", contact: "/es/contacto/", cta: "Agenda una llamada", illustrative: "Ilustrativo", basePayback: "11,8", mediumPayback: "9,8", na: "No aplica", at: "En la línea", projectLabel: "Costo del proyecto (COP)", caseSlugs: ["/es/casos-de-uso/maver/", "/es/casos-de-uso/passport/", "/es/casos-de-uso/convatec/"] },
-  { locale: "en", path: "/en/ai-assessment/", other: "/es/diagnostico-ia/", contact: "/en/contact/", cta: "Book a call", illustrative: "Illustrative", basePayback: "11.6", mediumPayback: "9.8", na: "n/a", at: "At the line", projectLabel: "Project cost (USD)", caseSlugs: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"] },
+  { locale: "es", path: "/es/diagnostico-ia/", other: "/en/ai-assessment/", contact: "/es/contacto/", cta: "Agenda una llamada", illustrative: "Ilustrativo", basePayback: "11,8", mediumPayback: "9,8", na: "No aplica", ladder: ["Evaluar", "Piloto", "Construir y operar"], at: "En la línea", projectLabel: "Costo del proyecto (COP)", caseSlugs: ["/es/casos-de-uso/maver/", "/es/casos-de-uso/passport/", "/es/casos-de-uso/convatec/"] },
+  { locale: "en", path: "/en/ai-assessment/", other: "/es/diagnostico-ia/", contact: "/en/contact/", cta: "Book a call", illustrative: "Illustrative", basePayback: "11.6", mediumPayback: "9.8", na: "n/a", ladder: ["Assess", "Pilot", "Build & run"], at: "At the line", projectLabel: "Project cost (USD)", caseSlugs: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"] },
 ] as const;
 
 for (const c of cases) {
@@ -32,6 +32,18 @@ for (const c of cases) {
       await expect(ex).toContainText("WhatsApp");
       const paybackRow = ex.locator("tbody tr").nth(2);
       await expect(paybackRow.locator("td").nth(1)).toHaveText(c.basePayback); // base column
+    });
+
+    test("offer ladder follows the timeline, three steps with credits", async ({ page }) => {
+      const sec = page.locator("#offers");
+      await expect(sec.locator("ol > li")).toHaveCount(3);
+      for (const name of c.ladder) await expect(sec.locator("h3", { hasText: name })).toHaveCount(1);
+      await expect(sec.locator(".credit")).toHaveCount(2);
+      const order = await page.evaluate(() => {
+        const t = document.querySelector("#timeline")!, o = document.querySelector("#offers")!;
+        return t.compareDocumentPosition(o) & Node.DOCUMENT_POSITION_FOLLOWING;
+      });
+      expect(order).toBeTruthy();
     });
 
     test("case cards: three qualitative cards linking to their cases", async ({ page }) => {

@@ -40,11 +40,6 @@ export const en = {
     start: {
       title: "Start here, not with a big project",
       body: "Most companies do not need a large AI program on day one. They need to know which use case pays back first.",
-      steps: [
-        { title: "Assess", body: "In 2 to 3 weeks we score your options and build the business case." },
-        { title: "Prove", body: "We build a small pilot on your real data and measure it against the baseline." },
-        { title: "Scale", body: "We take what works to production and keep measuring the return." },
-      ],
       cta: "See how the assessment works",
     },
     pillars: {
@@ -106,6 +101,15 @@ export const en = {
       body: "Book a call and tell us what you'd like to automate or predict.",
     },
   },
+  offers: {
+    title: "How to work with us: three steps",
+    intro: "Start small and only go further when the numbers say so. What you pay in one step is credited to the next, so you never pay twice for what you already learned.",
+    steps: [
+      { key: "assess", name: "Assess", duration: "2 to 3 weeks", body: "We score your use cases on value, feasibility and risk, and build the business case and the roadmap.", credit: "Fee credited to the pilot if you continue within 3 months." },
+      { key: "pilot", name: "Pilot", duration: "4 to 6 weeks", body: "One channel and your most frequent questions, with real customers. We measure the share resolved against your break-even and end with a clear go or no-go.", credit: "Fee credited to the build if you continue within 3 months." },
+      { key: "build", name: "Build & run", duration: "Ongoing", body: "We take it to production, connect it to your systems, run it month to month and keep measuring the return." },
+    ],
+  },
   solutions: {
     title: "Services",
     subtitle: "Five capabilities to turn data and AI into business results.",
@@ -144,7 +148,7 @@ export const en = {
       {
         id: "ai-strategy-governance",
         title: "Data & AI strategy, management and governance consulting",
-        outcome: "We turn data and AI into reliable inputs for your organization's planning. We help you decide what to prioritize, how to organize and how to govern it, so your initiatives get delivered.",
+        outcome: "We turn data and AI into reliable inputs for your organization's planning. We help you decide what to prioritize, how to organize and how to govern it, so your initiatives get delivered. This is a larger engagement than the AI Value Assessment, which is the usual first step.",
         how: "We start with a diagnosis, define the strategy and its governance, and support the implementation. Because the same team builds and runs AI and data systems, the recommendations are technically feasible and not just on paper.",
         deliverables: [
           "Data and AI maturity assessment and prioritized opportunity map",
