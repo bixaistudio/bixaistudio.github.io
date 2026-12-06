@@ -39,7 +39,7 @@ for (const loc of ["es", "en"] as const) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
 
         // External links
-        const ext = page.locator('main a[target="_blank"]');
+        const ext = page.locator('main a[target="_blank"]:not([href^="https://wa.me/"])'); // the WhatsApp CTA is checked in layout.spec
         const n = await ext.count();
         if (slug === "convatec") expect(n).toBe(0);
         else expect(n).toBe(1);

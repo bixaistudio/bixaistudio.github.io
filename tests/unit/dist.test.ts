@@ -92,11 +92,11 @@ describe("visibleText self-test", () => {
 });
 
 describe("page set", () => {
-  it("has exactly 20 locale pages", () => {
-    const es = ["", "servicios/", "casos-de-uso/", "casos-de-uso/maver/", "casos-de-uso/passport/", "casos-de-uso/convatec/", "productos/conversaiq/", "nosotros/", "contacto/", "diagnostico-ia/"].map((s) => "/es/" + s);
-    const en = ["", "services/", "use-cases/", "use-cases/maver/", "use-cases/passport/", "use-cases/convatec/", "products/conversaiq/", "about/", "contact/", "ai-assessment/"].map((s) => "/en/" + s);
+  it("has exactly 22 locale pages", () => {
+    const es = ["", "servicios/", "casos-de-uso/", "casos-de-uso/maver/", "casos-de-uso/passport/", "casos-de-uso/convatec/", "productos/conversaiq/", "nosotros/", "contacto/", "diagnostico-ia/", "asistente-whatsapp/"].map((s) => "/es/" + s);
+    const en = ["", "services/", "use-cases/", "use-cases/maver/", "use-cases/passport/", "use-cases/convatec/", "products/conversaiq/", "about/", "contact/", "ai-assessment/", "whatsapp-assistant/"].map((s) => "/en/" + s);
     expect(pages.map(urlOf).sort()).toEqual([...es, ...en].sort());
-    expect(pages).toHaveLength(20);
+    expect(pages).toHaveLength(22);
   });
 });
 

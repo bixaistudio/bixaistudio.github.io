@@ -1,8 +1,8 @@
 import { expect, test } from "./fixtures";
 
 const cases = [
-  { locale: "es", path: "/es/diagnostico-ia/", other: "/en/ai-assessment/", contact: "/es/contacto/", cta: "Agenda una llamada", illustrative: "Ilustrativo", basePayback: "11,8", mediumPayback: "9,8", na: "No aplica", at: "En la línea", projectLabel: "Costo del proyecto (COP)", caseSlugs: ["/es/casos-de-uso/maver/", "/es/casos-de-uso/passport/", "/es/casos-de-uso/convatec/"] },
-  { locale: "en", path: "/en/ai-assessment/", other: "/es/diagnostico-ia/", contact: "/en/contact/", cta: "Book a call", illustrative: "Illustrative", basePayback: "11.6", mediumPayback: "9.8", na: "n/a", at: "At the line", projectLabel: "Project cost (USD)", caseSlugs: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"] },
+  { locale: "es", path: "/es/diagnostico-ia/", landing: "/es/asistente-whatsapp/", other: "/en/ai-assessment/", contact: "/es/contacto/", cta: "Agenda una llamada", illustrative: "Ilustrativo", basePayback: "11,8", mediumPayback: "9,8", na: "No aplica", ladder: ["Evaluar", "Piloto", "Construir y operar"], at: "En la línea", projectLabel: "Costo del proyecto (COP)", caseSlugs: ["/es/casos-de-uso/maver/", "/es/casos-de-uso/passport/", "/es/casos-de-uso/convatec/"] },
+  { locale: "en", path: "/en/ai-assessment/", landing: "/en/whatsapp-assistant/", other: "/es/diagnostico-ia/", contact: "/en/contact/", cta: "Book a call", illustrative: "Illustrative", basePayback: "11.6", mediumPayback: "9.8", na: "n/a", ladder: ["Assess", "Pilot", "Build & run"], at: "At the line", projectLabel: "Project cost (USD)", caseSlugs: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"] },
 ] as const;
 
 for (const c of cases) {
@@ -34,6 +34,18 @@ for (const c of cases) {
       await expect(paybackRow.locator("td").nth(1)).toHaveText(c.basePayback); // base column
     });
 
+    test("offer ladder follows the timeline, three steps with credits", async ({ page }) => {
+      const sec = page.locator("#offers");
+      await expect(sec.locator("ol > li")).toHaveCount(3);
+      for (const name of c.ladder) await expect(sec.locator("h3", { hasText: name })).toHaveCount(1);
+      await expect(sec.locator(".credit")).toHaveCount(2);
+      const order = await page.evaluate(() => {
+        const t = document.querySelector("#timeline")!, o = document.querySelector("#offers")!;
+        return t.compareDocumentPosition(o) & Node.DOCUMENT_POSITION_FOLLOWING;
+      });
+      expect(order).toBeTruthy();
+    });
+
     test("case cards: three qualitative cards linking to their cases", async ({ page }) => {
       const sec = page.locator("#cases");
       await expect(sec.locator("h2")).toHaveCount(1);
@@ -60,70 +72,10 @@ for (const c of cases) {
       await expect(page.locator('header nav a[aria-current="page"]')).toHaveAttribute("href", c.path);
     });
 
-    test("calculator: hidden without JavaScript, example table still visible", async ({ browser }) => {
-      const ctx = await browser.newContext({ javaScriptEnabled: false });
-      const page = await ctx.newPage();
-      await page.goto(c.path);
-      await expect(page.locator("#calculator form")).toBeHidden();
-      await expect(page.locator("#calculator table")).toBeHidden(); // no empty results table without JS
-      await expect(page.locator("#calculator")).toBeHidden();
+    test("calculator lives on the WhatsApp landing page; this page links to it", async ({ page }) => {
+      await expect(page.locator("#calculator")).toHaveCount(0);
+      await expect(page.locator(`main a[href="${c.landing}#calculator"]`)).toHaveCount(1);
       await expect(page.locator("#example table")).toBeVisible();
-      await ctx.close();
-    });
-
-    test("calculator: starts on the small preset and matches the example table", async ({ page }) => {
-      const form = page.locator("#calculator form");
-      await expect(form).toBeVisible();
-      await expect(form.locator('input[name="size"][value="small"]')).toBeChecked();
-      const base = page.locator('#calculator [data-out="payback"][data-case="base"]');
-      await expect(base).toHaveText(c.basePayback);
-      await expect(page.locator("#calculator [aria-live]")).toHaveCount(1);
-      await expect(page.locator("#calculator")).toContainText(c.illustrative); // results are labelled illustrative
-    });
-
-    test("calculator: editing volume recalculates; zero volume shows n/a", async ({ page }) => {
-      const base = page.locator('#calculator [data-out="payback"][data-case="base"]');
-      const before = await base.textContent();
-      await page.locator('#calculator input[name="tasksPerMonth"]').fill("20000");
-      await expect(base).not.toHaveText(before!);
-      await page.locator('#calculator input[name="tasksPerMonth"]').fill("0");
-      await expect(base).toHaveText(c.na);
-      await expect(page.locator("#calculator")).not.toContainText(/NaN|Infinity/);
-    });
-
-    test("calculator: leads with the year-1 break-even and an honest position", async ({ page }) => {
-      const headline = page.locator('#calculator [data-out="be-headline"]');
-      await expect(headline).toBeVisible();
-      await expect(headline).toContainText(/35\s?%/);
-      await expect(page.locator('#calculator [data-out="position"][data-case="base"]')).toHaveText(c.at);
-      // the cost hint is a description, not part of the field's name (read once, not twice)
-      await expect(page.locator('#calculator input[name="projectCost"]')).toHaveAccessibleName(c.projectLabel);
-      await expect(page.locator('#calculator input[name="reviewCostPerYear"]')).toBeVisible();
-    });
-
-    test("calculator: medium size refills the fields", async ({ page }) => {
-      await page.locator('#calculator input[name="size"][value="medium"]').check();
-      await expect(page.locator('#calculator input[name="tasksPerMonth"]')).toHaveValue("20000");
-      await expect(page.locator('#calculator [data-out="payback"][data-case="base"]')).toHaveText(c.mediumPayback);
-    });
-
-    test("calculator: shows the minimum-volume note and every field is keyboard reachable", async ({ page }) => {
-      await expect(page.locator("#calculator .min-volume")).toBeVisible();
-      await page.locator('#calculator input[name="size"][value="small"]').focus();
-      const seen = new Set<string>();
-      for (let i = 0; i < 10; i++) {
-        await page.keyboard.press("Tab");
-        const name = await page.evaluate(() => (document.activeElement as HTMLInputElement | null)?.name ?? "");
-        if (name) seen.add(name);
-      }
-      for (const n of ["tasksPerMonth", "minutesPerTask", "ratePerHour", "projectCost", "runningCostPerYear", "whatsappCostPerYear", "reviewCostPerYear"]) expect(seen.has(n), n).toBe(true);
-    });
-
-    test("calculator: huge numbers do not cause horizontal page scroll at 375px", async ({ page }) => {
-      await page.setViewportSize({ width: 375, height: 800 });
-      await page.locator('#calculator input[name="tasksPerMonth"]').fill("99999999999");
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-      expect(overflow).toBeLessThanOrEqual(0);
     });
 
     for (const width of [1024, 1280]) {

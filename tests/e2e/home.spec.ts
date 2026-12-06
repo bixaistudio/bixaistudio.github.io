@@ -8,7 +8,7 @@ const data = {
     assessment: "/en/ai-assessment/",
     assessmentCta: "See the AI Value Assessment",
     proofWord: /payback/i,
-    startSteps: ["Assess", "Prove", "Scale"],
+    startSteps: ["Assess", "Pilot", "Build & run"],
     faqNew: ["How do we start?", "How do you justify the ROI?"],
     cases: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"],
   },
@@ -19,7 +19,7 @@ const data = {
     assessment: "/es/diagnostico-ia/",
     assessmentCta: "Ver el diagnóstico de valor en IA",
     proofWord: /recuperación/i,
-    startSteps: ["Evaluar", "Demostrar", "Escalar"],
+    startSteps: ["Evaluar", "Piloto", "Construir y operar"],
     faqNew: ["¿Cómo empezamos?", "¿Cómo justifican el retorno de la inversión?"],
     cases: ["/es/casos-de-uso/maver/", "/es/casos-de-uso/passport/", "/es/casos-de-uso/convatec/"],
   },
@@ -70,6 +70,8 @@ for (const locale of ["en", "es"] as const) {
       await expect(band.locator("ol > li")).toHaveCount(3);
       for (const name of d.startSteps) await expect(band.locator("h3", { hasText: name })).toHaveCount(1);
       await expect(band.locator(`a[href="${d.assessment}"]`)).toHaveCount(1);
+      await expect(band.locator(".credit")).toHaveCount(2); // assess and pilot fees are credited forward
+      expect(await band.innerText()).not.toMatch(/\$|COP\s?\d|USD\s?\d/);
     });
 
     test("proof bar names how value is measured", async ({ page }) => {

@@ -1,0 +1,41 @@
+---
+import { t, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+  /** Heading level of each step name; the section heading is owned by the page. */
+  headingLevel?: "h3" | "h4";
+}
+const { locale, headingLevel = "h3" } = Astro.props;
+const o = t(locale).offers;
+const Name = headingLevel;
+---
+
+<ol class="ladder">
+  {o.steps.map((s, i) => (
+    <li class={s.key}>
+      <p class="num" aria-hidden="true">{i + 1}</p>
+      <div class="text">
+        <Name class="name">{s.name}</Name>
+        <p class="duration">{s.duration}</p>
+        <p class="body">{s.body}</p>
+        {"credit" in s && <p class="credit">{s.credit}</p>}
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+  li { min-width: 0; display: flex; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+  li.pilot { border-color: var(--accent-a); }
+  .num { margin: 0; flex: none; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--surface-2); font-family: var(--font-mono); font-weight: 600; }
+  .text { display: grid; gap: var(--space-2); align-content: start; min-width: 0; }
+  .name { margin: 0; font-size: var(--step-1); }
+  .duration { margin: 0; font-family: var(--font-mono); font-size: var(--step--1); color: var(--accent-a); text-transform: uppercase; letter-spacing: 0.06em; }
+  .body { margin: 0; color: var(--text-muted); }
+  .credit { margin: 0; font-size: var(--step--1); font-weight: 600; color: var(--text); border-inline-start: 3px solid var(--accent-a); padding-inline-start: var(--space-2); }
+  @media (min-width: 64rem) {
+    .ladder { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

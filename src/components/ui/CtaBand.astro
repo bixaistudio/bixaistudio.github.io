@@ -1,20 +1,27 @@
 ---
 import Button from "./Button.astro";
+import { t, type Locale } from "../../i18n";
+import { whatsappHref } from "../../lib/whatsapp";
 
 interface Props {
+  locale: Locale;
   heading: string;
   body: string;
   href: string;
   label: string;
 }
-const { heading, body, href, label } = Astro.props;
+const { locale, heading, body, href, label } = Astro.props;
+const cta = t(locale).cta;
 ---
 
 <section class="cta-band">
   <div class="inner">
     <h2>{heading}</h2>
     <p>{body}</p>
-    <Button href={href}>{label}</Button>
+    <div class="actions">
+      <Button href={href}>{label}</Button>
+      <Button href={whatsappHref(cta.whatsappGreeting)} variant="secondary" external>{cta.whatsapp}</Button>
+    </div>
   </div>
 </section>
 
@@ -22,5 +29,6 @@ const { heading, body, href, label } = Astro.props;
   .cta-band { padding: var(--space-8) var(--space-4); background: var(--surface-2); border-block: 1px solid var(--border); }
   .inner { display: grid; justify-items: center; gap: var(--space-4); max-width: 48rem; margin: 0 auto; text-align: center; }
   h2 { margin: 0; font-family: var(--font-display); font-size: var(--step-3); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
   p { margin: 0; color: var(--text-muted); font-size: var(--step-0); }
 </style>

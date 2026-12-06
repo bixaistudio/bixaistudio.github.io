@@ -1,4 +1,6 @@
 import { ROI_YIELDS, breakEven, costPerContact, linePosition, minShareLabel, roiScenario, type RoiInputs } from "../content/roiExample";
+import { CALC_SUMMARY_KEY, buildSummary } from "../lib/calcSummary";
+import { whatsappHref } from "../lib/whatsapp";
 
 const FIELDS = ["tasksPerMonth", "minutesPerTask", "ratePerHour", "projectCost", "runningCostPerYear", "whatsappCostPerYear", "reviewCostPerYear"] as const;
 const CASES = ["conservative", "base", "optimistic"] as const;
@@ -44,11 +46,26 @@ function render(root: HTMLElement, form: HTMLFormElement): void {
   line("be-run", be?.runCostShare);
   line("be-year3", be?.year3Share);
 
+  const c = costPerContact(inputs);
+  const costText = Number.isFinite(c) ? (c < 100 ? small : money).format(c) : na;
   const cost = root.querySelector<HTMLElement>('[data-out="costPerContact"]');
-  if (cost) {
-    const c = costPerContact(inputs);
-    cost.textContent = (cost.dataset.template ?? "{amount}").replace("{amount}", Number.isFinite(c) ? (c < 100 ? small : money).format(c) : na);
-  }
+  if (cost) cost.textContent = (cost.dataset.template ?? "{amount}").replace("{amount}", costText);
+
+  // Summary the visitor can choose to send; it only leaves the browser when they click a send link.
+  const cur = root.dataset.currency ?? "";
+  const amount = (n: number) => fin(n, (v) => `${cur} ${money.format(v)}`.trim());
+  const y1 = be?.year1Share;
+  const summary = buildSummary(root.dataset.summary ?? "", {
+    tasks: fin(inputs.tasksPerMonth, (v) => money.format(v)),
+    minutes: fin(inputs.minutesPerTask, (v) => small.format(v)),
+    costPerContact: costText === na ? na : `${cur} ${costText}`.trim(),
+    project: amount(inputs.projectCost),
+    runCost: amount(inputs.runningCostPerYear + inputs.whatsappCostPerYear + inputs.reviewCostPerYear),
+    breakEven: y1 === undefined || !Number.isFinite(y1) ? na : y1 > 1 ? "> 100%" : pct(minShareLabel(y1)),
+  });
+  root.dataset.lastSummary = summary;
+  const wa = root.querySelector<HTMLAnchorElement>('a[data-send="whatsapp"]');
+  if (wa) wa.href = whatsappHref(summary);
 
   for (const k of CASES) {
     const s = roiScenario(inputs, ROI_YIELDS[k]);
@@ -81,6 +98,13 @@ export function initRoiCalculator(root: HTMLElement): void {
   root.hidden = false;
   form.hidden = false;
   form.addEventListener("submit", (e) => e.preventDefault());
+  root.querySelector<HTMLAnchorElement>('a[data-send="form"]')?.addEventListener("click", () => {
+    try {
+      sessionStorage.setItem(CALC_SUMMARY_KEY, root.dataset.lastSummary ?? "");
+    } catch {
+      // Storage blocked (private mode, policy): the link still opens the contact page, just without the pre-fill.
+    }
+  });
   form.addEventListener("input", () => render(root, form));
   form.addEventListener("change", (e) => {
     const t = e.target as HTMLInputElement;

@@ -83,6 +83,13 @@ for (const c of cases) {
       await expect(li).toHaveAttribute("target", "_blank");
     });
 
+    test("WhatsApp number is shown and links to wa.me", async ({ page }) => {
+      await page.goto(c.path);
+      const wa = page.locator('main a[href^="https://wa.me/573166182161"]').filter({ hasText: "+57 316 6182161" });
+      await expect(wa).toBeVisible();
+      await expect(wa).toHaveAttribute("rel", /noopener/);
+    });
+
     test("switcher lands on the other contact URL; nav aria-current", async ({ page }) => {
       await page.goto(c.path);
       await expect(page.locator(".lang-switch")).toHaveAttribute("href", c.other);

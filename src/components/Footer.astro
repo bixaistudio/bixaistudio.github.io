@@ -1,6 +1,7 @@
 ---
 import { formatFooterRights } from "../lib/footer";
 import { localePath, site, t, type Locale, type RouteKey } from "../i18n";
+import { whatsappHref } from "../lib/whatsapp";
 
 interface Props {
   locale: Locale;
@@ -27,6 +28,7 @@ const links: { key: RouteKey; label: string }[] = [
     <nav aria-label={dict.footer.navLabel}>
       <ul>
         {links.map((l) => <li><a href={localePath(l.key, locale)}>{l.label}</a></li>)}
+        <li><a href={whatsappHref(dict.cta.whatsappGreeting)} target="_blank" rel="noopener">{dict.cta.whatsapp}</a></li>
         <li><a href={site.linkedin} target="_blank" rel="noopener">{dict.footer.linkedin}</a></li>
       </ul>
     </nav>

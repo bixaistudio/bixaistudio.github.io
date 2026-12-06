@@ -15,6 +15,8 @@ export const es = {
     secondary: "Ver casos de uso",
     assessment: "Ver el diagnóstico de valor en IA",
     demo: "Solicita una demo",
+    whatsapp: "Escríbenos por WhatsApp",
+    whatsappGreeting: "Hola BixAI Studio, quiero hablar sobre IA para mi negocio.",
   },
   home: {
     hero: {
@@ -38,12 +40,8 @@ export const es = {
     start: {
       title: "Empieza aquí, no con un proyecto grande",
       body: "La mayoría de las empresas no necesita un gran programa de IA el primer día. Necesita saber qué caso de uso se paga primero.",
-      steps: [
-        { title: "Evaluar", body: "En 2 a 3 semanas puntuamos tus opciones y armamos el caso de negocio." },
-        { title: "Demostrar", body: "Construimos un piloto pequeño con tus datos reales y lo medimos contra la línea base." },
-        { title: "Escalar", body: "Llevamos lo que funciona a producción y seguimos midiendo el retorno." },
-      ],
       cta: "Ver cómo funciona el diagnóstico",
+      whatsappLink: "¿Piensas en un asistente de WhatsApp? Haz las cuentas.",
     },
     pillars: {
       title: "Cinco frentes, una sola operación",
@@ -104,7 +102,42 @@ export const es = {
       body: "Agenda una llamada y cuéntanos qué te gustaría automatizar o predecir.",
     },
   },
+  whatsappPage: {
+    hero: {
+      eyebrow: "Asistente para WhatsApp y chat",
+      title: "Tu equipo responde las mismas preguntas por WhatsApp todo el día. ¿Se pagaría un asistente?",
+      lead: "Ingresa tu volumen y cualquier cotización, nuestra o de otro proveedor, y mira la proporción mínima de contactos que un asistente debe resolver para pagarse. Luego medimos la proporción real con un piloto corto.",
+    },
+    how: {
+      title: "Cómo funciona",
+      steps: [
+        { title: "Haz las cuentas", body: "Usa la calculadora con tu volumen y una cotización. El punto de equilibrio te dice qué debe lograr el asistente." },
+        { title: "Piloto en un canal", body: "En 4 a 6 semanas ponemos un asistente en WhatsApp para tus preguntas más frecuentes, con traspaso a una persona, y medimos la proporción que de verdad resuelve." },
+        { title: "Decide con evidencia", body: "Si la proporción medida supera tu punto de equilibrio, lo llevamos a producción. Si no, te detienes con una respuesta clara." },
+      ],
+    },
+    faq: {
+      title: "Preguntas sobre asistentes de WhatsApp",
+      items: [
+        { q: "¿Quién paga las tarifas de WhatsApp?", a: "Meta cobra las tarifas de mensajería de WhatsApp Business, directamente o a través de tu proveedor de WhatsApp. Dependen del tipo y la cantidad de mensajes y cambian con el tiempo, por eso van como una línea aparte en la calculadora y en la cotización, revisadas con las tarifas vigentes de Meta." },
+        { q: "¿Qué pasa cuando el asistente no sabe responder?", a: "Pasa la conversación a una persona de tu equipo, con el contexto que lleva. El piloto mide con qué frecuencia ocurre." },
+        { q: "¿Y los datos de nuestros clientes?", a: "Antes de empezar el piloto acordamos contigo qué datos puede usar el asistente y dónde se guardan. Revisamos los detalles en la llamada." },
+        { q: "¿Y si el piloto muestra una proporción por debajo del punto de equilibrio?", a: "Te lo decimos, con las cifras. Un no claro es un resultado válido y cuesta mucho menos que una construcción completa que no se paga." },
+      ],
+    },
+    cta: { title: "¿Quieres probarlo en tu WhatsApp?", body: "Escríbenos por WhatsApp o agenda una llamada. Trae tus cifras de la calculadora." },
+  },
+  offers: {
+    title: "Cómo trabajar con nosotros: tres pasos",
+    intro: "Empieza pequeño y avanza solo cuando las cifras lo respalden. Si continúas dentro de 3 meses, lo que pagaste por el diagnóstico se abona al piloto, y el piloto a la construcción, para que no pagues dos veces por lo que ya aprendiste.",
+    steps: [
+      { key: "assess", name: "Evaluar", duration: "2 a 3 semanas", body: "Puntuamos tus casos de uso por valor, viabilidad y riesgo, y armamos el caso de negocio y la hoja de ruta.", credit: "El valor se abona al piloto si continúas dentro de 3 meses." },
+      { key: "pilot", name: "Piloto", duration: "4 a 6 semanas", body: "Un canal y tus preguntas más frecuentes, con clientes reales. Medimos la proporción resuelta frente a tu punto de equilibrio y cerramos con un sí o un no claro.", credit: "El valor se abona a la construcción si continúas dentro de 3 meses." },
+      { key: "build", name: "Construir y operar", duration: "Continuo", body: "Lo llevamos a producción, lo conectamos con tus sistemas, lo operamos mes a mes y seguimos midiendo el retorno." },
+    ],
+  },
   solutions: {
+    agentsLandingLink: "¿Piensas en un asistente de WhatsApp? Mira si se paga.",
     title: "Servicios",
     subtitle: "Cinco frentes para llevar los datos y la IA a resultados de negocio.",
     assessmentLink: "¿No sabes qué servicio necesitas? Empieza con el diagnóstico de valor en IA.",
@@ -142,7 +175,7 @@ export const es = {
       {
         id: "ai-strategy-governance",
         title: "Consultoría en estrategia, gestión y gobierno de datos e IA",
-        outcome: "Convertimos los datos y la IA en insumos confiables para la planeación de tu organización. Te acompañamos a definir qué priorizar, cómo organizarte y cómo gobernarlo, para que las iniciativas se cumplan.",
+        outcome: "Convertimos los datos y la IA en insumos confiables para la planeación de tu organización. Te acompañamos a definir qué priorizar, cómo organizarte y cómo gobernarlo, para que las iniciativas se cumplan. Es un trabajo más amplio que el Diagnóstico de valor en IA, que suele ser el primer paso.",
         how: "Partimos de un diagnóstico, definimos la estrategia y su gobierno, y acompañamos la implementación. Como el mismo equipo construye y opera sistemas de IA y datos, las recomendaciones son viables técnicamente y no solo en papel.",
         deliverables: [
           "Diagnóstico de madurez en datos e IA y mapa de oportunidades priorizadas",
@@ -155,6 +188,7 @@ export const es = {
     ],
   },
   assessment: {
+    calculatorLink: { title: "Pruébalo con tus propias cifras", body: "Nuestra calculadora de punto de equilibrio para asistentes de WhatsApp y chat muestra qué proporción de los contactos debe resolver un asistente para pagar una cotización.", cta: "Abrir la calculadora" },
     hero: {
       eyebrow: "Diagnóstico de valor en IA",
       title: "¿No sabes por dónde empezar con IA? Empieza por una respuesta clara.",
@@ -225,7 +259,7 @@ export const es = {
     },
     calculator: {
       title: "Pruébalo con tus propias cifras",
-      intro: "Ingresa una cotización, nuestra o de otro proveedor, y mira qué proporción de los contactos debe resolver el asistente para que se pague. Nada de lo que escribas sale de tu navegador.",
+      intro: "Ingresa una cotización, nuestra o de otro proveedor, y mira qué proporción de los contactos debe resolver el asistente para que se pague. Nada sale de tu navegador hasta que decidas enviarlo.",
       hint: "Las cifras iniciales son ilustrativas. Reemplázalas por las tuyas.",
       sizes: {
         label: "Tamaño",
@@ -262,6 +296,12 @@ export const es = {
         year3Over: "Ni resolviendo todos los contactos se recupera en 3 años.",
         resolvedDef: "Resuelto significa que el cliente obtuvo la respuesta sin una persona y no volvió a escribir por lo mismo. Los clientes que se rinden no cuentan.",
         ramp: "El primer año supone esa proporción desde el primer mes. Los proyectos reales arrancan de forma gradual, por eso un piloto corto mide la proporción real antes de comprometer más.",
+      },
+      send: {
+        title: "¿Quieres que revisemos estas cifras?",
+        whatsapp: "Enviarlas por WhatsApp",
+        form: "Enviarlas por el formulario",
+        summary: "Mis cifras de la calculadora: {tasks} contactos al mes, {minutes} minutos cada uno, cerca de {costPerContact} por contacto. Cotización: {project} de construcción y {runCost} al año de operación. Punto de equilibrio del primer año: {breakEven}.",
       },
       costPerContact: "Hoy un contacto cuesta cerca de {currency} {amount} en tiempo de personas.",
       cashNote: "Estos ahorros solo son dinero en caja si baja la nómina, las horas extra o la tercerización. Si no, son capacidad que tu equipo puede usar en otro trabajo.",
@@ -428,6 +468,8 @@ export const es = {
     },
     directTitle: "Contacto directo",
     directBody: "Escríbenos directamente a",
+    whatsappTitle: "WhatsApp",
+    whatsappBody: "¿Prefieres chatear? Escríbenos por WhatsApp:",
   },
   footer: {
     tagline: "IA práctica para negocios reales.",
@@ -443,6 +485,7 @@ export const es = {
     logoAlt: "BixAI Studio, inicio",
   },
   meta: {
+    whatsapp: { title: "Asistente de WhatsApp: ¿se paga? | BixAI Studio", description: "Ingresa una cotización y mira qué proporción de los contactos de WhatsApp y chat debe resolver un asistente de IA para pagarse. Luego pruébalo con un piloto de 4 a 6 semanas." },
     home: { title: "BixAI Studio | Agentes de IA, machine learning y datos", description: "Diseñamos y operamos agentes de IA, sistemas multiagente, aprendizaje automático y MLOps para resultados de negocio medibles." },
     solutions: { title: "Servicios | BixAI Studio", description: "Agentes de IA, sistemas multiagente, aprendizaje automático, datos con MLOps y consultoría en estrategia y gobierno de datos e IA: qué hacemos y cómo funciona." },
     assessment: { title: "Diagnóstico de valor en IA | BixAI Studio", description: "Un diagnóstico de alcance fijo, de 2 a 3 semanas, que identifica los casos de uso de IA que se pagan, con caso de negocio y hoja de ruta." },

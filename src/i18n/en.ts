@@ -15,6 +15,8 @@ export const en = {
     secondary: "See use cases",
     assessment: "See the AI Value Assessment",
     demo: "Request a demo",
+    whatsapp: "Write on WhatsApp",
+    whatsappGreeting: "Hi BixAI Studio, I'd like to talk about AI for my business.",
   },
   home: {
     hero: {
@@ -38,12 +40,8 @@ export const en = {
     start: {
       title: "Start here, not with a big project",
       body: "Most companies do not need a large AI program on day one. They need to know which use case pays back first.",
-      steps: [
-        { title: "Assess", body: "In 2 to 3 weeks we score your options and build the business case." },
-        { title: "Prove", body: "We build a small pilot on your real data and measure it against the baseline." },
-        { title: "Scale", body: "We take what works to production and keep measuring the return." },
-      ],
       cta: "See how the assessment works",
+      whatsappLink: "Thinking of a WhatsApp assistant? Run the numbers.",
     },
     pillars: {
       title: "Five capabilities, one operation",
@@ -104,7 +102,42 @@ export const en = {
       body: "Book a call and tell us what you'd like to automate or predict.",
     },
   },
+  whatsappPage: {
+    hero: {
+      eyebrow: "WhatsApp and chat assistant",
+      title: "Your team answers the same questions on WhatsApp all day. Would an assistant pay off?",
+      lead: "Enter your volume and any quote, ours or another provider's, and see the minimum share of contacts an assistant must resolve to pay for itself. Then we measure the real share with a short pilot.",
+    },
+    how: {
+      title: "How it works",
+      steps: [
+        { title: "Run the numbers", body: "Use the calculator with your volume and a quote. The break-even tells you what the assistant must achieve." },
+        { title: "Pilot on one channel", body: "In 4 to 6 weeks we put an assistant on WhatsApp for your most frequent questions, with handover to a person, and measure the share it really resolves." },
+        { title: "Decide with evidence", body: "If the measured share clears your break-even, we take it to production. If not, you stop with a clear answer." },
+      ],
+    },
+    faq: {
+      title: "Questions about WhatsApp assistants",
+      items: [
+        { q: "Who pays the WhatsApp fees?", a: "Meta charges WhatsApp Business messaging fees, either directly or through your WhatsApp provider. They depend on the type and number of messages and change over time, so they are a separate line in the calculator and in the quote, checked against Meta's current rates." },
+        { q: "What happens when the assistant cannot answer?", a: "It hands the conversation to a person on your team, with the context so far. The pilot measures how often that happens." },
+        { q: "What about our customers' data?", a: "Before the pilot starts, we agree with you which data the assistant may use and where it is stored. We go through the details on the call." },
+        { q: "What if the pilot shows a share below the break-even?", a: "Then we tell you, with the numbers. A clear no-go is a valid result and costs far less than a full build that does not pay off." },
+      ],
+    },
+    cta: { title: "Want to test it on your WhatsApp?", body: "Write to us on WhatsApp or book a call. Bring your numbers from the calculator." },
+  },
+  offers: {
+    title: "How to work with us: three steps",
+    intro: "Start small and only go further when the numbers say so. If you continue within 3 months, what you paid for the assessment is credited to the pilot, and the pilot to the build, so you do not pay twice for what you already learned.",
+    steps: [
+      { key: "assess", name: "Assess", duration: "2 to 3 weeks", body: "We score your use cases on value, feasibility and risk, and build the business case and the roadmap.", credit: "Fee credited to the pilot if you continue within 3 months." },
+      { key: "pilot", name: "Pilot", duration: "4 to 6 weeks", body: "One channel and your most frequent questions, with real customers. We measure the share resolved against your break-even and end with a clear go or no-go.", credit: "Fee credited to the build if you continue within 3 months." },
+      { key: "build", name: "Build & run", duration: "Ongoing", body: "We take it to production, connect it to your systems, run it month to month and keep measuring the return." },
+    ],
+  },
   solutions: {
+    agentsLandingLink: "Thinking of a WhatsApp assistant? See whether it pays off.",
     title: "Services",
     subtitle: "Five capabilities to turn data and AI into business results.",
     assessmentLink: "Not sure which service you need? Start with the AI Value Assessment.",
@@ -142,7 +175,7 @@ export const en = {
       {
         id: "ai-strategy-governance",
         title: "Data & AI strategy, management and governance consulting",
-        outcome: "We turn data and AI into reliable inputs for your organization's planning. We help you decide what to prioritize, how to organize and how to govern it, so your initiatives get delivered.",
+        outcome: "We turn data and AI into reliable inputs for your organization's planning. We help you decide what to prioritize, how to organize and how to govern it, so your initiatives get delivered. This is a larger engagement than the AI Value Assessment, which is the usual first step.",
         how: "We start with a diagnosis, define the strategy and its governance, and support the implementation. Because the same team builds and runs AI and data systems, the recommendations are technically feasible and not just on paper.",
         deliverables: [
           "Data and AI maturity assessment and prioritized opportunity map",
@@ -155,6 +188,7 @@ export const en = {
     ],
   },
   assessment: {
+    calculatorLink: { title: "Try it with your own numbers", body: "Our break-even calculator for WhatsApp and chat assistants shows what share of contacts an assistant must resolve to pay off a quote.", cta: "Open the calculator" },
     hero: {
       eyebrow: "AI Value Assessment",
       title: "Not sure where to start with AI? Start with a clear answer.",
@@ -225,7 +259,7 @@ export const en = {
     },
     calculator: {
       title: "Try it with your own numbers",
-      intro: "Enter a quote, ours or another provider's, and see what share of contacts the assistant must resolve for it to pay off. Nothing you type leaves your browser.",
+      intro: "Enter a quote, ours or another provider's, and see what share of contacts the assistant must resolve for it to pay off. Nothing leaves your browser until you choose to send it.",
       hint: "The starting figures are illustrative. Replace them with yours.",
       sizes: {
         label: "Size",
@@ -262,6 +296,12 @@ export const en = {
         year3Over: "Even resolving every contact would not pay off within 3 years.",
         resolvedDef: "Resolved means the customer got the answer without a person and did not come back about the same thing. Customers who give up do not count.",
         ramp: "Year 1 assumes that share from the first month. Real projects ramp up, so a short pilot measures the real share before you commit to more.",
+      },
+      send: {
+        title: "Want us to look at these numbers?",
+        whatsapp: "Send them by WhatsApp",
+        form: "Send them through the form",
+        summary: "My numbers from the calculator: {tasks} contacts a month, {minutes} minutes each, about {costPerContact} per contact. Quote: {project} to build and {runCost} a year to run. Year-1 break-even: {breakEven}.",
       },
       costPerContact: "Today one contact costs about {currency} {amount} in people time.",
       cashNote: "These savings are only cash if headcount, overtime or outsourcing goes down. Otherwise they are capacity your team can use for other work.",
@@ -428,6 +468,8 @@ export const en = {
     },
     directTitle: "Direct contact",
     directBody: "Email us directly at",
+    whatsappTitle: "WhatsApp",
+    whatsappBody: "Prefer to chat? Write to us on WhatsApp:",
   },
   footer: {
     tagline: "Practical AI for real businesses.",
@@ -443,6 +485,7 @@ export const en = {
     logoAlt: "BixAI Studio, home",
   },
   meta: {
+    whatsapp: { title: "WhatsApp assistant: does it pay off? | BixAI Studio", description: "Enter a quote and see what share of WhatsApp and chat contacts an AI assistant must resolve to pay off. Then test it with a 4 to 6 week pilot." },
     home: { title: "BixAI Studio | AI agents, machine learning and data", description: "We design and run AI agents, multi-agent systems, machine learning and MLOps for measurable business results." },
     solutions: { title: "Services | BixAI Studio", description: "AI agents, multi-agent systems, machine learning, data with MLOps, and AI strategy and governance consulting: what we do and how it works." },
     assessment: { title: "AI Value Assessment | BixAI Studio", description: "A fixed-scope assessment of 2 to 3 weeks that finds the AI use cases that pay back, with a business case and a roadmap." },
