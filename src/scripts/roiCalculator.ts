@@ -1,6 +1,6 @@
 import { ROI_YIELDS, roiScenario, type RoiInputs } from "../content/roiExample";
 
-const FIELDS = ["tasksPerMonth", "minutesPerTask", "ratePerHour", "projectCost", "runningCostPerYear", "whatsappCostPerYear"] as const;
+const FIELDS = ["tasksPerMonth", "minutesPerTask", "ratePerHour", "projectCost", "runningCostPerYear", "whatsappCostPerYear", "reviewCostPerYear"] as const;
 const CASES = ["conservative", "base", "optimistic"] as const;
 
 /** Reads the form's numeric fields. Blank, non-numeric or negative values become 0. */
@@ -17,6 +17,7 @@ export function readInputs(form: HTMLFormElement): RoiInputs {
     projectCost: get("projectCost"),
     runningCostPerYear: get("runningCostPerYear"),
     whatsappCostPerYear: get("whatsappCostPerYear"),
+    reviewCostPerYear: get("reviewCostPerYear"),
   };
 }
 

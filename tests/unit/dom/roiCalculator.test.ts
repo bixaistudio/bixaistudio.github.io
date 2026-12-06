@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { initRoiCalculator, readInputs } from "../../../src/scripts/roiCalculator";
 import { ROI_PRESETS } from "../../../src/content/roiExample";
 
-const FIELDS = ["tasksPerMonth", "minutesPerTask", "ratePerHour", "projectCost", "runningCostPerYear", "whatsappCostPerYear"] as const;
+const FIELDS = ["tasksPerMonth", "minutesPerTask", "ratePerHour", "projectCost", "runningCostPerYear", "whatsappCostPerYear", "reviewCostPerYear"] as const;
 
 function mount(locale: "es" | "en") {
   const cur = locale === "es" ? "cop" : "usd";
@@ -53,13 +53,13 @@ describe("initRoiCalculator", () => {
     initRoiCalculator(root);
     expect(root.querySelector("form")!.hasAttribute("hidden")).toBe(false);
     expect(root.hasAttribute("hidden")).toBe(false); // whole section is revealed only when the script runs
-    expect(out(root, "payback", "base")).toBe("10,3");
+    expect(out(root, "payback", "base")).toBe("11,8");
   });
 
   it("formats English with a decimal point", () => {
     const root = mount("en");
     initRoiCalculator(root);
-    expect(out(root, "payback", "base")).toBe("10.2");
+    expect(out(root, "payback", "base")).toBe("11.6");
   });
 
   it("shows n/a and never NaN or Infinity when volume is zero", () => {
@@ -79,6 +79,6 @@ describe("initRoiCalculator", () => {
     medium.checked = true;
     medium.dispatchEvent(new Event("change", { bubbles: true }));
     expect(root.querySelector<HTMLInputElement>('input[name="tasksPerMonth"]')!.value).toBe(String(ROI_PRESETS.medium.cop.tasksPerMonth));
-    expect(out(root, "payback", "base")).toBe("8,8");
+    expect(out(root, "payback", "base")).toBe("9,8");
   });
 });
