@@ -102,7 +102,15 @@ describe("initRoiCalculator", () => {
     set(root, "tasksPerMonth", "0");
     for (const c of CASES) expect(out(root, "payback", c)).toBe(TXT.na);
     for (const o of ["be-headline", "be-run", "be-year3"]) expect(line(root, o)).toBe(TXT.na);
+    for (const c of CASES) expect(out(root, "position", c)).toBe(TXT.na);
     expect(root.textContent).not.toMatch(/NaN|Infinity/);
+  });
+
+  it("never shows NaN or Infinity with absurdly large inputs", () => {
+    const root = mount("es");
+    initRoiCalculator(root);
+    for (const f of ["tasksPerMonth", "ratePerHour", "runningCostPerYear", "whatsappCostPerYear"]) set(root, f, "1e308");
+    expect(root.textContent).not.toMatch(/NaN|Infinity|∞/);
   });
 
   it("says over 100% when costs exceed what the contacts cost today", () => {
@@ -110,6 +118,8 @@ describe("initRoiCalculator", () => {
     initRoiCalculator(root);
     set(root, "tasksPerMonth", "100");
     expect(line(root, "be-headline")).toBe("HEAD OVER_TXT");
+    expect(line(root, "be-run")).toBe("RUN OVER_TXT");
+    expect(line(root, "be-year3")).toBe("Y3 OVER_TXT");
     for (const c of CASES) expect(out(root, "position", c)).toBe(TXT.below);
   });
 

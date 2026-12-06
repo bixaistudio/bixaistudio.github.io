@@ -103,6 +103,7 @@ export type LinePosition = "above" | "at" | "below";
 /** Where a scenario's share sits against a break-even line; within one point either way is "at". */
 export function linePosition(share: number, threshold: number | null): LinePosition {
   if (threshold === null || threshold > 1) return "below";
-  if (Math.abs(share - threshold) <= 0.01) return "at";
+  // Compare in tenths of a point so that exactly one point either side is treated the same despite float error.
+  if (Math.round(Math.abs(share - threshold) * 1000) <= 10) return "at";
   return share > threshold ? "above" : "below";
 }

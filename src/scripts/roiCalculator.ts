@@ -28,13 +28,15 @@ function render(root: HTMLElement, form: HTMLFormElement): void {
   const one = new Intl.NumberFormat(tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const na = root.dataset.na ?? "n/a";
   const pct = (n: number) => `${n}%`;
+  /** Absurd inputs can overflow to Infinity or NaN: show the n/a text instead. */
+  const fin = (n: number, f: (v: number) => string) => (Number.isFinite(n) ? f(n) : na);
   const inputs = readInputs(form);
   const be = breakEven(inputs);
 
   const line = (out: string, share: number | undefined) => {
     const el = root.querySelector<HTMLElement>(`[data-out="${out}"]`);
     if (!el) return;
-    if (share === undefined) el.textContent = na;
+    if (share === undefined || !Number.isFinite(share)) el.textContent = na;
     else if (share > 1) el.textContent = el.dataset.over ?? na;
     else el.textContent = (el.dataset.template ?? "{share}").replace("{share}", pct(minShareLabel(share)));
   };
@@ -45,7 +47,7 @@ function render(root: HTMLElement, form: HTMLFormElement): void {
   const cost = root.querySelector<HTMLElement>('[data-out="costPerContact"]');
   if (cost) {
     const c = costPerContact(inputs);
-    cost.textContent = (cost.dataset.template ?? "{amount}").replace("{amount}", (c < 100 ? small : money).format(c));
+    cost.textContent = (cost.dataset.template ?? "{amount}").replace("{amount}", Number.isFinite(c) ? (c < 100 ? small : money).format(c) : na);
   }
 
   for (const k of CASES) {
@@ -56,11 +58,12 @@ function render(root: HTMLElement, form: HTMLFormElement): void {
     };
     const pos = linePosition(ROI_YIELDS[k], be ? be.year1Share : null);
     set("share", pct(Math.round(ROI_YIELDS[k] * 100)));
-    set("position", root.getAttribute(`data-pos-${pos}`) ?? pos);
-    set("net", money.format(s.netBenefit));
-    set("threeYear", money.format(s.threeYearNet));
-    set("payback", s.paybackMonths === null ? na : one.format(s.paybackMonths));
-    set("roi", pct(Math.round(s.firstYearRoi * 100)));
+    const lineOk = be !== null && Number.isFinite(be.year1Share);
+    set("position", lineOk ? (root.getAttribute(`data-pos-${pos}`) ?? pos) : na);
+    set("net", fin(s.netBenefit, (v) => money.format(v)));
+    set("threeYear", fin(s.threeYearNet, (v) => money.format(v)));
+    set("payback", s.paybackMonths === null ? na : fin(s.paybackMonths, (v) => one.format(v)));
+    set("roi", fin(s.firstYearRoi, (v) => pct(Math.round(v * 100))));
   }
 }
 

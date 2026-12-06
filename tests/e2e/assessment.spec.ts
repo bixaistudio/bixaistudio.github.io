@@ -1,8 +1,8 @@
 import { expect, test } from "./fixtures";
 
 const cases = [
-  { locale: "es", path: "/es/diagnostico-ia/", other: "/en/ai-assessment/", contact: "/es/contacto/", cta: "Agenda una llamada", illustrative: "Ilustrativo", basePayback: "11,8", mediumPayback: "9,8", na: "No aplica", caseSlugs: ["/es/casos-de-uso/maver/", "/es/casos-de-uso/passport/", "/es/casos-de-uso/convatec/"] },
-  { locale: "en", path: "/en/ai-assessment/", other: "/es/diagnostico-ia/", contact: "/en/contact/", cta: "Book a call", illustrative: "Illustrative", basePayback: "11.6", mediumPayback: "9.8", na: "n/a", caseSlugs: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"] },
+  { locale: "es", path: "/es/diagnostico-ia/", other: "/en/ai-assessment/", contact: "/es/contacto/", cta: "Agenda una llamada", illustrative: "Ilustrativo", basePayback: "11,8", mediumPayback: "9,8", na: "No aplica", at: "En la línea", projectLabel: "Costo del proyecto (COP)", caseSlugs: ["/es/casos-de-uso/maver/", "/es/casos-de-uso/passport/", "/es/casos-de-uso/convatec/"] },
+  { locale: "en", path: "/en/ai-assessment/", other: "/es/diagnostico-ia/", contact: "/en/contact/", cta: "Book a call", illustrative: "Illustrative", basePayback: "11.6", mediumPayback: "9.8", na: "n/a", at: "At the line", projectLabel: "Project cost (USD)", caseSlugs: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"] },
 ] as const;
 
 for (const c of cases) {
@@ -95,7 +95,9 @@ for (const c of cases) {
       const headline = page.locator('#calculator [data-out="be-headline"]');
       await expect(headline).toBeVisible();
       await expect(headline).toContainText(/35\s?%/);
-      await expect(page.locator('#calculator [data-out="position"][data-case="base"]')).not.toBeEmpty();
+      await expect(page.locator('#calculator [data-out="position"][data-case="base"]')).toHaveText(c.at);
+      // the cost hint is a description, not part of the field's name (read once, not twice)
+      await expect(page.locator('#calculator input[name="projectCost"]')).toHaveAccessibleName(c.projectLabel);
       await expect(page.locator('#calculator input[name="reviewCostPerYear"]')).toBeVisible();
     });
 

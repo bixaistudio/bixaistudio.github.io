@@ -69,11 +69,13 @@ const outs = [
 
     <div class="fields">
       {fields.map((f) => (
-        <label>
-          <span>{f.label}</span>
-          <input type="number" inputmode="decimal" min="0" step={f.step} name={f.name} value={small[f.name]} aria-describedby={hints[f.name] ? `hint-${f.name}` : undefined} />
+        <div class="field">
+          <label>
+            <span>{f.label}</span>
+            <input type="number" inputmode="decimal" min="0" step={f.step} name={f.name} value={small[f.name]} aria-describedby={hints[f.name] ? `hint-${f.name}` : undefined} />
+          </label>
           {hints[f.name] && <small id={`hint-${f.name}`}>{hints[f.name]}</small>}
-        </label>
+        </div>
       ))}
     </div>
   </form>
@@ -148,6 +150,7 @@ const outs = [
   .notes { margin: 0; padding-inline-start: var(--space-5); display: grid; gap: var(--space-2); font-size: var(--step--1); }
   .min-volume { color: var(--text); font-weight: 500; }
   .cta { margin-top: var(--space-2); }
+  .field { display: grid; gap: var(--space-1); }
   .fields small { font-size: var(--step--1); color: var(--text-muted); }
   .results { display: grid; gap: var(--space-3); }
   .breakeven { display: grid; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--accent-a); border-radius: var(--radius-md); }

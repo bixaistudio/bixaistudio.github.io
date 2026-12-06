@@ -113,6 +113,14 @@ describe("display helpers", () => {
     expect(linePosition(0.5, 1.2)).toBe("below");
     expect(linePosition(0.5, null)).toBe("below");
   });
+  it("treats exactly one point either side of the line the same way", () => {
+    expect(linePosition(0.35, 0.34)).toBe("at");
+    expect(linePosition(0.35, 0.36)).toBe("at");
+    expect(linePosition(0.2, 0.21)).toBe("at");
+    expect(linePosition(0.2, 0.19)).toBe("at");
+    expect(linePosition(0.35, 0.339)).toBe("above");
+    expect(linePosition(0.35, 0.361)).toBe("below");
+  });
 });
 
 describe("edge inputs", () => {
