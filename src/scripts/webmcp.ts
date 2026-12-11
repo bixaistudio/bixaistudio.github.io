@@ -42,6 +42,7 @@ const TEXT = {
     },
     note: (pilot: string) => `Illustrative. The result is the minimum share the assistant must resolve, not a forecast; a pilot${pilot ? ` (${pilot})` : ""} measures the real share.`,
     invalid: "Every input must be a number of zero or more. Check: ",
+    tooLarge: "The inputs are too large to calculate. Use realistic yearly amounts in one currency.",
     noBreakEven: "No break-even: with these inputs today's contacts cost nothing, so no share can pay anything back.",
     offersTitle: "BixAI Studio offers",
     offersDescription: "BixAI Studio's offer ladder: Assess, Pilot, Build & run, with durations and fee credits. No published prices.",
@@ -62,6 +63,7 @@ const TEXT = {
     },
     note: (pilot: string) => `Cifras ilustrativas. El resultado es la proporción mínima que el asistente debe resolver, no un pronóstico; un piloto${pilot ? ` (${pilot})` : ""} mide la proporción real.`,
     invalid: "Cada dato debe ser un número igual o mayor que cero. Revisa: ",
+    tooLarge: "Los datos son demasiado grandes para calcular. Usa montos anuales realistas en una sola moneda.",
     noBreakEven: "Sin punto de equilibrio: con estos datos los contactos de hoy no cuestan nada, así que ninguna proporción paga algo.",
     offersTitle: "Oferta de BixAI Studio",
     offersDescription: "Los pasos para trabajar con BixAI Studio: Evaluar, Piloto, Construir y operar, con duraciones y abonos. Sin precios publicados.",
@@ -70,6 +72,13 @@ const TEXT = {
 } as const;
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
+
+/** True when every number anywhere in the value is finite (overflow turns products into Infinity or NaN). */
+function allFinite(v: unknown): boolean {
+  if (typeof v === "number") return Number.isFinite(v);
+  if (v && typeof v === "object") return Object.values(v).every(allFinite);
+  return true;
+}
 
 export function breakEvenTool(locale: Locale, offers?: OffersData | null): ToolDefinition {
   const tx = TEXT[locale];
@@ -89,7 +98,7 @@ export function breakEvenTool(locale: Locale, offers?: OffersData | null): ToolD
       const inputs = raw as unknown as RoiInputs;
       const be = breakEven(inputs);
       if (!be) return { breakEven: null, message: tx.noBreakEven, note };
-      return {
+      const result = {
         costPerContact: costPerContact(inputs),
         breakEven: {
           year1Percent: minShareLabel(be.year1Share),
@@ -108,6 +117,10 @@ export function breakEvenTool(locale: Locale, offers?: OffersData | null): ToolD
         message: "",
         note,
       };
+      const yearlyContactCost = inputs.tasksPerMonth * 12 * costPerContact(inputs);
+      return allFinite(result) && Number.isFinite(yearlyContactCost)
+        ? result
+        : { breakEven: null, message: tx.tooLarge, note };
     },
   };
 }

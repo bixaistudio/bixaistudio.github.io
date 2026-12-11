@@ -5,6 +5,12 @@ import { breakEvenTool, findModelContext, offersTool, readOffers, registerAgentT
 
 const FORBIDDEN = ["10–12", "10-12", "15%", "30%", "80%", "$0.09", "0.09"];
 const offersOf = (d: typeof en | typeof es): OffersData => ({ title: d.offers.title, intro: d.offers.intro, steps: d.offers.steps.map((s) => ({ ...s })) });
+/** Paths of every number in a value that is NaN or ±Infinity (JSON.stringify would hide them as null). */
+function nonFinite(v: unknown, path = "$"): string[] {
+  if (typeof v === "number") return Number.isFinite(v) ? [] : [path];
+  if (v && typeof v === "object") return Object.entries(v).flatMap(([k, x]) => nonFinite(x, `${path}.${k}`));
+  return [];
+}
 const run = async (tool: { execute: (i: object) => unknown }, input: object) => JSON.parse(JSON.stringify(await tool.execute(input)));
 
 afterEach(() => {
@@ -44,11 +50,12 @@ describe("bixai_break_even", () => {
     ["string value", { ...ROI_PRESETS.small.cop, minutesPerTask: "eight" }],
     ["missing field", (({ ratePerHour, ...rest }) => rest)(ROI_PRESETS.small.cop)],
     ["infinite value", { ...ROI_PRESETS.small.cop, ratePerHour: Infinity }],
+    ["overflowing volume", { ...ROI_PRESETS.small.cop, tasksPerMonth: 1e308 }],
+    ["overflowing cost per contact", { ...ROI_PRESETS.small.cop, ratePerHour: 1e308, minutesPerTask: 1e10 }],
   ])("%s: null shares and a message, never NaN or a throw", async (_n, input) => {
     const raw = await breakEvenTool("en").execute(input as object);
-    const text = JSON.stringify(raw);
-    expect(text).not.toMatch(/NaN|Infinity|null,"note":null/);
-    const out = JSON.parse(text);
+    expect(nonFinite(raw)).toEqual([]);
+    const out = raw as any;
     expect(out.breakEven).toBeNull();
     expect(typeof out.message).toBe("string");
     expect(out.message.length).toBeGreaterThan(0);
@@ -135,5 +142,11 @@ describe("review fix: pilot duration in the tool note comes from the page's offe
     expect(withOffers.note).toContain("3 a 5 semanas");
     const without = await run(breakEvenTool("en"), ROI_PRESETS.small.cop);
     expect(without.note).not.toMatch(/\d+ to \d+ week/);
+  });
+});
+
+describe("review fix: nonFinite helper", () => {
+  it("finds NaN and Infinity at any depth", () => {
+    expect(nonFinite({ a: 1, b: { c: NaN, d: [Infinity, 2] } })).toEqual(["$.b.c", "$.b.d.0"]);
   });
 });
