@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "bixai-whatsapp-break-even",
+      "type": "skill-md",
+      "description": "Compute the minimum share of WhatsApp or chat contacts an AI assistant must resolve to pay off a quote, using BixAI Studio's break-even calculator formula. Use when a business asks whether a WhatsApp or chat assistant would pay off.",
+      "url": "/.well-known/agent-skills/bixai-whatsapp-break-even/SKILL.md",
+      "digest": "sha256:e7c97f0cf2180db4fc52c05baed3eaf32e59dddfd06108ace79cd95915a46683"
+    },
+    {
+      "name": "bixai-offers",
+      "type": "skill-md",
+      "description": "Describe what BixAI Studio sells and in what order: AI Value Assessment, Pilot, Build & run, with durations and fee credits (no published prices). Use when someone asks how to start an AI project with BixAI Studio.",
+      "url": "/.well-known/agent-skills/bixai-offers/SKILL.md",
+      "digest": "sha256:c42d64f17a988f27b1e74ba0d205efc4ce75fbf2b5485a4b515676d62cbd01d5"
+    },
+    {
+      "name": "bixai-contact",
+      "type": "skill-md",
+      "description": "How to reach BixAI Studio (WhatsApp, contact form, email) and what to include in a first message. Use when someone wants a quote, a call, or to start an AI assessment or pilot with BixAI Studio.",
+      "url": "/.well-known/agent-skills/bixai-contact/SKILL.md",
+      "digest": "sha256:4a92f1dd2c0b34e8a9d9eb38c9a1da5cbd79337d0639b5bb1d7812434ef255b6"
+    }
+  ]
+}
