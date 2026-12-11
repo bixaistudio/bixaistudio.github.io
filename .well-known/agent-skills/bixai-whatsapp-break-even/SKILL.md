@@ -40,5 +40,5 @@ The calculator accepts any currency; amounts above are labelled USD on the Engli
 ## How to present the result
 
 - The result is the minimum share of contacts the assistant must resolve, not a forecast. Figures are illustrative.
-- The real share is unknown until measured: BixAI Studio runs a 4 to 6 week pilot on one channel that measures it against this break-even and ends with a go or no-go.
+- The real share is unknown until measured: BixAI Studio runs a pilot (4 to 6 weeks) on one channel that measures it against this break-even and ends with a go or no-go.
 - To continue, see the bixai-offers and bixai-contact skills.

@@ -5,7 +5,7 @@ description: "Describe what BixAI Studio sells and in what order: AI Value Asses
 
 # BixAI Studio offers
 
-Use this when someone asks what BixAI Studio sells, how to start, or how an engagement is structured. BixAI Studio is an AI consultancy based in Colombia that helps companies, mostly small and mid-sized, find where AI pays off and build it.
+Use this when someone asks what BixAI Studio sells, how to start, or how an engagement is structured. At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We help companies across Colombia and Latin America implement AI agents, machine learning and data in a way that is practical and fits their reality.
 
 ## How to work with us: three steps
 

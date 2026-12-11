@@ -1,6 +1,6 @@
 # BixAI Studio
 
-> We design and run AI agents, multi-agent systems, machine learning and MLOps for measurable business results. AI consultancy based in Colombia, working in Spanish and English. Assess, pilot, then build and run; no published prices. Figures on the site are illustrative.
+> We design and run AI agents, multi-agent systems, machine learning and MLOps for measurable business results. At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We help companies across Colombia and Latin America implement AI agents, machine learning and data in a way that is practical and fits their reality. Assess, pilot, then build and run; no published prices. Figures on the site are illustrative.
 
 Spanish summary: Diseñamos y operamos agentes de IA, sistemas multiagente, aprendizaje automático y MLOps para resultados de negocio medibles.
 
