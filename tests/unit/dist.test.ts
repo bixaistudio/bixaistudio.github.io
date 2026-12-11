@@ -132,6 +132,17 @@ describe.each(pages.map((p) => [urlOf(p), p]))("page %s", (url, file) => {
   });
 });
 
+const textOutputs = existsSync(DIST)
+  ? walk(DIST).filter((p) => /\.(md|txt|json)$/.test(p) && !rel(p).startsWith("/_astro/")).sort()
+  : [];
+
+describe("agent text outputs", () => {
+  it("finds the markdown, txt and json outputs", () => expect(textOutputs.length).toBeGreaterThan(25));
+  it.each(textOutputs.map((p) => [rel(p), p]))("%s has no forbidden claims", (_r, p) => {
+    expect(violations(read(p))).toEqual([]);
+  });
+});
+
 describe("legacy URLs", () => {
   it.each(Object.entries(REDIRECTS))("%s -> %s", (from, to) => {
     const file = join(DIST, from);

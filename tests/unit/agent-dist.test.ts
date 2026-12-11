@@ -159,3 +159,13 @@ describe("agent: webmcp bundle", () => {
     }
   });
 });
+
+describe("agent: no BixAI price wording", () => {
+  const PRICE = /our price|nuestro precio|starting at|desde \$|fee of|tarifa de/i;
+  const agentFiles = allFiles.filter((f) => /\.(md|txt|json)$/.test(f) && /^\/(\.well-known|llms\.txt|es\/|en\/)/.test(rel(f)));
+
+  it("finds the agent files", () => expect(agentFiles.length).toBeGreaterThan(25));
+  it.each(agentFiles.map((p) => [rel(p), p]))("%s has no price wording", (_r, p) => {
+    expect(read(p)).not.toMatch(PRICE);
+  });
+});
