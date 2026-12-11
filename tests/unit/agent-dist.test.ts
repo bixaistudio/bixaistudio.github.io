@@ -37,9 +37,11 @@ describe("agent: robots.txt", () => {
     expect(lines.slice(0, ua).some((l) => l.startsWith("#"))).toBe(true);
   });
 
-  it("keeps the sitemap and adds the agentmap", () => {
+  it("keeps the sitemap and only directives Lighthouse accepts", () => {
     expect(lines).toContain(`Sitemap: ${SITE}/sitemap-index.xml`);
-    expect(lines).toContain(`Agentmap: ${SITE}/.well-known/ard.json`);
+    // Lighthouse's robots-txt audit fails on "Agentmap" (unknown directive), dropping SEO below budget.
+    // The ARD manifest is announced by <link rel="ard"> on every page and the /.well-known/ files instead.
+    expect(lines.some((l) => /^Agentmap:/i.test(l))).toBe(false);
   });
 });
 

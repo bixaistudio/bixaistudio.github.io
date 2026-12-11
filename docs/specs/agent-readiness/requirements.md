@@ -40,7 +40,7 @@ Acceptance criteria:
 Acceptance criteria:
 1. THE SYSTEM SHALL serve `/.well-known/ard.json` as valid JSON listing the site's agent resources: the skills index, each skill, and `llms.txt`.
 2. THE SYSTEM SHALL serve `/.well-known/ai-catalog.json` with the same entries, for agents and scanners that still use the predecessor name.
-3. THE SYSTEM SHALL announce the manifest in robots.txt with an `Agentmap:` line, and on every HTML page with `<link rel="ard">` and `<link rel="ai-catalog">`.
+3. THE SYSTEM SHALL announce the manifest on every HTML page with `<link rel="ard">` and `<link rel="ai-catalog">`. (An `Agentmap:` line in robots.txt was dropped during build: Lighthouse's SEO audit rejects it as an unknown directive, which conflicts with Requirement 7.2.)
 4. Each entry SHALL carry an identifier, a display name, a media type, a URL, and two to five example queries an agent might ask.
 
 ### Requirement 3: Agent Skills

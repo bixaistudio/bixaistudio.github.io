@@ -50,8 +50,9 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://bixaistudio.github.io/sitemap-index.xml
-Agentmap: https://bixaistudio.github.io/.well-known/ard.json
 ```
+
+No `Agentmap:` line: Lighthouse's robots-txt audit rejects unknown directives and the SEO budget (R7.2) would fail; the manifest is announced by the head links and the well-known paths instead.
 
 ### 2. Head links (R2.3, R5.3)
 
