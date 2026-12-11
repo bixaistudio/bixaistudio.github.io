@@ -1,9 +1,10 @@
 import type { AstroIntegration } from "astro";
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { localePath, site, t, type Locale } from "../i18n";
 import { isRedirectStub, pageToMarkdown } from "../lib/agent/markdown";
+import { buildSkills, sha256Digest, skillMd, skillsIndex, skillUrl, type Skill } from "../lib/agent/skills";
 
 const SKILL_BREAK_EVEN_URL = "/.well-known/agent-skills/bixai-whatsapp-break-even/SKILL.md";
 
@@ -55,6 +56,19 @@ export function writeMarkdownCopies(distDir: string): number {
   return n;
 }
 
+/** Writes each SKILL.md, then the index with digests of the bytes actually written. */
+export function writeSkills(distDir: string): Skill[] {
+  const skills = buildSkills();
+  const entries = skills.map((skill) => {
+    const file = join(distDir, skillUrl(skill.name));
+    mkdirSync(join(file, ".."), { recursive: true });
+    writeText(file, skillMd(skill));
+    return { skill, digest: sha256Digest(readFileSync(file)) };
+  });
+  writeText(join(distDir, ".well-known/agent-skills/index.json"), `${JSON.stringify(skillsIndex(entries), null, 2)}\n`);
+  return skills;
+}
+
 export default function agentReady(): AstroIntegration {
   return {
     name: "agent-ready",
@@ -62,7 +76,8 @@ export default function agentReady(): AstroIntegration {
       "astro:build:done": ({ dir, logger }) => {
         const distDir = fileURLToPath(dir).replace(/[\\/]$/, "");
         const copies = writeMarkdownCopies(distDir);
-        logger.info(`markdown copies: ${copies}`);
+        const skills = writeSkills(distDir);
+        logger.info(`markdown copies: ${copies}, skills: ${skills.length}`);
       },
     },
   };

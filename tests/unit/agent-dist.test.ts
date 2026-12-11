@@ -81,3 +81,32 @@ describe("agent: markdown copies", () => {
     expect(md).toContain("/.well-known/agent-skills/bixai-whatsapp-break-even/SKILL.md");
   });
 });
+
+describe("agent: skills", () => {
+  const indexPath = join(DIST, ".well-known/agent-skills/index.json");
+
+  it("index.json exists with three skills", () => {
+    expect(existsSync(indexPath)).toBe(true);
+    const idx = JSON.parse(read(indexPath));
+    expect(idx.$schema).toBe("https://schemas.agentskills.io/discovery/0.2.0/schema.json");
+    expect(idx.skills.map((s: { name: string }) => s.name)).toEqual(["bixai-whatsapp-break-even", "bixai-offers", "bixai-contact"]);
+  });
+
+  it("digests match the served files", async () => {
+    const { createHash } = await import("node:crypto");
+    const idx = JSON.parse(read(indexPath));
+    for (const s of idx.skills) {
+      const bytes = readFileSync(join(DIST, s.url));
+      expect(`sha256:${createHash("sha256").update(bytes).digest("hex")}`, s.name).toBe(s.digest);
+    }
+  });
+
+  it("skill names match folders and frontmatter", () => {
+    const idx = JSON.parse(read(indexPath));
+    for (const s of idx.skills) {
+      expect(s.url).toBe(`/.well-known/agent-skills/${s.name}/SKILL.md`);
+      const md = read(join(DIST, s.url));
+      expect(md.startsWith(`---\nname: ${s.name}\ndescription: ${JSON.stringify(s.description)}\n---\n`)).toBe(true);
+    }
+  });
+});
