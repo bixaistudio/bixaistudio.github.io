@@ -110,3 +110,37 @@ describe("agent: skills", () => {
     }
   });
 });
+
+describe("agent: catalogs and llms.txt", () => {
+  const ardPath = join(DIST, ".well-known/ard.json");
+  const legacyPath = join(DIST, ".well-known/ai-catalog.json");
+  const llmsPath = join(DIST, "llms.txt");
+  const localFile = (url: string) => join(DIST, url.replace(SITE, ""));
+
+  it.each(htmlPages.map((p) => [rel(p), p]))("%s links the ARD catalogs", (_r, p) => {
+    const html = read(p);
+    expect(html).toContain('<link rel="ard" href="/.well-known/ard.json"');
+    expect(html).toContain('<link rel="ai-catalog" href="/.well-known/ai-catalog.json"');
+  });
+
+  it("catalog files parse and are identical", () => {
+    expect(existsSync(ardPath) && existsSync(legacyPath)).toBe(true);
+    const ard = JSON.parse(read(ardPath));
+    expect(Array.isArray(ard.entries)).toBe(true);
+    expect(read(legacyPath)).toBe(read(ardPath));
+  });
+
+  it("every catalog url exists in dist", () => {
+    const ard = JSON.parse(read(ardPath));
+    for (const e of ard.entries) {
+      expect(e.url.startsWith(SITE), e.url).toBe(true);
+      expect(existsSync(localFile(e.url)), e.url).toBe(true);
+    }
+  });
+
+  it("every llms.txt link exists in dist", () => {
+    const urls = [...read(llmsPath).matchAll(/\]\((https:\/\/bixaistudio\.github\.io[^)]+)\)/g)].map((m) => m[1]);
+    expect(urls.length).toBeGreaterThan(20);
+    for (const u of urls) expect(existsSync(localFile(u)), u).toBe(true);
+  });
+});

@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { localePath, site, t, type Locale } from "../i18n";
+import { buildArd, buildLlmsTxt } from "../lib/agent/catalog";
 import { isRedirectStub, pageToMarkdown } from "../lib/agent/markdown";
 import { buildSkills, sha256Digest, skillMd, skillsIndex, skillUrl, type Skill } from "../lib/agent/skills";
 
@@ -69,6 +70,14 @@ export function writeSkills(distDir: string): Skill[] {
   return skills;
 }
 
+/** llms.txt plus the ARD manifest under its current and predecessor names. */
+export function writeLlmsAndArd(distDir: string, skills: Skill[]): void {
+  writeText(join(distDir, "llms.txt"), buildLlmsTxt());
+  const ard = `${JSON.stringify(buildArd(skills), null, 2)}\n`;
+  writeText(join(distDir, ".well-known/ard.json"), ard);
+  writeText(join(distDir, ".well-known/ai-catalog.json"), ard);
+}
+
 export default function agentReady(): AstroIntegration {
   return {
     name: "agent-ready",
@@ -77,6 +86,7 @@ export default function agentReady(): AstroIntegration {
         const distDir = fileURLToPath(dir).replace(/[\\/]$/, "");
         const copies = writeMarkdownCopies(distDir);
         const skills = writeSkills(distDir);
+        writeLlmsAndArd(distDir, skills);
         logger.info(`markdown copies: ${copies}, skills: ${skills.length}`);
       },
     },
