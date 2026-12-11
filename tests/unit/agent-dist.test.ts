@@ -144,3 +144,18 @@ describe("agent: catalogs and llms.txt", () => {
     for (const u of urls) expect(existsSync(localFile(u)), u).toBe(true);
   });
 });
+
+describe("agent: webmcp bundle", () => {
+  it("every page embeds the offers JSON for the tools", () => {
+    for (const p of htmlPages) expect(read(p), rel(p)).toContain('<script type="application/json" id="bixai-offers">');
+  });
+
+  it("the webmcp chunk stays small (no dictionaries bundled)", () => {
+    const chunks = allFiles.filter((f) => f.endsWith(".js") && read(f).includes("bixai_break_even"));
+    expect(chunks.length).toBeGreaterThan(0);
+    for (const c of chunks) {
+      expect(statSync(c).size, rel(c)).toBeLessThan(8 * 1024);
+      expect(read(c), rel(c)).not.toContain("Five capabilities to turn data and AI");
+    }
+  });
+});

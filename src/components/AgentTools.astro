@@ -1,0 +1,20 @@
+---
+// WebMCP tools for in-browser agents (src/scripts/webmcp.ts). The offer ladder is embedded as JSON so the
+// script does not bundle the dictionaries. Renders nothing visible.
+import { t, type Locale } from "../i18n";
+import { serializeJsonLd } from "../lib/jsonld";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const o = t(locale).offers;
+const offers = { title: o.title, intro: o.intro, steps: o.steps.map((s) => ({ name: s.name, duration: s.duration, body: s.body, ...("credit" in s ? { credit: s.credit } : {}) })) };
+---
+
+<script type="application/json" id="bixai-offers" set:html={serializeJsonLd(offers)} />
+
+<script>
+  import { registerAgentTools } from "../scripts/webmcp";
+  registerAgentTools(document, navigator, document.documentElement.lang === "en" ? "en" : "es");
+</script>
