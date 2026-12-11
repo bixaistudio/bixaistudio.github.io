@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "test:e2e": "playwright test",
-    "test:dist": "npm run build && vitest run --project built tests/unit/dist.test.ts",
+    "test:dist": "npm run build && vitest run --project built tests/unit/dist.test.ts tests/unit/agent-dist.test.ts",
     "test:http": "npm run build && vitest run --project built tests/unit/http-smoke.test.ts",
     "check": "astro check",
     "lhci": "npm run build && node tools/lhci.mjs",
@@ -37,7 +37,10 @@
     "@axe-core/playwright": "^4.14.1",
     "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.1",
+    "@types/jsdom": "^30.0.0",
+    "@types/turndown": "^5.0.6",
     "jsdom": "^31.0.1",
+    "turndown": "^7.2.5",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   }

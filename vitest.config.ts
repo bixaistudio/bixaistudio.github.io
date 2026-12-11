@@ -8,7 +8,7 @@ export default defineConfig({
           name: "node",
           environment: "node",
           include: ["tests/unit/**/*.test.ts"],
-          exclude: ["tests/unit/dom/**", "tests/unit/dist.test.ts", "tests/unit/http-smoke.test.ts"],
+          exclude: ["tests/unit/dom/**", "tests/unit/dist.test.ts", "tests/unit/agent-dist.test.ts", "tests/unit/http-smoke.test.ts"],
         },
       },
       {
@@ -23,7 +23,7 @@ export default defineConfig({
         test: {
           name: "built",
           environment: "node",
-          include: ["tests/unit/dist.test.ts", "tests/unit/http-smoke.test.ts"],
+          include: ["tests/unit/dist.test.ts", "tests/unit/agent-dist.test.ts", "tests/unit/http-smoke.test.ts"],
         },
       },
     ],

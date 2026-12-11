@@ -22,6 +22,9 @@ const ogLocale = locale === "es" ? "es_ES" : "en_US";
 <link rel="canonical" href={canonical} />
 {alts.map((a) => <link rel="alternate" hreflang={a.locale} href={a.href} />)}
 <link rel="alternate" hreflang="x-default" href={xDefault} />
+<link rel="alternate" type="text/markdown" href={`${localePath(routeKey, locale)}index.md`} />
+<link rel="ard" href="/.well-known/ard.json" />
+<link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="BixAI Studio" />
 <meta property="og:title" content={title} />

@@ -3,6 +3,7 @@ import "../styles/global.css";
 import { INLINE_THEME_SNIPPET } from "../scripts/theme";
 import { es, site } from "../i18n";
 import Logo from "../components/brand/Logo.astro";
+import AgentTools from "../components/AgentTools.astro";
 
 const { title, description } = es.meta.home;
 const ogImage = `${site.url}/img/og-default.png`;
@@ -22,6 +23,8 @@ const redirect = `var l=(navigator.language||"").toLowerCase();location.replace(
     <link rel="alternate" hreflang="es" href={`${site.url}/es/`} />
     <link rel="alternate" hreflang="en" href={`${site.url}/en/`} />
     <link rel="alternate" hreflang="x-default" href={`${site.url}/es/`} />
+    <link rel="ard" href="/.well-known/ard.json" />
+    <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="BixAI Studio" />
     <meta property="og:title" content={title} />
@@ -48,6 +51,7 @@ const redirect = `var l=(navigator.language||"").toLowerCase();location.replace(
         <a class="root-link" href="/en/" hreflang="en" lang="en">English</a>
       </nav>
     </main>
+    <AgentTools locale="es" />
   </body>
 </html>
 

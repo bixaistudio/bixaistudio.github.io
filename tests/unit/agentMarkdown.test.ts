@@ -1,0 +1,61 @@
+import { describe, expect, it } from "vitest";
+import { isRedirectStub, pageToMarkdown } from "../../src/lib/agent/markdown";
+
+const URL = "https://bixaistudio.github.io/en/services/";
+
+function page(main: string, extra = ""): string {
+  return `<!doctype html><html lang="en"><head><title>Services | BixAI Studio</title></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><nav><a href="/en/">Home</a><button>Menu</button></nav></header>
+<main id="main">${main}</main>
+<footer><p>Footer text</p></footer>${extra}</body></html>`;
+}
+
+describe("pageToMarkdown", () => {
+  it("starts with title, canonical url and authority note", () => {
+    const md = pageToMarkdown(page("<h1>Hi</h1>"), URL);
+    expect(md.startsWith("# Services | BixAI Studio\n")).toBe(true);
+    expect(md).toContain(URL);
+    expect(md).toContain("the HTML page is authoritative");
+  });
+
+  it("keeps main content only, with absolute links", () => {
+    const md = pageToMarkdown(page('<h1>Hi</h1><p>Body <a href="/en/contact/">contact</a></p>'), URL);
+    expect(md).toContain("Hi");
+    expect(md).toContain("Body");
+    expect(md).toContain("[contact](https://bixaistudio.github.io/en/contact/)");
+    expect(md).not.toContain("Footer text");
+    expect(md).not.toContain("Menu");
+    expect(md).not.toContain("Skip to content");
+  });
+
+  it("drops noise", () => {
+    const md = pageToMarkdown(
+      page(`<h1>Hi</h1>
+<script>var secret = "SCRIPT";</script><style>.x{color:red}</style><noscript>NOSCRIPT</noscript>
+<svg><text>SVGTEXT</text></svg><span aria-hidden="true">HIDDEN</span>
+<a class="skip-link" href="#x">SKIPLINK</a>
+<section data-calculator><p>CALCWIDGET</p><td>n/a</td></section>`),
+      URL,
+    );
+    for (const s of ["SCRIPT", "color:red", "NOSCRIPT", "SVGTEXT", "HIDDEN", "SKIPLINK", "CALCWIDGET"]) expect(md).not.toContain(s);
+  });
+
+  it("uses LF line endings and no triple blank lines", () => {
+    const md = pageToMarkdown(page("<h1>Hi</h1><p>A</p><p>B</p>"), URL);
+    expect(md).not.toContain("\r");
+    expect(md).not.toMatch(/\n{3,}/);
+    expect(md.endsWith("\n")).toBe(true);
+  });
+
+  it("throws without a main element", () => {
+    expect(() => pageToMarkdown("<html><body><p>x</p></body></html>", URL)).toThrow();
+  });
+});
+
+describe("isRedirectStub", () => {
+  it("detects meta refresh stubs", () => {
+    expect(isRedirectStub('<meta http-equiv="refresh" content="0; url=/es/">')).toBe(true);
+    expect(isRedirectStub(page("<h1>Hi</h1>"))).toBe(false);
+  });
+});
