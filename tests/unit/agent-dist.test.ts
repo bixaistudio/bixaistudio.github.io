@@ -42,3 +42,42 @@ describe("agent: robots.txt", () => {
     expect(lines).toContain(`Agentmap: ${SITE}/.well-known/ard.json`);
   });
 });
+
+const mdOf = (p: string) => p.replace(/index\.html$/, "index.md");
+const h1Of = (html: string) => (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+
+describe("agent: markdown copies", () => {
+  it("finds the content pages", () => {
+    expect(contentPages.length).toBe(22);
+  });
+
+  it.each(contentPages.map((p) => [rel(p), p]))("%s links its markdown copy", (_r, p) => {
+    expect(read(p)).toContain(`<link rel="alternate" type="text/markdown" href="${pathOf(p)}index.md"`);
+  });
+
+  it("root chooser has no markdown link", () => {
+    expect(read(join(DIST, "index.html"))).not.toContain('type="text/markdown"');
+  });
+
+  it.each(contentPages.map((p) => [rel(p), p]))("%s has a clean markdown copy", (_r, p) => {
+    expect(existsSync(mdOf(p))).toBe(true);
+    const md = read(mdOf(p));
+    expect(md.startsWith("# ")).toBe(true);
+    const h1 = h1Of(read(p)).replace(/&amp;/g, "&");
+    expect(h1.length).toBeGreaterThan(0);
+    expect(md.replace(/\\/g, "").replace(/\s+/g, " ")).toContain(h1);
+    expect(md).not.toContain("<script");
+    expect(md).not.toContain("\r");
+    expect(md).not.toMatch(/Skip to content|Saltar al contenido/);
+  });
+
+  it.each([
+    ["en", "/en/whatsapp-assistant/"],
+    ["es", "/es/asistente-whatsapp/"],
+  ])("%s whatsapp copy explains the calculator inputs", async (locale, path) => {
+    const { t } = await import("../../src/i18n");
+    const md = read(join(DIST, path, "index.md"));
+    for (const label of Object.values(t(locale as "es" | "en").assessment.calculator.fields)) expect(md).toContain(label);
+    expect(md).toContain("/.well-known/agent-skills/bixai-whatsapp-break-even/SKILL.md");
+  });
+});

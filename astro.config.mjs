@@ -1,5 +1,6 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
+import agentReady from "./src/integrations/agentReady.ts";
 
 export default defineConfig({
   site: "https://bixaistudio.github.io",
@@ -10,5 +11,5 @@ export default defineConfig({
     locales: ["es", "en"],
     routing: { prefixDefaultLocale: true },
   },
-  integrations: [sitemap()],
+  integrations: [sitemap(), agentReady()],
 });
