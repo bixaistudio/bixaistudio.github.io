@@ -20,7 +20,7 @@ export function buildLlmsTxt(): string {
   return [
     "# BixAI Studio",
     "",
-    `> ${en.meta.home.description} AI consultancy based in Colombia, working in Spanish and English. Assess, pilot, then build and run; no published prices. Figures on the site are illustrative.`,
+    `> ${en.meta.home.description} ${en.about.intro} Assess, pilot, then build and run; no published prices. Figures on the site are illustrative.`,
     "",
     `Spanish summary: ${es.meta.home.description}`,
     "",

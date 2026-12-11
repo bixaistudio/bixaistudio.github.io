@@ -75,3 +75,12 @@ describe("buildArd", () => {
     expect(ardEntryErrors({ identifier: "nope", displayName: "x", type: "text/plain" }).length).toBeGreaterThan(0);
   });
 });
+
+describe("review fix: llms.txt claims", () => {
+  it("summary uses the site's own words, not unsupported claims", async () => {
+    const { en } = await import("../../src/i18n");
+    const txt = buildLlmsTxt();
+    expect(txt).not.toMatch(/based in Colombia|small and mid-sized/i);
+    expect(txt).toContain(en.about.intro);
+  });
+});

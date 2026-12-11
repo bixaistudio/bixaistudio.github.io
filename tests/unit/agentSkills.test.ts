@@ -100,3 +100,19 @@ describe("skillsIndex", () => {
     }
   });
 });
+
+describe("review fix: claims come from the site's own text", () => {
+  const pilot = en.offers.steps.find((s) => s.key === "pilot")!;
+
+  it("offers skill describes the company with the about page's words, not unsupported claims", () => {
+    const body = byName("bixai-offers").body;
+    expect(body).not.toMatch(/small and mid-sized|based in Colombia/i);
+    expect(body).toContain(en.about.intro);
+  });
+
+  it("break-even skill takes the pilot duration from the offer ladder", () => {
+    const body = byName("bixai-whatsapp-break-even").body;
+    expect(body).toContain(`pilot (${pilot.duration.toLowerCase()})`);
+    expect(body).not.toContain("4 to 6 week pilot");
+  });
+});

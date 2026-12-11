@@ -12,7 +12,7 @@ export interface ModelContextLike {
 export interface OffersData {
   title: string;
   intro: string;
-  steps: { name: string; duration: string; body: string; credit?: string }[];
+  steps: { key?: string; name: string; duration: string; body: string; credit?: string }[];
 }
 
 export interface ToolDefinition {
@@ -40,7 +40,7 @@ const TEXT = {
       whatsappCostPerYear: "WhatsApp messaging fees a year",
       reviewCostPerYear: "Own team's review and upkeep a year",
     },
-    note: "Illustrative. The result is the minimum share the assistant must resolve, not a forecast; a 4 to 6 week pilot measures the real share.",
+    note: (pilot: string) => `Illustrative. The result is the minimum share the assistant must resolve, not a forecast; a pilot${pilot ? ` (${pilot})` : ""} measures the real share.`,
     invalid: "Every input must be a number of zero or more. Check: ",
     noBreakEven: "No break-even: with these inputs today's contacts cost nothing, so no share can pay anything back.",
     offersTitle: "BixAI Studio offers",
@@ -60,7 +60,7 @@ const TEXT = {
       whatsappCostPerYear: "Tarifas de mensajería de WhatsApp al año",
       reviewCostPerYear: "Revisión y mantenimiento por tu equipo al año",
     },
-    note: "Cifras ilustrativas. El resultado es la proporción mínima que el asistente debe resolver, no un pronóstico; un piloto de 4 a 6 semanas mide la proporción real.",
+    note: (pilot: string) => `Cifras ilustrativas. El resultado es la proporción mínima que el asistente debe resolver, no un pronóstico; un piloto${pilot ? ` (${pilot})` : ""} mide la proporción real.`,
     invalid: "Cada dato debe ser un número igual o mayor que cero. Revisa: ",
     noBreakEven: "Sin punto de equilibrio: con estos datos los contactos de hoy no cuestan nada, así que ninguna proporción paga algo.",
     offersTitle: "Oferta de BixAI Studio",
@@ -71,8 +71,9 @@ const TEXT = {
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
-export function breakEvenTool(locale: Locale): ToolDefinition {
+export function breakEvenTool(locale: Locale, offers?: OffersData | null): ToolDefinition {
   const tx = TEXT[locale];
+  const note = tx.note((offers?.steps.find((s) => s.key === "pilot")?.duration ?? "").toLowerCase());
   const properties: Record<string, object> = {};
   for (const f of FIELDS) properties[f] = { type: "number", minimum: 0, description: tx.fields[f] };
   return {
@@ -84,10 +85,10 @@ export function breakEvenTool(locale: Locale): ToolDefinition {
     async execute(input: object) {
       const raw = (input ?? {}) as Record<string, unknown>;
       const bad = FIELDS.filter((f) => typeof raw[f] !== "number" || !Number.isFinite(raw[f]) || (raw[f] as number) < 0);
-      if (bad.length) return { breakEven: null, message: tx.invalid + bad.join(", "), note: tx.note };
+      if (bad.length) return { breakEven: null, message: tx.invalid + bad.join(", "), note };
       const inputs = raw as unknown as RoiInputs;
       const be = breakEven(inputs);
-      if (!be) return { breakEven: null, message: tx.noBreakEven, note: tx.note };
+      if (!be) return { breakEven: null, message: tx.noBreakEven, note };
       return {
         costPerContact: costPerContact(inputs),
         breakEven: {
@@ -105,7 +106,7 @@ export function breakEvenTool(locale: Locale): ToolDefinition {
           };
         }),
         message: "",
-        note: tx.note,
+        note,
       };
     },
   };
@@ -149,8 +150,8 @@ export function registerAgentTools(doc: Document, nav: Navigator, locale: Locale
   try {
     const mc = findModelContext(doc, nav);
     if (!mc) return;
-    const tools = [breakEvenTool(locale)];
     const offers = readOffers(doc);
+    const tools = [breakEvenTool(locale, offers)];
     if (offers) tools.push(offersTool(offers, locale));
     for (const tool of tools) {
       try {

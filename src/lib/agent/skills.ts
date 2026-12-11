@@ -32,6 +32,9 @@ function workedExample(size: "small" | "medium", currency: Currency): string {
   );
 }
 
+/** Pilot duration from the offer ladder, lower-cased for use mid-sentence. */
+const pilotDuration = () => (en.offers.steps.find((s) => s.key === "pilot")?.duration ?? "").toLowerCase();
+
 function breakEvenSkill(): Skill {
   const f = en.assessment.calculator.fields;
   const body = `# WhatsApp and chat assistant break-even (BixAI Studio)
@@ -68,7 +71,7 @@ ${(["small", "medium"] as const).flatMap((s) => (["cop", "usd"] as const).map((c
 ## How to present the result
 
 - The result is the minimum share of contacts the assistant must resolve, not a forecast. Figures are illustrative.
-- The real share is unknown until measured: BixAI Studio runs a 4 to 6 week pilot on one channel that measures it against this break-even and ends with a go or no-go.
+- The real share is unknown until measured: BixAI Studio runs a pilot (${pilotDuration()}) on one channel that measures it against this break-even and ends with a go or no-go.
 - To continue, see the bixai-offers and bixai-contact skills.
 `;
   return {
@@ -86,7 +89,7 @@ function offersSkill(): Skill {
       .join("\n");
   const body = `# BixAI Studio offers
 
-Use this when someone asks what BixAI Studio sells, how to start, or how an engagement is structured. BixAI Studio is an AI consultancy based in Colombia that helps companies, mostly small and mid-sized, find where AI pays off and build it.
+Use this when someone asks what BixAI Studio sells, how to start, or how an engagement is structured. ${en.about.intro}
 
 ## ${en.offers.title}
 

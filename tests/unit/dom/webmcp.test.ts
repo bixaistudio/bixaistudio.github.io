@@ -126,3 +126,14 @@ describe("registerAgentTools", () => {
     expect(registerTool.mock.calls.map((c) => c[0].name)).toEqual(["bixai_break_even"]);
   });
 });
+
+describe("review fix: pilot duration in the tool note comes from the page's offers", () => {
+  it("uses the embedded pilot duration, and no hard-coded duration without offers", async () => {
+    const offers = offersOf(es);
+    offers.steps = offers.steps.map((s) => (s.name === "Piloto" ? { ...s, duration: "3 a 5 semanas" } : s));
+    const withOffers = await run(breakEvenTool("es", offers), ROI_PRESETS.small.cop);
+    expect(withOffers.note).toContain("3 a 5 semanas");
+    const without = await run(breakEvenTool("en"), ROI_PRESETS.small.cop);
+    expect(without.note).not.toMatch(/\d+ to \d+ week/);
+  });
+});

@@ -9,7 +9,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const o = t(locale).offers;
-const offers = { title: o.title, intro: o.intro, steps: o.steps.map((s) => ({ name: s.name, duration: s.duration, body: s.body, ...("credit" in s ? { credit: s.credit } : {}) })) };
+const offers = { title: o.title, intro: o.intro, steps: o.steps.map((s) => ({ key: s.key, name: s.name, duration: s.duration, body: s.body, ...("credit" in s ? { credit: s.credit } : {}) })) };
 ---
 
 <script type="application/json" id="bixai-offers" set:html={serializeJsonLd(offers)} />
