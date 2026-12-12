@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alternatesFor, postPath, readingMinutes, sortedPosts, switchTarget, type PostMeta } from "../../src/lib/blog/posts";
+import { alternatesFor, bodyText, postPath, readingMinutes, sortedPosts, switchTarget, type PostMeta } from "../../src/lib/blog/posts";
 import { readBlogDates, readPostsMeta } from "../../src/lib/blog/readPosts";
 import { t } from "../../src/i18n";
 import { trafficShare } from "../../src/lib/blog/stats";
@@ -97,4 +97,27 @@ describe("diagram figures", () => {
     expect(trafficShare.map((r) => r.year)).toEqual([2023, 2024, 2025]);
     expect(trafficShare.map((r) => r.automated.value)).toEqual([49.6, 51, 53]);
   });
+});
+
+describe("launch article content", () => {
+  const launch = readPostsMeta("src/content/blog").filter((p) => p.translationKey === "aeo-launch");
+  for (const p of launch) {
+    const words = bodyText(p.body).split(/\s+/).filter(Boolean).length;
+    it(`${p.locale}: 1,200 to 2,000 words (${words})`, () => {
+      expect(words).toBeGreaterThanOrEqual(1200);
+      expect(words).toBeLessThanOrEqual(2000);
+    });
+    it(`${p.locale}: every source is cited in the text`, () => {
+      for (const s of p.sources) expect(p.body, s.id).toContain(`(#source-${s.id})`);
+    });
+    it(`${p.locale}: opens with an imagined scene, framed as such`, () => {
+      const firstPara = p.body.replace(/^(import .*\n)+/m, "").trim().split(/\n\s*\n/).find((x) => !x.startsWith("#")) ?? "";
+      expect(firstPara).toMatch(p.locale === "es" ? /Imagina/ : /Imagine/);
+    });
+    it(`${p.locale}: eight sections, diagrams in place`, () => {
+      expect(p.body.match(/^## /gm)?.length).toBe(8);
+      for (const d of ["<TrafficShare", "<JourneyCompare", "<AgentSignals"]) expect(p.body).toContain(d);
+      expect(p.body).not.toMatch(/Draft\.|Borrador\./);
+    });
+  }
 });
