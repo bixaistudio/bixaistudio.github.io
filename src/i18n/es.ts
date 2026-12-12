@@ -497,6 +497,10 @@ export const es = {
       assessment: "Ver el Diagnóstico de valor en IA",
     },
   },
+  notFound: {
+    title: "Página no encontrada",
+    text: "Esta página no existe o cambió de dirección. Estos enlaces pueden ayudarte:",
+  },
   a11y: {
     skipLink: "Saltar al contenido",
     themeLight: "Tema claro",

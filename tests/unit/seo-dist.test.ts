@@ -69,3 +69,29 @@ describe("seo: breadcrumbs and collections", () => {
     });
   }
 });
+
+describe("seo: 404 page", () => {
+  const html = existsSync(join(DIST, "404.html")) ? readFileSync(join(DIST, "404.html"), "utf8") : "";
+  it("exists and is noindex", () => {
+    expect(html).toContain('<meta name="robots" content="noindex">');
+    expect(html).not.toContain('rel="canonical"');
+  });
+  it("has a Spanish part, then an English part, each with useful links", () => {
+    const es = html.indexOf('<section lang="es"');
+    const enAt = html.indexOf('<section lang="en"');
+    expect(es).toBeGreaterThan(-1);
+    expect(enAt).toBeGreaterThan(es);
+    const esPart = html.slice(es, enAt);
+    const enPart = html.slice(enAt);
+    for (const href of ["/es/", "/es/servicios/", "/es/blog/", "/es/contacto/"]) expect(esPart).toContain(`href="${href}"`);
+    for (const href of ["/en/", "/en/services/", "/en/blog/", "/en/contact/"]) expect(enPart).toContain(`href="${href}"`);
+    expect(html.match(/<h1[\s>]/g)?.length).toBe(1);
+  });
+  it("is kept out of the sitemap, llms.txt and Markdown copies", () => {
+    const sm = readFileSync(join(DIST, "sitemap-0.xml"), "utf8");
+    expect(sm).not.toContain("404");
+    expect(readFileSync(join(DIST, "llms.txt"), "utf8")).not.toContain("404");
+    expect(existsSync(join(DIST, "404.md"))).toBe(false);
+    expect(existsSync(join(DIST, "404", "index.md"))).toBe(false);
+  });
+});

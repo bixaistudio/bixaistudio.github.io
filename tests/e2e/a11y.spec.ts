@@ -86,3 +86,12 @@ test.describe("reduced motion", () => {
     });
   }
 });
+
+for (const theme of THEMES) {
+  test(`axe /404.html (${theme})`, async ({ page }) => {
+    await page.addInitScript((t) => localStorage.setItem("bixai-theme", t), theme);
+    await page.goto("/404.html");
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
+    expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
+  });
+}

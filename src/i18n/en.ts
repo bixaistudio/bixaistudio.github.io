@@ -497,6 +497,10 @@ export const en = {
       assessment: "See the AI Value Assessment",
     },
   },
+  notFound: {
+    title: "Page not found",
+    text: "This page does not exist or has moved. These links can help:",
+  },
   a11y: {
     skipLink: "Skip to content",
     themeLight: "Light theme",
