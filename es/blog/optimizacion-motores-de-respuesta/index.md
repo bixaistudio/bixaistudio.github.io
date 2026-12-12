@@ -50,7 +50,7 @@ El tráfico automatizado cuenta todos los bots, buenos y malos: rastreadores de 
 
 Vale la pena ser precisos con lo que significa esa cifra. “Tráfico automatizado” cuenta todos los bots: rastreadores de buscadores, programas que copian catálogos, monitores de disponibilidad, atacantes y asistentes de IA. La mayor parte no es un agente de IA comprando para alguien. El mismo informe cuenta un 40 % de bots maliciosos y un 13 % de bots buenos.
 
-Otras mediciones dan cifras menores. Cloudflare, que ve una parte enorme del tráfico mundial, encontró que los bots de IA distintos al rastreador de Google hicieron cerca del [4,2 % de las solicitudes de páginas HTML en 2025](https://bixaistudio.github.io/es/blog/optimizacion-motores-de-respuesta/#source-cloudflare-2025). Redes distintas, definiciones distintas.
+Cloudflare mira una porción más estrecha. Encontró que los bots de IA distintos al rastreador de Google hicieron cerca del [4,2 % de las solicitudes de páginas HTML en 2025](https://bixaistudio.github.io/es/blog/optimizacion-motores-de-respuesta/#source-cloudflare-2025), y el propio rastreador de Google, otro 4,5 %.
 
 La lectura honesta es esta: las máquinas ya leen la web más que las personas, y los agentes de IA son una parte pequeña de esas máquinas, pero crecen rápido. Ese crecimiento es lo que le importa a tu negocio.
 
@@ -70,33 +70,12 @@ El cambio no es que la búsqueda desaparezca. Es que aparece una capa nueva entr
 
 **Respuesta corta: la optimización para motores de respuesta (AEO, por su sigla en inglés) es el trabajo de lograr que los asistentes y agentes de IA encuentren tu negocio, lo entiendan, lo citen bien y puedan actuar con él.** El SEO busca que un enlace aparezca arriba en una página de resultados. El AEO busca que tú seas la respuesta, o el proveedor que el agente elige.
 
-SEO
-
-AEO
-
-Quién lee tu sitio
-
-Personas, después de que un buscador las envía
-
-Asistentes y agentes, muchas veces antes que cualquier persona
-
-El objetivo
-
-Aparecer arriba y conseguir el clic
-
-Ser citado correctamente, recomendado o elegido para completar una tarea
-
-Qué funciona
-
-Páginas relevantes, enlaces, velocidad
-
-Datos claros, datos estructurados, permiso y una forma de actuar
-
-Cómo se pierde
-
-Quedas en la segunda página
-
-El agente no puede confirmar un dato y elige a otro
+|  | SEO | AEO |
+| --- | --- | --- |
+| Quién lee tu sitio | Personas, después de que un buscador las envía | Asistentes y agentes, muchas veces antes que cualquier persona |
+| El objetivo | Aparecer arriba y conseguir el clic | Ser citado correctamente, recomendado o elegido para completar una tarea |
+| Qué funciona | Páginas relevantes, enlaces, velocidad | Datos claros, datos estructurados, permiso y una forma de actuar |
+| Cómo se pierde | Quedas en la segunda página | El agente no puede confirmar un dato y elige a otro |
 
 No son rivales. Un buen SEO es una base sólida para el AEO: un sitio rápido, páginas claras y contenido honesto ayudan a los dos. El AEO le agrega una pregunta a todo lo que publicas: ¿una máquina podría leer esto, confiar en ello y usarlo sin adivinar?
 
@@ -140,13 +119,13 @@ Lo que un agente lee en el sitio de una empresa antes de recomendarla o actuar.
 
 **Datos claros en texto.** Escribe tus servicios, horarios, ubicación, políticas y lo que está incluido como texto normal en la página. La información encerrada en imágenes, PDF o ventanas emergentes es fácil de pasar por alto para una persona y difícil de confiar para una máquina.
 
-**Datos estructurados.** JSON-LD es un bloque pequeño de código que le dice a las máquinas, con un vocabulario estándar, quién eres: tu empresa, tus servicios, tus preguntas frecuentes, tus artículos. Los buscadores lo usan desde hace años. Los motores de respuesta también.
+**Datos estructurados.** JSON-LD es un bloque pequeño de código que le dice a las máquinas, con un vocabulario estándar, quién eres: tu empresa, tus servicios, tus preguntas frecuentes, tus artículos. Los buscadores lo usan desde hace años, y le entrega los mismos datos claros a cualquier máquina que lea tu página.
 
 **Un resumen para máquinas.** Un archivo llamado `llms.txt` le da al asistente un mapa corto de tu sitio. Las copias en Markdown de tus páginas le entregan texto limpio, sin menús ni scripts. Las dos cosas reducen el riesgo de que un agente te lea mal.
 
 **Permiso.** Tu archivo `robots.txt` ya no solo dice qué bots pueden entrar, sino qué puede hacer la IA con tu contenido: usarlo para búsqueda, para respuestas o para entrenamiento. Si no dices nada, otros deciden por ti.
 
-**Una forma de actuar.** Un agente que ya te eligió necesita un siguiente paso claro: un formulario sencillo, un enlace de reserva, un número de WhatsApp o una herramienta hecha para agentes. Estándares nuevos de los navegadores, como WebMCP, permiten que una página ofrezca herramientas que un agente puede usar directamente.
+**Una forma de actuar.** Un agente que ya te eligió necesita un siguiente paso claro: un formulario sencillo, un enlace de reserva, un número de WhatsApp o una herramienta hecha para agentes. Propuestas de estándar para navegadores, como WebMCP, permitirían que una página ofrezca herramientas que un agente pueda usar directamente.
 
 ## Cinco primeros pasos
 

@@ -50,7 +50,7 @@ Automated traffic counts every bot, good and bad: search crawlers, scrapers, mon
 
 It is worth being precise about what that number means. “Automated traffic” counts every bot: search engine crawlers, price scrapers, uptime monitors, attackers and AI assistants. Most of it is not an AI agent shopping for someone. The same report counts 40% of traffic as bad bots and 13% as good bots.
 
-Other measurements give smaller numbers. Cloudflare, which sees a large share of the world’s web traffic, found that AI bots other than Google’s crawler made about [4.2% of HTML requests in 2025](https://bixaistudio.github.io/en/blog/answer-engine-optimization/#source-cloudflare-2025). Different networks, different definitions.
+Cloudflare looks at a narrower slice. It found that AI bots other than Google’s crawler made about [4.2% of HTML requests in 2025](https://bixaistudio.github.io/en/blog/answer-engine-optimization/#source-cloudflare-2025), and Google’s own crawler another 4.5%.
 
 So the honest reading is this: machines already read the web more than people do, and AI agents are a small but fast-growing part of those machines. That growth is what matters for your business.
 
@@ -70,33 +70,12 @@ The change is not that search disappears. It is that a new layer appears between
 
 **Short answer: Answer Engine Optimization (AEO) is the work of making your business easy for AI assistants and agents to find, understand, quote and act on.** SEO aims to rank a link on a results page. AEO aims to be the answer, or the provider the agent chooses.
 
-SEO
-
-AEO
-
-Who reads your site
-
-People, after a search engine sends them
-
-Assistants and agents, often before any person does
-
-The goal
-
-Rank high and get the click
-
-Be quoted correctly, recommended, or chosen to complete a task
-
-What wins
-
-Relevant pages, links, speed
-
-Clear facts, structured data, permission and a way to act
-
-How you lose
-
-You appear on page two
-
-The agent cannot confirm a fact, so it picks someone else
+|  | SEO | AEO |
+| --- | --- | --- |
+| Who reads your site | People, after a search engine sends them | Assistants and agents, often before any person does |
+| The goal | Rank high and get the click | Be quoted correctly, recommended, or chosen to complete a task |
+| What wins | Relevant pages, links, speed | Clear facts, structured data, permission and a way to act |
+| How you lose | You appear on page two | The agent cannot confirm a fact, so it picks someone else |
 
 The two are not rivals. Good SEO is a strong base for AEO: a fast site, clear pages and honest content help both. AEO adds one question to everything you publish: could a machine read this, trust it and use it without guessing?
 
@@ -140,13 +119,13 @@ What an agent reads on a business's site before it recommends it or acts on it.
 
 **Clear facts in text.** Write your services, hours, location, policies and what is included as normal text on the page. Information locked inside images, PDFs or pop-ups is easy for people to miss and hard for machines to trust.
 
-**Structured data.** JSON-LD is a small block of code that tells machines, in a standard vocabulary, who you are: your business, your services, your frequently asked questions, your articles. Search engines have used it for years. Answer engines use it too.
+**Structured data.** JSON-LD is a small block of code that tells machines, in a standard vocabulary, who you are: your business, your services, your frequently asked questions, your articles. Search engines have used it for years, and it gives any machine reading your page the same clear facts.
 
 **A summary for machines.** A file called `llms.txt` gives an assistant a short map of your site. Markdown copies of your pages give it clean text without menus and scripts. Both reduce the chance that an agent misreads you.
 
 **Permission.** Your `robots.txt` file can now say not only which bots may visit, but what AI may do with your content: use it for search, for answers, or for training. Silence leaves the decision to others.
 
-**A way to act.** An agent that has chosen you needs a clear next step: a simple form, a booking link, a WhatsApp number, or a tool built for agents. New browser standards such as WebMCP let a page offer tools that an agent can call directly.
+**A way to act.** An agent that has chosen you needs a clear next step: a simple form, a booking link, a WhatsApp number, or a tool built for agents. Proposed browser standards such as WebMCP would let a page offer tools that an agent can call directly.
 
 ## Five first steps
 
