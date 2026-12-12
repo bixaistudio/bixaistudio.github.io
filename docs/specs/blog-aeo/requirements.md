@@ -27,7 +27,7 @@ Gaps, in order of value:
 
 Owner decisions (2026-12-12): build with approach A (Markdown posts in Astro, diagrams drawn as SVG/HTML components); every statistic in a diagram cites a real source; stay on GitHub Pages.
 
-Calls made by Claude, open to correction: every post in Spanish and English, Spanish the default; the author of the launch article is Eduardo Toledo, Chief AI Officer, as listed on the About page; the call to action links to the existing contact and AI-assessment pages (no new priced service).
+Calls made by Claude, open to correction: every post in Spanish and English, Spanish the default; every post is by Eduardo Toledo (owner decision, 2026-12-12), with his title as listed on the About page; the call to action links to the existing contact and AI-assessment pages (no new priced service).
 
 ## Out of scope
 
@@ -50,6 +50,9 @@ Acceptance criteria:
 4. THE SYSTEM SHALL add a "Blog" link to the main navigation and the footer, in both languages.
 5. Blog pages SHALL use the site's layout, theme (light and dark) and typography, and add no client-side JavaScript.
 6. THE SYSTEM SHALL serve an RSS feed per language at `/es/blog/rss.xml` and `/en/blog/rss.xml`, linked from the blog pages' head.
+7. At the end of each post, THE SYSTEM SHALL show an author line with the name and job title at BixAI Studio, taken from the About page team list so the two never disagree. For Eduardo Toledo:
+   - English: "Author: Eduardo Toledo, Chief AI Officer (CAIO) · AI Strategy & Governance, BixAI Studio"
+   - Spanish: "Autor: Eduardo Toledo, Chief AI Officer (CAIO) · Estrategia y Gobierno de IA, BixAI Studio"
 
 ### Requirement 2: Launch article
 
