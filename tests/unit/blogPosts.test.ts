@@ -161,3 +161,11 @@ describe("launch article: AEO is Agentic Engine Optimization", () => {
     expect(t("es").meta.blog.description).not.toMatch(/motores de respuesta/i);
   });
 });
+
+describe("blog copy", () => {
+  it('does not describe itself as "plain language"', () => {
+    for (const l of ["en", "es"] as const) {
+      for (const text of [t(l).blog.subtitle, t(l).meta.blog.description]) expect(text).not.toMatch(/plain[- ]language|lenguaje sencillo/i);
+    }
+  });
+});

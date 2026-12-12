@@ -481,7 +481,7 @@ export const en = {
   },
   blog: {
     title: "Blog",
-    subtitle: "Plain-language stories about AI in real businesses: what is changing, why it matters and what to do about it.",
+    subtitle: "Stories about AI in real businesses: what is changing, why it matters and what to do about it.",
     published: "Published",
     updated: "Updated",
     minRead: "min read",
@@ -519,7 +519,7 @@ export const en = {
     "case-passport": { title: "Passport Technology: analytics and agents | BixAI Studio", description: "Analytics and agents for Passport Technology: money-laundering detection, dynamic pricing, cash forecasting and defect detection for ATMs." },
     "case-convatec": { title: "Convatec Colombia: learning assistant | BixAI Studio", description: "How BixAI built an assistant on Convatec Colombia's e-learning platform that answers learners' questions about the courses offered." },
     about: { title: "About | BixAI Studio", description: "Meet the BixAI Studio team and the practical approach we take to putting AI, machine learning and data into real operations." },
-    blog: { title: "Blog | BixAI Studio", description: "Stories and practical guides on AI agents, agentic engine optimization and data for businesses in Colombia and Latin America, written in plain language." },
+    blog: { title: "Blog | BixAI Studio", description: "Stories and practical guides on AI agents, agentic engine optimization and data for businesses in Colombia and Latin America." },
     contact: { title: "Contact | BixAI Studio", description: "Contact BixAI Studio by WhatsApp, email or form. Tell us about your business and what you want to automate with artificial intelligence." },
   },
 } satisfies Dictionary;
