@@ -122,6 +122,23 @@ Acceptance criteria:
 2. Lighthouse budgets SHALL stay green and SHALL cover the blog index and the post.
 3. All existing unit, built-site and end-to-end tests SHALL pass, and the internal-links test SHALL cover the new pages.
 
+### Requirement 8: Home agent diagram readable on phones
+
+**User story:** As a visitor on a phone, I want the home page diagram (Planner, Tool agent A and B, Data & memory, Output) to read clearly, so that I understand at a glance how an agent system works.
+
+Findings (screenshots of https://bixaistudio.github.io/en/ at 320–1024 px, 2026-12-12):
+- 320–640 px (narrow layout): the connecting lines run in a gutter of a few pixels beside the boxes. On the left they bunch together and the moving dots are clipped at the diagram's edge; on the right three lines overlap into Output. The flow Planner → three parallel steps → Output is hard to follow. The diagram is about 460 px tall at 390 px width.
+- 1024 px and wider (two-column hero): the wide layout shrinks to about 480 px, so labels render at about 10 px.
+
+Acceptance criteria:
+1. WHEN the screen is 320 to 640 px wide, THE SYSTEM SHALL show a layout where the flow Planner → the three parallel steps → Output is clear: lines do not overlap or bunch, nothing is clipped at the diagram's edge, and the parallel steps read as one group.
+2. At every width from 320 px up, diagram labels SHALL render at 12 px or larger, and no label SHALL be cut off or overflow its box, in Spanish and English.
+3. At 390 px width, the diagram SHALL be no taller than 400 px, so the hero's call to action is not pushed far down.
+4. The diagram SHALL cause no horizontal scrolling at any width.
+5. The diagram SHALL keep its current behaviour otherwise: one accessible name (its caption), light and dark themes, animation only when the visitor allows motion, and no client-side JavaScript.
+6. The desktop layout between 641 and 1023 px SHALL look as it does today.
+7. An end-to-end test SHALL check criteria 2 to 4 at 320, 390, 768 and 1280 px.
+
 ## Success measure
 
-The launch article is live in both languages. Google's Rich Results Test and the Schema.org validator report no errors on the post, the FAQ pages and the home page. The article and its sources show up in `llms.txt` and its Markdown copy. The isitagentready.com score does not drop.
+The launch article is live in both languages. Google's Rich Results Test and the Schema.org validator report no errors on the post, the FAQ pages and the home page. The article and its sources show up in `llms.txt` and its Markdown copy. The isitagentready.com score does not drop. The home diagram reads clearly on a phone.
