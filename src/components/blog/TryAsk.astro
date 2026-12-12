@@ -1,0 +1,45 @@
+---
+import type { Locale } from "../../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+// A plain GET form: chatgpt.com/?q= opens ChatGPT with the question filled in (checked 2026-12-12).
+// target="_blank" implies noopener in current browsers. No JavaScript, so the blog keeps its no-script rule. Other assistants don't accept ?q= reliably: copy and paste.
+const L = {
+  en: {
+    title: "Try it now",
+    label: "Change this to a question your own customers ask, without your business name:",
+    question: "Which AI consultancy in Colombia can make my website readable by AI agents?",
+    button: "Ask ChatGPT",
+    note: "Opens ChatGPT in a new tab with your question ready; press send there. For Gemini, Copilot, Perplexity or Claude, copy the question and paste it. Nothing you type passes through our site.",
+  },
+  es: {
+    title: "Pruébalo ahora",
+    label: "Cámbiala por una pregunta que hagan tus clientes, sin el nombre de tu empresa:",
+    question: "¿Qué consultora de IA en Colombia puede hacer que mi sitio web sea legible para agentes de IA?",
+    button: "Preguntarle a ChatGPT",
+    note: "Abre ChatGPT en una pestaña nueva con tu pregunta lista; allí presiona enviar. Para Gemini, Copilot, Perplexity o Claude, copia la pregunta y pégala. Nada de lo que escribes pasa por nuestro sitio.",
+  },
+}[locale];
+---
+
+<form class="try-ask" action="https://chatgpt.com/" method="get" target="_blank">
+  <p class="try-title">{L.title}</p>
+  <label for="try-ask-q">{L.label}</label>
+  <textarea id="try-ask-q" name="q" rows="4">{L.question}</textarea>
+  <div><button type="submit">{L.button}</button></div>
+  <p class="try-note">{L.note}</p>
+</form>
+
+<style>
+  .try-ask { margin: var(--space-6) 0; padding: var(--space-5); border: 2px solid var(--accent-a); border-radius: var(--radius-lg); background: var(--surface); display: grid; gap: var(--space-3); }
+  @media (max-width: 40rem) { .try-ask { padding: var(--space-4); } }
+  .try-ask .try-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); }
+  .try-ask label { font-weight: 600; }
+  .try-ask textarea { width: 100%; box-sizing: border-box; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-2); color: var(--text); font: inherit; resize: vertical; }
+  .try-ask textarea:focus-visible, .try-ask button:focus-visible { outline: 2px solid var(--accent-a); outline-offset: 2px; }
+  .try-ask button { min-height: 2.75rem; padding: 0 var(--space-5); border: 0; border-radius: var(--radius-pill); background: var(--gradient); color: var(--on-accent); font: inherit; font-weight: 600; cursor: pointer; }
+  .try-ask .try-note { margin: 0; font-size: 0.95rem; color: var(--text-muted); }
+</style>

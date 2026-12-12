@@ -1,0 +1,52 @@
+---
+import Figure from "../Figure.astro";
+import type { Locale } from "../../../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+// A concept, not a measurement: no numbers.
+const L = {
+  en: {
+    caption: "Four ways to see whether AI agents find, read and use your business, repeated every month.",
+    steps: [
+      { t: "Can they find you?", d: "Ask assistants what your customers ask, without your name." },
+      { t: "Can they read you?", d: "Give an assistant your address and check every fact it returns." },
+      { t: "Who visits?", d: "AI bots in your server logs, by kind: training, search, or a customer asking now." },
+      { t: "Who arrives?", d: "Visitors sent by assistants, in your analytics referrals and tags." },
+    ],
+    loop: "Fix what you found, then ask again next month",
+  },
+  es: {
+    caption: "Cuatro formas de ver si los agentes de IA encuentran, leen y usan tu negocio, repetidas cada mes.",
+    steps: [
+      { t: "¿Te encuentran?", d: "Pregúntales a los asistentes lo que preguntan tus clientes, sin tu nombre." },
+      { t: "¿Te leen bien?", d: "Dale a un asistente tu dirección web y revisa cada dato que responde." },
+      { t: "¿Quién te visita?", d: "Bots de IA en los registros de tu servidor, por tipo: entrenamiento, búsqueda o un cliente preguntando ahora." },
+      { t: "¿Quién llega?", d: "Visitantes enviados por asistentes, en las referencias y etiquetas de tu analítica." },
+    ],
+    loop: "Corrige lo que encontraste y vuelve a preguntar el próximo mes",
+  },
+}[locale];
+---
+
+<Figure kind="measure-loop" caption={L.caption}>
+  <div class="loop-wrap">
+    <ol class="steps">
+      {L.steps.map((s) => (
+        <li><strong>{s.t}</strong><span>{s.d}</span></li>
+      ))}
+    </ol>
+    <p class="loop"><span aria-hidden="true">↻ </span>{L.loop}</p>
+  </div>
+</Figure>
+
+<style>
+  .loop-wrap { display: grid; gap: var(--space-4); }
+  /* .loop-wrap prefix: outranks the article's .prose ol/li/p rules. */
+  .loop-wrap .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .loop-wrap .steps li { display: grid; gap: var(--space-1); align-content: start; padding: var(--space-3); border: 1px solid var(--border); border-top: 3px solid var(--accent-a); border-radius: var(--radius-md); background: var(--surface-2); font-size: 0.95rem; }
+  .loop-wrap .steps span { color: var(--text-muted); }
+  .loop-wrap .loop { margin: 0; padding: var(--space-3); border: 2px dashed var(--accent-b); border-radius: var(--radius-lg); text-align: center; font-weight: 600; }
+</style>
