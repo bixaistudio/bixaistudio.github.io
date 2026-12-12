@@ -22,6 +22,7 @@ Spanish summary: Diseñamos y operamos agentes de IA, sistemas multiagente, apre
 ### Blog
 
 - [Your next customer may not be human: why AEO matters now](https://bixaistudio.github.io/en/blog/agentic-engine-optimization/index.md): AI assistants and agents now research, compare and book for people. What Agentic Engine Optimization is, and how to make your business their choice.
+- [Is any agent reading you? How to measure AEO](https://bixaistudio.github.io/en/blog/how-to-measure-aeo/index.md): We asked three AI assistants about our own company. None found us. How to measure whether AI agents can find, read and recommend your business.
 
 ## Español
 
@@ -40,6 +41,7 @@ Spanish summary: Diseñamos y operamos agentes de IA, sistemas multiagente, apre
 
 ### Blog
 
+- [¿Algún agente te está leyendo? Cómo medir el AEO](https://bixaistudio.github.io/es/blog/como-medir-el-aeo/index.md): Les preguntamos a tres asistentes de IA por nuestra propia empresa. Ninguno nos encontró. Cómo medir si los agentes de IA te encuentran y te recomiendan.
 - [Tu próximo cliente quizá no sea humano: por qué importa el AEO](https://bixaistudio.github.io/es/blog/optimizacion-para-motores-agenticos/index.md): Los asistentes y agentes de IA ya investigan, comparan y reservan por las personas. Qué es la optimización para motores agénticos y cómo ser su elección.
 
 ## For agents
