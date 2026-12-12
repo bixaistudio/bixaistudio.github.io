@@ -164,3 +164,20 @@ describe("article Markdown keeps the SEO/AEO table", () => {
     });
   }
 });
+
+describe("old Answer Engine article URLs redirect to the Agentic ones", () => {
+  const moved = [
+    ["en/blog/answer-engine-optimization", "/en/blog/agentic-engine-optimization/"],
+    ["es/blog/optimizacion-motores-de-respuesta", "/es/blog/optimizacion-para-motores-agenticos/"],
+  ] as const;
+  for (const [from, to] of moved) {
+    it(`/${from}/ redirects to ${to}, noindex, not in the sitemap`, () => {
+      const html = page(from);
+      expect(html).toMatch(new RegExp(`http-equiv="refresh" content="0;\\s*url=(${SITE})?${to}"`));
+      expect(html).toMatch(new RegExp(`rel="canonical" href="(${SITE})?${to}"`));
+      expect(html).toMatch(/name="robots" content="noindex/);
+      expect(file("sitemap-0.xml")).not.toContain(`/${from}/`);
+      expect(file("sitemap-0.xml")).toContain(`${SITE}${to}`);
+    });
+  }
+});

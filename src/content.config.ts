@@ -12,7 +12,7 @@ const source = z.object({
 });
 
 const blog = defineCollection({
-  // ids keep the locale folder ("en/answer-engine-optimization"), so the same slug may exist in both languages.
+  // ids keep the locale folder ("en/agentic-engine-optimization"), so the same slug may exist in both languages.
   loader: glob({ pattern: "**/*.mdx", base: "./src/content/blog", generateId: ({ entry }) => entry.replace(/\.mdx$/, "") }),
   schema: z
     .object({

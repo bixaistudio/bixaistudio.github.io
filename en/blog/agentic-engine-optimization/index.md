@@ -1,6 +1,6 @@
 # Your next customer may not be human: why AEO matters now | BixAI Studio
 
-Source: https://bixaistudio.github.io/en/blog/answer-engine-optimization/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
+Source: https://bixaistudio.github.io/en/blog/agentic-engine-optimization/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
 
 1.  [Home](https://bixaistudio.github.io/en/)
 2.  [Blog](https://bixaistudio.github.io/en/blog/)
@@ -28,21 +28,21 @@ This is an imagined story. But every piece of it already exists, and it is the r
 
 ## The web has new visitors
 
-**Short answer: more than half of web traffic is no longer made by people.** In 2025, automated traffic was 53% of all web traffic and people made the other 47%, according to the [2026 Bad Bot Report by Thales (Imperva)](https://bixaistudio.github.io/en/blog/answer-engine-optimization/#source-imperva-2026). The report says 2024 was the first year bots beat humans.
+**Short answer: more than half of web traffic is no longer made by people.** In 2025, automated traffic was 53% of all web traffic and people made the other 47%, according to the [2026 Bad Bot Report by Thales (Imperva)](https://bixaistudio.github.io/en/blog/agentic-engine-optimization/#source-imperva-2026). The report says 2024 was the first year bots beat humans.
 
 Share of all web traffic made by automated clients (bots of every kind) and by people, by year.
 
 2023
 
-Automated 49.6%, human 50.4%. [Thales (Imperva), 2026 Bad Bot Report](https://bixaistudio.github.io/en/blog/answer-engine-optimization/#source-imperva-2026)
+Automated 49.6%, human 50.4%. [Thales (Imperva), 2026 Bad Bot Report](https://bixaistudio.github.io/en/blog/agentic-engine-optimization/#source-imperva-2026)
 
 2024
 
-Automated 51%, human 49%. [Thales (Imperva), 2026 Bad Bot Report](https://bixaistudio.github.io/en/blog/answer-engine-optimization/#source-imperva-2026)
+Automated 51%, human 49%. [Thales (Imperva), 2026 Bad Bot Report](https://bixaistudio.github.io/en/blog/agentic-engine-optimization/#source-imperva-2026)
 
 2025
 
-Automated 53%, human 47%. [Thales (Imperva), 2026 Bad Bot Report](https://bixaistudio.github.io/en/blog/answer-engine-optimization/#source-imperva-2026)
+Automated 53%, human 47%. [Thales (Imperva), 2026 Bad Bot Report](https://bixaistudio.github.io/en/blog/agentic-engine-optimization/#source-imperva-2026)
 
 What it measures
 
@@ -50,7 +50,7 @@ Automated traffic counts every bot, good and bad: search crawlers, scrapers, mon
 
 It is worth being precise about what that number means. “Automated traffic” counts every bot: search engine crawlers, price scrapers, uptime monitors, attackers and AI assistants. Most of it is not an AI agent shopping for someone. The same report counts 40% of traffic as bad bots and 13% as good bots.
 
-Cloudflare looks at a narrower slice. It found that AI bots other than Google’s crawler made about [4.2% of HTML requests in 2025](https://bixaistudio.github.io/en/blog/answer-engine-optimization/#source-cloudflare-2025), and Google’s own crawler another 4.5%.
+Cloudflare looks at a narrower slice. It found that AI bots other than Google’s crawler made about [4.2% of HTML requests in 2025](https://bixaistudio.github.io/en/blog/agentic-engine-optimization/#source-cloudflare-2025), and Google’s own crawler another 4.5%.
 
 So the honest reading is this: machines already read the web more than people do, and AI agents are a small but fast-growing part of those machines. That growth is what matters for your business.
 
@@ -58,9 +58,9 @@ So the honest reading is this: machines already read the web more than people do
 
 **Short answer: people are starting to ask an assistant for an answer, or for a task to be done, instead of searching and clicking through links.** Two numbers and one habit show the direction.
 
-First, Cloudflare measured how often AI assistants visit a page because a person asked them something right then. It calls this “user action” crawling, and it [grew more than 15 times during 2025](https://bixaistudio.github.io/en/blog/answer-engine-optimization/#source-cloudflare-2025). That is not a crawler building an index. That is an assistant reading your page on behalf of someone like Laura.
+First, Cloudflare measured how often AI assistants visit a page because a person asked them something right then. It calls this “user action” crawling, and it [grew more than 15 times during 2025](https://bixaistudio.github.io/en/blog/agentic-engine-optimization/#source-cloudflare-2025). That is not a crawler building an index. That is an assistant reading your page on behalf of someone like Laura.
 
-Second, Adobe looked at the 2025 holiday shopping season in the United States. Traffic to retail sites from generative AI tools, meaning shoppers who clicked a link from an AI assistant to a store, [rose 693.4% compared with the year before](https://bixaistudio.github.io/en/blog/answer-engine-optimization/#source-adobe-holiday-2025). Growth from a small starting point always looks dramatic, so read this as a direction, not a size. But the direction is clear.
+Second, Adobe looked at the 2025 holiday shopping season in the United States. Traffic to retail sites from generative AI tools, meaning shoppers who clicked a link from an AI assistant to a store, [rose 693.4% compared with the year before](https://bixaistudio.github.io/en/blog/agentic-engine-optimization/#source-adobe-holiday-2025). Growth from a small starting point always looks dramatic, so read this as a direction, not a size. But the direction is clear.
 
 Third, think about your own habits. How often do you now ask a chatbot what you used to type into a search box? Your customers are doing the same.
 
@@ -68,7 +68,7 @@ The change is not that search disappears. It is that a new layer appears between
 
 ## What is AEO, and how is it different from SEO?
 
-**Short answer: Answer Engine Optimization (AEO) is the work of making your business easy for AI assistants and agents to find, understand, quote and act on.** SEO aims to rank a link on a results page. AEO aims to be the answer, or the provider the agent chooses.
+**Short answer: Agentic Engine Optimization (AEO) is the practice of structuring your website, documentation and APIs so AI agents, not just human visitors or traditional search crawlers, can discover, parse and use your product or information.** SEO aims to rank a link on a results page. AEO aims to be the answer, or the provider the agent chooses.
 
 |  | SEO | AEO |
 | --- | --- | --- |

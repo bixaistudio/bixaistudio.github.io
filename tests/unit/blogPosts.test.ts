@@ -138,3 +138,26 @@ describe("launch article: claims described as their sources do", () => {
     });
   }
 });
+
+describe("launch article: AEO is Agentic Engine Optimization", () => {
+  const launch = readPostsMeta("src/content/blog").filter((p) => p.translationKey === "aeo-launch");
+  const slugs = { en: "agentic-engine-optimization", es: "optimizacion-para-motores-agenticos" } as const;
+  it("has both languages", () => expect(launch.map((p) => p.locale).sort()).toEqual(["en", "es"]));
+  for (const p of launch) {
+    it(`${p.locale}: slug names agentic engine optimization`, () => expect(p.slug).toBe(slugs[p.locale]));
+    it(`${p.locale}: defines AEO with the owner's definition`, () => {
+      expect(p.body).toMatch(
+        p.locale === "es"
+          ? /optimización para motores agénticos \(AEO, por su sigla en inglés: Agentic Engine Optimization\) es la práctica de estructurar tu sitio web, tu documentación y tus APIs para que los agentes de IA/
+          : /Agentic Engine Optimization \(AEO\) is the practice of structuring your website, documentation and APIs so AI agents, not just human visitors or traditional search crawlers, can discover, parse and use your product or information/,
+      );
+    });
+    it(`${p.locale}: no "answer engine" wording left`, () => {
+      for (const text of [p.body, p.title, p.description, p.summary]) expect(text).not.toMatch(/answer engine|motor(es)? de respuesta/i);
+    });
+  }
+  it("blog meta descriptions do not say answer engines", () => {
+    expect(t("en").meta.blog.description).not.toMatch(/answer engine/i);
+    expect(t("es").meta.blog.description).not.toMatch(/motores de respuesta/i);
+  });
+});

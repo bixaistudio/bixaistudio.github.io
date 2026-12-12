@@ -19,4 +19,4 @@ Historias en lenguaje sencillo sobre IA en empresas reales: qué está cambiando
 
     Leer el artículo
 
-    ](https://bixaistudio.github.io/es/blog/optimizacion-motores-de-respuesta/)
+    ](https://bixaistudio.github.io/es/blog/optimizacion-para-motores-agenticos/)

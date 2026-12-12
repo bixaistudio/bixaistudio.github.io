@@ -11,6 +11,11 @@ export default defineConfig({
   site: "https://bixaistudio.github.io",
   trailingSlash: "always",
   build: { format: "directory", inlineStylesheets: "always" },
+  // The launch article first went live under "Answer Engine" slugs; keep those links working.
+  redirects: {
+    "/en/blog/answer-engine-optimization/": "/en/blog/agentic-engine-optimization/",
+    "/es/blog/optimizacion-motores-de-respuesta/": "/es/blog/optimizacion-para-motores-agenticos/",
+  },
   i18n: {
     defaultLocale: "es",
     locales: ["es", "en"],

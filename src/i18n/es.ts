@@ -519,7 +519,7 @@ export const es = {
     "case-passport": { title: "Passport Technology: analítica y agentes | BixAI Studio", description: "Detección de lavado de activos, precios dinámicos, pronóstico de efectivo y detección de defectos para cajeros automáticos." },
     "case-convatec": { title: "Convatec Colombia: asistente de aprendizaje | BixAI Studio", description: "Cómo BixAI creó un asistente en la plataforma de e-learning de Convatec Colombia que responde las preguntas de los alumnos sobre los cursos." },
     about: { title: "Nosotros | BixAI Studio", description: "Conoce al equipo de BixAI Studio y el enfoque práctico con el que llevamos la IA, el machine learning y los datos a operaciones reales." },
-    blog: { title: "Blog | BixAI Studio", description: "Historias y guías prácticas sobre agentes de IA, motores de respuesta y datos para empresas de Colombia y Latinoamérica, en lenguaje sencillo." },
+    blog: { title: "Blog | BixAI Studio", description: "Historias y guías prácticas sobre agentes de IA, optimización agéntica y datos para empresas de Colombia y Latinoamérica, en lenguaje sencillo." },
     contact: { title: "Contacto | BixAI Studio", description: "Contacta a BixAI Studio por WhatsApp, correo o formulario. Cuéntanos sobre tu negocio y qué quieres automatizar con inteligencia artificial." },
   } as Record<RouteKey, { title: string; description: string }>,
 };
