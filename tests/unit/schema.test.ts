@@ -59,7 +59,7 @@ describe("schema: person", () => {
     const p = person("Eduardo Toledo", "en") as any;
     expect(p.jobTitle).toBe(en.about.team.find((m) => m.name === "Eduardo Toledo")!.role);
     expect(p.worksFor.name).toBe("BixAI Studio");
-    expect(person("Eduardo Toledo", "es").jobTitle).toBe(es.about.team.find((m) => m.name === "Eduardo Toledo")!.role);
+    expect((person("Eduardo Toledo", "es") as any).jobTitle).toBe(es.about.team.find((m) => m.name === "Eduardo Toledo")!.role);
   });
   it("refuses a name that is not on the About page", () => {
     expect(() => person("Nobody", "en")).toThrow();
