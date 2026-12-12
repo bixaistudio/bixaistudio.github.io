@@ -2,6 +2,7 @@ import type { Dictionary } from "./index";
 
 export const en = {
   nav: {
+    home: "Home",
     solutions: "Services",
     start: "Start here",
     products: "Products",

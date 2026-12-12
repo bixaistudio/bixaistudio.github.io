@@ -13,7 +13,8 @@ interface Props {
 const { locale, routeKey, title, description, ogImage = `${site.url}/img/og-default.png`, jsonLd = [] } = Astro.props;
 const canonical = `${site.url}${localePath(routeKey, locale)}`;
 const alts = alternates(routeKey);
-const xDefault = alts.find((a) => a.locale === "es")!.href;
+// Home x-default is the root language chooser (it is canonical to itself); other pages default to Spanish.
+const xDefault = routeKey === "home" ? `${site.url}/` : alts.find((a) => a.locale === "es")!.href;
 const ogLocale = locale === "es" ? "es_ES" : "en_US";
 ---
 

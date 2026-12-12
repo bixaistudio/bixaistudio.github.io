@@ -2,6 +2,7 @@ import type { RouteKey } from "./routes";
 
 export const es = {
   nav: {
+    home: "Inicio",
     solutions: "Servicios",
     start: "Cómo empezar",
     products: "Productos",

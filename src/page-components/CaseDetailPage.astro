@@ -4,6 +4,7 @@ import Card from "../components/ui/Card.astro";
 import Badge from "../components/ui/Badge.astro";
 import CtaBand from "../components/ui/CtaBand.astro";
 import { localePath, site, t, type Locale, type RouteKey } from "../i18n";
+import { breadcrumbs } from "../lib/schema";
 import { CLIENT_LINKS, caseKeyFromRoute, showStack } from "./caseHelpers";
 
 interface Props {
@@ -31,6 +32,11 @@ const jsonLd = [
     about: { "@type": "Organization", name: "BixAI Studio", url: site.url },
     provider: { "@type": "Organization", name: "BixAI Studio", url: site.url },
   },
+  breadcrumbs([
+    { name: dict.nav.home, url: localePath("home", locale) },
+    { name: dict.nav.cases, url: localePath("cases", locale) },
+    { name: c.client, url: localePath(routeKey, locale) },
+  ]),
 ];
 ---
 

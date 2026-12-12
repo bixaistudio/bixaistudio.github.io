@@ -1,0 +1,74 @@
+import { site, t, type Locale } from "../i18n";
+
+/** JSON-LD builders. Every fact comes from src/i18n, so structured data and visible text agree. */
+const CTX = "https://schema.org";
+const abs = (url: string) => (url.startsWith("http") ? url : `${site.url}${url}`);
+
+const orgRef = () => ({ "@type": "Organization", name: "BixAI Studio", url: site.url });
+
+export function organization(locale: Locale): object {
+  const dict = t(locale);
+  return {
+    "@context": CTX,
+    "@type": "Organization",
+    name: "BixAI Studio",
+    url: site.url,
+    logo: `${site.url}/img/logo.png`,
+    description: dict.meta.home.description,
+    email: site.email,
+    sameAs: [site.linkedin],
+    areaServed: [
+      { "@type": "Country", name: "Colombia" },
+      { "@type": "Place", name: locale === "es" ? "Latinoamérica" : "Latin America" },
+    ],
+    knowsAbout: dict.solutions.pillars.map((p) => p.title),
+  };
+}
+
+export function website(locale: Locale): object {
+  return {
+    "@context": CTX,
+    "@type": "WebSite",
+    name: "BixAI Studio",
+    url: `${site.url}/${locale}/`,
+    inLanguage: locale,
+    publisher: orgRef(),
+  };
+}
+
+/** A team member as a Person; only facts shown on the About page. Throws for unknown names. */
+export function person(name: string, locale: Locale): object {
+  const member = t(locale).about.team.find((m) => m.name === name);
+  if (!member) throw new Error(`person(): "${name}" is not on the About page team list`);
+  return { "@type": "Person", name: member.name, jobTitle: member.role, worksFor: orgRef() };
+}
+
+export function faqPage(items: readonly { q: string; a: string }[]): object {
+  return {
+    "@context": CTX,
+    "@type": "FAQPage",
+    mainEntity: items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
+  };
+}
+
+export function breadcrumbs(trail: readonly { name: string; url: string }[]): object {
+  return {
+    "@context": CTX,
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: abs(c.url) })),
+  };
+}
+
+export function collectionPage(locale: Locale, name: string, url: string, items: readonly { name: string; url: string }[]): object {
+  return {
+    "@context": CTX,
+    "@type": "CollectionPage",
+    name,
+    url: abs(url),
+    inLanguage: locale,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, url: abs(it.url) })),
+    },
+  };
+}
