@@ -17,7 +17,7 @@ Spanish summary: Diseñamos y operamos agentes de IA, sistemas multiagente, apre
 - [Convatec Colombia: learning assistant](https://bixaistudio.github.io/en/use-cases/convatec/index.md): How BixAI built an assistant on Convatec Colombia's e-learning platform that answers learners' questions about the courses offered.
 - [About](https://bixaistudio.github.io/en/about/index.md): Meet the BixAI Studio team and the practical approach we take to putting AI, machine learning and data into real operations.
 - [Contact](https://bixaistudio.github.io/en/contact/index.md): Contact BixAI Studio by WhatsApp, email or form. Tell us about your business and what you want to automate with artificial intelligence.
-- [Blog](https://bixaistudio.github.io/en/blog/index.md): Stories and practical guides on AI agents, agentic engine optimization and data for businesses in Colombia and Latin America, written in plain language.
+- [Blog](https://bixaistudio.github.io/en/blog/index.md): Stories and practical guides on AI agents, agentic engine optimization and data for businesses in Colombia and Latin America.
 
 ### Blog
 
@@ -36,7 +36,7 @@ Spanish summary: Diseñamos y operamos agentes de IA, sistemas multiagente, apre
 - [Convatec Colombia: asistente de aprendizaje](https://bixaistudio.github.io/es/casos-de-uso/convatec/index.md): Cómo BixAI creó un asistente en la plataforma de e-learning de Convatec Colombia que responde las preguntas de los alumnos sobre los cursos.
 - [Nosotros](https://bixaistudio.github.io/es/nosotros/index.md): Conoce al equipo de BixAI Studio y el enfoque práctico con el que llevamos la IA, el machine learning y los datos a operaciones reales.
 - [Contacto](https://bixaistudio.github.io/es/contacto/index.md): Contacta a BixAI Studio por WhatsApp, correo o formulario. Cuéntanos sobre tu negocio y qué quieres automatizar con inteligencia artificial.
-- [Blog](https://bixaistudio.github.io/es/blog/index.md): Historias y guías prácticas sobre agentes de IA, optimización agéntica y datos para empresas de Colombia y Latinoamérica, en lenguaje sencillo.
+- [Blog](https://bixaistudio.github.io/es/blog/index.md): Historias y guías prácticas sobre agentes de IA, optimización agéntica y datos para empresas de Colombia y Latinoamérica.
 
 ### Blog
 
