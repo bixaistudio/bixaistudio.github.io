@@ -15,8 +15,8 @@ Plain-language stories about AI in real businesses: what is changing, why it mat
 
     December 12, 2026 · 8 min read
 
-    A traveller asks her phone to book a quiet hotel. Three hotels had a chance; only one could be read. Why answer engines and agents change how customers find you.
+    A traveller asks her phone to book a quiet hotel. Three hotels had a chance; only one could be read. Why AI agents change how customers find you.
 
     Read the article
 
-    ](https://bixaistudio.github.io/en/blog/answer-engine-optimization/)
+    ](https://bixaistudio.github.io/en/blog/agentic-engine-optimization/)
