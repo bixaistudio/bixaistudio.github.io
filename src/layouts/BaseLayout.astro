@@ -20,8 +20,15 @@ interface Props {
   description: string;
   ogImage?: string;
   jsonLd?: object[];
+  alternates?: { locale: Locale; href: string }[];
+  path?: string;
+  ogType?: "website" | "article";
+  article?: { published: string; modified: string };
+  rss?: string;
+  /** Language switcher target override (blog posts). */
+  switchHref?: string;
 }
-const { locale, routeKey, title, description, ogImage, jsonLd } = Astro.props;
+const { locale, routeKey, title, description, ogImage, jsonLd, alternates, path, ogType, article, rss, switchHref } = Astro.props;
 const dict = t(locale);
 const inline = INLINE_THEME_SNIPPET + `document.documentElement.classList.add("js");`;
 ---
@@ -36,7 +43,7 @@ const inline = INLINE_THEME_SNIPPET + `document.documentElement.classList.add("j
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bodyBoldFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={monoFont} as="font" type="font/woff2" crossorigin />
-    <SeoHead locale={locale} routeKey={routeKey} title={title} description={description} ogImage={ogImage} jsonLd={jsonLd} />
+    <SeoHead locale={locale} routeKey={routeKey} title={title} description={description} ogImage={ogImage} jsonLd={jsonLd} alternates={alternates} path={path} ogType={ogType} article={article} rss={rss} />
     <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png" />
@@ -44,7 +51,7 @@ const inline = INLINE_THEME_SNIPPET + `document.documentElement.classList.add("j
   </head>
   <body>
     <a class="skip-link" href="#main">{dict.a11y.skipLink}</a>
-    <Nav locale={locale} routeKey={routeKey} />
+    <Nav locale={locale} routeKey={routeKey} switchHref={switchHref} />
     <main id="main" tabindex="-1">
       <slot />
     </main>

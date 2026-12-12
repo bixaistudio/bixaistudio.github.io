@@ -11,6 +11,7 @@ import ComplianceMatrixMockup from "../components/mockups/ComplianceMatrixMockup
 import QaQueueMockup from "../components/mockups/QaQueueMockup.astro";
 import type { IconName } from "../components/ui/icons";
 import { localePath, site, t, type Locale, type RouteKey } from "../i18n";
+import { breadcrumbs } from "../lib/schema";
 
 interface Props {
   locale: Locale;
@@ -33,6 +34,10 @@ const jsonLd = [
     url: `${site.url}${localePath(routeKey, locale)}`,
     provider: { "@type": "Organization", name: "BixAI Studio", url: site.url },
   },
+  breadcrumbs([
+    { name: dict.nav.home, url: localePath("home", locale) },
+    { name: c.title, url: localePath(routeKey, locale) },
+  ]),
 ];
 const mockups = [
   { key: "dashboard", title: c.mockups.dashboard },

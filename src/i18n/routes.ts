@@ -10,7 +10,8 @@ export type RouteKey =
   | "case-passport"
   | "case-convatec"
   | "about"
-  | "contact";
+  | "contact"
+  | "blog";
 
 export const locales: Locale[] = ["es", "en"];
 export const defaultLocale: Locale = "es";
@@ -22,6 +23,18 @@ export const site = {
   /** WhatsApp number in wa.me format (country code, no plus or spaces). */
   whatsapp: "573166182161",
   whatsappDisplay: "+57 316 6182161",
+  /** Public profiles of team members, by the name on the About page; used as schema.org sameAs.
+   *  Eduardo Toledo's are his etechoptimist brand, as listed on github.com/etechoptimist. */
+  profiles: {
+    "Eduardo Toledo": [
+      "https://etechoptimist.github.io/",
+      "https://www.linkedin.com/in/etechoptimist/",
+      "https://github.com/etechoptimist",
+      "https://medium.com/@etechoptimist",
+      "https://huggingface.co/etechoptimist",
+      "https://x.com/etechoptimist",
+    ],
+  } as Record<string, readonly string[]>,
 } as const;
 
 export const routes: Record<RouteKey, Record<Locale, string>> = {
@@ -36,6 +49,7 @@ export const routes: Record<RouteKey, Record<Locale, string>> = {
   "case-convatec": { es: "casos-de-uso/convatec", en: "use-cases/convatec" },
   about: { es: "nosotros", en: "about" },
   contact: { es: "contacto", en: "contact" },
+  blog: { es: "blog", en: "blog" },
 };
 
 export function localePath(key: RouteKey, locale: Locale): string {

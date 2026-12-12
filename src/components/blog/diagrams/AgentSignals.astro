@@ -1,0 +1,54 @@
+---
+import Figure from "../Figure.astro";
+import type { Locale } from "../../../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+// A concept, not a measurement: no numbers (Requirement 3.4).
+const L = {
+  en: {
+    caption: "What an agent reads on a business's site before it recommends it or acts on it.",
+    hub: "Your business's website",
+    signals: [
+      { t: "Clear facts in text", d: "Services, hours, location and policies written as text, not hidden in images." },
+      { t: "Structured data", d: "JSON-LD that names your business, services, questions and articles in a format machines read." },
+      { t: "A summary for machines", d: "llms.txt and Markdown copies of your pages: the short version an agent reads first." },
+      { t: "Permission", d: "robots.txt and Content Signals say what AI may do with your content." },
+      { t: "A way to act", d: "Forms, booking links or WebMCP tools an agent can use to finish the task." },
+    ],
+  },
+  es: {
+    caption: "Lo que un agente lee en el sitio de una empresa antes de recomendarla o actuar.",
+    hub: "El sitio web de tu empresa",
+    signals: [
+      { t: "Datos claros en texto", d: "Servicios, horarios, ubicación y políticas escritos como texto, no escondidos en imágenes." },
+      { t: "Datos estructurados", d: "JSON-LD que nombra tu empresa, servicios, preguntas y artículos en un formato que las máquinas leen." },
+      { t: "Un resumen para máquinas", d: "llms.txt y copias en Markdown de tus páginas: la versión corta que un agente lee primero." },
+      { t: "Permiso", d: "robots.txt y Content Signals dicen qué puede hacer la IA con tu contenido." },
+      { t: "Una forma de actuar", d: "Formularios, enlaces de reserva o herramientas WebMCP que un agente puede usar para terminar la tarea." },
+    ],
+  },
+}[locale];
+---
+
+<Figure kind="agent-signals" caption={L.caption}>
+  <div class="hub-wrap">
+    <p class="hub">{L.hub}</p>
+    <ul class="signals">
+      {L.signals.map((s) => (
+        <li><strong>{s.t}</strong><span>{s.d}</span></li>
+      ))}
+    </ul>
+  </div>
+</Figure>
+
+<style>
+  .hub-wrap { display: grid; gap: var(--space-4); justify-items: center; }
+  .hub-wrap .hub { margin: 0; padding: var(--space-3) var(--space-5); border: 2px solid var(--accent-a); border-radius: var(--radius-pill); background: var(--surface-2); font-family: var(--font-display); font-weight: 700; text-align: center; }
+  /* .hub-wrap prefix: outranks the article's .prose ul/li/p rules. */
+  .hub-wrap .signals { list-style: none; margin: 0; padding: var(--space-4) 0 0; width: 100%; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); border-top: 2px dashed var(--accent-b); }
+  .hub-wrap .signals li { display: grid; gap: var(--space-1); padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); font-size: 0.95rem; }
+  .signals span { color: var(--text-muted); }
+</style>

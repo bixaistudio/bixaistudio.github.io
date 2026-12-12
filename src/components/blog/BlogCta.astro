@@ -1,0 +1,26 @@
+---
+import { localePath, t, type Locale } from "../../i18n";
+import Button from "../ui/Button.astro";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = t(locale).blog.cta;
+---
+
+<aside class="blog-cta" aria-labelledby="blog-cta-title">
+  <h2 id="blog-cta-title">{c.title}</h2>
+  <p>{c.text}</p>
+  <div class="actions">
+    <Button href={localePath("contact", locale)}>{c.contact}</Button>
+    <Button href={localePath("assessment", locale)} variant="secondary">{c.assessment}</Button>
+  </div>
+</aside>
+
+<style>
+  .blog-cta { margin-top: var(--space-7); padding: var(--space-5); border: 1px solid var(--accent-a); border-radius: var(--radius-lg); background: var(--surface); display: grid; gap: var(--space-3); }
+  .blog-cta h2 { margin: 0; font-size: var(--step-2); }
+  .blog-cta p { margin: 0; color: var(--text-muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+</style>

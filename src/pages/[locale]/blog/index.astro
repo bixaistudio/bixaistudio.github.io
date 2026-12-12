@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Card from "../../../components/ui/Card.astro";
+import Breadcrumbs from "../../../components/blog/Breadcrumbs.astro";
+import { locales, localePath, t, type Locale } from "../../../i18n";
+import { loadPosts } from "../../../lib/blog/collection";
+import { bodyText, formatDate, postPath, readingMinutes, sortedPosts } from "../../../lib/blog/posts";
+import { blog, breadcrumbs } from "../../../lib/schema";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+const locale = Astro.params.locale as Locale;
+const dict = t(locale);
+const b = dict.blog;
+const meta = dict.meta.blog;
+const all = await loadPosts();
+const posts = sortedPosts(all, locale) as typeof all;
+const trail = [
+  { name: dict.nav.home, url: localePath("home", locale) },
+  { name: dict.nav.blog, url: localePath("blog", locale) },
+];
+const jsonLd = [blog(posts, locale), breadcrumbs(trail)];
+---
+
+<BaseLayout locale={locale} routeKey="blog" title={meta.title} description={meta.description} rss={`${localePath("blog", locale)}rss.xml`} jsonLd={jsonLd}>
+  <header class="page-head container">
+    <Breadcrumbs locale={locale} trail={trail} />
+    <h1>{b.title}</h1>
+    <p>{b.subtitle}</p>
+  </header>
+  <ul class="posts container">
+    {posts.map((p) => (
+      <li>
+        <Card as="a" href={postPath(p)}>
+          <article class="card-body">
+            <h2>{p.title}</h2>
+            <p class="meta"><time datetime={p.pubDate.toISOString().slice(0, 10)}>{formatDate(p.pubDate, locale)}</time> · {readingMinutes(bodyText(p.entry.body ?? ""))} {b.minRead}</p>
+            <p>{p.summary}</p>
+            <span class="read">{b.readPost}</span>
+          </article>
+        </Card>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
+
+<style>
+  .page-head { padding-block: var(--space-8) var(--space-4); display: grid; gap: var(--space-3); max-width: 48rem; margin-inline: auto; }
+  .page-head h1 { margin: 0; }
+  .page-head p { margin: 0; color: var(--text-muted); font-size: var(--step-1); }
+  .posts { list-style: none; margin-block: 0; padding: 0 0 var(--space-8); display: grid; gap: var(--space-5); max-width: 48rem; margin-inline: auto; }
+  .card-body { display: grid; gap: var(--space-3); justify-items: start; }
+  h2 { margin: 0; font-size: var(--step-2); overflow-wrap: anywhere; }
+  p { margin: 0; color: var(--text-muted); }
+  .meta { font-size: 0.9rem; }
+  .read { color: var(--accent-a); font-weight: 600; }
+</style>

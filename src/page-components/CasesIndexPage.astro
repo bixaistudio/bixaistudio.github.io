@@ -4,6 +4,7 @@ import Card from "../components/ui/Card.astro";
 import Badge from "../components/ui/Badge.astro";
 import CtaBand from "../components/ui/CtaBand.astro";
 import { localePath, t, type Locale } from "../i18n";
+import { breadcrumbs, collectionPage } from "../lib/schema";
 
 interface Props {
   locale: Locale;
@@ -17,9 +18,16 @@ const items = [
   { key: "case-passport", data: c.passport },
   { key: "case-convatec", data: c.convatec },
 ] as const;
+const jsonLd = [
+  collectionPage(locale, c.index.title, localePath("cases", locale), items.map(({ key, data }) => ({ name: data.client, url: localePath(key, locale) }))),
+  breadcrumbs([
+    { name: dict.nav.home, url: localePath("home", locale) },
+    { name: dict.nav.cases, url: localePath("cases", locale) },
+  ]),
+];
 ---
 
-<BaseLayout locale={locale} routeKey="cases" title={meta.title} description={meta.description}>
+<BaseLayout locale={locale} routeKey="cases" title={meta.title} description={meta.description} jsonLd={jsonLd}>
   <header class="page-head container">
     <h1>{c.index.title}</h1>
     <p>{c.index.subtitle}</p>

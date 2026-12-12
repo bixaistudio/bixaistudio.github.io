@@ -19,6 +19,20 @@ export function pageToMarkdown(html: string, pageUrl: string): string {
   main.querySelectorAll("img[src]").forEach((i) => i.setAttribute("src", new URL(i.getAttribute("src")!, site.url).href));
 
   const td = new TurndownService({ headingStyle: "atx", bulletListMarker: "-", codeBlockStyle: "fenced" });
+  // Turndown has no table rule by default and flattens tables into loose lines; emit GFM pipe tables.
+  td.addRule("table", {
+    filter: "table",
+    replacement: (_content, node) => {
+      // Turndown parses with its own DOM in Node: NodeLists are not iterable, so use Array.from.
+      const rows = Array.from((node as HTMLTableElement).querySelectorAll("tr")).map((tr) =>
+        Array.from(tr.querySelectorAll("th, td")).map((c) => td.turndown(c.innerHTML).replace(/\s*\n+\s*/g, " ").replace(/\|/g, "\\|").trim()),
+      );
+      if (!rows.length) return "";
+      const width = Math.max(...rows.map((r) => r.length));
+      const line = (r: string[]) => `| ${[...r, ...Array(width - r.length).fill("")].join(" | ")} |`;
+      return `\n\n${[line(rows[0]), line(Array(width).fill("---")), ...rows.slice(1).map(line)].join("\n")}\n\n`;
+    },
+  });
   const body = td.turndown(main.innerHTML);
   const title = document.querySelector("title")?.textContent?.trim() ?? "BixAI Studio";
   const lang = document.documentElement.lang || "es";

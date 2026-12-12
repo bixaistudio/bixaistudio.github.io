@@ -14,12 +14,16 @@
 .agent-diagram .node-box-accent { fill: var(--surface-2); stroke-width: 2; }
 .agent-diagram .node-memory .node-box { stroke-dasharray: 6 4; }
 .agent-diagram .node-label { fill: currentColor; font-family: var(--font-display); font-size: 15px; font-weight: 700; }
-/* Two layouts: the narrow one keeps labels >= ~11px on small screens. Only one is displayed
-   (display:none also removes the other from the accessibility tree). */
-.agent-diagram-narrow { display: none; max-width: 22rem; margin-inline: auto; }
-@media (max-width: 40rem) {
-  .agent-diagram-wide { display: none; }
-  .agent-diagram-narrow { display: block; }
+/* Two layouts; only one is displayed (display:none also removes the other from the accessibility
+   tree). The stacked one is used on phones and in the two-column hero (64rem+), where the wide one
+   would shrink to ~480px and ~10px labels; the wide one only between the two. */
+.agent-diagram .group-box { fill: none; stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.agent-diagram .edge-straight { stroke: var(--accent-b); }
+.agent-diagram-stack { max-width: 22rem; margin-inline: auto; }
+.agent-diagram-wide { display: none; }
+@media (min-width: 40.0625rem) and (max-width: 63.99rem) {
+  .agent-diagram-wide { display: block; }
+  .agent-diagram-stack { display: none; }
 }
 /* Packets are a single round-capped dash travelling along a copy of the edge path (pathLength=100),
    hidden in the static state and shown only when motion is allowed. Animating stroke-dashoffset

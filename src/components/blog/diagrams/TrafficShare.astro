@@ -1,0 +1,75 @@
+---
+import Figure from "../Figure.astro";
+import type { Locale } from "../../../i18n";
+import { pct, trafficShare } from "../../../lib/blog/stats";
+
+interface Props {
+  locale: Locale;
+  sourceLabel: string;
+}
+const { locale, sourceLabel } = Astro.props;
+const L = {
+  en: {
+    caption: "Share of all web traffic made by automated clients (bots of every kind) and by people, by year.",
+    automated: "Automated",
+    human: "Human",
+    measures: "Automated traffic counts every bot, good and bad: search crawlers, scrapers, monitors and AI agents. It is not the same as AI agents.",
+    row: (a: string, h: string) => `Automated ${a}, human ${h}.`,
+  },
+  es: {
+    caption: "Proporción del tráfico web hecho por clientes automatizados (bots de todo tipo) y por personas, por año.",
+    automated: "Automatizado",
+    human: "Humano",
+    measures: "El tráfico automatizado cuenta todos los bots, buenos y malos: rastreadores de buscadores, scrapers, monitores y agentes de IA. No es lo mismo que agentes de IA.",
+    row: (a: string, h: string) => `Automatizado ${a}, humano ${h}.`,
+  },
+}[locale];
+
+// viewBox 300 wide: year label, then a 244-unit bar split by share. Font 17 units stays >= 12px when the
+// figure is ~230px wide (320px screen minus page and figure padding).
+const BAR_X = 54, BAR_W = 244, ROW_H = 56, TOP = 46;
+const rows = trafficShare.map((r, i) => {
+  const aw = (BAR_W * r.automated.value) / 100;
+  return { ...r, y: TOP + i * ROW_H, aw };
+});
+const H = TOP + rows.length * ROW_H;
+---
+
+<Figure kind="traffic-share" caption={L.caption}>
+  <svg viewBox={`0 0 300 ${H}`} aria-hidden="true" class="traffic-svg" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="6" width="18" height="18" rx="3" class="seg-auto"></rect>
+    <text x="24" y="15" class="legend" dominant-baseline="central">{L.automated}</text>
+    <rect x="166" y="6" width="18" height="18" rx="3" class="seg-human"></rect>
+    <text x="190" y="15" class="legend" dominant-baseline="central">{L.human}</text>
+    {rows.map((r) => (
+      <g>
+        <text x="0" y={r.y + 19} class="year" dominant-baseline="central">{r.year}</text>
+        <rect x={BAR_X} y={r.y} width={r.aw} height="38" rx="6" class="seg-auto"></rect>
+        <rect x={BAR_X + r.aw} y={r.y} width={BAR_W - r.aw} height="38" rx="6" class="seg-human"></rect>
+        <text x={BAR_X + r.aw / 2} y={r.y + 19} class="val val-auto" text-anchor="middle" dominant-baseline="central">{pct(r.automated.value, locale)}</text>
+        <text x={BAR_X + r.aw + (BAR_W - r.aw) / 2} y={r.y + 19} class="val" text-anchor="middle" dominant-baseline="central">{pct(r.human.value, locale)}</text>
+      </g>
+    ))}
+  </svg>
+  <dl slot="data">
+    {trafficShare.map((r) => (
+      <>
+        <dt>{r.year}</dt>
+        <dd>{L.row(pct(r.automated.value, locale), pct(r.human.value, locale))} <a href={`#source-${r.automated.sourceId}`}>{sourceLabel}</a></dd>
+      </>
+    ))}
+    <dt>{locale === "es" ? "Qué mide" : "What it measures"}</dt>
+    <dd>{L.measures}</dd>
+  </dl>
+</Figure>
+
+<style>
+  .traffic-svg { display: block; width: 100%; max-width: 30rem; height: auto; margin-inline: auto; }
+  /* Same light violet as the brand gradient in both themes, so the dark on-accent label keeps its contrast. */
+  .traffic-svg .seg-auto { fill: #b3a6f7; }
+  .traffic-svg .seg-human { fill: var(--surface-2); stroke: var(--border); stroke-width: 1; }
+  .traffic-svg text { fill: var(--text); font-family: var(--font-display); font-size: 17px; }
+  .traffic-svg .year { font-weight: 700; }
+  .traffic-svg .val { font-weight: 700; }
+  .traffic-svg .val-auto { fill: var(--on-accent); }
+</style>

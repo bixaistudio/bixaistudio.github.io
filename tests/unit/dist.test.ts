@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readPostsMeta } from "../../src/lib/blog/readPosts";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -92,11 +93,13 @@ describe("visibleText self-test", () => {
 });
 
 describe("page set", () => {
-  it("has exactly 22 locale pages", () => {
-    const es = ["", "servicios/", "casos-de-uso/", "casos-de-uso/maver/", "casos-de-uso/passport/", "casos-de-uso/convatec/", "productos/conversaiq/", "nosotros/", "contacto/", "diagnostico-ia/", "asistente-whatsapp/"].map((s) => "/es/" + s);
-    const en = ["", "services/", "use-cases/", "use-cases/maver/", "use-cases/passport/", "use-cases/convatec/", "products/conversaiq/", "about/", "contact/", "ai-assessment/", "whatsapp-assistant/"].map((s) => "/en/" + s);
-    expect(pages.map(urlOf).sort()).toEqual([...es, ...en].sort());
-    expect(pages).toHaveLength(22);
+  it("has exactly the 22 site pages, the 2 blog indexes and one page per post", () => {
+    const es = ["", "servicios/", "casos-de-uso/", "casos-de-uso/maver/", "casos-de-uso/passport/", "casos-de-uso/convatec/", "productos/conversaiq/", "nosotros/", "contacto/", "diagnostico-ia/", "asistente-whatsapp/", "blog/"].map((s) => "/es/" + s);
+    const en = ["", "services/", "use-cases/", "use-cases/maver/", "use-cases/passport/", "use-cases/convatec/", "products/conversaiq/", "about/", "contact/", "ai-assessment/", "whatsapp-assistant/", "blog/"].map((s) => "/en/" + s);
+    // Posts come from the content folder, so a new article needs no edit here.
+    const posts = readPostsMeta("src/content/blog").map((p) => `/${p.locale}/blog/${p.slug}/`);
+    expect(pages.map(urlOf).sort()).toEqual([...es, ...en, ...posts].sort());
+    expect(pages).toHaveLength(24 + posts.length);
   });
 });
 
@@ -133,11 +136,19 @@ describe.each(pages.map((p) => [urlOf(p), p]))("page %s", (url, file) => {
 });
 
 const textOutputs = existsSync(DIST)
-  ? walk(DIST).filter((p) => /\.(md|txt|json)$/.test(p) && !rel(p).startsWith("/_astro/")).sort()
+  ? walk(DIST).filter((p) => /\.(md|txt|json|xml)$/.test(p) && !rel(p).startsWith("/_astro/")).sort()
   : [];
 
 describe("agent text outputs", () => {
-  it("finds the markdown, txt and json outputs", () => expect(textOutputs.length).toBeGreaterThan(25));
+  it("finds the markdown, txt, json and xml outputs, RSS feeds included", () => {
+    expect(textOutputs.length).toBeGreaterThan(25);
+    for (const f of ["/es/blog/rss.xml", "/en/blog/rss.xml", "/sitemap-0.xml"]) expect(textOutputs.map(rel)).toContain(f);
+  });
+  it("404 page has no forbidden claims", () => {
+    const f = join(DIST, "404.html");
+    expect(existsSync(f)).toBe(true);
+    expect(violations(visibleText(read(f)))).toEqual([]);
+  });
   it.each(textOutputs.map((p) => [rel(p), p]))("%s has no forbidden claims", (_r, p) => {
     expect(violations(read(p))).toEqual([]);
   });

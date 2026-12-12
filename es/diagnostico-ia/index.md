@@ -118,47 +118,12 @@ Parte del valor no aparece como horas ahorradas: decisiones más rápidas y mejo
 
 Cifras inventadas para un centro de contacto pequeño de chat y WhatsApp, con un equipo reducido: 5.000 contactos al mes, 8 minutos cada uno, COP 22.000 por hora productiva, COP 40.000.000 de costo del proyecto y COP 21.000.000 al año de operación, incluidos COP 3.000.000 de WhatsApp y COP 6.000.000 de tiempo del equipo para revisión y actualización. Tasa ilustrativa: 3.300 COP por USD.
 
-Un ejemplo resuelto (Ilustrativo)
-
-Un ejemplo resuelto
-
-Conservador
-
-Base
-
-Optimista
-
-Parte del trabajo automatizada
-
-20%
-
-35%
-
-50%
-
-Beneficio neto anual (COP)
-
-14.200.000
-
-40.600.000
-
-67.000.000
-
-Recuperación (meses)
-
-33,8
-
-11,8
-
-7,2
-
-ROI del primer año
-
-\-64%
-
-2%
-
-68%
+| Un ejemplo resuelto | Conservador | Base | Optimista |
+| --- | --- | --- | --- |
+| Parte del trabajo automatizada | 20% | 35% | 50% |
+| Beneficio neto anual (COP) | 14.200.000 | 40.600.000 | 67.000.000 |
+| Recuperación (meses) | 33,8 | 11,8 | 7,2 |
+| ROI del primer año | \-64% | 2% | 68% |
 
 Solo ilustrativo. Tus cifras serán distintas y las reemplazamos por las tuyas.
 

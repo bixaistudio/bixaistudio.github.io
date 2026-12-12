@@ -1,0 +1,78 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../../components/blog/Breadcrumbs.astro";
+import AuthorLine from "../../../components/blog/AuthorLine.astro";
+import SourceList from "../../../components/blog/SourceList.astro";
+import BlogCta from "../../../components/blog/BlogCta.astro";
+import { localePath, t, type Locale } from "../../../i18n";
+import { loadPosts } from "../../../lib/blog/collection";
+import { alternatesFor, bodyText, formatDate, postPath, readingMinutes, switchTarget, type PostMeta } from "../../../lib/blog/posts";
+import { blogPosting, breadcrumbs } from "../../../lib/schema";
+
+export async function getStaticPaths() {
+  const all = await loadPosts();
+  return all.map((p) => ({ params: { locale: p.locale, slug: p.slug }, props: { post: p, all } }));
+}
+const { post, all } = Astro.props as { post: Awaited<ReturnType<typeof loadPosts>>[number]; all: PostMeta[] };
+const locale = post.locale as Locale;
+const dict = t(locale);
+const b = dict.blog;
+const { Content } = await render(post.entry);
+const trail = [
+  { name: dict.nav.home, url: localePath("home", locale) },
+  { name: dict.nav.blog, url: localePath("blog", locale) },
+  { name: post.title, url: postPath(post) },
+];
+const jsonLd = [blogPosting(post), breadcrumbs(trail)];
+const day = (d: Date) => d.toISOString().slice(0, 10);
+const sameDay = day(post.pubDate) === day(post.updatedDate);
+---
+
+<BaseLayout
+  locale={locale}
+  routeKey="blog"
+  title={`${post.title} | BixAI Studio`}
+  description={post.description}
+  path={postPath(post)}
+  alternates={alternatesFor(post, all)}
+  switchHref={switchTarget(post, all)}
+  ogType="article"
+  article={{ published: post.pubDate.toISOString(), modified: post.updatedDate.toISOString() }}
+  rss={`${localePath("blog", locale)}rss.xml`}
+  jsonLd={jsonLd}
+>
+  <article class="post container">
+    <header class="post-head">
+      <Breadcrumbs locale={locale} trail={trail} />
+      <h1>{post.title}</h1>
+      <p class="meta">
+        {b.published} <time datetime={day(post.pubDate)}>{formatDate(post.pubDate, locale)}</time>
+        {!sameDay && <>{" · "}{b.updated} <time datetime={day(post.updatedDate)}>{formatDate(post.updatedDate, locale)}</time></>}
+        {" · "}{readingMinutes(bodyText(post.entry.body ?? ""))} {b.minRead}
+      </p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <BlogCta locale={locale} />
+    <AuthorLine locale={locale} name={post.author} />
+    <SourceList locale={locale} sources={post.sources} />
+  </article>
+</BaseLayout>
+
+<style>
+  .post { max-width: 68ch; margin-inline: auto; padding-block: var(--space-7) var(--space-8); }
+  .post-head { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
+  .post-head h1 { margin: 0; font-size: var(--step-4); overflow-wrap: anywhere; }
+  .meta { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+  .prose :global(h2) { font-size: var(--step-2); margin: var(--space-7) 0 var(--space-3); }
+  .prose :global(h3) { font-size: var(--step-1); margin: var(--space-6) 0 var(--space-2); }
+  .prose :global(p), .prose :global(li) { line-height: 1.7; }
+  .prose :global(p) { margin: 0 0 var(--space-4); }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.5rem; margin: 0 0 var(--space-4); }
+  .prose :global(a) { color: var(--accent-a); }
+  .prose :global(table) { width: 100%; border-collapse: collapse; margin: 0 0 var(--space-5); display: block; overflow-x: auto; }
+  .prose :global(th), .prose :global(td) { border: 1px solid var(--border); padding: var(--space-2) var(--space-3); text-align: left; vertical-align: top; }
+  .prose :global(blockquote) { margin: 0 0 var(--space-4); padding-left: var(--space-4); border-left: 3px solid var(--accent-a); color: var(--text-muted); }
+</style>

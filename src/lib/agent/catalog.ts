@@ -1,5 +1,6 @@
 import { en, es, localePath, locales, routes, site, t, type Locale, type RouteKey } from "../../i18n";
 import { skillUrl, type Skill } from "./skills";
+import { postPath, sortedPosts, type PostMeta } from "../blog/posts";
 
 const LANG_HEADING: Record<Locale, string> = { en: "English", es: "Español" };
 
@@ -7,7 +8,7 @@ const LANG_HEADING: Record<Locale, string> = { en: "English", es: "Español" };
 const pageName = (title: string) => title.replace(/\s*\|\s*BixAI Studio\s*/g, " ").trim() || "BixAI Studio";
 
 /** llms.txt (llmstxt.org): summary, then every page's Markdown copy in both languages. */
-export function buildLlmsTxt(): string {
+export function buildLlmsTxt(posts: readonly PostMeta[] = []): string {
   const keys = Object.keys(routes) as RouteKey[];
   const section = (locale: Locale) =>
     `## ${LANG_HEADING[locale]}\n\n` +
@@ -16,7 +17,14 @@ export function buildLlmsTxt(): string {
         const m = t(locale).meta[k];
         return `- [${pageName(m.title)}](${site.url}${localePath(k, locale)}index.md): ${m.description}`;
       })
-      .join("\n");
+      .join("\n") +
+    blogList(locale);
+  const blogList = (locale: Locale) => {
+    const list = sortedPosts(posts, locale);
+    return list.length
+      ? "\n\n### Blog\n\n" + list.map((p) => `- [${p.title}](${site.url}${postPath(p)}index.md): ${p.description}`).join("\n")
+      : "";
+  };
   return [
     "# BixAI Studio",
     "",

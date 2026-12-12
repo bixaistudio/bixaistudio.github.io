@@ -8,6 +8,7 @@ import RoiCalculator from "../components/RoiCalculator.astro";
 import OfferLadder from "../components/OfferLadder.astro";
 import { whatsappHref } from "../lib/whatsapp";
 import { localePath, site, t, type Locale } from "../i18n";
+import { faqPage } from "../lib/schema";
 
 interface Props {
   locale: Locale;
@@ -26,6 +27,7 @@ const jsonLd = [
     url: `${site.url}${localePath("whatsapp", locale)}`,
     provider: { "@type": "Organization", name: "BixAI Studio", url: site.url },
   },
+  faqPage(w.faq.items),
 ];
 ---
 

@@ -1,0 +1,23 @@
+---
+interface Props {
+  /** data-diagram value, used by tests and styles. */
+  kind: string;
+  caption: string;
+}
+const { kind, caption } = Astro.props;
+---
+
+<figure class="diagram" data-diagram={kind}>
+  <div class="diagram-art"><slot /></div>
+  <figcaption>{caption}</figcaption>
+  <slot name="data" />
+</figure>
+
+<style>
+  .diagram { margin: var(--space-6) 0; padding: var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); display: grid; gap: var(--space-4); }
+  @media (max-width: 40rem) { .diagram { padding: var(--space-4); } }
+  .diagram figcaption { font-size: 0.95rem; color: var(--text-muted); }
+  .diagram :global(dl) { margin: 0; display: grid; gap: var(--space-2); font-size: 0.95rem; }
+  .diagram :global(dt) { font-weight: 700; }
+  .diagram :global(dd) { margin: 0 0 var(--space-2); color: var(--text-muted); }
+</style>

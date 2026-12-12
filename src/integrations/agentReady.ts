@@ -4,6 +4,8 @@ import { join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { localePath, site, t, type Locale } from "../i18n";
 import { buildArd, buildLlmsTxt } from "../lib/agent/catalog";
+import { readPostsMeta } from "../lib/blog/readPosts";
+import type { PostMeta } from "../lib/blog/posts";
 import { isRedirectStub, pageToMarkdown } from "../lib/agent/markdown";
 import { buildSkills, sha256Digest, skillMd, skillsIndex, skillUrl, type Skill } from "../lib/agent/skills";
 
@@ -71,22 +73,26 @@ export function writeSkills(distDir: string): Skill[] {
 }
 
 /** llms.txt plus the ARD manifest under its current and predecessor names. */
-export function writeLlmsAndArd(distDir: string, skills: Skill[]): void {
-  writeText(join(distDir, "llms.txt"), buildLlmsTxt());
+export function writeLlmsAndArd(distDir: string, skills: Skill[], posts: readonly PostMeta[] = []): void {
+  writeText(join(distDir, "llms.txt"), buildLlmsTxt(posts));
   const ard = `${JSON.stringify(buildArd(skills), null, 2)}\n`;
   writeText(join(distDir, ".well-known/ard.json"), ard);
   writeText(join(distDir, ".well-known/ai-catalog.json"), ard);
 }
 
 export default function agentReady(): AstroIntegration {
+  let blogDir = "";
   return {
     name: "agent-ready",
     hooks: {
+      "astro:config:done": ({ config }) => {
+        blogDir = join(fileURLToPath(config.root), "src", "content", "blog");
+      },
       "astro:build:done": ({ dir, logger }) => {
         const distDir = fileURLToPath(dir).replace(/[\\/]$/, "");
         const copies = writeMarkdownCopies(distDir);
         const skills = writeSkills(distDir);
-        writeLlmsAndArd(distDir, skills);
+        writeLlmsAndArd(distDir, skills, existsSync(blogDir) ? readPostsMeta(blogDir) : []);
         logger.info(`markdown copies: ${copies}, skills: ${skills.length}`);
       },
     },

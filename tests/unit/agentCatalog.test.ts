@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { locales, localePath, routes, site, t, type RouteKey } from "../../src/i18n";
 import { buildSkills } from "../../src/lib/agent/skills";
 import { buildArd, buildLlmsTxt } from "../../src/lib/agent/catalog";
+import { readPostsMeta } from "../../src/lib/blog/readPosts";
 
 const schema = JSON.parse(readFileSync(join(process.cwd(), "tests/fixtures/ard-entry.schema.json"), "utf8"));
 const ID_PATTERN = new RegExp(schema.$defs.EntryFields.properties.identifier.pattern);
@@ -82,5 +83,23 @@ describe("review fix: llms.txt claims", () => {
     const txt = buildLlmsTxt();
     expect(txt).not.toMatch(/based in Colombia|small and mid-sized/i);
     expect(txt).toContain(en.about.intro);
+  });
+});
+
+describe("buildLlmsTxt with blog posts", () => {
+  const posts = readPostsMeta("src/content/blog");
+  const txt = buildLlmsTxt(posts);
+  it("has a Blog list under each language linking each post's markdown copy", () => {
+    for (const [heading, locale] of [["## English", "en"], ["## Español", "es"]] as const) {
+      const start = txt.indexOf(`\n${heading}\n`);
+      const next = txt.indexOf("\n## ", start + 1);
+      const part = txt.slice(start, next);
+      expect(part).toContain("\n### Blog\n");
+      for (const p of posts.filter((x) => x.locale === locale))
+        expect(part).toContain(`- [${p.title}](https://bixaistudio.github.io/${locale}/blog/${p.slug}/index.md): ${p.description}`);
+    }
+  });
+  it("without posts has no Blog list", () => {
+    expect(buildLlmsTxt()).not.toContain("### Blog");
   });
 });

@@ -1,0 +1,35 @@
+---
+import { t, type Locale } from "../../i18n";
+import type { Source } from "../../lib/blog/posts";
+
+interface Props {
+  locale: Locale;
+  sources: Source[];
+}
+const { locale, sources } = Astro.props;
+const dict = t(locale).blog;
+---
+
+{
+  sources.length > 0 && (
+    <section class="sources-block" aria-labelledby="sources-title">
+      <h2 id="sources-title">{dict.sourcesTitle}</h2>
+      <ol class="sources">
+        {sources.map((s) => (
+          <li id={`source-${s.id}`}>
+            {s.publisher}, <a href={s.url} rel="noopener">{s.title}</a> ({s.year}). <span class="checked">{dict.checked} {s.checked}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+<style>
+  .sources-block { margin-top: var(--space-6); }
+  .sources-block h2 { font-size: var(--step-1); margin: 0 0 var(--space-3); }
+  .sources { margin: 0; padding-left: 1.5rem; display: grid; gap: var(--space-2); color: var(--text-muted); overflow-wrap: anywhere; }
+  .sources li { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
+  .sources li:target { color: var(--text); }
+  .checked { white-space: nowrap; }
+</style>
