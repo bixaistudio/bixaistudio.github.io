@@ -1,9 +1,14 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./fixtures";
 
-const POSTS = { en: "/en/blog/answer-engine-optimization/", es: "/es/blog/optimizacion-motores-de-respuesta/" };
+import { readPostsMeta } from "../../src/lib/blog/readPosts";
 
-for (const url of ["/es/blog/", "/en/blog/", POSTS.en, POSTS.es]) {
+// Every post is checked (axe, 320px); the launch pair also drives the switcher and diagram tests.
+const ALL_POSTS = readPostsMeta("src/content/blog").map((p) => `/${p.locale}/blog/${p.slug}/`);
+const launch = readPostsMeta("src/content/blog").filter((p) => p.translationKey === "aeo-launch");
+const POSTS = Object.fromEntries(launch.map((p) => [p.locale, `/${p.locale}/blog/${p.slug}/`])) as { en: string; es: string };
+
+for (const url of ["/es/blog/", "/en/blog/", ...ALL_POSTS]) {
   test(`axe: ${url}`, async ({ page }) => {
     await page.goto(url);
     const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();

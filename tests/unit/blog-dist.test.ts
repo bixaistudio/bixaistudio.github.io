@@ -148,3 +148,13 @@ describe("article diagrams", () => {
     });
   }
 });
+
+describe("article Markdown keeps the SEO/AEO table", () => {
+  for (const p of posts.filter((x) => x.translationKey === "aeo-launch")) {
+    it(`${p.locale}: pipe table with header and separator`, () => {
+      const md = file(`${p.locale}/blog/${p.slug}/index.md`);
+      expect(md).toContain("|  | SEO | AEO |");
+      expect(md).toContain("| --- | --- | --- |");
+    });
+  }
+});

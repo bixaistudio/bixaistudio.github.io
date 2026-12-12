@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readPostsMeta } from "../../src/lib/blog/readPosts";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -92,11 +93,13 @@ describe("visibleText self-test", () => {
 });
 
 describe("page set", () => {
-  it("has exactly 26 locale pages (22 site pages, 2 blog indexes, 2 posts)", () => {
-    const es = ["", "servicios/", "casos-de-uso/", "casos-de-uso/maver/", "casos-de-uso/passport/", "casos-de-uso/convatec/", "productos/conversaiq/", "nosotros/", "contacto/", "diagnostico-ia/", "asistente-whatsapp/", "blog/", "blog/optimizacion-motores-de-respuesta/"].map((s) => "/es/" + s);
-    const en = ["", "services/", "use-cases/", "use-cases/maver/", "use-cases/passport/", "use-cases/convatec/", "products/conversaiq/", "about/", "contact/", "ai-assessment/", "whatsapp-assistant/", "blog/", "blog/answer-engine-optimization/"].map((s) => "/en/" + s);
-    expect(pages.map(urlOf).sort()).toEqual([...es, ...en].sort());
-    expect(pages).toHaveLength(26);
+  it("has exactly the 22 site pages, the 2 blog indexes and one page per post", () => {
+    const es = ["", "servicios/", "casos-de-uso/", "casos-de-uso/maver/", "casos-de-uso/passport/", "casos-de-uso/convatec/", "productos/conversaiq/", "nosotros/", "contacto/", "diagnostico-ia/", "asistente-whatsapp/", "blog/"].map((s) => "/es/" + s);
+    const en = ["", "services/", "use-cases/", "use-cases/maver/", "use-cases/passport/", "use-cases/convatec/", "products/conversaiq/", "about/", "contact/", "ai-assessment/", "whatsapp-assistant/", "blog/"].map((s) => "/en/" + s);
+    // Posts come from the content folder, so a new article needs no edit here.
+    const posts = readPostsMeta("src/content/blog").map((p) => `/${p.locale}/blog/${p.slug}/`);
+    expect(pages.map(urlOf).sort()).toEqual([...es, ...en, ...posts].sort());
+    expect(pages).toHaveLength(24 + posts.length);
   });
 });
 

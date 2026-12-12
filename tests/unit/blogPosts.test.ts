@@ -121,3 +121,20 @@ describe("launch article content", () => {
     });
   }
 });
+
+describe("launch article: claims described as their sources do", () => {
+  const launch = readPostsMeta("src/content/blog").filter((p) => p.translationKey === "aeo-launch");
+  for (const p of launch) {
+    it(`${p.locale}: Cloudflare's 4.2% is presented as a narrower slice, with Googlebot's 4.5%, not as a conflicting count`, () => {
+      expect(p.body).not.toMatch(/Different networks, different definitions|Redes distintas, definiciones distintas/);
+      expect(p.body).toContain(p.locale === "es" ? "4,5 %" : "4.5%");
+    });
+    it(`${p.locale}: WebMCP is a proposal, not a standard`, () => {
+      expect(p.body).not.toMatch(/New browser standards such as WebMCP|Estándares nuevos de los navegadores, como WebMCP/);
+      expect(p.body).toMatch(p.locale === "es" ? /Propuestas de estándar para navegadores, como WebMCP/ : /Proposed browser standards such as WebMCP/);
+    });
+    it(`${p.locale}: no unsourced claim that answer engines use JSON-LD`, () => {
+      expect(p.body).not.toMatch(/Answer engines use it too\.|Los motores de respuesta también\./);
+    });
+  }
+});

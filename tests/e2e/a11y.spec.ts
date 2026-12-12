@@ -1,12 +1,15 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
+import { readPostsMeta } from "../../src/lib/blog/readPosts";
 import { expect, test } from "./fixtures";
 
 // Every page in the built sitemap (the first test guards the list), root redirect page included.
 const LOCALIZED = [
-  ["", "servicios/", "casos-de-uso/", "casos-de-uso/maver/", "casos-de-uso/passport/", "casos-de-uso/convatec/", "productos/conversaiq/", "nosotros/", "contacto/", "diagnostico-ia/", "asistente-whatsapp/", "blog/", "blog/optimizacion-motores-de-respuesta/"].map((s) => "/es/" + s),
-  ["", "services/", "use-cases/", "use-cases/maver/", "use-cases/passport/", "use-cases/convatec/", "products/conversaiq/", "about/", "contact/", "ai-assessment/", "whatsapp-assistant/", "blog/", "blog/answer-engine-optimization/"].map((s) => "/en/" + s),
+  ["", "servicios/", "casos-de-uso/", "casos-de-uso/maver/", "casos-de-uso/passport/", "casos-de-uso/convatec/", "productos/conversaiq/", "nosotros/", "contacto/", "diagnostico-ia/", "asistente-whatsapp/", "blog/"].map((s) => "/es/" + s),
+  ["", "services/", "use-cases/", "use-cases/maver/", "use-cases/passport/", "use-cases/convatec/", "products/conversaiq/", "about/", "contact/", "ai-assessment/", "whatsapp-assistant/", "blog/"].map((s) => "/en/" + s),
+  // Every post, read from the content folder, so a new article is checked without editing this list.
+  readPostsMeta("src/content/blog").map((p) => `/${p.locale}/blog/${p.slug}/`),
 ].flat();
 const URLS = ["/", ...LOCALIZED];
 const THEMES = ["dark", "light"] as const;
