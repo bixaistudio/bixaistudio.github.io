@@ -7,7 +7,7 @@ Source: https://bixaistudio.github.io/es/blog/ (language: es). Markdown copy of 
 
 # Blog
 
-Historias en lenguaje sencillo sobre IA en empresas reales: qué está cambiando, por qué importa y qué hacer al respecto.
+Historias sobre IA en empresas reales: qué está cambiando, por qué importa y qué hacer al respecto.
 
 -   [
 

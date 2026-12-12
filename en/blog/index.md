@@ -7,7 +7,7 @@ Source: https://bixaistudio.github.io/en/blog/ (language: en). Markdown copy of 
 
 # Blog
 
-Plain-language stories about AI in real businesses: what is changing, why it matters and what to do about it.
+Stories about AI in real businesses: what is changing, why it matters and what to do about it.
 
 -   [
 
