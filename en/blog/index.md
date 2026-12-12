@@ -20,3 +20,14 @@ Stories about AI in real businesses: what is changing, why it matters and what t
     Read the article
 
     ](https://bixaistudio.github.io/en/blog/agentic-engine-optimization/)
+-   [
+
+    ## Is any agent reading you? How to measure AEO
+
+    December 12, 2026 · 7 min read
+
+    We asked ChatGPT, Gemini and Copilot about BixAI Studio. None found us, yet one read our site almost perfectly. Four ways to measure AEO, and what we are fixing.
+
+    Read the article
+
+    ](https://bixaistudio.github.io/en/blog/how-to-measure-aeo/)

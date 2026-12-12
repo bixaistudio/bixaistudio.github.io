@@ -169,3 +169,35 @@ describe("blog copy", () => {
     }
   });
 });
+
+describe("measure-AEO article", () => {
+  const posts = readPostsMeta("src/content/blog").filter((p) => p.translationKey === "measure-aeo");
+  const slugs = { en: "how-to-measure-aeo", es: "como-medir-el-aeo" } as const;
+  it("has both languages", () => expect(posts.map((p) => p.locale).sort()).toEqual(["en", "es"]));
+  for (const p of posts) {
+    const words = bodyText(p.body).split(/\s+/).filter(Boolean).length;
+    it(`${p.locale}: slug`, () => expect(p.slug).toBe(slugs[p.locale]));
+    it(`${p.locale}: 1,200 to 2,000 words (${words})`, () => { expect(words).toBeGreaterThanOrEqual(1200); expect(words).toBeLessThanOrEqual(2000); });
+    it(`${p.locale}: every source is cited in the text`, () => {
+      for (const s of p.sources) expect(p.body, s.id).toContain(`#source-${s.id}`);
+    });
+    it(`${p.locale}: opens with our own test of three assistants`, () => {
+      const first = p.body.replace(/^(import .*\n)+/m, "").trim().split(/\n\s*\n/).find((x) => !x.startsWith("#")) ?? "";
+      expect(first).toMatch(p.locale === "es" ? /tres asistentes de IA/ : /three AI assistants/);
+    });
+    it(`${p.locale}: leaves the other companies unnamed`, () => {
+      expect(p.body).not.toMatch(/bixai\.us|bixai\.dev|Beautiful Interaction|Wyoming|BixIA|Digital Future|Kempro|btodigital|Claria|BOT-IA|RendIA/i);
+    });
+    it(`${p.locale}: diagram and try-it box in place`, () => {
+      for (const c of ["<MeasureLoop", "<TryAsk"]) expect(p.body).toContain(c);
+    });
+    it(`${p.locale}: reports our real scorecard`, () => {
+      const of = p.locale === "es" ? "de" : "of";
+      for (const r of [`0 ${of} 1`, `0 ${of} 3`, `1 ${of} 1`]) expect(p.body).toContain(r);
+    });
+    it(`${p.locale}: no draft placeholders or "answer engine" wording`, () => {
+      expect(p.body).not.toMatch(/TO VERIFY|OWNER TO|\[TODO/);
+      for (const text of [p.body, p.title, p.description, p.summary]) expect(text).not.toMatch(/answer engine|motor(es)? de respuesta/i);
+    });
+  }
+});

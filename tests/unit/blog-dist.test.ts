@@ -181,3 +181,24 @@ describe("old Answer Engine article URLs redirect to the Agentic ones", () => {
     });
   }
 });
+
+describe("measure-AEO article page", () => {
+  for (const p of posts.filter((x) => x.translationKey === "measure-aeo")) {
+    const html = page(`${p.locale}/blog/${p.slug}`);
+    it(`${p.locale}: try-it form opens ChatGPT with the question, in a new tab, without scripts`, () => {
+      const form = html.match(/<form[^>]*class="try-ask[\s\S]*?<\/form>/)?.[0] ?? "";
+      expect(form).toMatch(/action="https:\/\/chatgpt\.com\/"/);
+      expect(form).toMatch(/method="get"/);
+      expect(form).toMatch(/target="_blank"/);
+      expect(form).toMatch(/<textarea[^>]*name="q"/);
+      const id = form.match(/<textarea[^>]*id="([^"]+)"/)?.[1];
+      expect(id).toBeTruthy();
+      expect(form).toContain(`<label for="${id}"`);
+    });
+    it(`${p.locale}: measurement diagram has a caption and no numbers`, () => {
+      const f = html.match(/<figure class="diagram[^>]*data-diagram="measure-loop"[\s\S]*?<\/figure>/)?.[0] ?? "";
+      expect(f).toMatch(/<figcaption/);
+      expect(strip(f).replace(/&#\d+;/g, "'")).not.toMatch(/\d/);
+    });
+  }
+});
