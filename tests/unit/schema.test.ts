@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { breadcrumbs, collectionPage, faqPage, organization, person, website } from "../../src/lib/schema";
+import { blog, blogPosting, breadcrumbs, collectionPage, faqPage, organization, person, website } from "../../src/lib/schema";
 import { en, es, site } from "../../src/i18n";
 
 describe("schema: organization", () => {
@@ -63,5 +63,34 @@ describe("schema: person", () => {
   });
   it("refuses a name that is not on the About page", () => {
     expect(() => person("Nobody", "en")).toThrow();
+  });
+});
+
+describe("schema: blog", () => {
+  const post = {
+    locale: "en" as const, slug: "x-post", translationKey: "x", title: "A title that is long enough", description: "D", summary: "S",
+    pubDate: new Date("2026-12-01"), updatedDate: new Date("2026-12-05"), author: "Eduardo Toledo",
+    sources: [{ id: "s1", publisher: "Pub", title: "Report", year: 2026, url: "https://example.org/r", checked: "2026-12-01" }],
+  };
+  it("blogPosting describes the post, its author and its sources", () => {
+    const b = blogPosting(post) as any;
+    expect(b["@type"]).toBe("BlogPosting");
+    expect(b.headline).toBe(post.title);
+    expect(b.description).toBe("D");
+    expect(b.inLanguage).toBe("en");
+    expect(b.datePublished).toBe("2026-12-01");
+    expect(b.dateModified).toBe("2026-12-05");
+    expect(b.url).toBe(`${site.url}/en/blog/x-post/`);
+    expect(b.mainEntityOfPage).toBe(`${site.url}/en/blog/x-post/`);
+    expect(b.image).toBe(`${site.url}/img/og-default.png`);
+    expect(b.author).toMatchObject({ "@type": "Person", name: "Eduardo Toledo", jobTitle: en.about.team[0].role });
+    expect(b.publisher).toMatchObject({ "@type": "Organization", name: "BixAI Studio", logo: { "@type": "ImageObject" } });
+    expect(b.citation).toEqual([{ "@type": "CreativeWork", name: "Report", url: "https://example.org/r", publisher: { "@type": "Organization", name: "Pub" }, datePublished: "2026" }]);
+  });
+  it("blog lists its posts", () => {
+    const b = blog([post], "en") as any;
+    expect(b["@type"]).toBe("Blog");
+    expect(b.url).toBe(`${site.url}/en/blog/`);
+    expect(b.blogPost.map((p: any) => p.url)).toEqual([`${site.url}/en/blog/x-post/`]);
   });
 });

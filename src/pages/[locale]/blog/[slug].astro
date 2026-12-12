@@ -8,6 +8,7 @@ import BlogCta from "../../../components/blog/BlogCta.astro";
 import { localePath, t, type Locale } from "../../../i18n";
 import { loadPosts } from "../../../lib/blog/collection";
 import { alternatesFor, bodyText, formatDate, postPath, readingMinutes, switchTarget, type PostMeta } from "../../../lib/blog/posts";
+import { blogPosting, breadcrumbs } from "../../../lib/schema";
 
 export async function getStaticPaths() {
   const all = await loadPosts();
@@ -23,6 +24,7 @@ const trail = [
   { name: dict.nav.blog, url: localePath("blog", locale) },
   { name: post.title, url: postPath(post) },
 ];
+const jsonLd = [blogPosting(post), breadcrumbs(trail)];
 const day = (d: Date) => d.toISOString().slice(0, 10);
 const sameDay = day(post.pubDate) === day(post.updatedDate);
 ---
@@ -38,6 +40,7 @@ const sameDay = day(post.pubDate) === day(post.updatedDate);
   ogType="article"
   article={{ published: post.pubDate.toISOString(), modified: post.updatedDate.toISOString() }}
   rss={`${localePath("blog", locale)}rss.xml`}
+  jsonLd={jsonLd}
 >
   <article class="post container">
     <header class="post-head">

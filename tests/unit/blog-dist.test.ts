@@ -89,3 +89,32 @@ describe("blog navigation and feeds", () => {
     for (const p of posts) expect(strip(page(`${p.locale}/blog/${p.slug}`))).not.toMatch(/\]\(|\*\*|^#+ /m);
   });
 });
+
+describe("blog structured data and discovery", () => {
+  const ld = (html: string) =>
+    [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])["@type"]);
+  for (const p of posts) {
+    it(`${p.locale}/blog/${p.slug} carries BlogPosting and BreadcrumbList`, () => {
+      expect(ld(page(`${p.locale}/blog/${p.slug}`))).toEqual(expect.arrayContaining(["BlogPosting", "BreadcrumbList"]));
+    });
+  }
+  for (const l of ["es", "en"]) {
+    it(`/${l}/blog/ carries Blog and BreadcrumbList`, () => {
+      expect(ld(page(`${l}/blog`))).toEqual(expect.arrayContaining(["Blog", "BreadcrumbList"]));
+    });
+  }
+  it("sitemap has lastmod on blog URLs only", () => {
+    const xml = file("sitemap-0.xml");
+    const urls = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+    expect(urls.length).toBeGreaterThan(20);
+    for (const u of urls) {
+      const loc = u.match(/<loc>([^<]+)<\/loc>/)![1];
+      if (/\/blog\//.test(loc)) expect(u, loc).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}/);
+      else expect(u, loc).not.toContain("<lastmod>");
+    }
+  });
+  it("llms.txt lists the posts in both languages", () => {
+    const txt = file("llms.txt");
+    for (const p of posts) expect(txt).toContain(`${SITE}/${p.locale}/blog/${p.slug}/index.md`);
+  });
+});

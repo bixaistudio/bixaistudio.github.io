@@ -5,6 +5,7 @@ import Breadcrumbs from "../../../components/blog/Breadcrumbs.astro";
 import { locales, localePath, t, type Locale } from "../../../i18n";
 import { loadPosts } from "../../../lib/blog/collection";
 import { bodyText, formatDate, postPath, readingMinutes, sortedPosts } from "../../../lib/blog/posts";
+import { blog, breadcrumbs } from "../../../lib/schema";
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
@@ -19,9 +20,10 @@ const trail = [
   { name: dict.nav.home, url: localePath("home", locale) },
   { name: dict.nav.blog, url: localePath("blog", locale) },
 ];
+const jsonLd = [blog(posts, locale), breadcrumbs(trail)];
 ---
 
-<BaseLayout locale={locale} routeKey="blog" title={meta.title} description={meta.description} rss={`${localePath("blog", locale)}rss.xml`}>
+<BaseLayout locale={locale} routeKey="blog" title={meta.title} description={meta.description} rss={`${localePath("blog", locale)}rss.xml`} jsonLd={jsonLd}>
   <header class="page-head container">
     <Breadcrumbs locale={locale} trail={trail} />
     <h1>{b.title}</h1>

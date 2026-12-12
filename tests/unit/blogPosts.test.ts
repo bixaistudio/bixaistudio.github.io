@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { alternatesFor, postPath, readingMinutes, sortedPosts, switchTarget, type PostMeta } from "../../src/lib/blog/posts";
-import { readPostsMeta } from "../../src/lib/blog/readPosts";
+import { readBlogDates, readPostsMeta } from "../../src/lib/blog/readPosts";
 import { t } from "../../src/i18n";
 
 const base = { title: "T", description: "D", summary: "S", author: "Eduardo Toledo", sources: [] };
@@ -64,5 +64,18 @@ describe("real posts", () => {
       const s = posts.filter((p) => p.locale === l).map((p) => p.slug);
       expect(new Set(s).size).toBe(s.length);
     }
+  });
+});
+
+describe("readBlogDates", () => {
+  it("maps each post and blog index to its update date", () => {
+    const posts = readPostsMeta("src/content/blog");
+    const dates = readBlogDates("src/content/blog");
+    for (const p of posts) expect(dates.get(`/${p.locale}/blog/${p.slug}/`)).toBe(p.updatedDate.toISOString().slice(0, 10));
+    for (const l of ["es", "en"] as const) {
+      const newest = posts.filter((p) => p.locale === l).map((p) => p.updatedDate.toISOString().slice(0, 10)).sort().at(-1);
+      expect(dates.get(`/${l}/blog/`)).toBe(newest);
+    }
+    expect(dates.size).toBe(posts.length + 2);
   });
 });

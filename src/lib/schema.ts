@@ -1,4 +1,5 @@
 import { site, t, type Locale } from "../i18n";
+import { blogIndexPath, postPath, type PostMeta } from "./blog/posts";
 
 /** JSON-LD builders. Every fact comes from src/i18n, so structured data and visible text agree. */
 const CTX = "https://schema.org";
@@ -70,5 +71,52 @@ export function collectionPage(locale: Locale, name: string, url: string, items:
       "@type": "ItemList",
       itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, url: abs(it.url) })),
     },
+  };
+}
+
+const day = (d: Date) => d.toISOString().slice(0, 10);
+
+export function blogPosting(p: PostMeta): object {
+  const url = `${site.url}${postPath(p)}`;
+  return {
+    "@context": CTX,
+    "@type": "BlogPosting",
+    headline: p.title,
+    description: p.description,
+    inLanguage: p.locale,
+    datePublished: day(p.pubDate),
+    dateModified: day(p.updatedDate),
+    url,
+    mainEntityOfPage: url,
+    image: `${site.url}/img/og-default.png`,
+    author: person(p.author, p.locale),
+    publisher: { ...orgRef(), logo: { "@type": "ImageObject", url: `${site.url}/img/logo.png` } },
+    citation: p.sources.map((s) => ({
+      "@type": "CreativeWork",
+      name: s.title,
+      url: s.url,
+      publisher: { "@type": "Organization", name: s.publisher },
+      datePublished: String(s.year),
+    })),
+  };
+}
+
+export function blog(posts: readonly PostMeta[], locale: Locale): object {
+  const dict = t(locale);
+  return {
+    "@context": CTX,
+    "@type": "Blog",
+    name: `${dict.blog.title} | BixAI Studio`,
+    description: dict.meta.blog.description,
+    url: `${site.url}${blogIndexPath(locale)}`,
+    inLanguage: locale,
+    publisher: orgRef(),
+    blogPost: posts.map((p) => ({
+      "@type": "BlogPosting",
+      headline: p.title,
+      url: `${site.url}${postPath(p)}`,
+      datePublished: day(p.pubDate),
+      dateModified: day(p.updatedDate),
+    })),
   };
 }
