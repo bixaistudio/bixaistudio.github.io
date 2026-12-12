@@ -1,36 +1,46 @@
 # BixAI Studio
 
-> We design and run AI agents, multi-agent systems, machine learning and MLOps for measurable business results. At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We help companies across Colombia and Latin America implement AI agents, machine learning and data in a way that is practical and fits their reality. Assess, pilot, then build and run; no published prices. Figures on the site are illustrative.
+> We design and run AI agents, multi-agent systems, machine learning and MLOps for measurable business results in Colombia and Latin America. At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We help companies across Colombia and Latin America implement AI agents, machine learning and data in a way that is practical and fits their reality. Assess, pilot, then build and run; no published prices. Figures on the site are illustrative.
 
 Spanish summary: Diseñamos y operamos agentes de IA, sistemas multiagente, aprendizaje automático y MLOps para resultados de negocio medibles.
 
 ## English
 
-- [BixAI Studio | AI agents, machine learning and data](https://bixaistudio.github.io/en/index.md): We design and run AI agents, multi-agent systems, machine learning and MLOps for measurable business results.
+- [BixAI Studio | AI agents, machine learning and data](https://bixaistudio.github.io/en/index.md): We design and run AI agents, multi-agent systems, machine learning and MLOps for measurable business results in Colombia and Latin America.
 - [Services](https://bixaistudio.github.io/en/services/index.md): AI agents, multi-agent systems, machine learning, data with MLOps, and AI strategy and governance consulting: what we do and how it works.
 - [AI Value Assessment](https://bixaistudio.github.io/en/ai-assessment/index.md): A fixed-scope assessment of 2 to 3 weeks that finds the AI use cases that pay back, with a business case and a roadmap.
 - [WhatsApp assistant: does it pay off?](https://bixaistudio.github.io/en/whatsapp-assistant/index.md): Enter a quote and see what share of WhatsApp and chat contacts an AI assistant must resolve to pay off. Then test it with a 4 to 6 week pilot.
-- [ConversaIQ | Speech analytics](https://bixaistudio.github.io/en/products/conversaiq/index.md): Automatically audit compliance and quality on every call, with a human review queue and cost visibility.
-- [Use cases](https://bixaistudio.github.io/en/use-cases/index.md): AI projects for Maver, Passport Technology and Convatec Colombia.
-- [Maver: conversational agent and ConversaIQ](https://bixaistudio.github.io/en/use-cases/maver/index.md): How an AI agent and call auditing with ConversaIQ improve a contact center operation.
-- [Passport Technology: analytics and agents](https://bixaistudio.github.io/en/use-cases/passport/index.md): Money-laundering detection, dynamic pricing, cash forecasting and defect detection for ATMs.
-- [Convatec Colombia: learning assistant](https://bixaistudio.github.io/en/use-cases/convatec/index.md): An assistant on the e-learning platform that answers learners' questions about the courses offered.
-- [About](https://bixaistudio.github.io/en/about/index.md): Meet the team and the practical approach BixAI Studio takes to putting AI into real operations.
-- [Contact](https://bixaistudio.github.io/en/contact/index.md): Contact BixAI Studio and tell us about your business and what you want to automate.
+- [ConversaIQ | Speech analytics](https://bixaistudio.github.io/en/products/conversaiq/index.md): ConversaIQ automatically audits compliance and quality on every call, with a human review queue and cost visibility.
+- [Use cases](https://bixaistudio.github.io/en/use-cases/index.md): AI projects for Maver, Passport Technology and Convatec Colombia: conversational agents, call auditing, analytics and learning assistants.
+- [Maver: conversational agent and ConversaIQ](https://bixaistudio.github.io/en/use-cases/maver/index.md): How an AI agent and call auditing with ConversaIQ improve a contact center: shorter waits and people freed up for complex cases.
+- [Passport Technology: analytics and agents](https://bixaistudio.github.io/en/use-cases/passport/index.md): Analytics and agents for Passport Technology: money-laundering detection, dynamic pricing, cash forecasting and defect detection for ATMs.
+- [Convatec Colombia: learning assistant](https://bixaistudio.github.io/en/use-cases/convatec/index.md): How BixAI built an assistant on Convatec Colombia's e-learning platform that answers learners' questions about the courses offered.
+- [About](https://bixaistudio.github.io/en/about/index.md): Meet the BixAI Studio team and the practical approach we take to putting AI, machine learning and data into real operations.
+- [Contact](https://bixaistudio.github.io/en/contact/index.md): Contact BixAI Studio by WhatsApp, email or form. Tell us about your business and what you want to automate with artificial intelligence.
+- [Blog](https://bixaistudio.github.io/en/blog/index.md): Stories and practical guides on AI agents, answer engines and data for businesses in Colombia and Latin America, written in plain language.
+
+### Blog
+
+- [Your next customer may not be human: why AEO matters now](https://bixaistudio.github.io/en/blog/answer-engine-optimization/index.md): AI assistants and agents now research, compare and book for people. What Answer Engine Optimization is, and how to make your business their choice.
 
 ## Español
 
 - [BixAI Studio | Agentes de IA, machine learning y datos](https://bixaistudio.github.io/es/index.md): Diseñamos y operamos agentes de IA, sistemas multiagente, aprendizaje automático y MLOps para resultados de negocio medibles.
 - [Servicios](https://bixaistudio.github.io/es/servicios/index.md): Agentes de IA, sistemas multiagente, aprendizaje automático, datos con MLOps y consultoría en estrategia y gobierno de datos e IA: qué hacemos y cómo funciona.
 - [Diagnóstico de valor en IA](https://bixaistudio.github.io/es/diagnostico-ia/index.md): Un diagnóstico de alcance fijo, de 2 a 3 semanas, que identifica los casos de uso de IA que se pagan, con caso de negocio y hoja de ruta.
-- [Asistente de WhatsApp: ¿se paga?](https://bixaistudio.github.io/es/asistente-whatsapp/index.md): Ingresa una cotización y mira qué proporción de los contactos de WhatsApp y chat debe resolver un asistente de IA para pagarse. Luego pruébalo con un piloto de 4 a 6 semanas.
+- [Asistente de WhatsApp: ¿se paga?](https://bixaistudio.github.io/es/asistente-whatsapp/index.md): Ingresa una cotización y mira qué proporción de contactos de WhatsApp y chat debe resolver un asistente de IA para pagarse. Pruébalo con un piloto.
 - [ConversaIQ | Analítica de voz](https://bixaistudio.github.io/es/productos/conversaiq/index.md): Audita automáticamente el cumplimiento y la calidad de cada llamada, con cola de revisión humana y visibilidad de costos.
-- [Casos de uso](https://bixaistudio.github.io/es/casos-de-uso/index.md): Proyectos de IA para Maver, Passport Technology y Convatec Colombia.
-- [Maver: agente conversacional y ConversaIQ](https://bixaistudio.github.io/es/casos-de-uso/maver/index.md): Cómo un agente de IA y la auditoría de llamadas con ConversaIQ mejoran la operación de un centro de contacto.
+- [Casos de uso](https://bixaistudio.github.io/es/casos-de-uso/index.md): Proyectos de IA para Maver, Passport Technology y Convatec Colombia: agentes conversacionales, auditoría de llamadas, analítica y asistentes.
+- [Maver: agente conversacional y ConversaIQ](https://bixaistudio.github.io/es/casos-de-uso/maver/index.md): Cómo un agente de IA y la auditoría de llamadas con ConversaIQ mejoran un centro de contacto: menos espera y más tiempo para casos complejos.
 - [Passport Technology: analítica y agentes](https://bixaistudio.github.io/es/casos-de-uso/passport/index.md): Detección de lavado de activos, precios dinámicos, pronóstico de efectivo y detección de defectos para cajeros automáticos.
-- [Convatec Colombia: asistente de aprendizaje](https://bixaistudio.github.io/es/casos-de-uso/convatec/index.md): Un asistente en la plataforma de e-learning que responde las preguntas de los alumnos sobre los cursos.
-- [Nosotros](https://bixaistudio.github.io/es/nosotros/index.md): Conoce al equipo y el enfoque práctico de BixAI Studio para implementar IA en operaciones reales.
-- [Contacto](https://bixaistudio.github.io/es/contacto/index.md): Contacta a BixAI Studio y cuéntanos sobre tu negocio y qué quieres automatizar.
+- [Convatec Colombia: asistente de aprendizaje](https://bixaistudio.github.io/es/casos-de-uso/convatec/index.md): Cómo BixAI creó un asistente en la plataforma de e-learning de Convatec Colombia que responde las preguntas de los alumnos sobre los cursos.
+- [Nosotros](https://bixaistudio.github.io/es/nosotros/index.md): Conoce al equipo de BixAI Studio y el enfoque práctico con el que llevamos la IA, el machine learning y los datos a operaciones reales.
+- [Contacto](https://bixaistudio.github.io/es/contacto/index.md): Contacta a BixAI Studio por WhatsApp, correo o formulario. Cuéntanos sobre tu negocio y qué quieres automatizar con inteligencia artificial.
+- [Blog](https://bixaistudio.github.io/es/blog/index.md): Historias y guías prácticas sobre agentes de IA, motores de respuesta y datos para empresas de Colombia y Latinoamérica, en lenguaje sencillo.
+
+### Blog
+
+- [Tu próximo cliente quizá no sea humano: por qué importa el AEO](https://bixaistudio.github.io/es/blog/optimizacion-motores-de-respuesta/index.md): Los asistentes y agentes de IA ya investigan, comparan y reservan por las personas. Qué es la optimización para motores de respuesta y cómo ser su elección.
 
 ## For agents
 
