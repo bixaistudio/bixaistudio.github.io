@@ -51,8 +51,14 @@ describe("blog posts", () => {
       expect(html).toContain(`<link rel="alternate" hreflang="${other!.locale}" href="${SITE}/${other!.locale}/blog/${other!.slug}/">`);
       expect(html).toMatch(new RegExp(`class="lang-switch"[^>]*href="/${other!.locale}/blog/${other!.slug}/"|href="/${other!.locale}/blog/${other!.slug}/"[^>]*class="lang-switch"`));
     });
+    it(`${path}: author name links to his LinkedIn, text unchanged`, () => {
+      const line = html.match(/<p class="author-line[\s\S]*?<\/p>/)?.[0] ?? "";
+      expect(line).toMatch(/<a [^>]*href="https:\/\/www\.linkedin\.com\/in\/etechoptimist\/"[^>]*>Eduardo Toledo<\/a>/);
+      expect(line).toMatch(/<a [^>]*rel="(noopener )?me( noopener)?"/);
+      expect(strip(line).trim().replace(/ ,/g, ",")).toBe(AUTHOR[p.locale]);
+    });
     it(`${path}: author line, CTA and sources`, () => {
-      expect(html).toContain(AUTHOR[p.locale]);
+      expect(strip(html).replace(/ ,/g, ",")).toContain(AUTHOR[p.locale]);
       const cta = html.match(/<aside class="blog-cta[\s\S]*?<\/aside>/)?.[0] ?? "";
       expect(cta).toContain(`href="${localePath("contact", p.locale)}"`);
       expect(cta).toContain(`href="${localePath("assessment", p.locale)}"`);
