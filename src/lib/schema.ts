@@ -1,4 +1,4 @@
-import { site, t, type Locale } from "../i18n";
+import { localePath, site, t, type Locale } from "../i18n";
 import { blogIndexPath, postPath, type PostMeta } from "./blog/posts";
 
 /** JSON-LD builders. Every fact comes from src/i18n, so structured data and visible text agree. */
@@ -23,6 +23,8 @@ export function organization(locale: Locale): object {
       { "@type": "Place", name: locale === "es" ? "Latinoamérica" : "Latin America" },
     ],
     knowsAbout: dict.solutions.pillars.map((p) => p.title),
+    // Only people with public profiles, so the organisation links to them without listing everyone.
+    member: dict.about.team.filter((m) => site.profiles[m.name]).map((m) => person(m.name, locale)),
   };
 }
 
@@ -41,7 +43,15 @@ export function website(locale: Locale): object {
 export function person(name: string, locale: Locale): object {
   const member = t(locale).about.team.find((m) => m.name === name);
   if (!member) throw new Error(`person(): "${name}" is not on the About page team list`);
-  return { "@type": "Person", name: member.name, jobTitle: member.role, worksFor: orgRef() };
+  const sameAs = site.profiles[member.name];
+  return {
+    "@type": "Person",
+    name: member.name,
+    jobTitle: member.role,
+    url: `${site.url}${localePath("about", locale)}`,
+    worksFor: orgRef(),
+    ...(sameAs ? { sameAs: [...sameAs] } : {}),
+  };
 }
 
 export function faqPage(items: readonly { q: string; a: string }[]): object {

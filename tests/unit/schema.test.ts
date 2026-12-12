@@ -64,6 +64,27 @@ describe("schema: person", () => {
   it("refuses a name that is not on the About page", () => {
     expect(() => person("Nobody", "en")).toThrow();
   });
+  it("links Eduardo Toledo to his etechoptimist profiles and the About page", () => {
+    const p = person("Eduardo Toledo", "en") as any;
+    expect(p.sameAs).toEqual([
+      "https://etechoptimist.github.io/",
+      "https://www.linkedin.com/in/etechoptimist/",
+      "https://github.com/etechoptimist",
+      "https://medium.com/@etechoptimist",
+      "https://huggingface.co/etechoptimist",
+      "https://x.com/etechoptimist",
+    ]);
+    expect(p.url).toBe("https://bixaistudio.github.io/en/about/");
+    expect((person("Eduardo Toledo", "es") as any).url).toBe("https://bixaistudio.github.io/es/nosotros/");
+  });
+  it("adds no profiles for team members who have none listed", () => {
+    expect((person("Eliana Pinto", "en") as any).sameAs).toBeUndefined();
+  });
+  it("organization lists only team members with public profiles", () => {
+    const members = (organization("en") as any).member;
+    expect(members.map((m: any) => m.name)).toEqual(["Eduardo Toledo"]);
+    expect(members[0].sameAs).toContain("https://www.linkedin.com/in/etechoptimist/");
+  });
 });
 
 describe("schema: blog", () => {
