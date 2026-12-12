@@ -53,3 +53,37 @@ test("no horizontal overflow at 320px", async ({ page }) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+// Requirement 8: readable at phone widths and in the two-column hero.
+const layoutAt: Record<number, string> = { 320: "agent-diagram-stack", 390: "agent-diagram-stack", 768: "agent-diagram-wide", 1280: "agent-diagram-stack" };
+for (const locale of ["en", "es"] as const) {
+  for (const width of [320, 390, 768, 1280]) {
+    test(`agent diagram readable at ${width}px (${locale})`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/${locale}/`);
+      const svgs = page.locator(SVG);
+      await expect(svgs).toHaveCount(1);
+      const m = await svgs.evaluate((svg: SVGSVGElement) => {
+        const r = svg.getBoundingClientRect();
+        const scale = r.width / svg.viewBox.baseVal.width;
+        const labels = [...svg.querySelectorAll<SVGTextElement>(".node-label")].map((t) => {
+          const box = t.getBoundingClientRect();
+          const rect = t.parentElement!.querySelector("rect")!.getBoundingClientRect();
+          return {
+            text: t.textContent,
+            px: parseFloat(getComputedStyle(t).fontSize) * scale,
+            inside: box.left >= rect.left - 0.5 && box.right <= rect.right + 0.5 && box.top >= rect.top - 0.5 && box.bottom <= rect.bottom + 0.5,
+          };
+        });
+        return { cls: svg.getAttribute("class"), height: r.height, labels, overflow: document.documentElement.scrollWidth - window.innerWidth };
+      });
+      expect(m.cls).toContain(layoutAt[width]);
+      for (const l of m.labels) {
+        expect(l.px, `${l.text} font size`).toBeGreaterThanOrEqual(12);
+        expect(l.inside, `${l.text} inside its box`).toBe(true);
+      }
+      if (width === 390) expect(m.height).toBeLessThanOrEqual(400);
+      expect(m.overflow).toBeLessThanOrEqual(0);
+    });
+  }
+}
