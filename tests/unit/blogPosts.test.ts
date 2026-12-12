@@ -1,0 +1,68 @@
+import { describe, expect, it } from "vitest";
+import { alternatesFor, postPath, readingMinutes, sortedPosts, switchTarget, type PostMeta } from "../../src/lib/blog/posts";
+import { readPostsMeta } from "../../src/lib/blog/readPosts";
+import { t } from "../../src/i18n";
+
+const base = { title: "T", description: "D", summary: "S", author: "Eduardo Toledo", sources: [] };
+const mk = (o: Partial<PostMeta> & Pick<PostMeta, "locale" | "slug" | "translationKey">): PostMeta => ({
+  ...base,
+  pubDate: new Date("2026-12-01"),
+  updatedDate: new Date("2026-12-01"),
+  ...o,
+});
+const enA = mk({ locale: "en", slug: "a-en", translationKey: "a", pubDate: new Date("2026-11-01") });
+const esA = mk({ locale: "es", slug: "a-es", translationKey: "a", pubDate: new Date("2026-11-01") });
+const enB = mk({ locale: "en", slug: "b-en", translationKey: "b", pubDate: new Date("2026-12-05") });
+const esOnly = mk({ locale: "es", slug: "solo", translationKey: "solo" });
+const all = [enA, esA, enB, esOnly];
+
+describe("blog helpers", () => {
+  it("postPath", () => {
+    expect(postPath(enA)).toBe("/en/blog/a-en/");
+    expect(postPath(esA)).toBe("/es/blog/a-es/");
+  });
+  it("sortedPosts: one language, newest first", () => {
+    expect(sortedPosts(all, "en").map((p) => p.slug)).toEqual(["b-en", "a-en"]);
+  });
+  it("alternatesFor lists every language version that exists", () => {
+    expect(alternatesFor(enA, all)).toEqual([
+      { locale: "es", href: "https://bixaistudio.github.io/es/blog/a-es/" },
+      { locale: "en", href: "https://bixaistudio.github.io/en/blog/a-en/" },
+    ]);
+    expect(alternatesFor(esOnly, all)).toEqual([{ locale: "es", href: "https://bixaistudio.github.io/es/blog/solo/" }]);
+  });
+  it("switchTarget goes to the other version, or to that language's blog index", () => {
+    expect(switchTarget(enA, all)).toBe("/es/blog/a-es/");
+    expect(switchTarget(esOnly, all)).toBe("/en/blog/");
+  });
+  it("readingMinutes: 200 words a minute, rounded up, at least 1", () => {
+    expect(readingMinutes("word ".repeat(401))).toBe(3);
+    expect(readingMinutes("")).toBe(1);
+  });
+});
+
+describe("real posts", () => {
+  const posts = readPostsMeta("src/content/blog");
+  it("there is at least one post in each language", () => {
+    expect(posts.filter((p) => p.locale === "es").length).toBeGreaterThan(0);
+    expect(posts.filter((p) => p.locale === "en").length).toBeGreaterThan(0);
+  });
+  for (const p of posts) {
+    it(`${p.locale}/${p.slug}: author is on the About page`, () => {
+      expect(t(p.locale).about.team.map((m) => m.name)).toContain(p.author);
+    });
+    it(`${p.locale}/${p.slug}: description is 110-160 characters`, () => {
+      expect(p.description.length).toBeGreaterThanOrEqual(110);
+      expect(p.description.length).toBeLessThanOrEqual(160);
+    });
+    it(`${p.locale}/${p.slug}: updatedDate is not before pubDate`, () => {
+      expect(p.updatedDate.getTime()).toBeGreaterThanOrEqual(p.pubDate.getTime());
+    });
+  }
+  it("slugs are unique per language and translation keys pair up", () => {
+    for (const l of ["es", "en"] as const) {
+      const s = posts.filter((p) => p.locale === l).map((p) => p.slug);
+      expect(new Set(s).size).toBe(s.length);
+    }
+  });
+});

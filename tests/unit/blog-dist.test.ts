@@ -1,0 +1,91 @@
+import { describe, expect, it } from "vitest";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { readPostsMeta } from "../../src/lib/blog/readPosts";
+import { localePath, t } from "../../src/i18n";
+
+// Blog checks against the built site. Run via `npm run test:dist` (builds first).
+const DIST = join(process.cwd(), "dist");
+const SITE = "https://bixaistudio.github.io";
+const file = (p: string) => (existsSync(join(DIST, p)) ? readFileSync(join(DIST, p), "utf8") : "");
+const page = (p: string) => file(join(p, "index.html"));
+const posts = readPostsMeta("src/content/blog");
+const AUTHOR = {
+  en: "Author: Eduardo Toledo, Chief AI Officer (CAIO) · AI Strategy &amp; Governance, BixAI Studio",
+  es: "Autor: Eduardo Toledo, Chief AI Officer (CAIO) · Estrategia y Gobierno de IA, BixAI Studio",
+} as const;
+const strip = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+const scriptsNoLd = (html: string) =>
+  [...html.matchAll(/<script(?![^>]*application\/ld\+json)[^>]*>/g)].map((m) => m[0].replace(/\.[A-Za-z0-9_-]{8}\.js/, ".js")).sort();
+
+describe("blog index", () => {
+  for (const locale of ["es", "en"] as const) {
+    it(`/${locale}/blog/ lists its posts with title, date, summary and reading time`, () => {
+      const html = page(`${locale}/blog`);
+      expect(html).toContain("<h1");
+      for (const p of posts.filter((x) => x.locale === locale)) {
+        expect(html).toContain(`href="/${locale}/blog/${p.slug}/"`);
+        expect(html).toContain(p.summary.replace(/&/g, "&amp;"));
+        expect(html).toContain(`datetime="${p.pubDate.toISOString().slice(0, 10)}"`);
+        expect(html).toMatch(/\d+ min/);
+      }
+      expect(html).toContain(`<link rel="alternate" type="application/rss+xml"`);
+    });
+  }
+});
+
+describe("blog posts", () => {
+  for (const p of posts) {
+    const path = `${p.locale}/blog/${p.slug}`;
+    const html = page(path);
+    const other = posts.find((x) => x.translationKey === p.translationKey && x.locale !== p.locale);
+    it(`${path}: one H1, canonical, og article with times`, () => {
+      expect(html.match(/<h1[\s>]/g)?.length).toBe(1);
+      expect(html).toContain(`<link rel="canonical" href="${SITE}/${path}/">`);
+      expect(html).toContain(`<meta property="og:type" content="article">`);
+      expect(html).toContain(`<meta property="article:published_time" content="${p.pubDate.toISOString()}">`);
+      expect(html).toContain(`<meta property="article:modified_time" content="${p.updatedDate.toISOString()}">`);
+    });
+    it(`${path}: hreflang and switcher point to its translation`, () => {
+      expect(other).toBeTruthy();
+      expect(html).toContain(`<link rel="alternate" hreflang="${other!.locale}" href="${SITE}/${other!.locale}/blog/${other!.slug}/">`);
+      expect(html).toMatch(new RegExp(`class="lang-switch"[^>]*href="/${other!.locale}/blog/${other!.slug}/"|href="/${other!.locale}/blog/${other!.slug}/"[^>]*class="lang-switch"`));
+    });
+    it(`${path}: author line, CTA and sources`, () => {
+      expect(html).toContain(AUTHOR[p.locale]);
+      const cta = html.match(/<aside class="blog-cta[\s\S]*?<\/aside>/)?.[0] ?? "";
+      expect(cta).toContain(`href="${localePath("contact", p.locale)}"`);
+      expect(cta).toContain(`href="${localePath("assessment", p.locale)}"`);
+      const list = html.match(/<ol class="sources[\s\S]*?<\/ol>/)?.[0] ?? "";
+      for (const s of p.sources) {
+        expect(list).toContain(`id="source-${s.id}"`);
+        expect(list).toContain(`href="${s.url}"`);
+      }
+    });
+    it(`${path}: no scripts beyond what every page loads`, () => {
+      expect(scriptsNoLd(html)).toEqual(scriptsNoLd(page(`${p.locale}/${p.locale === "es" ? "nosotros" : "about"}`)));
+    });
+  }
+});
+
+describe("blog navigation and feeds", () => {
+  it("every content page links the blog in nav and footer", () => {
+    for (const [locale, p] of [["es", "es/servicios"], ["en", "en/about"], ["es", "es/blog"]] as const) {
+      const html = page(p);
+      const label = t(locale).nav.blog;
+      const links = html.match(new RegExp(`<a[^>]*href="/${locale}/blog/"[^>]*>\\s*${label}\\s*</a>`, "g")) ?? [];
+      expect(links.length, p).toBeGreaterThanOrEqual(2);
+    }
+  });
+  for (const locale of ["es", "en"] as const) {
+    it(`/${locale}/blog/rss.xml is RSS 2.0 with the posts`, () => {
+      const xml = file(`${locale}/blog/rss.xml`);
+      expect(xml).toMatch(/<rss[^>]*version="2.0"/);
+      expect(xml).toContain(`<language>${locale}</language>`);
+      for (const p of posts.filter((x) => x.locale === locale)) expect(xml).toContain(`<link>${SITE}/${locale}/blog/${p.slug}/</link>`);
+    });
+  }
+  it("blog text has no leftover Markdown syntax", () => {
+    for (const p of posts) expect(strip(page(`${p.locale}/blog/${p.slug}`))).not.toMatch(/\]\(|\*\*|^#+ /m);
+  });
+});

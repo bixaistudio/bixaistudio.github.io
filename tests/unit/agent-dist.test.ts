@@ -50,7 +50,7 @@ const h1Of = (html: string) => (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ??
 
 describe("agent: markdown copies", () => {
   it("finds the content pages", () => {
-    expect(contentPages.length).toBe(22);
+    expect(contentPages.length).toBe(26); // 22 site pages + 2 blog indexes + 2 posts
   });
 
   it.each(contentPages.map((p) => [rel(p), p]))("%s links its markdown copy", (_r, p) => {

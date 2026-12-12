@@ -1,5 +1,6 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
+import mdx from "@astrojs/mdx";
 import agentReady from "./src/integrations/agentReady.ts";
 
 export default defineConfig({
@@ -11,5 +12,5 @@ export default defineConfig({
     locales: ["es", "en"],
     routing: { prefixDefaultLocale: true },
   },
-  integrations: [sitemap(), agentReady()],
+  integrations: [mdx(), sitemap(), agentReady()],
 });

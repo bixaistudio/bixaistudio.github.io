@@ -92,11 +92,11 @@ describe("visibleText self-test", () => {
 });
 
 describe("page set", () => {
-  it("has exactly 22 locale pages", () => {
-    const es = ["", "servicios/", "casos-de-uso/", "casos-de-uso/maver/", "casos-de-uso/passport/", "casos-de-uso/convatec/", "productos/conversaiq/", "nosotros/", "contacto/", "diagnostico-ia/", "asistente-whatsapp/"].map((s) => "/es/" + s);
-    const en = ["", "services/", "use-cases/", "use-cases/maver/", "use-cases/passport/", "use-cases/convatec/", "products/conversaiq/", "about/", "contact/", "ai-assessment/", "whatsapp-assistant/"].map((s) => "/en/" + s);
+  it("has exactly 26 locale pages (22 site pages, 2 blog indexes, 2 posts)", () => {
+    const es = ["", "servicios/", "casos-de-uso/", "casos-de-uso/maver/", "casos-de-uso/passport/", "casos-de-uso/convatec/", "productos/conversaiq/", "nosotros/", "contacto/", "diagnostico-ia/", "asistente-whatsapp/", "blog/", "blog/optimizacion-motores-de-respuesta/"].map((s) => "/es/" + s);
+    const en = ["", "services/", "use-cases/", "use-cases/maver/", "use-cases/passport/", "use-cases/convatec/", "products/conversaiq/", "about/", "contact/", "ai-assessment/", "whatsapp-assistant/", "blog/", "blog/answer-engine-optimization/"].map((s) => "/en/" + s);
     expect(pages.map(urlOf).sort()).toEqual([...es, ...en].sort());
-    expect(pages).toHaveLength(22);
+    expect(pages).toHaveLength(26);
   });
 });
 

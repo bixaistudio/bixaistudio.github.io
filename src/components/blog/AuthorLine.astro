@@ -1,0 +1,19 @@
+---
+import { t, type Locale } from "../../i18n";
+
+interface Props {
+  locale: Locale;
+  name: string;
+}
+const { locale, name } = Astro.props;
+const dict = t(locale);
+// Name and title come from the About page team list, so the post and the About page never disagree.
+const member = dict.about.team.find((m) => m.name === name);
+if (!member) throw new Error(`AuthorLine: "${name}" is not on the About page team list`);
+---
+
+<p class="author-line">{dict.blog.authorPrefix}: {member.name}, {member.role}, BixAI Studio</p>
+
+<style>
+  .author-line { margin: var(--space-6) 0 0; padding-top: var(--space-4); border-top: 1px solid var(--border); font-weight: 600; }
+</style>

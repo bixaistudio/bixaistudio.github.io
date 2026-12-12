@@ -7,14 +7,16 @@ import Logo from "./brand/Logo.astro";
 interface Props {
   locale: Locale;
   routeKey: RouteKey;
+  switchHref?: string;
 }
-const { locale, routeKey } = Astro.props;
+const { locale, routeKey, switchHref } = Astro.props;
 const dict = t(locale);
 const links: { key: RouteKey; label: string }[] = [
   { key: "solutions", label: dict.nav.solutions },
   { key: "assessment", label: dict.nav.start },
   { key: "conversaiq", label: dict.nav.products },
   { key: "cases", label: dict.nav.cases },
+  { key: "blog", label: dict.nav.blog },
   { key: "about", label: dict.nav.about },
   { key: "contact", label: dict.nav.contact },
 ];
@@ -47,7 +49,7 @@ const section = routeKey.startsWith("case-") ? "cases" : routeKey;
             <a href={localePath(l.key, locale)} aria-current={section === l.key ? "page" : undefined}>{l.label}</a>
           </li>
         ))}
-        <li><LanguageSwitcher locale={locale} routeKey={routeKey} /></li>
+        <li><LanguageSwitcher locale={locale} routeKey={routeKey} href={switchHref} /></li>
         <li><ThemeToggle locale={locale} /></li>
       </ul>
     </nav>

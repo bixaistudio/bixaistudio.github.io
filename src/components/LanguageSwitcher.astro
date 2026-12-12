@@ -4,15 +4,17 @@ import { localePath, t, type Locale, type RouteKey } from "../i18n";
 interface Props {
   locale: Locale;
   routeKey: RouteKey;
+  /** Overrides the route-key target (blog posts). */
+  href?: string;
 }
-const { locale, routeKey } = Astro.props;
+const { locale, routeKey, href } = Astro.props;
 const other: Locale = locale === "es" ? "en" : "es";
 const dict = t(locale);
 ---
 
 <a
   class="lang-switch"
-  href={localePath(routeKey, other)}
+  href={href ?? localePath(routeKey, other)}
   hreflang={other}
   lang={other}
   aria-label={dict.nav.switchLabel}
