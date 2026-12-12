@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { alternatesFor, postPath, readingMinutes, sortedPosts, switchTarget, type PostMeta } from "../../src/lib/blog/posts";
 import { readBlogDates, readPostsMeta } from "../../src/lib/blog/readPosts";
 import { t } from "../../src/i18n";
+import { trafficShare } from "../../src/lib/blog/stats";
 
 const base = { title: "T", description: "D", summary: "S", author: "Eduardo Toledo", sources: [] };
 const mk = (o: Partial<PostMeta> & Pick<PostMeta, "locale" | "slug" | "translationKey">): PostMeta => ({
@@ -77,5 +78,23 @@ describe("readBlogDates", () => {
       expect(dates.get(`/${l}/blog/`)).toBe(newest);
     }
     expect(dates.size).toBe(posts.length + 2);
+  });
+});
+
+describe("diagram figures", () => {
+  const posts = readPostsMeta("src/content/blog");
+  it("every figure cites a source listed in each launch post", () => {
+    for (const p of posts.filter((x) => x.translationKey === "aeo-launch")) {
+      const ids = p.sources.map((s) => s.id);
+      for (const row of trafficShare) {
+        expect(ids, `${p.locale} ${row.year}`).toContain(row.automated.sourceId);
+        expect(ids, `${p.locale} ${row.year}`).toContain(row.human.sourceId);
+      }
+    }
+  });
+  it("automated + human = 100 each year, years ascending", () => {
+    for (const r of trafficShare) expect(r.automated.value + r.human.value).toBeCloseTo(100, 5);
+    expect(trafficShare.map((r) => r.year)).toEqual([2023, 2024, 2025]);
+    expect(trafficShare.map((r) => r.automated.value)).toEqual([49.6, 51, 53]);
   });
 });

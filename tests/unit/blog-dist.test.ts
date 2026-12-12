@@ -118,3 +118,33 @@ describe("blog structured data and discovery", () => {
     for (const p of posts) expect(txt).toContain(`${SITE}/${p.locale}/blog/${p.slug}/index.md`);
   });
 });
+
+describe("article diagrams", () => {
+  for (const p of posts.filter((x) => x.translationKey === "aeo-launch")) {
+    const html = page(`${p.locale}/blog/${p.slug}`);
+    const figures = html.match(/<figure class="diagram[\s\S]*?<\/figure>/g) ?? [];
+    it(`${p.locale}: three figures, each with a caption`, () => {
+      expect(figures).toHaveLength(3);
+      for (const f of figures) expect(f).toMatch(/<figcaption[\s\S]+?<\/figcaption>/);
+    });
+    it(`${p.locale}: traffic figure lists each year's share with its source, SVG hidden from AT`, () => {
+      const f = figures.find((x) => x.includes('data-diagram="traffic-share"')) ?? "";
+      expect(f).toMatch(/<svg[^>]*aria-hidden="true"/);
+      const dl = f.match(/<dl[\s\S]*?<\/dl>/)?.[0] ?? "";
+      for (const v of ["49,6", "51", "53"].map((x) => (p.locale === "es" ? x : x.replace(",", ".")))) expect(dl).toContain(`${v}`);
+      expect(dl).toContain('href="#source-imperva-2026"');
+    });
+    it(`${p.locale}: concept diagrams show no numbers`, () => {
+      for (const kind of ["journey", "agent-signals"]) {
+        const f = figures.find((x) => x.includes(`data-diagram="${kind}"`)) ?? "";
+        expect(f, kind).not.toBe("");
+        expect(strip(f).replace(/&#\d+;/g, "'"), kind).not.toMatch(/\d/);
+      }
+    });
+    it(`${p.locale}: the Markdown copy keeps every figure and source`, () => {
+      const md = file(`${p.locale}/blog/${p.slug}/index.md`);
+      for (const v of p.locale === "es" ? ["49,6 %", "51 %", "53 %"] : ["49.6%", "51%", "53%"]) expect(md).toContain(v);
+      for (const s of p.sources) expect(md).toContain(s.url);
+    });
+  }
+});

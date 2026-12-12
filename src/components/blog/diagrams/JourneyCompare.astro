@@ -1,0 +1,48 @@
+---
+import Figure from "../Figure.astro";
+import type { Locale } from "../../../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+// A flow, not a measurement: no numbers (Requirement 3.4). HTML, so it reflows on any screen and reads as text.
+const L = {
+  en: {
+    caption: "The same hotel booking, done by a person and by an agent acting for that person.",
+    lanes: [
+      { title: "A person, on their own", steps: ["Searches the web", "Opens many tabs", "Compares photos, reviews and rules", "Fills in a booking form", "Books and waits for the email"] },
+      { title: "An agent, for that person", steps: ["Hears one request: “a quiet hotel this weekend”", "Reads hotel sites and their data", "Compares the facts it can trust", "Books through a form or a tool", "Reports back with the confirmation"] },
+    ],
+  },
+  es: {
+    caption: "La misma reserva de hotel, hecha por una persona y por un agente que actúa en su nombre.",
+    lanes: [
+      { title: "Una persona, por su cuenta", steps: ["Busca en la web", "Abre muchas pestañas", "Compara fotos, reseñas y condiciones", "Llena un formulario de reserva", "Reserva y espera el correo"] },
+      { title: "Un agente, en nombre de esa persona", steps: ["Recibe un solo pedido: “un hotel tranquilo este fin de semana”", "Lee los sitios de los hoteles y sus datos", "Compara los datos en los que puede confiar", "Reserva con un formulario o una herramienta", "Le confirma la reserva"] },
+    ],
+  },
+}[locale];
+---
+
+<Figure kind="journey" caption={L.caption}>
+  <div class="lanes">
+    {L.lanes.map((lane, i) => (
+      <section class:list={["lane", { agent: i === 1 }]}>
+        <h3 class="lane-title">{lane.title}</h3>
+        <ol class="steps">{lane.steps.map((s) => <li>{s}</li>)}</ol>
+      </section>
+    ))}
+  </div>
+</Figure>
+
+<style>
+  .lanes { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .lane { border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-4); background: var(--surface-2); }
+  .lane.agent { border-color: var(--accent-a); }
+  /* .lanes prefix: outranks the article's .prose h3/ol rules. */
+  .lanes .lane-title { margin: 0 0 var(--space-3); font-size: 1rem; }
+  .lanes .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+  .lanes .steps li { position: relative; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); font-size: 0.95rem; }
+  .lanes .steps li + li::before { content: ""; position: absolute; left: 1.25rem; top: calc(-1 * var(--space-2) - 1px); height: var(--space-2); border-left: 2px solid var(--accent-b); }
+</style>

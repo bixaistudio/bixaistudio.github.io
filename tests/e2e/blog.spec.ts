@@ -22,3 +22,27 @@ test("language switcher on the EN post opens the ES post", async ({ page }) => {
   await page.locator(".lang-switch").click();
   await expect(page).toHaveURL(new RegExp(`${POSTS.es}$`));
 });
+
+for (const [locale, url] of Object.entries(POSTS)) {
+  for (const width of [320, 1280]) {
+    test(`traffic diagram labels readable at ${width}px (${locale})`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(url);
+      const svg = page.locator('[data-diagram="traffic-share"] svg');
+      await expect(svg).toBeVisible();
+      const m = await svg.evaluate((el: SVGSVGElement) => {
+        const scale = el.getBoundingClientRect().width / el.viewBox.baseVal.width;
+        const r = el.getBoundingClientRect();
+        return [...el.querySelectorAll("text")].map((t) => {
+          const b = t.getBoundingClientRect();
+          return { text: t.textContent, px: parseFloat(getComputedStyle(t).fontSize) * scale, inside: b.left >= r.left - 0.5 && b.right <= r.right + 0.5 };
+        });
+      });
+      expect(m.length).toBeGreaterThan(0);
+      for (const l of m) {
+        expect(l.px, `${l.text} size`).toBeGreaterThanOrEqual(12);
+        expect(l.inside, `${l.text} inside the diagram`).toBe(true);
+      }
+    });
+  }
+}
