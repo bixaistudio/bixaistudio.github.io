@@ -118,47 +118,12 @@ Some of the value does not show up as saved hours: faster and better decisions, 
 
 Invented figures for a small contact center on one channel with a lean team: 5,000 chat and WhatsApp contacts a month, 8 minutes each, USD 6.67 per productive hour, USD 12,000 to build and USD 6,300 a year to run, including USD 900 in WhatsApp fees and USD 1,800 of team time for review and upkeep. Illustrative rate: 3,300 COP per USD.
 
-A worked example (Illustrative)
-
-A worked example
-
-Conservative
-
-Base
-
-Optimistic
-
-Share of the work automated
-
-20%
-
-35%
-
-50%
-
-Net annual benefit (USD)
-
-4,372
-
-12,376
-
-20,380
-
-Payback (months)
-
-32.9
-
-11.6
-
-7.1
-
-First-year ROI
-
-\-64%
-
-3%
-
-70%
+| A worked example | Conservative | Base | Optimistic |
+| --- | --- | --- | --- |
+| Share of the work automated | 20% | 35% | 50% |
+| Net annual benefit (USD) | 4,372 | 12,376 | 20,380 |
+| Payback (months) | 32.9 | 11.6 | 7.1 |
+| First-year ROI | \-64% | 3% | 70% |
 
 Illustrative only. Your numbers will differ, and we replace these with yours.
 

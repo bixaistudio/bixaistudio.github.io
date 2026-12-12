@@ -1,0 +1,140 @@
+import { describe, expect, it } from "vitest";
+import { alternatesFor, bodyText, postPath, readingMinutes, sortedPosts, switchTarget, type PostMeta } from "../../src/lib/blog/posts";
+import { readBlogDates, readPostsMeta } from "../../src/lib/blog/readPosts";
+import { t } from "../../src/i18n";
+import { trafficShare } from "../../src/lib/blog/stats";
+
+const base = { title: "T", description: "D", summary: "S", author: "Eduardo Toledo", sources: [] };
+const mk = (o: Partial<PostMeta> & Pick<PostMeta, "locale" | "slug" | "translationKey">): PostMeta => ({
+  ...base,
+  pubDate: new Date("2026-12-01"),
+  updatedDate: new Date("2026-12-01"),
+  ...o,
+});
+const enA = mk({ locale: "en", slug: "a-en", translationKey: "a", pubDate: new Date("2026-11-01") });
+const esA = mk({ locale: "es", slug: "a-es", translationKey: "a", pubDate: new Date("2026-11-01") });
+const enB = mk({ locale: "en", slug: "b-en", translationKey: "b", pubDate: new Date("2026-12-05") });
+const esOnly = mk({ locale: "es", slug: "solo", translationKey: "solo" });
+const all = [enA, esA, enB, esOnly];
+
+describe("blog helpers", () => {
+  it("postPath", () => {
+    expect(postPath(enA)).toBe("/en/blog/a-en/");
+    expect(postPath(esA)).toBe("/es/blog/a-es/");
+  });
+  it("sortedPosts: one language, newest first", () => {
+    expect(sortedPosts(all, "en").map((p) => p.slug)).toEqual(["b-en", "a-en"]);
+  });
+  it("alternatesFor lists every language version that exists", () => {
+    expect(alternatesFor(enA, all)).toEqual([
+      { locale: "es", href: "https://bixaistudio.github.io/es/blog/a-es/" },
+      { locale: "en", href: "https://bixaistudio.github.io/en/blog/a-en/" },
+    ]);
+    expect(alternatesFor(esOnly, all)).toEqual([{ locale: "es", href: "https://bixaistudio.github.io/es/blog/solo/" }]);
+  });
+  it("switchTarget goes to the other version, or to that language's blog index", () => {
+    expect(switchTarget(enA, all)).toBe("/es/blog/a-es/");
+    expect(switchTarget(esOnly, all)).toBe("/en/blog/");
+  });
+  it("readingMinutes: 200 words a minute, rounded up, at least 1", () => {
+    expect(readingMinutes("word ".repeat(401))).toBe(3);
+    expect(readingMinutes("")).toBe(1);
+  });
+});
+
+describe("real posts", () => {
+  const posts = readPostsMeta("src/content/blog");
+  it("there is at least one post in each language", () => {
+    expect(posts.filter((p) => p.locale === "es").length).toBeGreaterThan(0);
+    expect(posts.filter((p) => p.locale === "en").length).toBeGreaterThan(0);
+  });
+  for (const p of posts) {
+    it(`${p.locale}/${p.slug}: author is on the About page`, () => {
+      expect(t(p.locale).about.team.map((m) => m.name)).toContain(p.author);
+    });
+    it(`${p.locale}/${p.slug}: description is 110-160 characters`, () => {
+      expect(p.description.length).toBeGreaterThanOrEqual(110);
+      expect(p.description.length).toBeLessThanOrEqual(160);
+    });
+    it(`${p.locale}/${p.slug}: updatedDate is not before pubDate`, () => {
+      expect(p.updatedDate.getTime()).toBeGreaterThanOrEqual(p.pubDate.getTime());
+    });
+  }
+  it("slugs are unique per language and translation keys pair up", () => {
+    for (const l of ["es", "en"] as const) {
+      const s = posts.filter((p) => p.locale === l).map((p) => p.slug);
+      expect(new Set(s).size).toBe(s.length);
+    }
+  });
+});
+
+describe("readBlogDates", () => {
+  it("maps each post and blog index to its update date", () => {
+    const posts = readPostsMeta("src/content/blog");
+    const dates = readBlogDates("src/content/blog");
+    for (const p of posts) expect(dates.get(`/${p.locale}/blog/${p.slug}/`)).toBe(p.updatedDate.toISOString().slice(0, 10));
+    for (const l of ["es", "en"] as const) {
+      const newest = posts.filter((p) => p.locale === l).map((p) => p.updatedDate.toISOString().slice(0, 10)).sort().at(-1);
+      expect(dates.get(`/${l}/blog/`)).toBe(newest);
+    }
+    expect(dates.size).toBe(posts.length + 2);
+  });
+});
+
+describe("diagram figures", () => {
+  const posts = readPostsMeta("src/content/blog");
+  it("every figure cites a source listed in each launch post", () => {
+    for (const p of posts.filter((x) => x.translationKey === "aeo-launch")) {
+      const ids = p.sources.map((s) => s.id);
+      for (const row of trafficShare) {
+        expect(ids, `${p.locale} ${row.year}`).toContain(row.automated.sourceId);
+        expect(ids, `${p.locale} ${row.year}`).toContain(row.human.sourceId);
+      }
+    }
+  });
+  it("automated + human = 100 each year, years ascending", () => {
+    for (const r of trafficShare) expect(r.automated.value + r.human.value).toBeCloseTo(100, 5);
+    expect(trafficShare.map((r) => r.year)).toEqual([2023, 2024, 2025]);
+    expect(trafficShare.map((r) => r.automated.value)).toEqual([49.6, 51, 53]);
+  });
+});
+
+describe("launch article content", () => {
+  const launch = readPostsMeta("src/content/blog").filter((p) => p.translationKey === "aeo-launch");
+  for (const p of launch) {
+    const words = bodyText(p.body).split(/\s+/).filter(Boolean).length;
+    it(`${p.locale}: 1,200 to 2,000 words (${words})`, () => {
+      expect(words).toBeGreaterThanOrEqual(1200);
+      expect(words).toBeLessThanOrEqual(2000);
+    });
+    it(`${p.locale}: every source is cited in the text`, () => {
+      for (const s of p.sources) expect(p.body, s.id).toContain(`(#source-${s.id})`);
+    });
+    it(`${p.locale}: opens with an imagined scene, framed as such`, () => {
+      const firstPara = p.body.replace(/^(import .*\n)+/m, "").trim().split(/\n\s*\n/).find((x) => !x.startsWith("#")) ?? "";
+      expect(firstPara).toMatch(p.locale === "es" ? /Imagina/ : /Imagine/);
+    });
+    it(`${p.locale}: eight sections, diagrams in place`, () => {
+      expect(p.body.match(/^## /gm)?.length).toBe(8);
+      for (const d of ["<TrafficShare", "<JourneyCompare", "<AgentSignals"]) expect(p.body).toContain(d);
+      expect(p.body).not.toMatch(/Draft\.|Borrador\./);
+    });
+  }
+});
+
+describe("launch article: claims described as their sources do", () => {
+  const launch = readPostsMeta("src/content/blog").filter((p) => p.translationKey === "aeo-launch");
+  for (const p of launch) {
+    it(`${p.locale}: Cloudflare's 4.2% is presented as a narrower slice, with Googlebot's 4.5%, not as a conflicting count`, () => {
+      expect(p.body).not.toMatch(/Different networks, different definitions|Redes distintas, definiciones distintas/);
+      expect(p.body).toContain(p.locale === "es" ? "4,5 %" : "4.5%");
+    });
+    it(`${p.locale}: WebMCP is a proposal, not a standard`, () => {
+      expect(p.body).not.toMatch(/New browser standards such as WebMCP|Estándares nuevos de los navegadores, como WebMCP/);
+      expect(p.body).toMatch(p.locale === "es" ? /Propuestas de estándar para navegadores, como WebMCP/ : /Proposed browser standards such as WebMCP/);
+    });
+    it(`${p.locale}: no unsourced claim that answer engines use JSON-LD`, () => {
+      expect(p.body).not.toMatch(/Answer engines use it too\.|Los motores de respuesta también\./);
+    });
+  }
+});

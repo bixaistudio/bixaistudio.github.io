@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { readPostsMeta } from "../../src/lib/blog/readPosts";
 
 // Agent-readiness checks against the built site. Run via `npm run test:dist` (builds first).
 const DIST = join(process.cwd(), "dist");
@@ -50,7 +51,8 @@ const h1Of = (html: string) => (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ??
 
 describe("agent: markdown copies", () => {
   it("finds the content pages", () => {
-    expect(contentPages.length).toBe(22);
+    // 22 site pages + 2 blog indexes + one page per post in src/content/blog
+    expect(contentPages.length).toBe(24 + readPostsMeta("src/content/blog").length);
   });
 
   it.each(contentPages.map((p) => [rel(p), p]))("%s links its markdown copy", (_r, p) => {

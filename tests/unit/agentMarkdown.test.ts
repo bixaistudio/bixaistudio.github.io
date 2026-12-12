@@ -59,3 +59,15 @@ describe("isRedirectStub", () => {
     expect(isRedirectStub(page("<h1>Hi</h1>"))).toBe(false);
   });
 });
+
+describe("pageToMarkdown: tables", () => {
+  it("keeps a table as a pipe table, rows and columns intact", () => {
+    const html = `<html lang="en"><head><title>T</title></head><body><main>
+      <table><thead><tr><th></th><th>SEO</th><th>AEO</th></tr></thead>
+      <tbody><tr><td>Who reads</td><td>People | users</td><td>Agents</td></tr></tbody></table></main></body></html>`;
+    const md = pageToMarkdown(html, "https://bixaistudio.github.io/en/x/");
+    expect(md).toContain("|  | SEO | AEO |");
+    expect(md).toContain("| --- | --- | --- |");
+    expect(md).toContain("| Who reads | People \\| users | Agents |");
+  });
+});

@@ -14,7 +14,7 @@ for (const c of cases) {
       await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(3);
       await expect(page.locator('link[hreflang="es"]')).toHaveAttribute("href", "https://bixaistudio.github.io/es/");
       await expect(page.locator('link[hreflang="en"]')).toHaveAttribute("href", "https://bixaistudio.github.io/en/");
-      await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute("href", "https://bixaistudio.github.io/es/");
+      await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute("href", "https://bixaistudio.github.io/");
       await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/bixaistudio\.github\.io\//);
     });
 
@@ -96,8 +96,8 @@ for (const c of cases) {
       const page = await ctx.newPage();
       await page.goto(c.home);
       const links = page.locator("[data-menu-list] a:not(.lang-switch)");
-      await expect(links).toHaveCount(6);
-      for (let i = 0; i < 6; i++) await expect(links.nth(i)).toBeVisible();
+      await expect(links).toHaveCount(7);
+      for (let i = 0; i < 7; i++) await expect(links.nth(i)).toBeVisible();
       await ctx.close();
     });
   });

@@ -1,0 +1,55 @@
+---
+import "../styles/global.css";
+import { INLINE_THEME_SNIPPET } from "../scripts/theme";
+import { localePath, t, type Locale, type RouteKey } from "../i18n";
+import Logo from "../components/brand/Logo.astro";
+import AgentTools from "../components/AgentTools.astro";
+
+// GitHub Pages serves one /404.html for every missing URL, so the page carries both languages:
+// Spanish first (the site default), then English. noindex, no canonical, no hreflang.
+const parts: Locale[] = ["es", "en"];
+const keys: RouteKey[] = ["home", "solutions", "blog", "contact"];
+const label = (l: Locale, k: RouteKey) => {
+  const n = t(l).nav;
+  return k === "home" ? n.home : k === "solutions" ? n.solutions : k === "blog" ? n.blog : n.contact;
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline set:html={INLINE_THEME_SNIPPET}></script>
+    <title>{t("es").notFound.title} · Page not found | BixAI Studio</title>
+    <meta name="robots" content="noindex" />
+    <link rel="ard" href="/.well-known/ard.json" />
+    <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
+    <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+  </head>
+  <body>
+    <main class="nf">
+      <a href="/es/" aria-label="BixAI Studio"><Logo variant="mark" height={72} idPrefix="nf-logo" /></a>
+      {parts.map((l, i) => (
+        <section lang={l} aria-labelledby={`nf-${l}`}>
+          {i === 0 ? <h1 id={`nf-${l}`}>{t(l).notFound.title}</h1> : <h2 id={`nf-${l}`}>{t(l).notFound.title}</h2>}
+          <p>{t(l).notFound.text}</p>
+          <ul>
+            {keys.map((k) => <li><a href={localePath(k, l)}>{label(l, k)}</a></li>)}
+          </ul>
+        </section>
+      ))}
+    </main>
+    <AgentTools locale="es" />
+  </body>
+</html>
+
+<style>
+  .nf { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: var(--space-6); padding: var(--space-6) var(--space-4); text-align: center; }
+  section { display: grid; gap: var(--space-3); justify-items: center; }
+  h1, h2 { margin: 0; font-size: var(--step-3); }
+  p { margin: 0; max-width: 44ch; color: var(--text-muted); }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
+  a:not([aria-label]) { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--space-5); border: 1px solid var(--accent-a); border-radius: var(--radius-pill); color: var(--text); text-decoration: none; font-weight: 600; }
+  a:not([aria-label]):hover, a:not([aria-label]):focus-visible { background: var(--surface-2); }
+</style>

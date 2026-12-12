@@ -1,0 +1,33 @@
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+const source = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  publisher: z.string(),
+  title: z.string(),
+  year: z.number().int(),
+  url: z.string().url(),
+  checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+});
+
+const blog = defineCollection({
+  // ids keep the locale folder ("en/answer-engine-optimization"), so the same slug may exist in both languages.
+  loader: glob({ pattern: "**/*.mdx", base: "./src/content/blog", generateId: ({ entry }) => entry.replace(/\.mdx$/, "") }),
+  schema: z
+    .object({
+      title: z.string().min(20).max(70),
+      description: z.string().min(110).max(160),
+      summary: z.string(),
+      locale: z.enum(["es", "en"]),
+      slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+      translationKey: z.string(),
+      pubDate: z.coerce.date(),
+      updatedDate: z.coerce.date(),
+      author: z.string(),
+      sources: z.array(source).default([]),
+    })
+    .refine((d) => d.updatedDate >= d.pubDate, { message: "updatedDate must not be before pubDate" }),
+});
+
+export const collections = { blog };

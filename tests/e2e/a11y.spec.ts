@@ -1,12 +1,15 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
+import { readPostsMeta } from "../../src/lib/blog/readPosts";
 import { expect, test } from "./fixtures";
 
 // Every page in the built sitemap (the first test guards the list), root redirect page included.
 const LOCALIZED = [
-  ["", "servicios/", "casos-de-uso/", "casos-de-uso/maver/", "casos-de-uso/passport/", "casos-de-uso/convatec/", "productos/conversaiq/", "nosotros/", "contacto/", "diagnostico-ia/", "asistente-whatsapp/"].map((s) => "/es/" + s),
-  ["", "services/", "use-cases/", "use-cases/maver/", "use-cases/passport/", "use-cases/convatec/", "products/conversaiq/", "about/", "contact/", "ai-assessment/", "whatsapp-assistant/"].map((s) => "/en/" + s),
+  ["", "servicios/", "casos-de-uso/", "casos-de-uso/maver/", "casos-de-uso/passport/", "casos-de-uso/convatec/", "productos/conversaiq/", "nosotros/", "contacto/", "diagnostico-ia/", "asistente-whatsapp/", "blog/"].map((s) => "/es/" + s),
+  ["", "services/", "use-cases/", "use-cases/maver/", "use-cases/passport/", "use-cases/convatec/", "products/conversaiq/", "about/", "contact/", "ai-assessment/", "whatsapp-assistant/", "blog/"].map((s) => "/en/" + s),
+  // Every post, read from the content folder, so a new article is checked without editing this list.
+  readPostsMeta("src/content/blog").map((p) => `/${p.locale}/blog/${p.slug}/`),
 ].flat();
 const URLS = ["/", ...LOCALIZED];
 const THEMES = ["dark", "light"] as const;
@@ -86,3 +89,12 @@ test.describe("reduced motion", () => {
     });
   }
 });
+
+for (const theme of THEMES) {
+  test(`axe /404.html (${theme})`, async ({ page }) => {
+    await page.addInitScript((t) => localStorage.setItem("bixai-theme", t), theme);
+    await page.goto("/404.html");
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
+    expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
+  });
+}
