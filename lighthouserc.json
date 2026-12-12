@@ -6,7 +6,10 @@
       "url": [
         "http://127.0.0.1:4322/es/",
         "http://127.0.0.1:4322/en/",
-        "http://127.0.0.1:4322/es/productos/conversaiq/"
+        "http://127.0.0.1:4322/es/productos/conversaiq/",
+        "http://127.0.0.1:4322/es/blog/",
+        "http://127.0.0.1:4322/en/blog/",
+        "http://127.0.0.1:4322/en/blog/answer-engine-optimization/"
       ],
       "numberOfRuns": 3,
       "settings": {

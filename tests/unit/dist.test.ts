@@ -133,11 +133,19 @@ describe.each(pages.map((p) => [urlOf(p), p]))("page %s", (url, file) => {
 });
 
 const textOutputs = existsSync(DIST)
-  ? walk(DIST).filter((p) => /\.(md|txt|json)$/.test(p) && !rel(p).startsWith("/_astro/")).sort()
+  ? walk(DIST).filter((p) => /\.(md|txt|json|xml)$/.test(p) && !rel(p).startsWith("/_astro/")).sort()
   : [];
 
 describe("agent text outputs", () => {
-  it("finds the markdown, txt and json outputs", () => expect(textOutputs.length).toBeGreaterThan(25));
+  it("finds the markdown, txt, json and xml outputs, RSS feeds included", () => {
+    expect(textOutputs.length).toBeGreaterThan(25);
+    for (const f of ["/es/blog/rss.xml", "/en/blog/rss.xml", "/sitemap-0.xml"]) expect(textOutputs.map(rel)).toContain(f);
+  });
+  it("404 page has no forbidden claims", () => {
+    const f = join(DIST, "404.html");
+    expect(existsSync(f)).toBe(true);
+    expect(violations(visibleText(read(f)))).toEqual([]);
+  });
   it.each(textOutputs.map((p) => [rel(p), p]))("%s has no forbidden claims", (_r, p) => {
     expect(violations(read(p))).toEqual([]);
   });
