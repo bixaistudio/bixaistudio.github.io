@@ -70,7 +70,7 @@ const QUERIES: Record<string, string[]> = {
 
 /** ARD v0.91 manifest: the skills index, each skill, and llms.txt. */
 export function buildArd(skills: Skill[]): { entries: ArdEntry[] } {
-  const urn = (name: string) => `urn:air:bixaistudio.github.io:${name}`;
+  const urn = (name: string) => `urn:air:bixaistudio.com:${name}`;
   return {
     entries: [
       {

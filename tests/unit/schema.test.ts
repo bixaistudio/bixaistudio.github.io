@@ -74,8 +74,8 @@ describe("schema: person", () => {
       "https://huggingface.co/etechoptimist",
       "https://x.com/etechoptimist",
     ]);
-    expect(p.url).toBe("https://bixaistudio.github.io/en/about/");
-    expect((person("Eduardo Toledo", "es") as any).url).toBe("https://bixaistudio.github.io/es/nosotros/");
+    expect(p.url).toBe("https://bixaistudio.com/en/about/");
+    expect((person("Eduardo Toledo", "es") as any).url).toBe("https://bixaistudio.com/es/nosotros/");
   });
   it("adds no profiles for team members who have none listed", () => {
     expect((person("Eliana Pinto", "en") as any).sameAs).toBeUndefined();

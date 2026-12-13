@@ -5,7 +5,7 @@ import { readPostsMeta } from "../../src/lib/blog/readPosts";
 
 // Agent-readiness checks against the built site. Run via `npm run test:dist` (builds first).
 const DIST = join(process.cwd(), "dist");
-const SITE = "https://bixaistudio.github.io";
+const SITE = "https://bixaistudio.com";
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((n) => {
@@ -143,7 +143,7 @@ describe("agent: catalogs and llms.txt", () => {
   });
 
   it("every llms.txt link exists in dist", () => {
-    const urls = [...read(llmsPath).matchAll(/\]\((https:\/\/bixaistudio\.github\.io[^)]+)\)/g)].map((m) => m[1]);
+    const urls = [...read(llmsPath).matchAll(/\]\((https:\/\/bixaistudio\.com[^)]+)\)/g)].map((m) => m[1]);
     expect(urls.length).toBeGreaterThan(20);
     for (const u of urls) expect(existsSync(localFile(u)), u).toBe(true);
   });

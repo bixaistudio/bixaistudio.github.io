@@ -23,8 +23,8 @@ describe("routes", () => {
   });
   it("builds absolute hreflang alternates", () => {
     expect(alternates("about")).toEqual([
-      { locale: "es", href: "https://bixaistudio.github.io/es/nosotros/" },
-      { locale: "en", href: "https://bixaistudio.github.io/en/about/" },
+      { locale: "es", href: "https://bixaistudio.com/es/nosotros/" },
+      { locale: "en", href: "https://bixaistudio.com/en/about/" },
     ]);
   });
 });

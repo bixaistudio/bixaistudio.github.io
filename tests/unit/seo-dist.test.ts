@@ -5,7 +5,7 @@ import { en, es } from "../../src/i18n";
 
 // SEO/AEO checks against the built site. Run via `npm run test:dist` (builds first).
 const DIST = join(process.cwd(), "dist");
-const SITE = "https://bixaistudio.github.io";
+const SITE = "https://bixaistudio.com";
 const page = (p: string) => {
   const f = join(DIST, p, "index.html");
   return existsSync(f) ? readFileSync(f, "utf8") : "";

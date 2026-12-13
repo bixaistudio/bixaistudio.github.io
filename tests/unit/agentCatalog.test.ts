@@ -39,7 +39,7 @@ describe("buildLlmsTxt", () => {
   it("lists every page in both languages, linking the markdown copy", () => {
     expect(txt).toContain("\n## English\n");
     expect(txt).toContain("\n## Español\n");
-    const links = lines.filter((l) => /^- \[.+\]\(https:\/\/bixaistudio\.github\.io\/.+index\.md\): .+/.test(l));
+    const links = lines.filter((l) => /^- \[.+\]\(https:\/\/bixaistudio\.com\/.+index\.md\): .+/.test(l));
     expect(links).toHaveLength(keys.length * locales.length);
     for (const locale of locales) for (const k of keys) expect(txt).toContain(`(${site.url}${localePath(k, locale)}index.md): ${t(locale).meta[k].description}`);
   });
@@ -65,7 +65,7 @@ describe("buildArd", () => {
   it("entries are valid ARD entries with 2-5 queries and unique identifiers", () => {
     for (const e of ard.entries) {
       expect(ardEntryErrors(e as unknown as Record<string, unknown>), e.identifier).toEqual([]);
-      expect(e.identifier.startsWith("urn:air:bixaistudio.github.io:")).toBe(true);
+      expect(e.identifier.startsWith("urn:air:bixaistudio.com:")).toBe(true);
       expect(e.representativeQueries.length).toBeGreaterThanOrEqual(2);
       expect(e.representativeQueries.length).toBeLessThanOrEqual(5);
     }
@@ -96,7 +96,7 @@ describe("buildLlmsTxt with blog posts", () => {
       const part = txt.slice(start, next);
       expect(part).toContain("\n### Blog\n");
       for (const p of posts.filter((x) => x.locale === locale))
-        expect(part).toContain(`- [${p.title}](https://bixaistudio.github.io/${locale}/blog/${p.slug}/index.md): ${p.description}`);
+        expect(part).toContain(`- [${p.title}](https://bixaistudio.com/${locale}/blog/${p.slug}/index.md): ${p.description}`);
     }
   });
   it("without posts has no Blog list", () => {

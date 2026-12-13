@@ -10,12 +10,12 @@ for (const c of cases) {
     test("seo head", async ({ page }) => {
       await page.goto(c.home);
       await expect(page.locator("html")).toHaveAttribute("lang", c.locale);
-      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://bixaistudio.github.io${c.home}`);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://bixaistudio.com${c.home}`);
       await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(3);
-      await expect(page.locator('link[hreflang="es"]')).toHaveAttribute("href", "https://bixaistudio.github.io/es/");
-      await expect(page.locator('link[hreflang="en"]')).toHaveAttribute("href", "https://bixaistudio.github.io/en/");
-      await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute("href", "https://bixaistudio.github.io/");
-      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/bixaistudio\.github\.io\//);
+      await expect(page.locator('link[hreflang="es"]')).toHaveAttribute("href", "https://bixaistudio.com/es/");
+      await expect(page.locator('link[hreflang="en"]')).toHaveAttribute("href", "https://bixaistudio.com/en/");
+      await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute("href", "https://bixaistudio.com/");
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/bixaistudio\.com\//);
     });
 
     test("one h1, skip link first focusable, switcher, CTA", async ({ page }) => {

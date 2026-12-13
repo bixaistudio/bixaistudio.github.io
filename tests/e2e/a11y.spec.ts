@@ -19,7 +19,7 @@ test("URL list matches the built sitemap", () => {
   const children = [...dist("sitemap-index.xml").matchAll(/<loc>[^<]*?\/(sitemap-[^<\/]+)<\/loc>/g)].map((m) => m[1]);
   expect(children.length).toBeGreaterThan(0);
   const locs = children.flatMap((c) =>
-    [...dist(c).matchAll(/<loc>https:\/\/bixaistudio\.github\.io(\/[^<]*)<\/loc>/g)].map((m) => m[1]),
+    [...dist(c).matchAll(/<loc>https:\/\/bixaistudio\.com(\/[^<]*)<\/loc>/g)].map((m) => m[1]),
   );
   expect(locs.sort()).toEqual([...URLS].sort());
 });

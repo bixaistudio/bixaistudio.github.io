@@ -17,7 +17,7 @@ export const locales: Locale[] = ["es", "en"];
 export const defaultLocale: Locale = "es";
 
 export const site = {
-  url: "https://bixaistudio.github.io",
+  url: "https://bixaistudio.com",
   email: "eduardo.toledo@bixaistudio.com",
   linkedin: "https://www.linkedin.com/company/bixaistudio",
   /** WhatsApp number in wa.me format (country code, no plus or spaces). */
