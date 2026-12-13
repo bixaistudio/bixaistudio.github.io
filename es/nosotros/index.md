@@ -6,7 +6,7 @@ Source: https://bixaistudio.com/es/nosotros/ (language: es). Markdown copy of th
 
 IA práctica, para negocios reales
 
-En BixAI Studio creemos que la inteligencia artificial debe dar resultados medibles en la operación diaria. Ayudamos a empresas en Colombia y Latinoamérica a implementar agentes de IA, aprendizaje automático y datos de forma práctica y adaptada a su realidad.
+En BixAI Studio creemos que la inteligencia artificial debe dar resultados medibles en la operación diaria. Estamos en Bogotá y ayudamos a empresas en Colombia y Latinoamérica a implementar agentes de IA, aprendizaje automático y datos de forma práctica y adaptada a su realidad.
 
 ## Por qué BixAI Studio
 

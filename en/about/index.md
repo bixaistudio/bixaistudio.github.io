@@ -6,7 +6,7 @@ Source: https://bixaistudio.com/en/about/ (language: en). Markdown copy of the p
 
 Practical AI, for real businesses
 
-At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We help companies across Colombia and Latin America implement AI agents, machine learning and data in a way that is practical and fits their reality.
+At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We are based in Bogotá and help companies across Colombia and Latin America implement AI agents, machine learning and data in a way that is practical and fits their reality.
 
 ## Why BixAI Studio
 

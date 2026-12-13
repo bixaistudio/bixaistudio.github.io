@@ -14,7 +14,7 @@ Use this when someone wants to talk to BixAI Studio, ask for a quote, or start a
 - Email: eduardo.toledo@bixaistudio.com
 - LinkedIn: https://www.linkedin.com/company/bixaistudio
 
-Spanish and English are both fine.
+Based in: Bogotá, Colombia. Spanish and English are both fine.
 
 ## What to include
 
