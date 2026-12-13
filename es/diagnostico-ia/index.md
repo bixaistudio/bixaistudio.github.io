@@ -30,7 +30,7 @@ Alcance fijo. Cotización bajo solicitud.
 
     Alcance, equipo, datos necesarios y cómo se ve un piloto exitoso, en palabras claras.
 
--   ### Una revisión rápida de gobierno
+-   ### Una revisión rápida de gobernanza
 
     Calidad de datos, privacidad, riesgo y uso responsable: lo que conviene resolver antes de construir.
 

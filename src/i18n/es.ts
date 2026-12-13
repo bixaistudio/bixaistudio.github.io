@@ -23,9 +23,9 @@ export const es = {
   home: {
     hero: {
       eyebrow: "BixAI Studio",
-      title: "¿No sabes por dónde empezar con IA? Encontramos los casos de uso que se pagan y luego los construimos.",
+      title: "IA que se paga, gobernada desde el primer día.",
       subtitle:
-        "Empieza con un diagnóstico corto que puntúa tus opciones por valor y riesgo, muestra el retorno en cifras que tu equipo financiero acepta y termina en una hoja de ruta. Luego lo diseñamos, lo desplegamos y lo operamos.",
+        "Construimos soluciones de IA y aprendizaje automático, y te ayudamos a gobernarlas y a medir tu madurez en IA. Empieza con un diagnóstico corto que encuentra los casos de uso que valen la pena y los riesgos que conviene resolver primero.",
       diagram: {
         planner: "Planificador",
         tools: "Agente de herramientas",
@@ -46,15 +46,28 @@ export const es = {
       whatsappLink: "¿Piensas en un asistente de WhatsApp? Haz las cuentas.",
     },
     pillars: {
-      title: "Cinco frentes, una sola operación",
-      subtitle: "Combinamos las piezas que cada proyecto necesita, sin forzarte a una sola tecnología.",
+      title: "Dos pilares, un solo equipo",
+      subtitle: "El mismo equipo que construye tu IA te ayuda a gobernarla, de modo que los consejos son prácticos y cada sistema tiene responsables claros.",
       learnMore: "Ver detalle",
-      items: [
-        { title: "Agentes de IA", body: "Asistentes que atienden clientes y ejecutan tareas dentro de tus sistemas." },
-        { title: "Sistemas multiagente", body: "Equipos de agentes que se reparten el trabajo, se verifican entre sí y escalan a una persona cuando hace falta." },
-        { title: "Aprendizaje automático", body: "Modelos que pronostican demanda, segmentan clientes y detectan anomalías." },
-        { title: "Datos y MLOps", body: "Pipelines, seguimiento de experimentos y despliegue continuo para que los modelos sigan funcionando en producción." },
-        { title: "Estrategia y gobierno de datos e IA", body: "Consultoría para planear, organizar y gobernar tus datos e IA, de modo que la dirección decida con insumos confiables y las iniciativas se cumplan." },
+      groups: [
+        {
+          name: "Soluciones de IA",
+          items: [
+            { title: "Agentes de IA", body: "Asistentes que atienden clientes y ejecutan tareas dentro de tus sistemas.", to: "#ai-agents" },
+            { title: "Sistemas multiagente", body: "Equipos de agentes que se reparten el trabajo, se verifican entre sí y escalan a una persona cuando hace falta.", to: "#multi-agent" },
+            { title: "Aprendizaje automático", body: "Modelos que pronostican demanda, segmentan clientes y detectan anomalías.", to: "#machine-learning" },
+            { title: "Datos y MLOps", body: "Pipelines, seguimiento de experimentos y despliegue continuo para que los modelos sigan funcionando en producción.", to: "#data-mlops" },
+            { title: "Optimización para motores agénticos (AEO)", body: "Haz que tu sitio web sea legible y útil para los agentes de IA, y mide si los asistentes te encuentran.", to: "#aeo" },
+          ],
+        },
+        {
+          name: "Gobernanza y madurez de IA",
+          items: [
+            { title: "Gobernanza de IA", body: "Políticas, responsables, gestión de riesgos y uso responsable, para que tu IA tenga responsables claros desde el inicio.", to: "governance" },
+            { title: "Madurez en IA", body: "Dónde estás en datos, personas, procesos y tecnología, y la hoja de ruta para el siguiente nivel.", to: "governance" },
+            { title: "Diagnóstico de IA", body: "Un diagnóstico de 2 a 3 semanas que encuentra los casos de uso que se pagan. Puede incluir una revisión de visibilidad para agentes.", to: "assessment" },
+          ],
+        },
       ],
     },
     product: {
@@ -141,9 +154,13 @@ export const es = {
   solutions: {
     agentsLandingLink: "¿Piensas en un asistente de WhatsApp? Mira si se paga.",
     title: "Servicios",
-    subtitle: "Cinco frentes para llevar los datos y la IA a resultados de negocio.",
+    subtitle: "Dos pilares: soluciones de IA que construimos y operamos, y consultoría en gobernanza y madurez de IA.",
     assessmentLink: "¿No sabes qué servicio necesitas? Empieza con el diagnóstico de valor en IA.",
     howLabel: "Cómo funciona",
+    groups: [
+      { name: "Soluciones de IA", ids: ["ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"] },
+      { name: "Gobernanza y madurez de IA", ids: ["ai-governance-maturity"] },
+    ],
     deliverablesLabel: "Entregables típicos",
     pillars: [
       {
@@ -175,15 +192,24 @@ export const es = {
         deliverables: ["Pipelines de datos reproducibles", "Registro y versionado de modelos", "Monitoreo y reentrenamiento"],
       },
       {
-        id: "ai-strategy-governance",
-        title: "Consultoría en estrategia, gestión y gobierno de datos e IA",
+        id: "aeo",
+        title: "Optimización para motores agénticos (AEO)",
+        outcome: "Haz que tu sitio web sea legible y útil para los agentes de IA: información clara, datos estructurados, un resumen para modelos de lenguaje y herramientas que los agentes pueden usar. Medimos si los asistentes te encuentran.",
+        how: "Ponemos tu información clave en texto claro, agregamos datos estructurados, publicamos un resumen llms.txt y una copia en Markdown de cada página, y sumamos habilidades para agentes y herramientas del navegador donde ayudan. Luego, cada mes, les preguntamos a los asistentes que usan tus clientes y medimos si te encuentran y te describen bien.",
+        deliverables: ["Auditoría de preparación para agentes de tu sitio", "Datos estructurados, llms.txt y copias en Markdown", "Tablero mensual de visibilidad"],
+        postsLink: "Cómo lo hacemos en nuestro propio sitio: lee nuestros artículos sobre AEO",
+      },
+      {
+        id: "ai-governance-maturity",
+        title: "Consultoría en gobernanza y madurez de IA",
+        pageLink: "Ver Gobernanza y madurez de IA",
         outcome: "Convertimos los datos y la IA en insumos confiables para la planeación de tu organización. Te acompañamos a definir qué priorizar, cómo organizarte y cómo gobernarlo, para que las iniciativas se cumplan. Es un trabajo más amplio que el Diagnóstico de valor en IA, que suele ser el primer paso.",
-        how: "Partimos de un diagnóstico, definimos la estrategia y su gobierno, y acompañamos la implementación. Como el mismo equipo construye y opera sistemas de IA y datos, las recomendaciones son viables técnicamente y no solo en papel.",
+        how: "Partimos de un diagnóstico, definimos la estrategia y su gobernanza, y acompañamos la implementación. Como el mismo equipo construye y opera sistemas de IA y datos, las recomendaciones son viables técnicamente y no solo en papel.",
         deliverables: [
           "Diagnóstico de madurez en datos e IA y mapa de oportunidades priorizadas",
           "Estrategia y hoja de ruta de datos, ML e IA alineada a los objetivos del negocio",
           "Modelo operativo: roles, equipos, procesos y gestión del cambio",
-          "Marco de gobierno de datos e IA: políticas, responsables, calidad de datos, gestión de riesgos y uso responsable",
+          "Marco de gobernanza de datos e IA: políticas, responsables, calidad de datos, gestión de riesgos y uso responsable",
           "Indicadores y tableros para planear y dar seguimiento a las iniciativas",
         ],
       },
@@ -203,7 +229,7 @@ export const es = {
       { title: "Casos de uso puntuados por valor, factibilidad y riesgo", body: "Una lista priorizada para que el primer proyecto sea el correcto, no el que más ruido hace." },
       { title: "Un caso de negocio para los dos o tres mejores", body: "Rango de recuperación de la inversión, costo por tarea y ROI, con cada supuesto escrito y en escenarios conservador, base y optimista." },
       { title: "Una recomendación de primer proyecto", body: "Alcance, equipo, datos necesarios y cómo se ve un piloto exitoso, en palabras claras." },
-      { title: "Una revisión rápida de gobierno", body: "Calidad de datos, privacidad, riesgo y uso responsable: lo que conviene resolver antes de construir." },
+      { title: "Una revisión rápida de gobernanza", body: "Calidad de datos, privacidad, riesgo y uso responsable: lo que conviene resolver antes de construir." },
       { title: "Una presentación a la dirección", body: "Una sesión de trabajo para presentar los hallazgos y acordar el siguiente paso, incluida la opción de no avanzar." },
     ],
     timeline: {
@@ -431,7 +457,7 @@ export const es = {
   about: {
     title: "Nosotros",
     heading: "IA práctica, para negocios reales",
-    intro: "En BixAI Studio creemos que la inteligencia artificial debe dar resultados medibles en la operación diaria. Estamos en Bogotá y ayudamos a empresas en Colombia y Latinoamérica a implementar agentes de IA, aprendizaje automático y datos de forma práctica y adaptada a su realidad.",
+    intro: "En BixAI Studio creemos que la inteligencia artificial debe dar resultados medibles en la operación diaria. Estamos en Bogotá. Construimos soluciones de IA y aprendizaje automático, y ayudamos a las empresas a gobernar su IA y a crecer en madurez, en Colombia y Latinoamérica, de forma práctica y adaptada a su realidad.",
     values: [
       { title: "Experiencia real", body: "Hemos implementado soluciones de IA para clientes de centros de contacto, fintech y educación en línea, no solo demos de laboratorio." },
       { title: "Respaldo tecnológico", body: "Construimos sobre infraestructura de AWS, con las prácticas de seguridad y escalabilidad que exige una operación real." },
@@ -440,7 +466,7 @@ export const es = {
     whyTitle: "Por qué BixAI Studio",
     teamTitle: "Nuestro equipo",
     team: [
-      { initials: "ET", name: "Eduardo Toledo", role: "Chief AI Officer (CAIO) · Estrategia y Gobierno de IA" },
+      { initials: "ET", name: "Eduardo Toledo", role: "Chief AI Officer (CAIO) · Estrategia y Gobernanza de IA" },
       { initials: "EP", name: "Eliana Pinto", role: "Gerente de Operaciones" },
       { initials: "AG", name: "Andrés Guataquirá", role: "Líder de Desarrollo de Software" },
       { initials: "HE", name: "Helberth Espíndola", role: "Arquitecto Senior" },
@@ -473,10 +499,38 @@ export const es = {
     whatsappBody: "¿Prefieres chatear? Escríbenos por WhatsApp:",
     locationBody: "Estamos en",
   },
+  governance: {
+    hero: {
+      title: "Gobierna tu IA y conoce tu nivel de madurez.",
+      lead: "La IA solo se paga si la gente confía en ella. Te ayudamos a definir políticas, responsables y controles de riesgo claros, a medir tu madurez en IA y a planear los siguientes pasos, con un equipo que también construye y opera IA."
+    },
+    whatTitle: "Qué hacemos",
+    what: [
+      {
+        title: "Marco de gobernanza de IA",
+        body: "Políticas, responsables, calidad de datos, gestión de riesgos y uso responsable, pensados para cómo funciona tu empresa en realidad."
+      },
+      {
+        title: "Diagnóstico de madurez en IA",
+        body: "Dónde estás en datos, personas, procesos y tecnología, paso a paso, para que sepas qué fortalecer primero."
+      },
+      {
+        title: "Estrategia y hoja de ruta",
+        body: "Prioridades, un modelo operativo e indicadores para planear y dar seguimiento a tus iniciativas de IA."
+      }
+    ],
+    deliverablesTitle: "Entregables típicos",
+    whyTitle: "Práctico, no solo en papel",
+    why: "Como el mismo equipo construye y opera sistemas de IA y datos, cada política y recomendación es viable técnicamente. No te entregamos un marco que no puedas poner en práctica.",
+    startTitle: "Cómo empezar",
+    startBody: "El primer paso habitual es el Diagnóstico de valor en IA: de 2 a 3 semanas para encontrar los casos de uso que se pagan, con una revisión rápida de gobernanza incluida. Desde ahí, ampliamos a un trabajo completo de gobernanza y madurez si lo necesitas.",
+    startCta: "Ver el diagnóstico de valor en IA"
+  },
   footer: {
     tagline: "IA práctica para negocios reales.",
     rights: "© {year} BixAI Studio",
     linkedin: "LinkedIn",
+    governance: "Gobernanza de IA",
     navLabel: "Pie de página",
   },
   blog: {
@@ -510,8 +564,8 @@ export const es = {
   },
   meta: {
     whatsapp: { title: "Asistente de WhatsApp: ¿se paga? | BixAI Studio", description: "Ingresa una cotización y mira qué proporción de contactos de WhatsApp y chat debe resolver un asistente de IA para pagarse. Pruébalo con un piloto." },
-    home: { title: "BixAI Studio | Agentes de IA, machine learning y datos", description: "Diseñamos y operamos agentes de IA, sistemas multiagente, aprendizaje automático y MLOps para resultados de negocio medibles." },
-    solutions: { title: "Servicios | BixAI Studio", description: "Agentes de IA, sistemas multiagente, aprendizaje automático, datos con MLOps y consultoría en estrategia y gobierno de datos e IA: qué hacemos y cómo funciona." },
+    home: { title: "BixAI Studio | Soluciones de IA y gobernanza y madurez de IA", description: "Construimos agentes de IA, aprendizaje automático y soluciones de datos, y ayudamos a gobernar la IA y a crecer en madurez, en Colombia y Latinoamérica." },
+    solutions: { title: "Servicios | BixAI Studio", description: "Soluciones de IA (agentes, aprendizaje automático, datos y MLOps, AEO) y consultoría en gobernanza y madurez de IA: qué hacemos y cómo funciona." },
     assessment: { title: "Diagnóstico de valor en IA | BixAI Studio", description: "Un diagnóstico de alcance fijo, de 2 a 3 semanas, que identifica los casos de uso de IA que se pagan, con caso de negocio y hoja de ruta." },
     conversaiq: { title: "ConversaIQ | Analítica de voz | BixAI Studio", description: "Audita automáticamente el cumplimiento y la calidad de cada llamada, con cola de revisión humana y visibilidad de costos." },
     cases: { title: "Casos de uso | BixAI Studio", description: "Proyectos de IA para Maver, Passport Technology y Convatec Colombia: agentes conversacionales, auditoría de llamadas, analítica y asistentes." },
@@ -520,6 +574,7 @@ export const es = {
     "case-convatec": { title: "Convatec Colombia: asistente de aprendizaje | BixAI Studio", description: "Cómo BixAI creó un asistente en la plataforma de e-learning de Convatec Colombia que responde las preguntas de los alumnos sobre los cursos." },
     about: { title: "Nosotros | BixAI Studio", description: "Conoce al equipo de BixAI Studio y el enfoque práctico con el que llevamos la IA, el machine learning y los datos a operaciones reales." },
     blog: { title: "Blog | BixAI Studio", description: "Historias y guías prácticas sobre agentes de IA, optimización agéntica y datos para empresas de Colombia y Latinoamérica." },
+    governance: { title: "Gobernanza y madurez de IA | BixAI Studio", description: "Consultoría en gobernanza y madurez de IA en Colombia: políticas, responsables, riesgos y uso responsable, un diagnóstico de madurez y una hoja de ruta." },
     contact: { title: "Contacto | BixAI Studio", description: "Contacta a BixAI Studio por WhatsApp, correo o formulario. Cuéntanos sobre tu negocio y qué quieres automatizar con inteligencia artificial." },
   } as Record<RouteKey, { title: string; description: string }>,
 };

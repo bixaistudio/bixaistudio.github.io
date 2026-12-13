@@ -6,7 +6,7 @@ Source: https://bixaistudio.com/es/nosotros/ (language: es). Markdown copy of th
 
 IA práctica, para negocios reales
 
-En BixAI Studio creemos que la inteligencia artificial debe dar resultados medibles en la operación diaria. Estamos en Bogotá y ayudamos a empresas en Colombia y Latinoamérica a implementar agentes de IA, aprendizaje automático y datos de forma práctica y adaptada a su realidad.
+En BixAI Studio creemos que la inteligencia artificial debe dar resultados medibles en la operación diaria. Estamos en Bogotá. Construimos soluciones de IA y aprendizaje automático, y ayudamos a las empresas a gobernar su IA y a crecer en madurez, en Colombia y Latinoamérica, de forma práctica y adaptada a su realidad.
 
 ## Por qué BixAI Studio
 
@@ -46,7 +46,7 @@ Un proceso corto y medible, de la idea a la operación.
 
 ### Eduardo Toledo
 
-Chief AI Officer (CAIO) · Estrategia y Gobierno de IA
+Chief AI Officer (CAIO) · Estrategia y Gobernanza de IA
 
 ### Eliana Pinto
 

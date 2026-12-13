@@ -11,7 +11,8 @@ export type RouteKey =
   | "case-convatec"
   | "about"
   | "contact"
-  | "blog";
+  | "blog"
+  | "governance";
 
 export const locales: Locale[] = ["es", "en"];
 export const defaultLocale: Locale = "es";
@@ -52,6 +53,7 @@ export const routes: Record<RouteKey, Record<Locale, string>> = {
   about: { es: "nosotros", en: "about" },
   contact: { es: "contacto", en: "contact" },
   blog: { es: "blog", en: "blog" },
+  governance: { es: "gobernanza-ia", en: "ai-governance" },
 };
 
 export function localePath(key: RouteKey, locale: Locale): string {

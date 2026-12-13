@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { readPostsMeta } from "../../src/lib/blog/readPosts";
+import { AEO_POST_KEYS } from "../../src/lib/blog/posts";
 import { localePath, t } from "../../src/i18n";
 
 // Blog checks against the built site. Run via `npm run test:dist` (builds first).
@@ -12,7 +13,7 @@ const page = (p: string) => file(join(p, "index.html"));
 const posts = readPostsMeta("src/content/blog");
 const AUTHOR = {
   en: "Author: Eduardo Toledo, Chief AI Officer (CAIO) · AI Strategy &amp; Governance, BixAI Studio",
-  es: "Autor: Eduardo Toledo, Chief AI Officer (CAIO) · Estrategia y Gobierno de IA, BixAI Studio",
+  es: "Autor: Eduardo Toledo, Chief AI Officer (CAIO) · Estrategia y Gobernanza de IA, BixAI Studio",
 } as const;
 const strip = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const scriptsNoLd = (html: string) =>
@@ -211,4 +212,20 @@ describe("round 9 polish: built blog", () => {
       expect(xml).toContain(`<atom:link href="${SITE}/${locale}/blog/rss.xml" rel="self" type="application/rss+xml"/>`);
     });
   }
+});
+
+describe("two pillars on the built site", () => {
+  for (const locale of ["es", "en"] as const) {
+    it(`${locale}: services page links to both AEO posts and the governance page`, () => {
+      const html = page(localePath("solutions", locale));
+      for (const p of posts.filter((p) => p.locale === locale && AEO_POST_KEYS.includes(p.translationKey))) expect(html, p.slug).toContain(`href="/${locale}/blog/${p.slug}/"`);
+      expect(html).toContain(`href="${localePath("governance", locale)}"`);
+    });
+  }
+  it("every page's footer links to the governance page", () => {
+    for (const [locale, p] of [["es", "es/contacto"], ["en", "en/contact"], ["es", "es"], ["en", "en/blog"]] as const) {
+      const footer = page(p).split("<footer")[1] ?? "";
+      expect(footer, p).toContain(`href="${localePath("governance", locale)}"`);
+    }
+  });
 });

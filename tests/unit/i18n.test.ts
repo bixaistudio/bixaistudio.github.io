@@ -69,8 +69,8 @@ describe("dictionaries", () => {
   });
   it("has required list lengths in both locales", () => {
     for (const d of [es, en]) {
-      expect(d.home.pillars.items).toHaveLength(5);
-      expect(d.solutions.pillars).toHaveLength(5);
+      expect(d.home.pillars.groups.flatMap((g) => g.items)).toHaveLength(8);
+      expect(d.solutions.pillars).toHaveLength(6);
       expect(d.about.team).toHaveLength(5);
       expect(d.home.faq.items.length).toBeGreaterThanOrEqual(4);
       expect(d.home.how.steps).toHaveLength(4);
@@ -129,5 +129,59 @@ describe("round 9 polish: copy", () => {
   it("the worked example calls it resolved, like the calculator", () => {
     expect(en.assessment.method.rows.yield).toMatch(/resolved/);
     expect(es.assessment.method.rows.yield).toMatch(/resuelt/);
+  });
+});
+
+describe("two pillars", () => {
+  const names = { en: ["AI Solutions", "AI Governance & Maturity"], es: ["Soluciones de IA", "Gobernanza y madurez de IA"] };
+  for (const [locale, d] of [["en", en], ["es", es]] as const) {
+    it(`${locale}: homepage groups services under the two pillar names`, () => {
+      expect(d.home.pillars.groups.map((g) => g.name)).toEqual(names[locale]);
+      expect(d.home.pillars.groups.map((g) => g.items.length)).toEqual([5, 3]);
+      expect(d.home.pillars.groups[0].items.at(-1)!.title).toContain("AEO");
+    });
+    it(`${locale}: services page lists AEO and the renamed governance service`, () => {
+      expect(d.solutions.pillars.map((p) => p.id)).toEqual(["ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo", "ai-governance-maturity"]);
+      expect(d.solutions.groups.map((g) => g.name)).toEqual(names[locale]);
+    });
+    it(`${locale}: no answer-engine wording`, () => {
+      expect(JSON.stringify(d)).not.toMatch(/answer engine|motor(es)? de respuesta/i);
+    });
+  }
+  it("governance route", () => {
+    expect(localePath("governance", "es")).toBe("/es/gobernanza-ia/");
+    expect(localePath("governance", "en")).toBe("/en/ai-governance/");
+  });
+  it("hero and home titles name both pillars", () => {
+    expect(en.home.hero.title).toBe("AI that pays back, governed from day one.");
+    expect(es.home.hero.title).toBe("IA que se paga, gobernada desde el primer día.");
+    expect(en.meta.home.title).toBe("BixAI Studio | AI solutions and AI governance & maturity");
+    expect(es.meta.home.title).toBe("BixAI Studio | Soluciones de IA y gobernanza y madurez de IA");
+  });
+});
+
+describe("governance page claims", () => {
+  it("describes the assessment as the usual first step, not as what most clients do", () => {
+    expect(en.governance.startBody).not.toMatch(/most clients/i);
+    expect(es.governance.startBody).not.toMatch(/la mayoría de los clientes/i);
+    expect(en.governance.startBody).toMatch(/usual first step/);
+    expect(es.governance.startBody).toMatch(/primer paso habitual/);
+  });
+});
+
+describe("Spanish copy: consistent terms", () => {
+  const text = JSON.stringify(es);
+  it("uses gobernanza, not gobierno, for AI governance", () => {
+    expect(text).not.toMatch(/[Gg]obierno/);
+  });
+  it("people are accountable, not systems: no 'rendir cuentas' wording", () => {
+    expect(text).not.toMatch(/rind[ea]n? cuentas/);
+  });
+  it("AEO copy does not repeat 'datos'", () => {
+    expect(text).not.toMatch(/datos claros, datos estructurados|tus datos clave/);
+  });
+  it("agent-visibility review is 'para agentes', as in the blog", () => {
+    expect(text).not.toMatch(/visibilidad ante agentes/);
+    expect(text).toMatch(/visibilidad para agentes/);
   });
 });

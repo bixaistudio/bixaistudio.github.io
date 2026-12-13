@@ -1,12 +1,12 @@
-# BixAI Studio | Agentes de IA, machine learning y datos
+# BixAI Studio | Soluciones de IA y gobernanza y madurez de IA
 
 Source: https://bixaistudio.com/es/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
 
 BixAI Studio
 
-# ¿No sabes por dónde empezar con IA? Encontramos los casos de uso que se pagan y luego los construimos.
+# IA que se paga, gobernada desde el primer día.
 
-Empieza con un diagnóstico corto que puntúa tus opciones por valor y riesgo, muestra el retorno en cifras que tu equipo financiero acepta y termina en una hoja de ruta. Luego lo diseñamos, lo desplegamos y lo operamos.
+Construimos soluciones de IA y aprendizaje automático, y te ayudamos a gobernarlas y a medir tu madurez en IA. Empieza con un diagnóstico corto que encuentra los casos de uso que valen la pena y los riesgos que conviene resolver primero.
 
 [Agenda una llamada](https://bixaistudio.com/es/contacto/)[Ver el diagnóstico de valor en IA](https://bixaistudio.com/es/diagnostico-ia/)
 
@@ -47,13 +47,15 @@ La mayoría de las empresas no necesita un gran programa de IA el primer día. N
 
 [Ver cómo funciona el diagnóstico](https://bixaistudio.com/es/diagnostico-ia/)
 
-## Cinco frentes, una sola operación
+## Dos pilares, un solo equipo
 
-Combinamos las piezas que cada proyecto necesita, sin forzarte a una sola tecnología.
+El mismo equipo que construye tu IA te ayuda a gobernarla, de modo que los consejos son prácticos y cada sistema tiene responsables claros.
+
+### Soluciones de IA
 
 [
 
-### Agentes de IA
+#### Agentes de IA
 
 Asistentes que atienden clientes y ejecutan tareas dentro de tus sistemas.
 
@@ -61,7 +63,7 @@ Ver detalle
 
 ](https://bixaistudio.com/es/servicios/#ai-agents)[
 
-### Sistemas multiagente
+#### Sistemas multiagente
 
 Equipos de agentes que se reparten el trabajo, se verifican entre sí y escalan a una persona cuando hace falta.
 
@@ -69,7 +71,7 @@ Ver detalle
 
 ](https://bixaistudio.com/es/servicios/#multi-agent)[
 
-### Aprendizaje automático
+#### Aprendizaje automático
 
 Modelos que pronostican demanda, segmentan clientes y detectan anomalías.
 
@@ -77,7 +79,7 @@ Ver detalle
 
 ](https://bixaistudio.com/es/servicios/#machine-learning)[
 
-### Datos y MLOps
+#### Datos y MLOps
 
 Pipelines, seguimiento de experimentos y despliegue continuo para que los modelos sigan funcionando en producción.
 
@@ -85,13 +87,41 @@ Ver detalle
 
 ](https://bixaistudio.com/es/servicios/#data-mlops)[
 
-### Estrategia y gobierno de datos e IA
+#### Optimización para motores agénticos (AEO)
 
-Consultoría para planear, organizar y gobernar tus datos e IA, de modo que la dirección decida con insumos confiables y las iniciativas se cumplan.
+Haz que tu sitio web sea legible y útil para los agentes de IA, y mide si los asistentes te encuentran.
 
 Ver detalle
 
-](https://bixaistudio.com/es/servicios/#ai-strategy-governance)
+](https://bixaistudio.com/es/servicios/#aeo)
+
+### Gobernanza y madurez de IA
+
+[
+
+#### Gobernanza de IA
+
+Políticas, responsables, gestión de riesgos y uso responsable, para que tu IA tenga responsables claros desde el inicio.
+
+Ver detalle
+
+](https://bixaistudio.com/es/gobernanza-ia/)[
+
+#### Madurez en IA
+
+Dónde estás en datos, personas, procesos y tecnología, y la hoja de ruta para el siguiente nivel.
+
+Ver detalle
+
+](https://bixaistudio.com/es/gobernanza-ia/)[
+
+#### Diagnóstico de IA
+
+Un diagnóstico de 2 a 3 semanas que encuentra los casos de uso que se pagan. Puede incluir una revisión de visibilidad para agentes.
+
+Ver detalle
+
+](https://bixaistudio.com/es/diagnostico-ia/)
 
 Nuevo
 

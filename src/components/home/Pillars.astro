@@ -1,22 +1,26 @@
 ---
 import Card from "../ui/Card.astro";
 import Icon from "../ui/Icon.astro";
-import { localePath, t, type Locale } from "../../i18n";
+import type { IconName } from "../ui/icons";
+import { localePath, t, type Locale, type RouteKey } from "../../i18n";
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const p = t(locale).home.pillars;
-// Order matches home.pillars.items; anchors match the Solutions page sections.
-const meta = [
-  { icon: "bot", anchor: "ai-agents" },
-  { icon: "network", anchor: "multi-agent" },
-  { icon: "brain", anchor: "machine-learning" },
-  { icon: "database", anchor: "data-mlops" },
-  { icon: "shield-check", anchor: "ai-strategy-governance" },
-] as const;
-const base = localePath("solutions", locale);
+const services = localePath("solutions", locale);
+/** Card link: "#anchor" points at a section of the Services page; anything else is a route key. */
+const href = (to: string) => (to.startsWith("#") ? `${services}${to}` : localePath(to as RouteKey, locale));
+const icons: Record<string, IconName> = {
+  "#ai-agents": "bot",
+  "#multi-agent": "network",
+  "#machine-learning": "brain",
+  "#data-mlops": "database",
+  "#aeo": "scan-search",
+};
+// Governance group cards, in order: governance, maturity, assessment.
+const govIcons: IconName[] = ["shield-check", "gauge", "clipboard-check"];
 ---
 
 <section id="pillars" class="section container" aria-labelledby="pillars-title">
@@ -24,18 +28,23 @@ const base = localePath("solutions", locale);
     <h2 id="pillars-title">{p.title}</h2>
     <p>{p.subtitle}</p>
   </header>
-  <div class="bento">
-    {p.items.map((item, i) => (
-      <Card as="a" href={`${base}#${meta[i].anchor}`}>
-        <div class="inner">
-          <span class="icon"><Icon name={meta[i].icon} size={28} /></span>
-          <h3>{item.title}</h3>
-          <p>{item.body}</p>
-          <span class="more">{p.learnMore} <span aria-hidden="true">→</span></span>
-        </div>
-      </Card>
-    ))}
-  </div>
+  {p.groups.map((g, gi) => (
+    <div class="group">
+      <h3>{g.name}</h3>
+      <div class="grid">
+        {g.items.map((item, i) => (
+          <Card as="a" href={href(item.to)}>
+            <div class="inner">
+              <span class="icon"><Icon name={gi === 0 ? icons[item.to] : govIcons[i]} size={28} /></span>
+              <h4>{item.title}</h4>
+              <p>{item.body}</p>
+              <span class="more">{p.learnMore} <span aria-hidden="true">→</span></span>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  ))}
 </section>
 
 <style>
@@ -43,22 +52,20 @@ const base = localePath("solutions", locale);
   header { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); max-width: 44rem; }
   h2 { margin: 0; }
   header p { margin: 0; color: var(--text-muted); font-size: var(--step-1); }
-  .bento { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
-  .bento > :global(.card) { height: 100%; }
+  .group { display: grid; gap: var(--space-4); }
+  .group + .group { margin-top: var(--space-7); }
+  h3 { margin: 0; font-size: var(--step-2); }
+  .grid { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+  .grid > :global(.card) { height: 100%; }
   .inner { display: grid; gap: var(--space-3); align-content: start; }
   .icon { display: inline-grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--radius-md); background: var(--surface-2); color: var(--accent-a); }
-  h3 { margin: 0; font-size: var(--step-1); }
+  h4 { margin: 0; font-size: var(--step-1); }
   p { margin: 0; color: var(--text-muted); }
   .more { color: var(--accent-a); font-weight: 600; }
   @media (min-width: 40rem) {
-    .bento { grid-template-columns: repeat(2, 1fr); }
+    .grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (min-width: 64rem) {
-    .bento { grid-template-columns: repeat(6, 1fr); }
-    .bento > :global(.card:nth-child(1)),
-    .bento > :global(.card:nth-child(4)) { grid-column: span 4; }
-    .bento > :global(.card:nth-child(2)),
-    .bento > :global(.card:nth-child(3)) { grid-column: span 2; }
-    .bento > :global(.card:nth-child(5)) { grid-column: span 6; }
+    .grid { grid-template-columns: repeat(3, 1fr); }
   }
 </style>

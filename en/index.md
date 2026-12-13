@@ -1,12 +1,12 @@
-# BixAI Studio | AI agents, machine learning and data
+# BixAI Studio | AI solutions and AI governance & maturity
 
 Source: https://bixaistudio.com/en/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
 
 BixAI Studio
 
-# Not sure where to start with AI? We find the use cases that pay back, then build them.
+# AI that pays back, governed from day one.
 
-Start with a short assessment that scores your options by value and risk, shows the return in numbers your finance team trusts and ends in a roadmap. Then we design, deploy and run it.
+We build AI and machine learning solutions, and we help you govern them and measure your AI maturity. Start with a short assessment that finds the use cases worth doing and the risks worth settling first.
 
 [Book a call](https://bixaistudio.com/en/contact/)[See the AI Value Assessment](https://bixaistudio.com/en/ai-assessment/)
 
@@ -47,13 +47,15 @@ Most companies do not need a large AI program on day one. They need to know whic
 
 [See how the assessment works](https://bixaistudio.com/en/ai-assessment/)
 
-## Five capabilities, one operation
+## Two pillars, one team
 
-We combine the pieces each project needs, without locking you into a single technology.
+The team that builds your AI also helps you govern it, so the advice is practical and the systems are accountable.
+
+### AI Solutions
 
 [
 
-### AI Agents
+#### AI Agents
 
 Assistants that serve customers and carry out tasks inside your systems.
 
@@ -61,7 +63,7 @@ See details
 
 ](https://bixaistudio.com/en/services/#ai-agents)[
 
-### Multi-Agent Systems
+#### Multi-Agent Systems
 
 Teams of agents that split the work, check each other and escalate to a person when needed.
 
@@ -69,7 +71,7 @@ See details
 
 ](https://bixaistudio.com/en/services/#multi-agent)[
 
-### Machine Learning
+#### Machine Learning
 
 Models that forecast demand, segment customers and detect anomalies.
 
@@ -77,7 +79,7 @@ See details
 
 ](https://bixaistudio.com/en/services/#machine-learning)[
 
-### Data & MLOps
+#### Data & MLOps
 
 Pipelines, experiment tracking and continuous deployment so models keep working in production.
 
@@ -85,13 +87,41 @@ See details
 
 ](https://bixaistudio.com/en/services/#data-mlops)[
 
-### AI Strategy & Governance
+#### Agentic Engine Optimization (AEO)
 
-Consulting to plan, organize and govern your data and AI, so leadership decides with reliable inputs and initiatives get delivered.
+Make your website readable and usable by AI agents, and measure whether assistants find you.
 
 See details
 
-](https://bixaistudio.com/en/services/#ai-strategy-governance)
+](https://bixaistudio.com/en/services/#aeo)
+
+### AI Governance & Maturity
+
+[
+
+#### AI governance
+
+Policies, owners, risk management and responsible use, so your AI is accountable from the start.
+
+See details
+
+](https://bixaistudio.com/en/ai-governance/)[
+
+#### AI maturity
+
+Where you stand on data, people, processes and technology, and the roadmap to the next level.
+
+See details
+
+](https://bixaistudio.com/en/ai-governance/)[
+
+#### AI assessment
+
+A 2 to 3 week assessment that finds the use cases that pay back. It can include an agent-visibility review.
+
+See details
+
+](https://bixaistudio.com/en/ai-assessment/)
 
 New
 

@@ -16,6 +16,8 @@ import users from "lucide-static/icons/users.svg?raw";
 import coins from "lucide-static/icons/coins.svg?raw";
 import cloud from "lucide-static/icons/cloud.svg?raw";
 import clipboardCheck from "lucide-static/icons/clipboard-check.svg?raw";
+import scanSearch from "lucide-static/icons/scan-search.svg?raw";
+import gauge from "lucide-static/icons/gauge.svg?raw";
 
 const sources = {
   bot,
@@ -35,6 +37,8 @@ const sources = {
   coins,
   cloud,
   "clipboard-check": clipboardCheck,
+  "scan-search": scanSearch,
+  gauge,
 } as const;
 
 export type IconName = keyof typeof sources;
