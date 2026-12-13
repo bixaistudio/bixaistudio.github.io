@@ -46,7 +46,7 @@ Un proceso corto y medible, de la idea a la operación.
 
 ### Eduardo Toledo
 
-Chief AI Officer (CAIO) · Estrategia y Gobierno de IA
+Chief AI Officer (CAIO) · Estrategia y Gobernanza de IA
 
 ### Eliana Pinto
 

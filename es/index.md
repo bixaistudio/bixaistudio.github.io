@@ -49,7 +49,7 @@ La mayoría de las empresas no necesita un gran programa de IA el primer día. N
 
 ## Dos pilares, un solo equipo
 
-El mismo equipo que construye tu IA te ayuda a gobernarla, así los consejos son prácticos y los sistemas rinden cuentas.
+El mismo equipo que construye tu IA te ayuda a gobernarla, de modo que los consejos son prácticos y cada sistema tiene responsables claros.
 
 ### Soluciones de IA
 
@@ -101,7 +101,7 @@ Ver detalle
 
 #### Gobernanza de IA
 
-Políticas, responsables, gestión de riesgos y uso responsable, para que tu IA rinda cuentas desde el inicio.
+Políticas, responsables, gestión de riesgos y uso responsable, para que tu IA tenga responsables claros desde el inicio.
 
 Ver detalle
 
@@ -117,7 +117,7 @@ Ver detalle
 
 #### Diagnóstico de IA
 
-Un diagnóstico de 2 a 3 semanas que encuentra los casos de uso que se pagan. Puede incluir una revisión de visibilidad ante agentes.
+Un diagnóstico de 2 a 3 semanas que encuentra los casos de uso que se pagan. Puede incluir una revisión de visibilidad para agentes.
 
 Ver detalle
 

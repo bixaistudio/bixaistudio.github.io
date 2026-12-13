@@ -70,7 +70,7 @@ Pipelines de datos, versionado con DVC, seguimiento con MLflow, despliegue y mon
 
 ### Optimización para motores agénticos (AEO)
 
-Haz que tu sitio web sea legible y útil para los agentes de IA: datos claros, datos estructurados, un resumen para modelos de lenguaje y herramientas que los agentes pueden usar. Medimos si los asistentes te encuentran.
+Haz que tu sitio web sea legible y útil para los agentes de IA: información clara, datos estructurados, un resumen para modelos de lenguaje y herramientas que los agentes pueden usar. Medimos si los asistentes te encuentran.
 
 #### Entregables típicos
 
@@ -85,7 +85,7 @@ Cómo lo hacemos en nuestro propio sitio: lee nuestros artículos sobre AEO
 
 Cómo funciona
 
-Ponemos tus datos clave en texto claro, agregamos datos estructurados, publicamos un resumen llms.txt y una copia en Markdown de cada página, y sumamos habilidades para agentes y herramientas del navegador donde ayudan. Luego, cada mes, les preguntamos a los asistentes que usan tus clientes y medimos si te encuentran y te describen bien.
+Ponemos tu información clave en texto claro, agregamos datos estructurados, publicamos un resumen llms.txt y una copia en Markdown de cada página, y sumamos habilidades para agentes y herramientas del navegador donde ayudan. Luego, cada mes, les preguntamos a los asistentes que usan tus clientes y medimos si te encuentran y te describen bien.
 
 ## Gobernanza y madurez de IA
 
@@ -105,7 +105,7 @@ Convertimos los datos y la IA en insumos confiables para la planeación de tu or
 
 Cómo funciona
 
-Partimos de un diagnóstico, definimos la estrategia y su gobierno, y acompañamos la implementación. Como el mismo equipo construye y opera sistemas de IA y datos, las recomendaciones son viables técnicamente y no solo en papel.
+Partimos de un diagnóstico, definimos la estrategia y su gobernanza, y acompañamos la implementación. Como el mismo equipo construye y opera sistemas de IA y datos, las recomendaciones son viables técnicamente y no solo en papel.
 
 ## Hablemos de tu proyecto
 
