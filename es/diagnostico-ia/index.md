@@ -1,6 +1,6 @@
 # Diagnóstico de valor en IA | BixAI Studio
 
-Source: https://bixaistudio.github.io/es/diagnostico-ia/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
+Source: https://bixaistudio.com/es/diagnostico-ia/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
 
 Diagnóstico de valor en IA
 
@@ -8,7 +8,7 @@ Diagnóstico de valor en IA
 
 Un diagnóstico de alcance fijo, de 2 a 3 semanas, que convierte el "deberíamos hacer algo con IA" en una lista priorizada de casos de uso, un caso de negocio para los mejores y una hoja de ruta que puedes defender ante tu equipo directivo.
 
-[Agenda una llamada](https://bixaistudio.github.io/es/contacto/)
+[Agenda una llamada](https://bixaistudio.com/es/contacto/)
 
 Alcance fijo. Cotización bajo solicitud.
 
@@ -131,7 +131,7 @@ Solo ilustrativo. Tus cifras serán distintas y las reemplazamos por las tuyas.
 
 Nuestra calculadora de punto de equilibrio para asistentes de WhatsApp y chat muestra qué proporción de los contactos debe resolver un asistente para pagar una cotización.
 
-[Abrir la calculadora →](https://bixaistudio.github.io/es/asistente-whatsapp/#calculator)
+[Abrir la calculadora →](https://bixaistudio.com/es/asistente-whatsapp/#calculator)
 
 ## Dónde se ha aplicado este enfoque
 
@@ -153,7 +153,7 @@ Un agente de IA atiende a los clientes y ConversaIQ audita cada llamada de la op
 
 Orientado a menores esperas para los clientes y a liberar personas para los casos complejos.
 
-[Leer el caso: Maver →](https://bixaistudio.github.io/es/casos-de-uso/maver/)
+[Leer el caso: Maver →](https://bixaistudio.com/es/casos-de-uso/maver/)
 
 Fintech y operación de cajeros
 
@@ -171,7 +171,7 @@ Cuatro soluciones de datos e IA para la operación de cajeros automáticos y la 
 
 Mayores ingresos por transacción sin perder volumen, menos faltantes de efectivo y detección de fallas mucho más temprana.
 
-[Leer el caso: Passport Technology →](https://bixaistudio.github.io/es/casos-de-uso/passport/)
+[Leer el caso: Passport Technology →](https://bixaistudio.com/es/casos-de-uso/passport/)
 
 Educación en línea
 
@@ -189,7 +189,7 @@ Un asistente dentro de la plataforma de e-learning de Convatec que responde las 
 
 Los estudiantes obtienen respuestas sobre la oferta de cursos a través del asistente.
 
-[Leer el caso: Convatec Colombia →](https://bixaistudio.github.io/es/casos-de-uso/convatec/)
+[Leer el caso: Convatec Colombia →](https://bixaistudio.com/es/casos-de-uso/convatec/)
 
 ## ¿Es para ti?
 
@@ -229,4 +229,4 @@ Puedes llevar la hoja de ruta a tu propio equipo o a otro proveedor, o pedirnos 
 
 Agenda una llamada y confirmamos si el diagnóstico encaja con tu situación.
 
-[Agenda una llamada](https://bixaistudio.github.io/es/contacto/)[Escríbenos por WhatsApp](https://wa.me/573166182161?text=Hola%20BixAI%20Studio%2C%20quiero%20hablar%20sobre%20IA%20para%20mi%20negocio.)
+[Agenda una llamada](https://bixaistudio.com/es/contacto/)[Escríbenos por WhatsApp](https://wa.me/573166182161?text=Hola%20BixAI%20Studio%2C%20quiero%20hablar%20sobre%20IA%20para%20mi%20negocio.)

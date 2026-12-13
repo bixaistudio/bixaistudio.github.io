@@ -1,8 +1,8 @@
 # Passport Technology: analítica y agentes | BixAI Studio
 
-Source: https://bixaistudio.github.io/es/casos-de-uso/passport/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
+Source: https://bixaistudio.com/es/casos-de-uso/passport/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
 
-[← Volver a casos de uso](https://bixaistudio.github.io/es/casos-de-uso/)
+[← Volver a casos de uso](https://bixaistudio.com/es/casos-de-uso/)
 
 # Portafolio de analítica y agentes
 
@@ -68,4 +68,4 @@ BERT, LangGraph.
 
 Agenda una llamada y cuéntanos qué te gustaría automatizar o predecir.
 
-[Agenda una llamada](https://bixaistudio.github.io/es/contacto/)[Escríbenos por WhatsApp](https://wa.me/573166182161?text=Hola%20BixAI%20Studio%2C%20quiero%20hablar%20sobre%20IA%20para%20mi%20negocio.)
+[Agenda una llamada](https://bixaistudio.com/es/contacto/)[Escríbenos por WhatsApp](https://wa.me/573166182161?text=Hola%20BixAI%20Studio%2C%20quiero%20hablar%20sobre%20IA%20para%20mi%20negocio.)

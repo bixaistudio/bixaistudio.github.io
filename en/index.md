@@ -1,6 +1,6 @@
 # BixAI Studio | AI agents, machine learning and data
 
-Source: https://bixaistudio.github.io/en/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
+Source: https://bixaistudio.com/en/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
 
 BixAI Studio
 
@@ -8,7 +8,7 @@ BixAI Studio
 
 Start with a short assessment that scores your options by value and risk, shows the return in numbers your finance team trusts and ends in a roadmap. Then we design, deploy and run it.
 
-[Book a call](https://bixaistudio.github.io/en/contact/)[See the AI Value Assessment](https://bixaistudio.github.io/en/ai-assessment/)
+[Book a call](https://bixaistudio.com/en/contact/)[See the AI Value Assessment](https://bixaistudio.com/en/ai-assessment/)
 
 How we measure value
 
@@ -43,9 +43,9 @@ Most companies do not need a large AI program on day one. They need to know whic
 
     We take it to production, connect it to your systems, run it month to month and keep measuring the return.
 
-[Thinking of a WhatsApp assistant? Run the numbers.](https://bixaistudio.github.io/en/whatsapp-assistant/)
+[Thinking of a WhatsApp assistant? Run the numbers.](https://bixaistudio.com/en/whatsapp-assistant/)
 
-[See how the assessment works](https://bixaistudio.github.io/en/ai-assessment/)
+[See how the assessment works](https://bixaistudio.com/en/ai-assessment/)
 
 ## Five capabilities, one operation
 
@@ -59,7 +59,7 @@ Assistants that serve customers and carry out tasks inside your systems.
 
 See details
 
-](https://bixaistudio.github.io/en/services/#ai-agents)[
+](https://bixaistudio.com/en/services/#ai-agents)[
 
 ### Multi-Agent Systems
 
@@ -67,7 +67,7 @@ Teams of agents that split the work, check each other and escalate to a person w
 
 See details
 
-](https://bixaistudio.github.io/en/services/#multi-agent)[
+](https://bixaistudio.com/en/services/#multi-agent)[
 
 ### Machine Learning
 
@@ -75,7 +75,7 @@ Models that forecast demand, segment customers and detect anomalies.
 
 See details
 
-](https://bixaistudio.github.io/en/services/#machine-learning)[
+](https://bixaistudio.com/en/services/#machine-learning)[
 
 ### Data & MLOps
 
@@ -83,7 +83,7 @@ Pipelines, experiment tracking and continuous deployment so models keep working 
 
 See details
 
-](https://bixaistudio.github.io/en/services/#data-mlops)[
+](https://bixaistudio.com/en/services/#data-mlops)[
 
 ### AI Strategy & Governance
 
@@ -91,7 +91,7 @@ Consulting to plan, organize and govern your data and AI, so leadership decides 
 
 See details
 
-](https://bixaistudio.github.io/en/services/#ai-strategy-governance)
+](https://bixaistudio.com/en/services/#ai-strategy-governance)
 
 New
 
@@ -99,7 +99,7 @@ New
 
 A speech analytics platform that scores compliance and quality on every call and leaves your QA team only what truly needs human review.
 
-[ConversaIQ](https://bixaistudio.github.io/en/products/conversaiq/)
+[ConversaIQ](https://bixaistudio.com/en/products/conversaiq/)
 
 Illustrative
 
@@ -117,7 +117,7 @@ A conversational agent and call auditing with ConversaIQ: shorter waits for cust
 
 Read the case
 
-](https://bixaistudio.github.io/en/use-cases/maver/)[
+](https://bixaistudio.com/en/use-cases/maver/)[
 
 Fintech and ATM operations
 
@@ -127,7 +127,7 @@ Analytics and agents for money-laundering detection, pricing, cash forecasting a
 
 Read the case
 
-](https://bixaistudio.github.io/en/use-cases/passport/)[
+](https://bixaistudio.com/en/use-cases/passport/)[
 
 E-learning
 
@@ -137,7 +137,7 @@ An assistant on the e-learning platform that answers learners' questions about t
 
 Read the case
 
-](https://bixaistudio.github.io/en/use-cases/convatec/)
+](https://bixaistudio.com/en/use-cases/convatec/)
 
 ## How we work
 
@@ -205,4 +205,4 @@ We use the measures a finance team already trusts (payback period, return on inv
 
 Book a call and tell us what you'd like to automate or predict.
 
-[Book a call](https://bixaistudio.github.io/en/contact/)[Write on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)
+[Book a call](https://bixaistudio.com/en/contact/)[Write on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)

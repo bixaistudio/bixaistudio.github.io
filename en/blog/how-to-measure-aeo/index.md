@@ -1,9 +1,9 @@
 # Is any agent reading you? How to measure AEO | BixAI Studio
 
-Source: https://bixaistudio.github.io/en/blog/how-to-measure-aeo/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
+Source: https://bixaistudio.com/en/blog/how-to-measure-aeo/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
 
-1.  [Home](https://bixaistudio.github.io/en/)
-2.  [Blog](https://bixaistudio.github.io/en/blog/)
+1.  [Home](https://bixaistudio.com/en/)
+2.  [Blog](https://bixaistudio.com/en/blog/)
 3.  Is any agent reading you? How to measure AEO
 
 # Is any agent reading you? How to measure AEO
@@ -18,7 +18,7 @@ ChatGPT and Copilot described a different company with a similar name, registere
 
 Then we asked the way a real customer would, without our name: “Which AI consulting companies in Colombia help businesses with AI strategy, WhatsApp assistants and making their website readable by AI agents?” ChatGPT recommended six companies. We were not one of them.
 
-That stung a little. We had just published an article on [why AEO matters](https://bixaistudio.github.io/en/blog/agentic-engine-optimization/), and our own site follows its advice. So we ran one last test. We gave ChatGPT our address and asked what the company there offers.
+That stung a little. We had just published an article on [why AEO matters](https://bixaistudio.com/en/blog/agentic-engine-optimization/), and our own site follows its advice. So we ran one last test. We gave ChatGPT our address and asked what the company there offers.
 
 This time it got almost everything right: our services, our products, our client examples, our email, our WhatsApp number and our whole team. It even pointed out what was missing. We do not say which city we are in.
 
@@ -28,7 +28,7 @@ That one afternoon taught us the most important lesson about measuring AEO. **Be
 
 Most website analytics were built for people. A small script runs in the visitor’s browser and records the visit.
 
-Agents slip past that. A 2024 study by Vercel found that [none of the major AI crawlers it measured ran the JavaScript on the pages they read](https://bixaistudio.github.io/en/blog/how-to-measure-aeo/#source-vercel-2024). They take the text and leave, and your analytics script never runs. And when an agent does use a real browser, it looks like any other visitor.
+Agents slip past that. A 2024 study by Vercel found that [none of the major AI crawlers it measured ran the JavaScript on the pages they read](https://bixaistudio.com/en/blog/how-to-measure-aeo/#source-vercel-2024). They take the text and leave, and your analytics script never runs. And when an agent does use a real browser, it looks like any other visitor.
 
 So measuring AEO means looking in four places, and repeating the check every month.
 
@@ -77,7 +77,7 @@ Every request to your website leaves a line in the server log, with a name the v
 | Search crawlers | Index pages so an assistant can show and cite them | OAI-SearchBot, Claude-SearchBot, PerplexityBot |
 | User-triggered visits | Read a page because a person just asked something | ChatGPT-User, Claude-User, Perplexity-User |
 
-The names and their purposes come from each company’s own documentation: [OpenAI](https://bixaistudio.github.io/en/blog/how-to-measure-aeo/#source-openai-bots), [Anthropic](https://bixaistudio.github.io/en/blog/how-to-measure-aeo/#source-anthropic-bots), [Perplexity](https://bixaistudio.github.io/en/blog/how-to-measure-aeo/#source-perplexity-bots) and [Common Crawl](https://bixaistudio.github.io/en/blog/how-to-measure-aeo/#source-commoncrawl-ccbot).
+The names and their purposes come from each company’s own documentation: [OpenAI](https://bixaistudio.com/en/blog/how-to-measure-aeo/#source-openai-bots), [Anthropic](https://bixaistudio.com/en/blog/how-to-measure-aeo/#source-anthropic-bots), [Perplexity](https://bixaistudio.com/en/blog/how-to-measure-aeo/#source-perplexity-bots) and [Common Crawl](https://bixaistudio.com/en/blog/how-to-measure-aeo/#source-commoncrawl-ccbot).
 
 The last row is the one to watch. A training crawler visits because your site exists. A user-triggered visit happens **because a customer is asking about something you offer, right now**. Perplexity notes that its user-triggered fetcher generally ignores `robots.txt`, because a person asked for the page.
 
@@ -87,7 +87,7 @@ Two cautions. First, a name can be faked. OpenAI, Perplexity and Common Crawl pu
 
 When a person clicks a link in an assistant’s answer, that visit does reach your analytics. Look for visits from `chatgpt.com`, `perplexity.ai`, `gemini.google.com`, `copilot.microsoft.com` and `claude.ai`. Look for the tag `utm_source=chatgpt.com` as well. We saw ChatGPT add it to the links in its answers during our own test.
 
-The numbers start small, but they grow fast. Adobe measured that [traffic from AI services to US retail sites rose 693.4% in the 2025 holiday season](https://bixaistudio.github.io/en/blog/how-to-measure-aeo/#source-adobe-holiday-2025). These visitors also tend to arrive further along, because the assistant has already done the comparing for them.
+The numbers start small, but they grow fast. Adobe measured that [traffic from AI services to US retail sites rose 693.4% in the 2025 holiday season](https://bixaistudio.com/en/blog/how-to-measure-aeo/#source-adobe-holiday-2025). These visitors also tend to arrive further along, because the assistant has already done the comparing for them.
 
 In your analytics tool, put all of these sources into one group, so you can follow a single line from month to month.
 
@@ -125,7 +125,7 @@ If it is not you, we can help. Our AI assessment includes an agent-visibility re
 
 We can check what AI assistants and agents read about you today and what to fix first.
 
-[Talk to us](https://bixaistudio.github.io/en/contact/)[See the AI Value Assessment](https://bixaistudio.github.io/en/ai-assessment/)
+[Talk to us](https://bixaistudio.com/en/contact/)[See the AI Value Assessment](https://bixaistudio.com/en/ai-assessment/)
 
 Author: [Eduardo Toledo](https://www.linkedin.com/in/etechoptimist/), Chief AI Officer (CAIO) · AI Strategy & Governance, BixAI Studio
 

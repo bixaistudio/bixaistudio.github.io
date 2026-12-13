@@ -1,8 +1,8 @@
 # Blog | BixAI Studio
 
-Source: https://bixaistudio.github.io/en/blog/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
+Source: https://bixaistudio.com/en/blog/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
 
-1.  [Home](https://bixaistudio.github.io/en/)
+1.  [Home](https://bixaistudio.com/en/)
 2.  Blog
 
 # Blog
@@ -19,7 +19,7 @@ Stories about AI in real businesses: what is changing, why it matters and what t
 
     Read the article
 
-    ](https://bixaistudio.github.io/en/blog/agentic-engine-optimization/)
+    ](https://bixaistudio.com/en/blog/agentic-engine-optimization/)
 -   [
 
     ## Is any agent reading you? How to measure AEO
@@ -30,4 +30,4 @@ Stories about AI in real businesses: what is changing, why it matters and what t
 
     Read the article
 
-    ](https://bixaistudio.github.io/en/blog/how-to-measure-aeo/)
+    ](https://bixaistudio.com/en/blog/how-to-measure-aeo/)

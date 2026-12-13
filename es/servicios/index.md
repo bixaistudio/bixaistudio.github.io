@@ -1,12 +1,12 @@
 # Servicios | BixAI Studio
 
-Source: https://bixaistudio.github.io/es/servicios/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
+Source: https://bixaistudio.com/es/servicios/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
 
 # Servicios
 
 Cinco frentes para llevar los datos y la IA a resultados de negocio.
 
-[¿No sabes qué servicio necesitas? Empieza con el diagnóstico de valor en IA.](https://bixaistudio.github.io/es/diagnostico-ia/)
+[¿No sabes qué servicio necesitas? Empieza con el diagnóstico de valor en IA.](https://bixaistudio.com/es/diagnostico-ia/)
 
 ## Agentes de IA
 
@@ -18,7 +18,7 @@ Atención y tareas repetitivas resueltas a cualquier hora, con personas dedicada
 -   Integración con CRM y sistemas internos
 -   Panel de supervisión y evaluación
 
-[¿Piensas en un asistente de WhatsApp? Mira si se paga.](https://bixaistudio.github.io/es/asistente-whatsapp/)
+[¿Piensas en un asistente de WhatsApp? Mira si se paga.](https://bixaistudio.com/es/asistente-whatsapp/)
 
 Cómo funciona
 
@@ -86,4 +86,4 @@ Partimos de un diagnóstico, definimos la estrategia y su gobierno, y acompañam
 
 Agenda una llamada y cuéntanos qué te gustaría automatizar o predecir.
 
-[Agenda una llamada](https://bixaistudio.github.io/es/contacto/)[Escríbenos por WhatsApp](https://wa.me/573166182161?text=Hola%20BixAI%20Studio%2C%20quiero%20hablar%20sobre%20IA%20para%20mi%20negocio.)
+[Agenda una llamada](https://bixaistudio.com/es/contacto/)[Escríbenos por WhatsApp](https://wa.me/573166182161?text=Hola%20BixAI%20Studio%2C%20quiero%20hablar%20sobre%20IA%20para%20mi%20negocio.)

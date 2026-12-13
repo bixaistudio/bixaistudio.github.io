@@ -1,6 +1,6 @@
 # Asistente de WhatsApp: ¿se paga? | BixAI Studio
 
-Source: https://bixaistudio.github.io/es/asistente-whatsapp/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
+Source: https://bixaistudio.com/es/asistente-whatsapp/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
 
 Asistente para WhatsApp y chat
 
@@ -8,7 +8,7 @@ Asistente para WhatsApp y chat
 
 Ingresa tu volumen y cualquier cotización, nuestra o de otro proveedor, y mira la proporción mínima de contactos que un asistente debe resolver para pagarse. Luego medimos la proporción real con un piloto corto.
 
-[Escríbenos por WhatsApp](https://wa.me/573166182161?text=Hola%20BixAI%20Studio%2C%20quiero%20hablar%20sobre%20IA%20para%20mi%20negocio.)[Agenda una llamada](https://bixaistudio.github.io/es/contacto/)
+[Escríbenos por WhatsApp](https://wa.me/573166182161?text=Hola%20BixAI%20Studio%2C%20quiero%20hablar%20sobre%20IA%20para%20mi%20negocio.)[Agenda una llamada](https://bixaistudio.com/es/contacto/)
 
 ## Cómo trabajar con nosotros: tres pasos
 
@@ -72,11 +72,11 @@ Te lo decimos, con las cifras. Un no claro es un resultado válido y cuesta much
 
 Escríbenos por WhatsApp o agenda una llamada. Trae tus cifras de la calculadora.
 
-[Agenda una llamada](https://bixaistudio.github.io/es/contacto/)[Escríbenos por WhatsApp](https://wa.me/573166182161?text=Hola%20BixAI%20Studio%2C%20quiero%20hablar%20sobre%20IA%20para%20mi%20negocio.)
+[Agenda una llamada](https://bixaistudio.com/es/contacto/)[Escríbenos por WhatsApp](https://wa.me/573166182161?text=Hola%20BixAI%20Studio%2C%20quiero%20hablar%20sobre%20IA%20para%20mi%20negocio.)
 
 ## Calculadora de punto de equilibrio
 
-La calculadora de esta página usa estos datos. Las cifras son ilustrativas. Para el cálculo completo, con fórmula y ejemplos, ver: https://bixaistudio.github.io/.well-known/agent-skills/bixai-whatsapp-break-even/SKILL.md
+La calculadora de esta página usa estos datos. Las cifras son ilustrativas. Para el cálculo completo, con fórmula y ejemplos, ver: https://bixaistudio.com/.well-known/agent-skills/bixai-whatsapp-break-even/SKILL.md
 
 - Contactos al mes (chat y WhatsApp)
 - Minutos por contacto

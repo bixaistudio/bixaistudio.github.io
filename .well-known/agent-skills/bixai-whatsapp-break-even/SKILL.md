@@ -5,7 +5,7 @@ description: "Compute the minimum share of WhatsApp or chat contacts an AI assis
 
 # WhatsApp and chat assistant break-even (BixAI Studio)
 
-Use this when someone asks whether an AI assistant for WhatsApp or web chat would pay off for their business, or what share of conversations it must resolve to be worth a quote. It reproduces the calculator on https://bixaistudio.github.io/en/whatsapp-assistant/ (Spanish: https://bixaistudio.github.io/es/asistente-whatsapp/).
+Use this when someone asks whether an AI assistant for WhatsApp or web chat would pay off for their business, or what share of conversations it must resolve to be worth a quote. It reproduces the calculator on https://bixaistudio.com/en/whatsapp-assistant/ (Spanish: https://bixaistudio.com/es/asistente-whatsapp/).
 
 ## Inputs
 

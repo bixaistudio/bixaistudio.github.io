@@ -1,8 +1,8 @@
 # Blog | BixAI Studio
 
-Source: https://bixaistudio.github.io/es/blog/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
+Source: https://bixaistudio.com/es/blog/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
 
-1.  [Inicio](https://bixaistudio.github.io/es/)
+1.  [Inicio](https://bixaistudio.com/es/)
 2.  Blog
 
 # Blog
@@ -19,7 +19,7 @@ Historias sobre IA en empresas reales: qué está cambiando, por qué importa y 
 
     Leer el artículo
 
-    ](https://bixaistudio.github.io/es/blog/como-medir-el-aeo/)
+    ](https://bixaistudio.com/es/blog/como-medir-el-aeo/)
 -   [
 
     ## Tu próximo cliente quizá no sea humano: por qué importa el AEO
@@ -30,4 +30,4 @@ Historias sobre IA en empresas reales: qué está cambiando, por qué importa y 
 
     Leer el artículo
 
-    ](https://bixaistudio.github.io/es/blog/optimizacion-para-motores-agenticos/)
+    ](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/)
