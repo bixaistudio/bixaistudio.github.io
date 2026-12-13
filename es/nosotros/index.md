@@ -56,10 +56,6 @@ Gerente de Operaciones
 
 Líder de Desarrollo de Software
 
-### Helberth Espíndola
-
-Arquitecto Senior
-
 ### Paula Sánchez
 
 Directora de Big Data

@@ -8,6 +8,8 @@ Two pillars: AI solutions we build and run, and AI governance & maturity consult
 
 [Not sure which service you need? Start with the AI Value Assessment.](https://bixaistudio.com/en/ai-assessment/)
 
+[AI SolutionsAgents, multi-agent systems, machine learning, data & MLOps and AEO: we build them and run them with you.See services](https://bixaistudio.com/en/services/#ai-solutions) [AI Governance & MaturityGovernance, maturity and assessment: use AI with clear rules and know where you stand.See services](https://bixaistudio.com/en/services/#governance-maturity)
+
 ## AI Solutions
 
 ### AI Agents

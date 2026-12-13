@@ -158,9 +158,10 @@ export const en = {
     assessmentLink: "Not sure which service you need? Start with the AI Value Assessment.",
     howLabel: "How it works",
     groups: [
-      { name: "AI Solutions", ids: ["ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"] },
-      { name: "AI Governance & Maturity", ids: ["ai-governance-maturity"] },
+      { id: "ai-solutions", name: "AI Solutions", summary: "Agents, multi-agent systems, machine learning, data & MLOps and AEO: we build them and run them with you.", ids: ["ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"] },
+      { id: "governance-maturity", name: "AI Governance & Maturity", summary: "Governance, maturity and assessment: use AI with clear rules and know where you stand.", ids: ["ai-governance-maturity"] },
     ],
+    jumpLabel: "See services",
     deliverablesLabel: "Typical deliverables",
     pillars: [
       {
@@ -469,7 +470,6 @@ export const en = {
       { initials: "ET", name: "Eduardo Toledo", role: "Chief AI Officer (CAIO) · AI Strategy & Governance" },
       { initials: "EP", name: "Eliana Pinto", role: "Operations Manager" },
       { initials: "AG", name: "Andrés Guataquirá", role: "Head of Software Development" },
-      { initials: "HE", name: "Helberth Espíndola", role: "Senior Architect" },
       { initials: "PS", name: "Paula Sánchez", role: "Head of Big Data" },
     ],
     ctaTitle: "Let's talk about your project",
