@@ -16,7 +16,7 @@ const IMG = join(ROOT, "public", "img");
 const read = (name) => readFileSync(join(IMG, name), "utf8");
 
 const favicon = read("favicon.svg");
-const faviconSquare = favicon.replace('rx="44"', 'rx="0"'); // iOS rounds the corners itself
+const faviconSquare = favicon.replace('rx="32"', 'rx="0"'); // iOS rounds the corners itself
 const stacked = read("logo-stacked-dark.svg");
 
 const page = (inner, w, h, bg = "transparent") =>
@@ -25,19 +25,19 @@ const page = (inner, w, h, bg = "transparent") =>
 const jobs = [
   { out: "favicon-32.png", w: 32, h: 32, html: page(favicon.replace("<svg ", '<svg width="32" height="32" '), 32, 32), transparent: true },
   { out: "favicon-192.png", w: 192, h: 192, html: page(favicon.replace("<svg ", '<svg width="192" height="192" '), 192, 192), transparent: true },
-  { out: "apple-touch-icon.png", w: 180, h: 180, html: page(faviconSquare.replace("<svg ", '<svg width="180" height="180" '), 180, 180, "#07060d") },
+  { out: "apple-touch-icon.png", w: 180, h: 180, html: page(faviconSquare.replace("<svg ", '<svg width="180" height="180" '), 180, 180, "#0b132b") },
   { out: "logo.png", w: 512, h: 512, html: page(favicon.replace("<svg ", '<svg width="512" height="512" '), 512, 512), transparent: true },
   {
     out: "og-default.png",
     w: 1200,
     h: 630,
     html: page(
-      `<div style="width:1200px;height:630px;display:grid;place-items:center;background:#07060d;position:relative">` +
+      `<div style="width:1200px;height:630px;display:grid;place-items:center;background:#0b132b;position:relative">` +
         stacked.replace("<svg ", '<svg height="480" ') +
-        `<div style="position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#b3a6f7,#7fe0d6)"></div></div>`,
+        `<div style="position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#00b4d8,#00d2ff,#00f5a0)"></div></div>`,
       1200,
       630,
-      "#07060d",
+      "#0b132b",
     ),
   },
 ];

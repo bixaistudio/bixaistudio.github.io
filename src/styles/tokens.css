@@ -1,17 +1,21 @@
 :root {
   color-scheme: dark;
 
-  --bg: #07060d;
-  --surface: #100e1c;
-  --surface-2: #181529;
-  --border: #2c2947;
-  --text: #e8e8f2;
-  --text-muted: #a4a8c6;
-  --accent-a: #b3a6f7;
-  --accent-b: #7fe0d6;
-  --focus: #7fe0d6;
-  --on-accent: #07060d;
-  --gradient: linear-gradient(135deg, #b3a6f7 0%, #7fe0d6 100%);
+  --bg: #0b132b;
+  --surface: #111c3a;
+  --surface-2: #182648;
+  --border: #2a3a62;
+  --text: #e8eef7;
+  --text-muted: #a3b1c6;
+  --accent-a: #00d2ff;
+  --accent-b: #00f5a0;
+  --focus: #00f5a0;
+  --on-accent: #0b132b;
+  --gradient: linear-gradient(135deg, #00b4d8 0%, #00d2ff 50%, #00f5a0 100%);
+  --logo-bix: #ffffff;
+  --logo-ai: #00d2ff;
+  --logo-studio: #cbd5e1;
+  --logo-ring: #00d2ff;
 
   --header-h: 5rem;
   --space-1: 0.25rem;
@@ -44,7 +48,7 @@
   --dur-2: 240ms;
   --dur-3: 480ms;
 
-  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
@@ -52,18 +56,22 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --bg: #fbfaff;
+  --bg: #f4f6f9;
   --surface: #ffffff;
-  --surface-2: #f1eff9;
-  --border: #d9d5ec;
-  --text: #14122a;
-  --text-muted: #53567a;
-  --accent-a: #5b45d6;
-  --accent-b: #0b7a73;
-  --focus: #4a35c4;
-  --on-accent: #14122a;
-  --gradient: linear-gradient(135deg, #b3a6f7 0%, #7fe0d6 100%);
+  --surface-2: #eaeef4;
+  --border: #d5dce6;
+  --text: #0b132b;
+  --text-muted: #475569;
+  --accent-a: #006a9e;
+  --accent-b: #047857;
+  --focus: #006a9e;
+  --on-accent: #0b132b;
+  --gradient: linear-gradient(135deg, #00b4d8 0%, #00d2ff 50%, #00f5a0 100%);
+  --logo-bix: #0b132b;
+  --logo-ai: #00a8e8;
+  --logo-studio: #334e68;
+  --logo-ring: transparent;
 
-  --shadow-1: 0 1px 2px rgb(20 18 42 / 0.08), 0 2px 8px rgb(20 18 42 / 0.06);
-  --shadow-2: 0 8px 32px rgb(20 18 42 / 0.14), 0 2px 8px rgb(20 18 42 / 0.08);
+  --shadow-1: 0 1px 2px rgb(11 19 43 / 0.08), 0 2px 8px rgb(11 19 43 / 0.06);
+  --shadow-2: 0 8px 32px rgb(11 19 43 / 0.14), 0 2px 8px rgb(11 19 43 / 0.08);
 }
