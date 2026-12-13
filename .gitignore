@@ -8,3 +8,6 @@ test-results/
 .env
 .env.*
 !.env.example
+
+# Local notes; may hold secrets. Never commit.
+README.md
