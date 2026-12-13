@@ -120,7 +120,7 @@ Cifras inventadas para un centro de contacto pequeño de chat y WhatsApp, con un
 
 | Un ejemplo resuelto | Conservador | Base | Optimista |
 | --- | --- | --- | --- |
-| Parte del trabajo automatizada | 20% | 35% | 50% |
+| Parte de los contactos resuelta | 20% | 35% | 50% |
 | Beneficio neto anual (COP) | 14.200.000 | 40.600.000 | 67.000.000 |
 | Recuperación (meses) | 33,8 | 11,8 | 7,2 |
 | ROI del primer año | \-64% | 2% | 68% |
@@ -131,7 +131,7 @@ Solo ilustrativo. Tus cifras serán distintas y las reemplazamos por las tuyas.
 
 Nuestra calculadora de punto de equilibrio para asistentes de WhatsApp y chat muestra qué proporción de los contactos debe resolver un asistente para pagar una cotización.
 
-[Abrir la calculadora →](https://bixaistudio.com/es/asistente-whatsapp/#calculator)
+[Abrir la calculadora](https://bixaistudio.com/es/asistente-whatsapp/#calculator)
 
 ## Dónde se ha aplicado este enfoque
 
@@ -153,7 +153,7 @@ Un agente de IA atiende a los clientes y ConversaIQ audita cada llamada de la op
 
 Orientado a menores esperas para los clientes y a liberar personas para los casos complejos.
 
-[Leer el caso: Maver →](https://bixaistudio.com/es/casos-de-uso/maver/)
+[Leer el caso: Maver](https://bixaistudio.com/es/casos-de-uso/maver/)
 
 Fintech y operación de cajeros
 
@@ -171,7 +171,7 @@ Cuatro soluciones de datos e IA para la operación de cajeros automáticos y la 
 
 Mayores ingresos por transacción sin perder volumen, menos faltantes de efectivo y detección de fallas mucho más temprana.
 
-[Leer el caso: Passport Technology →](https://bixaistudio.com/es/casos-de-uso/passport/)
+[Leer el caso: Passport Technology](https://bixaistudio.com/es/casos-de-uso/passport/)
 
 Educación en línea
 
@@ -189,7 +189,7 @@ Un asistente dentro de la plataforma de e-learning de Convatec que responde las 
 
 Los estudiantes obtienen respuestas sobre la oferta de cursos a través del asistente.
 
-[Leer el caso: Convatec Colombia →](https://bixaistudio.com/es/casos-de-uso/convatec/)
+[Leer el caso: Convatec Colombia](https://bixaistudio.com/es/casos-de-uso/convatec/)
 
 ## ¿Es para ti?
 

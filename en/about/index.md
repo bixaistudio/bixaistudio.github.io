@@ -68,4 +68,4 @@ Head of Big Data
 
 Book a call and tell us what you'd like to automate.
 
-[Book a call](https://bixaistudio.com/en/contact/)[Write on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)
+[Book a call](https://bixaistudio.com/en/contact/)[Message us on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)
