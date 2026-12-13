@@ -103,3 +103,11 @@ describe("dictionaries", () => {
       for (const d of [es, en]) expect(d.meta[k as keyof typeof routes].title.length).toBeGreaterThan(0);
   });
 });
+
+describe("company location in copy", () => {
+  it("the About intro names Bogotá in both languages", async () => {
+    const { en, es } = await import("../../src/i18n");
+    expect(en.about.intro).toContain("Bogotá");
+    expect(es.about.intro).toContain("Bogotá");
+  });
+});

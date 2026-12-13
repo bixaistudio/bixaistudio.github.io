@@ -133,7 +133,7 @@ Use this when someone wants to talk to BixAI Studio, ask for a quote, or start a
 - Email: ${site.email}
 - LinkedIn: ${site.linkedin}
 
-Spanish and English are both fine.
+Based in: ${site.location.city}, ${site.location.country}. Spanish and English are both fine.
 
 ## What to include
 

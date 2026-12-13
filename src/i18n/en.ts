@@ -431,7 +431,7 @@ export const en = {
   about: {
     title: "About",
     heading: "Practical AI, for real businesses",
-    intro: "At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We help companies across Colombia and Latin America implement AI agents, machine learning and data in a way that is practical and fits their reality.",
+    intro: "At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We are based in Bogotá and help companies across Colombia and Latin America implement AI agents, machine learning and data in a way that is practical and fits their reality.",
     values: [
       { title: "Real experience", body: "We've implemented AI solutions for contact center, fintech and e-learning clients, not just lab demos." },
       { title: "Technology backing", body: "We build on AWS infrastructure, with the security and scalability practices a real operation demands." },
@@ -472,6 +472,7 @@ export const en = {
     directBody: "Email us directly at",
     whatsappTitle: "WhatsApp",
     whatsappBody: "Prefer to chat? Write to us on WhatsApp:",
+    locationBody: "We are based in",
   },
   footer: {
     tagline: "Practical AI for real businesses.",

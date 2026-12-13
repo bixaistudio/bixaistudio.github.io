@@ -17,6 +17,7 @@ export function organization(locale: Locale): object {
     logo: `${site.url}/img/logo.png`,
     description: dict.meta.home.description,
     email: site.email,
+    address: { "@type": "PostalAddress", addressLocality: site.location.city, addressCountry: site.location.countryCode },
     sameAs: [site.linkedin],
     areaServed: [
       { "@type": "Country", name: "Colombia" },

@@ -241,3 +241,17 @@ describe("custom domain", () => {
     expect(offenders).toEqual([]);
   });
 });
+
+describe("company location on the built site", () => {
+  it("every page's footer says Bogotá, Colombia", () => {
+    const missing = pages.filter((p) => !/<footer[\s\S]*Bogotá, Colombia[\s\S]*<\/footer>/.test(read(p))).map(urlOf);
+    expect(missing).toEqual([]);
+  });
+
+  it("the contact pages say where we are", () => {
+    for (const u of ["es/contacto", "en/contact"]) {
+      const main = read(join(DIST, u, "index.html")).split("<footer")[0];
+      expect(main, u).toContain("Bogotá, Colombia");
+    }
+  });
+});
