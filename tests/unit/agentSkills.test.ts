@@ -116,3 +116,9 @@ describe("review fix: claims come from the site's own text", () => {
     expect(body).not.toContain("4 to 6 week pilot");
   });
 });
+
+describe("contact skill location", () => {
+  it("says where BixAI Studio is based", () => {
+    expect(byName("bixai-contact").body).toContain("Based in: Bogotá, Colombia");
+  });
+});

@@ -115,3 +115,12 @@ describe("schema: blog", () => {
     expect(b.blogPost.map((p: any) => p.url)).toEqual([`${site.url}/en/blog/x-post/`]);
   });
 });
+
+describe("schema: organization location", () => {
+  for (const locale of ["en", "es"] as const) {
+    it(`gives Bogotá, Colombia as the address (${locale})`, () => {
+      const o = organization(locale) as any;
+      expect(o.address).toEqual({ "@type": "PostalAddress", addressLocality: "Bogotá", addressCountry: "CO" });
+    });
+  }
+});

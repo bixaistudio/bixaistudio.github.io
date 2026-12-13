@@ -78,6 +78,7 @@ const jsonLd = [
         <h2>{c.directTitle}</h2>
         <p>{c.directBody} <a href={`mailto:${site.email}`}>{site.email}</a></p>
         <p>{c.whatsappBody} <a href={whatsappHref(dict.cta.whatsappGreeting)} target="_blank" rel="noopener">{site.whatsappDisplay}</a></p>
+        <p>{c.locationBody} {site.location.city}, {site.location.country}.</p>
         <p><a href={site.linkedin} target="_blank" rel="noopener">{dict.footer.linkedin}</a></p>
       </div>
     </Card>
