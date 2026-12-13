@@ -47,7 +47,7 @@ export const es = {
     },
     pillars: {
       title: "Dos pilares, un solo equipo",
-      subtitle: "El mismo equipo que construye tu IA te ayuda a gobernarla, así los consejos son prácticos y los sistemas rinden cuentas.",
+      subtitle: "El mismo equipo que construye tu IA te ayuda a gobernarla, de modo que los consejos son prácticos y cada sistema tiene responsables claros.",
       learnMore: "Ver detalle",
       groups: [
         {
@@ -63,9 +63,9 @@ export const es = {
         {
           name: "Gobernanza y madurez de IA",
           items: [
-            { title: "Gobernanza de IA", body: "Políticas, responsables, gestión de riesgos y uso responsable, para que tu IA rinda cuentas desde el inicio.", to: "governance" },
+            { title: "Gobernanza de IA", body: "Políticas, responsables, gestión de riesgos y uso responsable, para que tu IA tenga responsables claros desde el inicio.", to: "governance" },
             { title: "Madurez en IA", body: "Dónde estás en datos, personas, procesos y tecnología, y la hoja de ruta para el siguiente nivel.", to: "governance" },
-            { title: "Diagnóstico de IA", body: "Un diagnóstico de 2 a 3 semanas que encuentra los casos de uso que se pagan. Puede incluir una revisión de visibilidad ante agentes.", to: "assessment" },
+            { title: "Diagnóstico de IA", body: "Un diagnóstico de 2 a 3 semanas que encuentra los casos de uso que se pagan. Puede incluir una revisión de visibilidad para agentes.", to: "assessment" },
           ],
         },
       ],
@@ -194,8 +194,8 @@ export const es = {
       {
         id: "aeo",
         title: "Optimización para motores agénticos (AEO)",
-        outcome: "Haz que tu sitio web sea legible y útil para los agentes de IA: datos claros, datos estructurados, un resumen para modelos de lenguaje y herramientas que los agentes pueden usar. Medimos si los asistentes te encuentran.",
-        how: "Ponemos tus datos clave en texto claro, agregamos datos estructurados, publicamos un resumen llms.txt y una copia en Markdown de cada página, y sumamos habilidades para agentes y herramientas del navegador donde ayudan. Luego, cada mes, les preguntamos a los asistentes que usan tus clientes y medimos si te encuentran y te describen bien.",
+        outcome: "Haz que tu sitio web sea legible y útil para los agentes de IA: información clara, datos estructurados, un resumen para modelos de lenguaje y herramientas que los agentes pueden usar. Medimos si los asistentes te encuentran.",
+        how: "Ponemos tu información clave en texto claro, agregamos datos estructurados, publicamos un resumen llms.txt y una copia en Markdown de cada página, y sumamos habilidades para agentes y herramientas del navegador donde ayudan. Luego, cada mes, les preguntamos a los asistentes que usan tus clientes y medimos si te encuentran y te describen bien.",
         deliverables: ["Auditoría de preparación para agentes de tu sitio", "Datos estructurados, llms.txt y copias en Markdown", "Tablero mensual de visibilidad"],
         postsLink: "Cómo lo hacemos en nuestro propio sitio: lee nuestros artículos sobre AEO",
       },
@@ -204,7 +204,7 @@ export const es = {
         title: "Consultoría en gobernanza y madurez de IA",
         pageLink: "Ver Gobernanza y madurez de IA",
         outcome: "Convertimos los datos y la IA en insumos confiables para la planeación de tu organización. Te acompañamos a definir qué priorizar, cómo organizarte y cómo gobernarlo, para que las iniciativas se cumplan. Es un trabajo más amplio que el Diagnóstico de valor en IA, que suele ser el primer paso.",
-        how: "Partimos de un diagnóstico, definimos la estrategia y su gobierno, y acompañamos la implementación. Como el mismo equipo construye y opera sistemas de IA y datos, las recomendaciones son viables técnicamente y no solo en papel.",
+        how: "Partimos de un diagnóstico, definimos la estrategia y su gobernanza, y acompañamos la implementación. Como el mismo equipo construye y opera sistemas de IA y datos, las recomendaciones son viables técnicamente y no solo en papel.",
         deliverables: [
           "Diagnóstico de madurez en datos e IA y mapa de oportunidades priorizadas",
           "Estrategia y hoja de ruta de datos, ML e IA alineada a los objetivos del negocio",
@@ -229,7 +229,7 @@ export const es = {
       { title: "Casos de uso puntuados por valor, factibilidad y riesgo", body: "Una lista priorizada para que el primer proyecto sea el correcto, no el que más ruido hace." },
       { title: "Un caso de negocio para los dos o tres mejores", body: "Rango de recuperación de la inversión, costo por tarea y ROI, con cada supuesto escrito y en escenarios conservador, base y optimista." },
       { title: "Una recomendación de primer proyecto", body: "Alcance, equipo, datos necesarios y cómo se ve un piloto exitoso, en palabras claras." },
-      { title: "Una revisión rápida de gobierno", body: "Calidad de datos, privacidad, riesgo y uso responsable: lo que conviene resolver antes de construir." },
+      { title: "Una revisión rápida de gobernanza", body: "Calidad de datos, privacidad, riesgo y uso responsable: lo que conviene resolver antes de construir." },
       { title: "Una presentación a la dirección", body: "Una sesión de trabajo para presentar los hallazgos y acordar el siguiente paso, incluida la opción de no avanzar." },
     ],
     timeline: {
@@ -466,7 +466,7 @@ export const es = {
     whyTitle: "Por qué BixAI Studio",
     teamTitle: "Nuestro equipo",
     team: [
-      { initials: "ET", name: "Eduardo Toledo", role: "Chief AI Officer (CAIO) · Estrategia y Gobierno de IA" },
+      { initials: "ET", name: "Eduardo Toledo", role: "Chief AI Officer (CAIO) · Estrategia y Gobernanza de IA" },
       { initials: "EP", name: "Eliana Pinto", role: "Gerente de Operaciones" },
       { initials: "AG", name: "Andrés Guataquirá", role: "Líder de Desarrollo de Software" },
       { initials: "HE", name: "Helberth Espíndola", role: "Arquitecto Senior" },

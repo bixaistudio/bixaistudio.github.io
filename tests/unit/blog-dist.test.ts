@@ -13,7 +13,7 @@ const page = (p: string) => file(join(p, "index.html"));
 const posts = readPostsMeta("src/content/blog");
 const AUTHOR = {
   en: "Author: Eduardo Toledo, Chief AI Officer (CAIO) · AI Strategy &amp; Governance, BixAI Studio",
-  es: "Autor: Eduardo Toledo, Chief AI Officer (CAIO) · Estrategia y Gobierno de IA, BixAI Studio",
+  es: "Autor: Eduardo Toledo, Chief AI Officer (CAIO) · Estrategia y Gobernanza de IA, BixAI Studio",
 } as const;
 const strip = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const scriptsNoLd = (html: string) =>

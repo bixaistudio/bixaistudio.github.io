@@ -168,3 +168,20 @@ describe("governance page claims", () => {
     expect(es.governance.startBody).toMatch(/primer paso habitual/);
   });
 });
+
+describe("Spanish copy: consistent terms", () => {
+  const text = JSON.stringify(es);
+  it("uses gobernanza, not gobierno, for AI governance", () => {
+    expect(text).not.toMatch(/[Gg]obierno/);
+  });
+  it("people are accountable, not systems: no 'rendir cuentas' wording", () => {
+    expect(text).not.toMatch(/rind[ea]n? cuentas/);
+  });
+  it("AEO copy does not repeat 'datos'", () => {
+    expect(text).not.toMatch(/datos claros, datos estructurados|tus datos clave/);
+  });
+  it("agent-visibility review is 'para agentes', as in the blog", () => {
+    expect(text).not.toMatch(/visibilidad ante agentes/);
+    expect(text).toMatch(/visibilidad para agentes/);
+  });
+});
