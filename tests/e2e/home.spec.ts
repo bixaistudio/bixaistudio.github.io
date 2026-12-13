@@ -2,7 +2,8 @@ import { expect, test } from "./fixtures";
 
 const data = {
   en: {
-    pillars: ["AI Agents", "Multi-Agent Systems", "Machine Learning", "Data & MLOps", "AI Strategy & Governance"],
+    groups: ["AI Solutions", "AI Governance & Maturity"],
+    pillarHrefs: ["/en/services/#ai-agents", "/en/services/#multi-agent", "/en/services/#machine-learning", "/en/services/#data-mlops", "/en/services/#aeo", "/en/ai-governance/", "/en/ai-governance/", "/en/ai-assessment/"],
     cta: "Book a call",
     contact: "/en/contact/",
     assessment: "/en/ai-assessment/",
@@ -13,7 +14,8 @@ const data = {
     cases: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"],
   },
   es: {
-    pillars: ["Agentes de IA", "Sistemas multiagente", "Aprendizaje automático", "Datos y MLOps", "Estrategia y gobierno de datos e IA"],
+    groups: ["Soluciones de IA", "Gobernanza y madurez de IA"],
+    pillarHrefs: ["/es/servicios/#ai-agents", "/es/servicios/#multi-agent", "/es/servicios/#machine-learning", "/es/servicios/#data-mlops", "/es/servicios/#aeo", "/es/gobernanza-ia/", "/es/gobernanza-ia/", "/es/diagnostico-ia/"],
     cta: "Agenda una llamada",
     contact: "/es/contacto/",
     assessment: "/es/diagnostico-ia/",
@@ -37,15 +39,14 @@ for (const locale of ["en", "es"] as const) {
       await expect(page.locator("h1")).toHaveCount(1);
     });
 
-    test("five pillar headings", async ({ page }) => {
-      for (const name of d.pillars) {
-        await expect(page.locator("#pillars h3", { hasText: name })).toHaveCount(1);
-      }
+    test("two pillar groups with eight cards", async ({ page }) => {
+      await expect(page.locator("#pillars h3")).toHaveText([...d.groups]);
+      await expect(page.locator("#pillars h4")).toHaveCount(8);
     });
 
-    test("pillars link to solutions anchors", async ({ page }) => {
+    test("pillar cards link to services anchors, the governance page and the assessment", async ({ page }) => {
       const hrefs = await page.locator("#pillars a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-      expect(hrefs.map((h) => h!.split("#")[1])).toEqual(["ai-agents", "multi-agent", "machine-learning", "data-mlops", "ai-strategy-governance"]);
+      expect(hrefs).toEqual([...d.pillarHrefs]);
     });
 
     test("primary CTA links to contact", async ({ page }) => {

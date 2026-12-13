@@ -93,13 +93,13 @@ describe("visibleText self-test", () => {
 });
 
 describe("page set", () => {
-  it("has exactly the 22 site pages, the 2 blog indexes and one page per post", () => {
-    const es = ["", "servicios/", "casos-de-uso/", "casos-de-uso/maver/", "casos-de-uso/passport/", "casos-de-uso/convatec/", "productos/conversaiq/", "nosotros/", "contacto/", "diagnostico-ia/", "asistente-whatsapp/", "blog/"].map((s) => "/es/" + s);
-    const en = ["", "services/", "use-cases/", "use-cases/maver/", "use-cases/passport/", "use-cases/convatec/", "products/conversaiq/", "about/", "contact/", "ai-assessment/", "whatsapp-assistant/", "blog/"].map((s) => "/en/" + s);
+  it("has exactly the 24 site pages, the 2 blog indexes and one page per post", () => {
+    const es = ["", "servicios/", "casos-de-uso/", "casos-de-uso/maver/", "casos-de-uso/passport/", "casos-de-uso/convatec/", "productos/conversaiq/", "nosotros/", "contacto/", "diagnostico-ia/", "asistente-whatsapp/", "gobernanza-ia/", "blog/"].map((s) => "/es/" + s);
+    const en = ["", "services/", "use-cases/", "use-cases/maver/", "use-cases/passport/", "use-cases/convatec/", "products/conversaiq/", "about/", "contact/", "ai-assessment/", "whatsapp-assistant/", "ai-governance/", "blog/"].map((s) => "/en/" + s);
     // Posts come from the content folder, so a new article needs no edit here.
     const posts = readPostsMeta("src/content/blog").map((p) => `/${p.locale}/blog/${p.slug}/`);
     expect(pages.map(urlOf).sort()).toEqual([...es, ...en, ...posts].sort());
-    expect(pages).toHaveLength(24 + posts.length);
+    expect(pages).toHaveLength(26 + posts.length);
   });
 });
 
@@ -267,4 +267,29 @@ describe("round 9 polish: built pages", () => {
   it("no page shows a raw {fx} placeholder", () => {
     expect(pages.filter((p) => read(p).includes("{fx}")).map(urlOf)).toEqual([]);
   });
+});
+
+describe("AI Governance & Maturity page", () => {
+  for (const [u, name, assess] of [["es/gobernanza-ia", "Gobernanza y madurez de IA", "/es/diagnostico-ia/"], ["en/ai-governance", "AI Governance & Maturity", "/en/ai-assessment/"]] as const) {
+    const file = join(DIST, u, "index.html");
+    it(`${u}: one h1 with the pillar name`, () => {
+      const h1s = [...read(file).matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => decodeEntities(m[1].replace(/<[^>]+>/g, "").trim()));
+      expect(h1s).toEqual([name]);
+    });
+    it(`${u}: Service structured data without a price`, () => {
+      const html = read(file);
+      const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+      const svc = ld.flat().find((x: any) => x["@type"] === "Service");
+      expect(svc?.name).toBe(name);
+      expect(JSON.stringify(ld)).not.toMatch(/"offers"|"price"/);
+    });
+    it(`${u}: links to the assessment`, () => {
+      expect(read(file)).toContain(`href="${assess}"`);
+    });
+    it(`${u}: no client script besides JSON-LD`, () => {
+      const scripts = [...read(file).matchAll(/<script(?![^>]*application\/ld\+json)[^>]*>/g)].map((m) => m[0]);
+      const base = [...read(join(DIST, u.startsWith("es") ? "es/nosotros" : "en/about", "index.html")).matchAll(/<script(?![^>]*application\/ld\+json)[^>]*>/g)].map((m) => m[0]);
+      expect(scripts.length).toBeLessThanOrEqual(base.length);
+    });
+  }
 });

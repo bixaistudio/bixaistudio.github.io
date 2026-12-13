@@ -7,6 +7,7 @@ import CaseDetailPage from "./CaseDetailPage.astro";
 import ConversaiqPage from "./ConversaiqPage.astro";
 import AboutPage from "./AboutPage.astro";
 import ContactPage from "./ContactPage.astro";
+import GovernancePage from "./GovernancePage.astro";
 
 /** Structural type for an imported .astro component (avoids Astro internals). */
 type PageComponent = (props: any) => unknown;
@@ -14,7 +15,7 @@ type PageComponent = (props: any) => unknown;
 /**
  * Route key -> page component. To add a page: create the component, import it
  * here and add ONE entry (plus its route key in the i18n route map); the route files pick it up.
- *  - single-segment keys (solutions, assessment, whatsapp, cases, about, contact) render via src/pages/[locale]/[page].astro
+ *  - single-segment keys (solutions, assessment, whatsapp, cases, about, contact, governance) render via src/pages/[locale]/[page].astro
  *  - two-segment keys (conversaiq, case-*) render via src/pages/[locale]/[section]/[item].astro
  * Keys not listed here are not generated. Each component receives props { locale }.
  */
@@ -24,6 +25,7 @@ export const registry: Partial<Record<RouteKey, PageComponent>> = {
   whatsapp: WhatsappPage,
   about: AboutPage,
   contact: ContactPage,
+  governance: GovernancePage,
   cases: CasesIndexPage,
   conversaiq: ConversaiqPage,
   "case-maver": CaseDetailPage,

@@ -501,7 +501,6 @@ export const en = {
   },
   governance: {
     hero: {
-      eyebrow: "AI Governance & Maturity",
       title: "Govern your AI, and know where you stand.",
       lead: "AI only pays back if people trust it. We help you set clear policies, owners and risk controls, measure your AI maturity and plan the next steps, with a team that also builds and runs AI."
     },

@@ -1,0 +1,99 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Card from "../components/ui/Card.astro";
+import Icon from "../components/ui/Icon.astro";
+import CtaBand from "../components/ui/CtaBand.astro";
+import type { IconName } from "../components/ui/icons";
+import { localePath, site, t, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = t(locale);
+const g = dict.governance;
+const meta = dict.meta.governance;
+const name = dict.home.pillars.groups[1].name;
+// Deliverables are the governance service's own list, so the two pages never disagree.
+const deliverables = dict.solutions.pillars.find((p) => p.id === "ai-governance-maturity")!.deliverables;
+const icons: IconName[] = ["shield-check", "gauge", "list-checks"];
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    description: meta.description,
+    url: `${site.url}${localePath("governance", locale)}`,
+    areaServed: { "@type": "Country", name: "Colombia" },
+    provider: { "@type": "Organization", name: "BixAI Studio", url: site.url },
+  },
+];
+---
+
+<BaseLayout locale={locale} routeKey="governance" title={meta.title} description={meta.description} jsonLd={jsonLd}>
+  <header class="page-head container">
+    <h1>{name}</h1>
+    <p class="sub">{g.hero.title}</p>
+    <p class="lead">{g.hero.lead}</p>
+  </header>
+
+  <section class="container block" aria-labelledby="gov-what">
+    <h2 id="gov-what">{g.whatTitle}</h2>
+    <div class="grid">
+      {g.what.map((w, i) => (
+        <Card>
+          <div class="inner">
+            <span class="icon"><Icon name={icons[i]} size={28} /></span>
+            <h3>{w.title}</h3>
+            <p>{w.body}</p>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </section>
+
+  <section class="container block narrow" aria-labelledby="gov-deliverables">
+    <h2 id="gov-deliverables">{g.deliverablesTitle}</h2>
+    <ul class="deliverables">{deliverables.map((d) => <li>{d}</li>)}</ul>
+  </section>
+
+  <section class="container block narrow" aria-labelledby="gov-why">
+    <h2 id="gov-why">{g.whyTitle}</h2>
+    <p>{g.why}</p>
+  </section>
+
+  <section class="container block narrow" aria-labelledby="gov-start">
+    <h2 id="gov-start">{g.startTitle}</h2>
+    <p>{g.startBody}</p>
+    <p><a class="start-link" href={localePath("assessment", locale)}>{g.startCta} <span aria-hidden="true">→</span></a></p>
+  </section>
+
+  <CtaBand locale={locale}
+    heading={dict.home.ctaBand.title}
+    body={dict.home.ctaBand.body}
+    href={localePath("contact", locale)}
+    label={dict.cta.primary}
+  />
+</BaseLayout>
+
+<style>
+  .page-head { padding-block: var(--space-8) var(--space-4); display: grid; gap: var(--space-3); max-width: 48rem; margin-inline: auto; }
+  .page-head h1 { margin: 0; overflow-wrap: anywhere; }
+  .sub { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); }
+  .lead { margin: 0; color: var(--text-muted); font-size: var(--step-1); }
+  .block { padding-block: var(--space-6); display: grid; gap: var(--space-4); }
+  .narrow { max-width: 48rem; margin-inline: auto; border-top: 1px solid var(--border); }
+  .block h2 { margin: 0; }
+  .block p { margin: 0; }
+  .grid { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+  .grid > :global(.card) { height: 100%; }
+  .inner { display: grid; gap: var(--space-3); align-content: start; }
+  .inner h3 { margin: 0; font-size: var(--step-1); }
+  .inner p { color: var(--text-muted); }
+  .icon { display: inline-grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--radius-md); background: var(--surface-2); color: var(--accent-a); }
+  .deliverables { margin: 0; padding-inline-start: var(--space-5); display: grid; gap: var(--space-2); }
+  .start-link { color: var(--accent-a); font-weight: 600; }
+  @media (min-width: 64rem) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

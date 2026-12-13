@@ -501,7 +501,6 @@ export const es = {
   },
   governance: {
     hero: {
-      eyebrow: "Gobernanza y madurez de IA",
       title: "Gobierna tu IA y conoce tu nivel de madurez.",
       lead: "La IA solo se paga si la gente confía en ella. Te ayudamos a definir políticas, responsables y controles de riesgo claros, a medir tu madurez en IA y a planear los siguientes pasos, con un equipo que también construye y opera IA."
     },

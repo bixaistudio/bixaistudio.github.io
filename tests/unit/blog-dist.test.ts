@@ -212,3 +212,19 @@ describe("round 9 polish: built blog", () => {
     });
   }
 });
+
+describe("two pillars on the built site", () => {
+  for (const locale of ["es", "en"] as const) {
+    it(`${locale}: services page links to both AEO posts and the governance page`, () => {
+      const html = page(localePath("solutions", locale));
+      for (const p of posts.filter((p) => p.locale === locale)) expect(html, p.slug).toContain(`href="/${locale}/blog/${p.slug}/"`);
+      expect(html).toContain(`href="${localePath("governance", locale)}"`);
+    });
+  }
+  it("every page's footer links to the governance page", () => {
+    for (const [locale, p] of [["es", "es/contacto"], ["en", "en/contact"], ["es", "es"], ["en", "en/blog"]] as const) {
+      const footer = page(p).split("<footer")[1] ?? "";
+      expect(footer, p).toContain(`href="${localePath("governance", locale)}"`);
+    }
+  });
+});

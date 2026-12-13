@@ -10,7 +10,8 @@
         "http://127.0.0.1:4322/es/blog/",
         "http://127.0.0.1:4322/en/blog/",
         "http://127.0.0.1:4322/en/blog/agentic-engine-optimization/",
-        "http://127.0.0.1:4322/en/blog/how-to-measure-aeo/"
+        "http://127.0.0.1:4322/en/blog/how-to-measure-aeo/",
+        "http://127.0.0.1:4322/en/ai-governance/"
       ],
       "numberOfRuns": 3,
       "settings": {
