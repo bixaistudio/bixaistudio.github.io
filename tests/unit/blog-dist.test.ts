@@ -202,3 +202,13 @@ describe("measure-AEO article page", () => {
     });
   }
 });
+
+describe("round 9 polish: built blog", () => {
+  for (const locale of ["es", "en"] as const) {
+    it(`/${locale}/blog/rss.xml has an atom self link`, () => {
+      const xml = file(`${locale}/blog/rss.xml`);
+      expect(xml).toContain('xmlns:atom="http://www.w3.org/2005/Atom"');
+      expect(xml).toContain(`<atom:link href="${SITE}/${locale}/blog/rss.xml" rel="self" type="application/rss+xml"/>`);
+    });
+  }
+});

@@ -25,7 +25,7 @@ const keys = ["maver", "passport", "convatec"] as const;
         </ul>
         <h4>{c.directionLabel}</h4>
         <p class="direction">{c.items[k].direction}</p>
-        <a href={localePath(`case-${k}`, locale)}>{c.cta}<span class="sr-only">: {dict.cases[k].client}</span> →</a>
+        <a href={localePath(`case-${k}`, locale)}>{c.cta}<span class="sr-only">: {dict.cases[k].client}</span> <span aria-hidden="true">→</span></a>
       </article>
     ))}
   </div>

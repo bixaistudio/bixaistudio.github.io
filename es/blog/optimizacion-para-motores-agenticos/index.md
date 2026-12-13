@@ -28,7 +28,7 @@ Es una historia imaginada. Pero cada pieza ya existe, y es la razón de este art
 
 ## La web tiene visitantes nuevos
 
-**Respuesta corta: más de la mitad del tráfico web ya no lo hacen personas.** En 2025, el tráfico automatizado fue el 53 % de todo el tráfico web y las personas hicieron el otro 47 %, según el [Bad Bot Report 2026 de Thales (Imperva)](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-imperva-2026). El informe señala que 2024 fue el primer año en que los bots superaron a los humanos.
+**Respuesta corta: más de la mitad del tráfico web ya no lo hacen personas.** En 2025, el tráfico automatizado fue el 53 % de todo el tráfico web y las personas hicieron el otro 47 %, según el [Bad Bot Report 2026 de Thales (Imperva)](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-imperva-2026). El informe señala que 2024 fue el primer año en que los bots superaron a los humanos.
 
 Proporción del tráfico web hecho por clientes automatizados (bots de todo tipo) y por personas, por año.
 
@@ -48,9 +48,9 @@ Qué mide
 
 El tráfico automatizado cuenta todos los bots, buenos y malos: rastreadores de buscadores, scrapers, monitores y agentes de IA. No es lo mismo que agentes de IA.
 
-Vale la pena ser precisos con lo que significa esa cifra. “Tráfico automatizado” cuenta todos los bots: rastreadores de buscadores, programas que copian catálogos, monitores de disponibilidad, atacantes y asistentes de IA. La mayor parte no es un agente de IA comprando para alguien. El mismo informe cuenta un 40 % de bots maliciosos y un 13 % de bots buenos.
+Vale la pena ser precisos con lo que significa esa cifra. “Tráfico automatizado” cuenta todos los bots: rastreadores de buscadores, programas que copian catálogos, monitores de disponibilidad, atacantes y asistentes de IA. La mayor parte no es un agente de IA comprando para alguien. El mismo informe cuenta un 40 % de bots maliciosos y un 13 % de bots buenos.
 
-Cloudflare mira una porción más estrecha. Encontró que los bots de IA distintos al rastreador de Google hicieron cerca del [4,2 % de las solicitudes de páginas HTML en 2025](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-cloudflare-2025), y el propio rastreador de Google, otro 4,5 %.
+Cloudflare mira una porción más estrecha. Encontró que los bots de IA distintos al rastreador de Google hicieron cerca del [4,2 % de las solicitudes de páginas HTML en 2025](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-cloudflare-2025), y el propio rastreador de Google, otro 4,5 %.
 
 La lectura honesta es esta: las máquinas ya leen la web más que las personas, y los agentes de IA son una parte pequeña de esas máquinas, pero crecen rápido. Ese crecimiento es lo que le importa a tu negocio.
 
@@ -60,7 +60,7 @@ La lectura honesta es esta: las máquinas ya leen la web más que las personas, 
 
 Primero, Cloudflare midió cuántas veces un asistente de IA visita una página porque una persona le acaba de pedir algo. Lo llama rastreo por “acción del usuario”, y [creció más de 15 veces durante 2025](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-cloudflare-2025). No es un rastreador armando un índice: es un asistente leyendo tu página en nombre de alguien como Laura.
 
-Segundo, Adobe analizó la temporada de compras navideñas de 2025 en Estados Unidos. El tráfico hacia tiendas en línea que llegó desde herramientas de IA generativa, es decir, compradores que hicieron clic en un enlace que les dio un asistente, [creció un 693,4 % frente al año anterior](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-adobe-holiday-2025). Cuando algo crece desde un punto de partida pequeño, la cifra siempre impresiona; léela como una dirección, no como un tamaño. Pero la dirección es clara.
+Segundo, Adobe analizó la temporada de compras navideñas de 2025 en Estados Unidos. El tráfico hacia tiendas en línea que llegó desde herramientas de IA generativa, es decir, compradores que hicieron clic en un enlace que les dio un asistente, [creció un 693,4 % frente al año anterior](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-adobe-holiday-2025). Cuando algo crece desde un punto de partida pequeño, la cifra siempre impresiona; léela como una dirección, no como un tamaño. Pero la dirección es clara.
 
 Tercero, piensa en tus propios hábitos. ¿Cuántas veces le preguntas hoy a un chatbot lo que antes escribías en un buscador? Tus clientes están haciendo lo mismo.
 

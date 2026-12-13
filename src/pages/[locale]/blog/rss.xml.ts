@@ -17,6 +17,7 @@ export async function GET(context: APIContext) {
     description: dict.meta.blog.description,
     site: site.url,
     items: posts.map((p) => ({ title: p.title, description: p.description, link: postPath(p), pubDate: p.pubDate })),
-    customData: `<language>${locale}</language>`,
+    xmlns: { atom: "http://www.w3.org/2005/Atom" },
+    customData: `<language>${locale}</language><atom:link href="${site.url}/${locale}/blog/rss.xml" rel="self" type="application/rss+xml"/>`,
   });
 }

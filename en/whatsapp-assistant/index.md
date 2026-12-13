@@ -8,7 +8,7 @@ WhatsApp and chat assistant
 
 Enter your volume and any quote, ours or another provider's, and see the minimum share of contacts an assistant must resolve to pay for itself. Then we measure the real share with a short pilot.
 
-[Write on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)[Book a call](https://bixaistudio.com/en/contact/)
+[Message us on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)[Book a call](https://bixaistudio.com/en/contact/)
 
 ## How to work with us: three steps
 
@@ -72,7 +72,7 @@ Then we tell you, with the numbers. A clear no-go is a valid result and costs fa
 
 Write to us on WhatsApp or book a call. Bring your numbers from the calculator.
 
-[Book a call](https://bixaistudio.com/en/contact/)[Write on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)
+[Book a call](https://bixaistudio.com/en/contact/)[Message us on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)
 
 ## Break-even calculator
 
