@@ -4,15 +4,17 @@ Source: https://bixaistudio.com/es/servicios/ (language: es). Markdown copy of t
 
 # Servicios
 
-Cinco frentes para llevar los datos y la IA a resultados de negocio.
+Dos pilares: soluciones de IA que construimos y operamos, y consultoría en gobernanza y madurez de IA.
 
 [¿No sabes qué servicio necesitas? Empieza con el diagnóstico de valor en IA.](https://bixaistudio.com/es/diagnostico-ia/)
 
-## Agentes de IA
+## Soluciones de IA
+
+### Agentes de IA
 
 Atención y tareas repetitivas resueltas a cualquier hora, con personas dedicadas a lo que requiere criterio.
 
-### Entregables típicos
+#### Entregables típicos
 
 -   Agente conversacional en tus canales
 -   Integración con CRM y sistemas internos
@@ -24,11 +26,11 @@ Cómo funciona
 
 Agentes basados en modelos de lenguaje conectados a tus sistemas mediante herramientas, con memoria de contexto, barreras de seguridad y escalamiento a humanos.
 
-## Sistemas multiagente
+### Sistemas multiagente
 
 Procesos complejos de varios pasos que se resuelven solos y se verifican antes de llegar a una persona.
 
-### Entregables típicos
+#### Entregables típicos
 
 -   Arquitectura de agentes y flujos
 -   Orquestación con LangGraph u otro framework
@@ -38,11 +40,11 @@ Cómo funciona
 
 Un agente planificador reparte el trabajo entre agentes especializados, con memoria compartida, verificación cruzada y escalamiento de veredictos inciertos.
 
-## Aprendizaje automático
+### Aprendizaje automático
 
 Decisiones basadas en pronósticos y patrones: demanda, precios, riesgos y anomalías.
 
-### Entregables típicos
+#### Entregables típicos
 
 -   Modelos entrenados y validados
 -   Documentación de variables y métricas
@@ -52,11 +54,11 @@ Cómo funciona
 
 Ingeniería de variables, modelos supervisados y no supervisados (por ejemplo XGBoost, KMeans, N-BEATS, BERT) validados con métricas ligadas al negocio.
 
-## Datos y MLOps
+### Datos y MLOps
 
 Modelos que siguen funcionando y mejorando después del lanzamiento.
 
-### Entregables típicos
+#### Entregables típicos
 
 -   Pipelines de datos reproducibles
 -   Registro y versionado de modelos
@@ -66,17 +68,40 @@ Cómo funciona
 
 Pipelines de datos, versionado con DVC, seguimiento con MLflow, despliegue y monitoreo continuos sobre AWS.
 
-## Consultoría en estrategia, gestión y gobierno de datos e IA
+### Optimización para motores agénticos (AEO)
+
+Haz que tu sitio web sea legible y útil para los agentes de IA: datos claros, datos estructurados, un resumen para modelos de lenguaje y herramientas que los agentes pueden usar. Medimos si los asistentes te encuentran.
+
+#### Entregables típicos
+
+-   Auditoría de preparación para agentes de tu sitio
+-   Datos estructurados, llms.txt y copias en Markdown
+-   Tablero mensual de visibilidad
+
+Cómo lo hacemos en nuestro propio sitio: lee nuestros artículos sobre AEO
+
+-   [¿Algún agente te está leyendo? Cómo medir el AEO](https://bixaistudio.com/es/blog/como-medir-el-aeo/)
+-   [Tu próximo cliente quizá no sea humano: por qué importa el AEO](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/)
+
+Cómo funciona
+
+Ponemos tus datos clave en texto claro, agregamos datos estructurados, publicamos un resumen llms.txt y una copia en Markdown de cada página, y sumamos habilidades para agentes y herramientas del navegador donde ayudan. Luego, cada mes, les preguntamos a los asistentes que usan tus clientes y medimos si te encuentran y te describen bien.
+
+## Gobernanza y madurez de IA
+
+### Consultoría en gobernanza y madurez de IA
 
 Convertimos los datos y la IA en insumos confiables para la planeación de tu organización. Te acompañamos a definir qué priorizar, cómo organizarte y cómo gobernarlo, para que las iniciativas se cumplan. Es un trabajo más amplio que el Diagnóstico de valor en IA, que suele ser el primer paso.
 
-### Entregables típicos
+#### Entregables típicos
 
 -   Diagnóstico de madurez en datos e IA y mapa de oportunidades priorizadas
 -   Estrategia y hoja de ruta de datos, ML e IA alineada a los objetivos del negocio
 -   Modelo operativo: roles, equipos, procesos y gestión del cambio
--   Marco de gobierno de datos e IA: políticas, responsables, calidad de datos, gestión de riesgos y uso responsable
+-   Marco de gobernanza de datos e IA: políticas, responsables, calidad de datos, gestión de riesgos y uso responsable
 -   Indicadores y tableros para planear y dar seguimiento a las iniciativas
+
+[Ver Gobernanza y madurez de IA](https://bixaistudio.com/es/gobernanza-ia/)
 
 Cómo funciona
 
