@@ -1,6 +1,6 @@
 ---
 import Button from "./ui/Button.astro";
-import { ROI_PRESETS } from "../content/roiExample";
+import { ROI_FX, ROI_PRESETS } from "../content/roiExample";
 import { localePath, t, type Locale } from "../i18n";
 import { whatsappHref } from "../lib/whatsapp";
 
@@ -126,7 +126,7 @@ const outs = [
       <a class="btn-send secondary" data-send="form" href={localePath("contact", locale)}>{c.send.form}</a>
     </div>
   </div>
-  <p class="hint">{c.hint} {c.currencyNote}</p>
+  <p class="hint">{c.hint} {c.currencyNote.replace("{fx}", new Intl.NumberFormat(locale === "es" ? "es-CO" : "en-US").format(ROI_FX))}</p>
   <ul class="notes">
     <li>{c.channelNote}</li>
     <li>{c.leanNote}</li>

@@ -255,3 +255,16 @@ describe("company location on the built site", () => {
     }
   });
 });
+
+describe("round 9 polish: built pages", () => {
+  it("decorative arrows are hidden from screen readers", () => {
+    const bad = pages.filter((p) => {
+      const body = read(p).replace(/<script[\s\S]*?<\/script>/g, "").replace(/<span aria-hidden="true"[^>]*>→<\/span>/g, "");
+      return body.includes("→");
+    }).map(urlOf);
+    expect(bad).toEqual([]);
+  });
+  it("no page shows a raw {fx} placeholder", () => {
+    expect(pages.filter((p) => read(p).includes("{fx}")).map(urlOf)).toEqual([]);
+  });
+});

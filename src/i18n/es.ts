@@ -235,7 +235,7 @@ export const es = {
       illustrative: "Ilustrativo",
       inputsTemplate: "Cifras inventadas para un centro de contacto pequeño de chat y WhatsApp, con un equipo reducido: {tasks} contactos al mes, {minutes} minutos cada uno, {currency} {rate} por hora productiva, {currency} {project} de costo del proyecto y {currency} {running} al año de operación, incluidos {currency} {whatsapp} de WhatsApp y {currency} {review} de tiempo del equipo para revisión y actualización. Tasa ilustrativa: {fx} COP por USD.",
       columns: { conservative: "Conservador", base: "Base", optimistic: "Optimista" },
-      rows: { yield: "Parte del trabajo automatizada", net: "Beneficio neto anual (COP)", payback: "Recuperación (meses)", roi: "ROI del primer año" },
+      rows: { yield: "Parte de los contactos resuelta", net: "Beneficio neto anual (COP)", payback: "Recuperación (meses)", roi: "ROI del primer año" },
       disclaimer: "Solo ilustrativo. Tus cifras serán distintas y las reemplazamos por las tuyas.",
     },
     cases: {
@@ -285,7 +285,7 @@ export const es = {
         whatsapp: "Tarifas de Meta por mensajes del canal WhatsApp Business.",
         review: "Tiempo de tu propio equipo revisando respuestas y actualizando contenido. Suele quedar por fuera.",
       },
-      currencyNote: "Valores en pesos colombianos. Tasa ilustrativa: 3.300 COP por USD.",
+      currencyNote: "Valores en pesos colombianos. Tasa ilustrativa: {fx} COP por USD.",
       results: { share: "Proporción que resuelve el asistente", position: "Frente a la línea del primer año", net: "Beneficio neto anual (COP)", threeYear: "Neto en 3 años (COP)", payback: "Recuperación (meses)", roi: "ROI del primer año", na: "No aplica" },
       positions: { above: "Por encima de la línea", at: "En la línea", below: "Por debajo de la línea" },
       breakEven: {
@@ -470,7 +470,6 @@ export const es = {
     },
     directTitle: "Contacto directo",
     directBody: "Escríbenos directamente a",
-    whatsappTitle: "WhatsApp",
     whatsappBody: "¿Prefieres chatear? Escríbenos por WhatsApp:",
     locationBody: "Estamos en",
   },

@@ -111,3 +111,23 @@ describe("company location in copy", () => {
     expect(es.about.intro).toContain("Bogotá");
   });
 });
+
+describe("round 9 polish: copy", () => {
+  it("contact has no unused whatsappTitle key", () => {
+    expect("whatsappTitle" in en.contact).toBe(false);
+    expect("whatsappTitle" in es.contact).toBe(false);
+  });
+  it("English WhatsApp button says Message us on WhatsApp", () => {
+    expect(en.cta.whatsapp).toBe("Message us on WhatsApp");
+  });
+  it("the FX note uses the {fx} placeholder, not a literal rate", () => {
+    for (const d of [en, es]) {
+      expect(d.assessment.calculator.currencyNote).toContain("{fx}");
+      expect(d.assessment.calculator.currencyNote).not.toMatch(/3[.,]300/);
+    }
+  });
+  it("the worked example calls it resolved, like the calculator", () => {
+    expect(en.assessment.method.rows.yield).toMatch(/resolved/);
+    expect(es.assessment.method.rows.yield).toMatch(/resuelt/);
+  });
+});

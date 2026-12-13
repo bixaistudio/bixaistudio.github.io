@@ -17,7 +17,7 @@ export const en = {
     secondary: "See use cases",
     assessment: "See the AI Value Assessment",
     demo: "Request a demo",
-    whatsapp: "Write on WhatsApp",
+    whatsapp: "Message us on WhatsApp",
     whatsappGreeting: "Hi BixAI Studio, I'd like to talk about AI for my business.",
   },
   home: {
@@ -235,7 +235,7 @@ export const en = {
       illustrative: "Illustrative",
       inputsTemplate: "Invented figures for a small contact center on one channel with a lean team: {tasks} chat and WhatsApp contacts a month, {minutes} minutes each, {currency} {rate} per productive hour, {currency} {project} to build and {currency} {running} a year to run, including {currency} {whatsapp} in WhatsApp fees and {currency} {review} of team time for review and upkeep. Illustrative rate: {fx} COP per USD.",
       columns: { conservative: "Conservative", base: "Base", optimistic: "Optimistic" },
-      rows: { yield: "Share of the work automated", net: "Net annual benefit (USD)", payback: "Payback (months)", roi: "First-year ROI" },
+      rows: { yield: "Share of contacts resolved", net: "Net annual benefit (USD)", payback: "Payback (months)", roi: "First-year ROI" },
       disclaimer: "Illustrative only. Your numbers will differ, and we replace these with yours.",
     },
     cases: {
@@ -285,7 +285,7 @@ export const en = {
         whatsapp: "Meta's messaging fees for the WhatsApp Business channel.",
         review: "Your own team's time reviewing answers and keeping content up to date. Often left out.",
       },
-      currencyNote: "Amounts in US dollars. Illustrative rate: 3,300 COP per USD.",
+      currencyNote: "Amounts in US dollars. Illustrative rate: {fx} COP per USD.",
       results: { share: "Share resolved by the assistant", position: "Against the year-1 line", net: "Net annual benefit (USD)", threeYear: "Net over 3 years (USD)", payback: "Payback (months)", roi: "First-year ROI", na: "n/a" },
       positions: { above: "Above the line", at: "At the line", below: "Below the line" },
       breakEven: {
@@ -470,7 +470,6 @@ export const en = {
     },
     directTitle: "Direct contact",
     directBody: "Email us directly at",
-    whatsappTitle: "WhatsApp",
     whatsappBody: "Prefer to chat? Write to us on WhatsApp:",
     locationBody: "We are based in",
   },

@@ -127,7 +127,7 @@ describe("launch article: claims described as their sources do", () => {
   for (const p of launch) {
     it(`${p.locale}: Cloudflare's 4.2% is presented as a narrower slice, with Googlebot's 4.5%, not as a conflicting count`, () => {
       expect(p.body).not.toMatch(/Different networks, different definitions|Redes distintas, definiciones distintas/);
-      expect(p.body).toContain(p.locale === "es" ? "4,5 %" : "4.5%");
+      expect(p.body).toContain(p.locale === "es" ? "4,5\u00a0%" : "4.5%");
     });
     it(`${p.locale}: WebMCP is a proposal, not a standard`, () => {
       expect(p.body).not.toMatch(/New browser standards such as WebMCP|Estándares nuevos de los navegadores, como WebMCP/);
@@ -200,4 +200,30 @@ describe("measure-AEO article", () => {
       for (const text of [p.body, p.title, p.description, p.summary]) expect(text).not.toMatch(/answer engine|motor(es)? de respuesta/i);
     });
   }
+});
+
+describe("round 9 polish: posts", () => {
+  const real = readPostsMeta("src/content/blog");
+  it("Lighthouse checks every English post", async () => {
+    const { readFileSync } = await import("node:fs");
+    const urls: string[] = JSON.parse(readFileSync("lighthouserc.json", "utf8")).ci.collect.url;
+    for (const p of real.filter((p) => p.locale === "en")) {
+      expect(urls, p.slug).toContain(`http://127.0.0.1:4322${postPath(p)}`);
+    }
+  });
+
+  it("no two posts in one language share a translationKey", () => {
+    for (const locale of ["es", "en"] as const) {
+      const keys = real.filter((p) => p.locale === locale).map((p) => p.translationKey);
+      expect(new Set(keys).size, locale).toBe(keys.length);
+    }
+  });
+
+  it("Spanish posts keep the number and % together (no breaking space)", async () => {
+    const { readdirSync, readFileSync } = await import("node:fs");
+    for (const f of readdirSync("src/content/blog/es")) {
+      const src = readFileSync(`src/content/blog/es/${f}`, "utf8");
+      expect(src.match(/\d %/g), f).toBeNull();
+    }
+  });
 });

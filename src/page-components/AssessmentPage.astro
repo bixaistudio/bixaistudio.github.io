@@ -164,7 +164,7 @@ const jsonLd = [
     <aside class="calc-link" aria-labelledby="calc-link-title">
       <h3 id="calc-link-title">{a.calculatorLink.title}</h3>
       <p>{a.calculatorLink.body}</p>
-      <a href={`${localePath("whatsapp", locale)}#calculator`}>{a.calculatorLink.cta} →</a>
+      <a href={`${localePath("whatsapp", locale)}#calculator`}>{a.calculatorLink.cta} <span aria-hidden="true">→</span></a>
     </aside>
   </section>
 
