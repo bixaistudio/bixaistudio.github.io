@@ -23,9 +23,9 @@ export const en = {
   home: {
     hero: {
       eyebrow: "BixAI Studio",
-      title: "Not sure where to start with AI? We find the use cases that pay back, then build them.",
+      title: "AI that pays back, governed from day one.",
       subtitle:
-        "Start with a short assessment that scores your options by value and risk, shows the return in numbers your finance team trusts and ends in a roadmap. Then we design, deploy and run it.",
+        "We build AI and machine learning solutions, and we help you govern them and measure your AI maturity. Start with a short assessment that finds the use cases worth doing and the risks worth settling first.",
       diagram: {
         planner: "Planner",
         tools: "Tool agent",
@@ -46,15 +46,28 @@ export const en = {
       whatsappLink: "Thinking of a WhatsApp assistant? Run the numbers.",
     },
     pillars: {
-      title: "Five capabilities, one operation",
-      subtitle: "We combine the pieces each project needs, without locking you into a single technology.",
+      title: "Two pillars, one team",
+      subtitle: "The team that builds your AI also helps you govern it, so the advice is practical and the systems are accountable.",
       learnMore: "See details",
-      items: [
-        { title: "AI Agents", body: "Assistants that serve customers and carry out tasks inside your systems." },
-        { title: "Multi-Agent Systems", body: "Teams of agents that split the work, check each other and escalate to a person when needed." },
-        { title: "Machine Learning", body: "Models that forecast demand, segment customers and detect anomalies." },
-        { title: "Data & MLOps", body: "Pipelines, experiment tracking and continuous deployment so models keep working in production." },
-        { title: "AI Strategy & Governance", body: "Consulting to plan, organize and govern your data and AI, so leadership decides with reliable inputs and initiatives get delivered." },
+      groups: [
+        {
+          name: "AI Solutions",
+          items: [
+            { title: "AI Agents", body: "Assistants that serve customers and carry out tasks inside your systems.", to: "#ai-agents" },
+            { title: "Multi-Agent Systems", body: "Teams of agents that split the work, check each other and escalate to a person when needed.", to: "#multi-agent" },
+            { title: "Machine Learning", body: "Models that forecast demand, segment customers and detect anomalies.", to: "#machine-learning" },
+            { title: "Data & MLOps", body: "Pipelines, experiment tracking and continuous deployment so models keep working in production.", to: "#data-mlops" },
+            { title: "Agentic Engine Optimization (AEO)", body: "Make your website readable and usable by AI agents, and measure whether assistants find you.", to: "#aeo" },
+          ],
+        },
+        {
+          name: "AI Governance & Maturity",
+          items: [
+            { title: "AI governance", body: "Policies, owners, risk management and responsible use, so your AI is accountable from the start.", to: "governance" },
+            { title: "AI maturity", body: "Where you stand on data, people, processes and technology, and the roadmap to the next level.", to: "governance" },
+            { title: "AI assessment", body: "A 2 to 3 week assessment that finds the use cases that pay back. It can include an agent-visibility review.", to: "assessment" },
+          ],
+        },
       ],
     },
     product: {
@@ -141,9 +154,13 @@ export const en = {
   solutions: {
     agentsLandingLink: "Thinking of a WhatsApp assistant? See whether it pays off.",
     title: "Services",
-    subtitle: "Five capabilities to turn data and AI into business results.",
+    subtitle: "Two pillars: AI solutions we build and run, and AI governance & maturity consulting.",
     assessmentLink: "Not sure which service you need? Start with the AI Value Assessment.",
     howLabel: "How it works",
+    groups: [
+      { name: "AI Solutions", ids: ["ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"] },
+      { name: "AI Governance & Maturity", ids: ["ai-governance-maturity"] },
+    ],
     deliverablesLabel: "Typical deliverables",
     pillars: [
       {
@@ -175,8 +192,17 @@ export const en = {
         deliverables: ["Reproducible data pipelines", "Model registry and versioning", "Monitoring and retraining"],
       },
       {
-        id: "ai-strategy-governance",
-        title: "Data & AI strategy, management and governance consulting",
+        id: "aeo",
+        title: "Agentic Engine Optimization (AEO)",
+        outcome: "Make your website readable and usable by AI agents: clear facts, structured data, a summary for language models and tools agents can use. We measure whether assistants find you.",
+        how: "We put your key facts in plain text, add structured data, publish an llms.txt summary and a Markdown copy of every page, and add agent skills and browser tools where they help. Then, every month, we ask the assistants your customers use and track whether they find and describe you correctly.",
+        deliverables: ["Agent-readiness audit of your site", "Structured data, llms.txt and Markdown copies", "Monthly visibility scorecard"],
+        postsLink: "How we do it on our own site: read our AEO articles",
+      },
+      {
+        id: "ai-governance-maturity",
+        title: "AI Governance & Maturity consulting",
+        pageLink: "See AI Governance & Maturity",
         outcome: "We turn data and AI into reliable inputs for your organization's planning. We help you decide what to prioritize, how to organize and how to govern it, so your initiatives get delivered. This is a larger engagement than the AI Value Assessment, which is the usual first step.",
         how: "We start with a diagnosis, define the strategy and its governance, and support the implementation. Because the same team builds and runs AI and data systems, the recommendations are technically feasible and not just on paper.",
         deliverables: [
@@ -431,7 +457,7 @@ export const en = {
   about: {
     title: "About",
     heading: "Practical AI, for real businesses",
-    intro: "At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We are based in Bogotá and help companies across Colombia and Latin America implement AI agents, machine learning and data in a way that is practical and fits their reality.",
+    intro: "At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We are based in Bogotá. We build AI and machine learning solutions and help companies govern their AI and grow their AI maturity, across Colombia and Latin America, in a way that is practical and fits their reality.",
     values: [
       { title: "Real experience", body: "We've implemented AI solutions for contact center, fintech and e-learning clients, not just lab demos." },
       { title: "Technology backing", body: "We build on AWS infrastructure, with the security and scalability practices a real operation demands." },
@@ -473,10 +499,39 @@ export const en = {
     whatsappBody: "Prefer to chat? Write to us on WhatsApp:",
     locationBody: "We are based in",
   },
+  governance: {
+    hero: {
+      eyebrow: "AI Governance & Maturity",
+      title: "Govern your AI, and know where you stand.",
+      lead: "AI only pays back if people trust it. We help you set clear policies, owners and risk controls, measure your AI maturity and plan the next steps, with a team that also builds and runs AI."
+    },
+    whatTitle: "What we do",
+    what: [
+      {
+        title: "AI governance framework",
+        body: "Policies, owners, data quality, risk management and responsible use, written for how your company actually works."
+      },
+      {
+        title: "AI maturity assessment",
+        body: "Where you stand on data, people, processes and technology, step by step, so you know what to strengthen first."
+      },
+      {
+        title: "Strategy and roadmap",
+        body: "Priorities, an operating model and indicators to plan and track your AI initiatives."
+      }
+    ],
+    deliverablesTitle: "Typical deliverables",
+    whyTitle: "Practical, not just on paper",
+    why: "Because the same team builds and runs AI and data systems, every policy and recommendation is technically feasible. We do not hand you a framework you cannot put into practice.",
+    startTitle: "How to start",
+    startBody: "Most clients start with the AI Value Assessment: 2 to 3 weeks that find the use cases that pay back, with a quick governance check included. From there, we extend into a full governance and maturity engagement if you need it.",
+    startCta: "See the AI Value Assessment"
+  },
   footer: {
     tagline: "Practical AI for real businesses.",
     rights: "© {year} BixAI Studio",
     linkedin: "LinkedIn",
+    governance: "AI governance",
     navLabel: "Footer",
   },
   blog: {
@@ -510,8 +565,8 @@ export const en = {
   },
   meta: {
     whatsapp: { title: "WhatsApp assistant: does it pay off? | BixAI Studio", description: "Enter a quote and see what share of WhatsApp and chat contacts an AI assistant must resolve to pay off. Then test it with a 4 to 6 week pilot." },
-    home: { title: "BixAI Studio | AI agents, machine learning and data", description: "We design and run AI agents, multi-agent systems, machine learning and MLOps for measurable business results in Colombia and Latin America." },
-    solutions: { title: "Services | BixAI Studio", description: "AI agents, multi-agent systems, machine learning, data with MLOps, and AI strategy and governance consulting: what we do and how it works." },
+    home: { title: "BixAI Studio | AI solutions and AI governance & maturity", description: "We build AI agents, machine learning and data solutions, and help companies govern their AI and grow their AI maturity, in Colombia and Latin America." },
+    solutions: { title: "Services | BixAI Studio", description: "AI solutions (agents, machine learning, data and MLOps, AEO) and AI governance & maturity consulting: what we do and how it works." },
     assessment: { title: "AI Value Assessment | BixAI Studio", description: "A fixed-scope assessment of 2 to 3 weeks that finds the AI use cases that pay back, with a business case and a roadmap." },
     conversaiq: { title: "ConversaIQ | Speech analytics | BixAI Studio", description: "ConversaIQ automatically audits compliance and quality on every call, with a human review queue and cost visibility." },
     cases: { title: "Use cases | BixAI Studio", description: "AI projects for Maver, Passport Technology and Convatec Colombia: conversational agents, call auditing, analytics and learning assistants." },
@@ -520,6 +575,7 @@ export const en = {
     "case-convatec": { title: "Convatec Colombia: learning assistant | BixAI Studio", description: "How BixAI built an assistant on Convatec Colombia's e-learning platform that answers learners' questions about the courses offered." },
     about: { title: "About | BixAI Studio", description: "Meet the BixAI Studio team and the practical approach we take to putting AI, machine learning and data into real operations." },
     blog: { title: "Blog | BixAI Studio", description: "Stories and practical guides on AI agents, agentic engine optimization and data for businesses in Colombia and Latin America." },
+    governance: { title: "AI Governance & Maturity | BixAI Studio", description: "AI governance and AI maturity consulting in Colombia: policies, owners, risk and responsible use, a maturity assessment and a roadmap." },
     contact: { title: "Contact | BixAI Studio", description: "Contact BixAI Studio by WhatsApp, email or form. Tell us about your business and what you want to automate with artificial intelligence." },
   },
 } satisfies Dictionary;
