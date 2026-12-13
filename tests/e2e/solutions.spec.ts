@@ -59,3 +59,18 @@ for (const c of cases) {
     });
   });
 }
+
+for (const path of ["/es/servicios/", "/en/services/"]) {
+  test(`${path} opens with two compact pillar cards that jump to each group`, async ({ page }) => {
+    await page.goto(path);
+    const cards = page.locator("main .overview a.overview-card");
+    await expect(cards).toHaveCount(2);
+    await expect(cards.nth(0)).toHaveAttribute("href", "#ai-solutions");
+    await expect(cards.nth(1)).toHaveAttribute("href", "#governance-maturity");
+    await expect(page.locator("main h2.group#ai-solutions")).toHaveCount(1);
+    await expect(page.locator("main h2.group#governance-maturity")).toHaveCount(1);
+    await cards.nth(1).click();
+    await expect(page).toHaveURL(/#governance-maturity$/);
+    await expect(page.locator("#governance-maturity")).toBeInViewport();
+  });
+}

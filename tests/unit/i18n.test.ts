@@ -185,3 +185,14 @@ describe("Spanish copy: consistent terms", () => {
     expect(text).toMatch(/visibilidad para agentes/);
   });
 });
+
+describe("Services overview cards", () => {
+  it("each group has an anchor id and a one-line summary in both languages", () => {
+    for (const d of [es, en]) {
+      expect(d.solutions.groups.map((g) => g.id)).toEqual(["ai-solutions", "governance-maturity"]);
+      for (const g of d.solutions.groups) expect(g.summary.length).toBeGreaterThan(20);
+      expect(d.solutions.jumpLabel.length).toBeGreaterThan(3);
+    }
+    expect(es.solutions.groups[0].summary).not.toEqual(en.solutions.groups[0].summary);
+  });
+});

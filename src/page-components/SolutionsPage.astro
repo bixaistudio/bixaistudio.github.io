@@ -41,9 +41,19 @@ const jsonLd = s.pillars.map((p) => ({
     <p>{s.subtitle}</p>
     <p><a class="assessment-link" href={localePath("assessment", locale)}>{s.assessmentLink}</a></p>
   </header>
+  <nav class="overview container" aria-label={s.title}>
+    {s.groups.map((g, i) => (
+      <a class="overview-card" href={`#${g.id}`}>
+        <span class="icon"><Icon name={i === 0 ? "bot" : "shield-check"} size={24} /></span>
+        <span class="name">{g.name}</span>
+        <span class="summary">{g.summary}</span>
+        <span class="jump">{s.jumpLabel} <span aria-hidden="true">↓</span></span>
+      </a>
+    ))}
+  </nav>
   {s.groups.map((g) => (
     <>
-      <h2 class="group container">{g.name}</h2>
+      <h2 id={g.id} class="group container">{g.name}</h2>
       {g.ids.map((id) => byId.get(id)!).map((p) => (
         <section id={p.id} class="pillar container" aria-labelledby={`${p.id}-title`}>
           <div class="head">
@@ -80,6 +90,13 @@ const jsonLd = s.pillars.map((p) => ({
 </BaseLayout>
 
 <style>
+  .overview { max-width: 48rem; margin-inline: auto; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .overview-card { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: inherit; text-decoration: none; }
+  .overview-card:hover, .overview-card:focus-visible { border-color: var(--accent-a); }
+  .overview-card .icon { width: 2.5rem; height: 2.5rem; }
+  .overview-card .name { font-size: var(--step-1); font-weight: 700; }
+  .overview-card .summary { color: var(--text-muted); overflow-wrap: anywhere; }
+  .overview-card .jump { color: var(--accent-a); font-weight: 600; }
   .landing-link { margin: 0; display: grid; gap: var(--space-2); }
   .landing-link p { margin: 0; }
   .posts { margin: 0; padding-inline-start: var(--space-5); display: grid; gap: var(--space-1); }

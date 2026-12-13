@@ -158,9 +158,10 @@ export const es = {
     assessmentLink: "¿No sabes qué servicio necesitas? Empieza con el diagnóstico de valor en IA.",
     howLabel: "Cómo funciona",
     groups: [
-      { name: "Soluciones de IA", ids: ["ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"] },
-      { name: "Gobernanza y madurez de IA", ids: ["ai-governance-maturity"] },
+      { id: "ai-solutions", name: "Soluciones de IA", summary: "Agentes, sistemas multiagente, aprendizaje automático, datos y MLOps, y AEO: los construimos y los operamos contigo.", ids: ["ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"] },
+      { id: "governance-maturity", name: "Gobernanza y madurez de IA", summary: "Gobernanza, madurez y diagnóstico: usa la IA con reglas claras y conoce en qué nivel estás.", ids: ["ai-governance-maturity"] },
     ],
+    jumpLabel: "Ver servicios",
     deliverablesLabel: "Entregables típicos",
     pillars: [
       {
