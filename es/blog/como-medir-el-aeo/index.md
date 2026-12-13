@@ -1,9 +1,9 @@
 # ¿Algún agente te está leyendo? Cómo medir el AEO | BixAI Studio
 
-Source: https://bixaistudio.github.io/es/blog/como-medir-el-aeo/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
+Source: https://bixaistudio.com/es/blog/como-medir-el-aeo/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
 
-1.  [Inicio](https://bixaistudio.github.io/es/)
-2.  [Blog](https://bixaistudio.github.io/es/blog/)
+1.  [Inicio](https://bixaistudio.com/es/)
+2.  [Blog](https://bixaistudio.com/es/blog/)
 3.  ¿Algún agente te está leyendo? Cómo medir el AEO
 
 # ¿Algún agente te está leyendo? Cómo medir el AEO
@@ -18,7 +18,7 @@ ChatGPT y Copilot describieron otra empresa con un nombre parecido, registrada e
 
 Después preguntamos como lo haría un cliente real, sin nuestro nombre: “¿Qué empresas de consultoría en IA en Colombia ayudan a los negocios con estrategia de IA, asistentes de WhatsApp y con hacer su sitio web legible para agentes de IA?” ChatGPT recomendó seis empresas. No estábamos entre ellas.
 
-Dolió un poco. Acabábamos de publicar un artículo sobre [por qué importa el AEO](https://bixaistudio.github.io/es/blog/optimizacion-para-motores-agenticos/), y nuestro propio sitio sigue sus consejos. Así que hicimos una última prueba. Le dimos a ChatGPT nuestra dirección web y le preguntamos qué ofrece la empresa que está ahí.
+Dolió un poco. Acabábamos de publicar un artículo sobre [por qué importa el AEO](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/), y nuestro propio sitio sigue sus consejos. Así que hicimos una última prueba. Le dimos a ChatGPT nuestra dirección web y le preguntamos qué ofrece la empresa que está ahí.
 
 Esta vez acertó en casi todo: nuestros servicios, nuestros productos, nuestros casos de clientes, nuestro correo, nuestro número de WhatsApp y todo nuestro equipo. Incluso señaló lo que faltaba. No decimos en qué ciudad estamos.
 
@@ -28,7 +28,7 @@ Esa sola tarde nos enseñó la lección más importante para medir el AEO. **Que
 
 La mayoría de las herramientas de analítica web se hicieron para personas. Un pequeño script se ejecuta en el navegador del visitante y registra la visita.
 
-Los agentes se escapan de eso. Un estudio de Vercel de 2024 encontró que [ninguno de los grandes rastreadores de IA que midió ejecutaba el JavaScript de las páginas que leía](https://bixaistudio.github.io/es/blog/como-medir-el-aeo/#source-vercel-2024). Toman el texto y se van, y tu script de analítica nunca corre. Y cuando un agente sí usa un navegador real, se ve como cualquier otro visitante.
+Los agentes se escapan de eso. Un estudio de Vercel de 2024 encontró que [ninguno de los grandes rastreadores de IA que midió ejecutaba el JavaScript de las páginas que leía](https://bixaistudio.com/es/blog/como-medir-el-aeo/#source-vercel-2024). Toman el texto y se van, y tu script de analítica nunca corre. Y cuando un agente sí usa un navegador real, se ve como cualquier otro visitante.
 
 Por eso medir el AEO significa mirar en cuatro lugares, y repetir la revisión cada mes.
 
@@ -77,7 +77,7 @@ Cada solicitud a tu sitio web deja una línea en el registro del servidor, con e
 | Rastreadores de búsqueda | Indexan páginas para que un asistente las muestre y las cite | OAI-SearchBot, Claude-SearchBot, PerplexityBot |
 | Visitas iniciadas por usuarios | Leen una página porque una persona acaba de preguntar algo | ChatGPT-User, Claude-User, Perplexity-User |
 
-Los nombres y sus propósitos vienen de la documentación de cada empresa: [OpenAI](https://bixaistudio.github.io/es/blog/como-medir-el-aeo/#source-openai-bots), [Anthropic](https://bixaistudio.github.io/es/blog/como-medir-el-aeo/#source-anthropic-bots), [Perplexity](https://bixaistudio.github.io/es/blog/como-medir-el-aeo/#source-perplexity-bots) y [Common Crawl](https://bixaistudio.github.io/es/blog/como-medir-el-aeo/#source-commoncrawl-ccbot).
+Los nombres y sus propósitos vienen de la documentación de cada empresa: [OpenAI](https://bixaistudio.com/es/blog/como-medir-el-aeo/#source-openai-bots), [Anthropic](https://bixaistudio.com/es/blog/como-medir-el-aeo/#source-anthropic-bots), [Perplexity](https://bixaistudio.com/es/blog/como-medir-el-aeo/#source-perplexity-bots) y [Common Crawl](https://bixaistudio.com/es/blog/como-medir-el-aeo/#source-commoncrawl-ccbot).
 
 La última fila es la que hay que vigilar. Un rastreador de entrenamiento te visita porque tu sitio existe. Una visita iniciada por un usuario ocurre **porque un cliente está preguntando por algo que ofreces, en este momento**. Perplexity aclara que su visitante iniciado por usuarios en general no sigue las reglas de `robots.txt`, porque fue una persona la que pidió la página.
 
@@ -87,7 +87,7 @@ Dos advertencias. Primero, un nombre se puede falsificar. OpenAI, Perplexity y C
 
 Cuando una persona hace clic en un enlace de la respuesta de un asistente, esa visita sí llega a tu analítica. Busca visitas que vengan de `chatgpt.com`, `perplexity.ai`, `gemini.google.com`, `copilot.microsoft.com` y `claude.ai`. Busca también la etiqueta `utm_source=chatgpt.com`. Vimos que ChatGPT la agrega a los enlaces de sus respuestas durante nuestra propia prueba.
 
-Las cifras empiezan pequeñas, pero crecen rápido. Adobe midió que [el tráfico de servicios de IA hacia sitios de comercio minorista en Estados Unidos creció 693,4 % en la temporada de compras de fin de año de 2025](https://bixaistudio.github.io/es/blog/como-medir-el-aeo/#source-adobe-holiday-2025). Estos visitantes además suelen llegar más decididos, porque el asistente ya hizo la comparación por ellos.
+Las cifras empiezan pequeñas, pero crecen rápido. Adobe midió que [el tráfico de servicios de IA hacia sitios de comercio minorista en Estados Unidos creció 693,4 % en la temporada de compras de fin de año de 2025](https://bixaistudio.com/es/blog/como-medir-el-aeo/#source-adobe-holiday-2025). Estos visitantes además suelen llegar más decididos, porque el asistente ya hizo la comparación por ellos.
 
 En tu herramienta de analítica, agrupa todas estas fuentes en un solo grupo, para que puedas seguir una sola línea mes a mes.
 
@@ -125,7 +125,7 @@ Si no eres tú, podemos ayudarte. Nuestro diagnóstico de IA incluye una revisi�
 
 Podemos revisar qué leen hoy de ti los asistentes y agentes de IA, y qué conviene corregir primero.
 
-[Hablemos](https://bixaistudio.github.io/es/contacto/)[Ver el Diagnóstico de valor en IA](https://bixaistudio.github.io/es/diagnostico-ia/)
+[Hablemos](https://bixaistudio.com/es/contacto/)[Ver el Diagnóstico de valor en IA](https://bixaistudio.com/es/diagnostico-ia/)
 
 Autor: [Eduardo Toledo](https://www.linkedin.com/in/etechoptimist/), Chief AI Officer (CAIO) · Estrategia y Gobierno de IA, BixAI Studio
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isRedirectStub, pageToMarkdown } from "../../src/lib/agent/markdown";
 
-const URL = "https://bixaistudio.github.io/en/services/";
+const URL = "https://bixaistudio.com/en/services/";
 
 function page(main: string, extra = ""): string {
   return `<!doctype html><html lang="en"><head><title>Services | BixAI Studio</title></head><body>
@@ -23,7 +23,7 @@ describe("pageToMarkdown", () => {
     const md = pageToMarkdown(page('<h1>Hi</h1><p>Body <a href="/en/contact/">contact</a></p>'), URL);
     expect(md).toContain("Hi");
     expect(md).toContain("Body");
-    expect(md).toContain("[contact](https://bixaistudio.github.io/en/contact/)");
+    expect(md).toContain("[contact](https://bixaistudio.com/en/contact/)");
     expect(md).not.toContain("Footer text");
     expect(md).not.toContain("Menu");
     expect(md).not.toContain("Skip to content");
@@ -65,7 +65,7 @@ describe("pageToMarkdown: tables", () => {
     const html = `<html lang="en"><head><title>T</title></head><body><main>
       <table><thead><tr><th></th><th>SEO</th><th>AEO</th></tr></thead>
       <tbody><tr><td>Who reads</td><td>People | users</td><td>Agents</td></tr></tbody></table></main></body></html>`;
-    const md = pageToMarkdown(html, "https://bixaistudio.github.io/en/x/");
+    const md = pageToMarkdown(html, "https://bixaistudio.com/en/x/");
     expect(md).toContain("|  | SEO | AEO |");
     expect(md).toContain("| --- | --- | --- |");
     expect(md).toContain("| Who reads | People \\| users | Agents |");

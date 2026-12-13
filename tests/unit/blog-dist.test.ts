@@ -6,7 +6,7 @@ import { localePath, t } from "../../src/i18n";
 
 // Blog checks against the built site. Run via `npm run test:dist` (builds first).
 const DIST = join(process.cwd(), "dist");
-const SITE = "https://bixaistudio.github.io";
+const SITE = "https://bixaistudio.com";
 const file = (p: string) => (existsSync(join(DIST, p)) ? readFileSync(join(DIST, p), "utf8") : "");
 const page = (p: string) => file(join(p, "index.html"));
 const posts = readPostsMeta("src/content/blog");

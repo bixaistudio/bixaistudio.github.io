@@ -1,6 +1,6 @@
 # Use cases | BixAI Studio
 
-Source: https://bixaistudio.github.io/en/use-cases/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
+Source: https://bixaistudio.com/en/use-cases/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
 
 # Use cases
 
@@ -16,7 +16,7 @@ Real projects where our work has been applied.
 
     Read the case
 
-    ](https://bixaistudio.github.io/en/use-cases/maver/)
+    ](https://bixaistudio.com/en/use-cases/maver/)
 -   [
 
     ## Passport Technology
@@ -27,7 +27,7 @@ Real projects where our work has been applied.
 
     Read the case
 
-    ](https://bixaistudio.github.io/en/use-cases/passport/)
+    ](https://bixaistudio.com/en/use-cases/passport/)
 -   [
 
     ## Convatec Colombia
@@ -38,10 +38,10 @@ Real projects where our work has been applied.
 
     Read the case
 
-    ](https://bixaistudio.github.io/en/use-cases/convatec/)
+    ](https://bixaistudio.com/en/use-cases/convatec/)
 
 ## Let's talk about your project
 
 Book a call and tell us what you'd like to automate or predict.
 
-[Book a call](https://bixaistudio.github.io/en/contact/)[Write on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)
+[Book a call](https://bixaistudio.com/en/contact/)[Write on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)

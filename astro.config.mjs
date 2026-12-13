@@ -8,7 +8,7 @@ import { readBlogDates } from "./src/lib/blog/readPosts.ts";
 const blogDates = readBlogDates("./src/content/blog");
 
 export default defineConfig({
-  site: "https://bixaistudio.github.io",
+  site: "https://bixaistudio.com",
   trailingSlash: "always",
   build: { format: "directory", inlineStylesheets: "always" },
   // The launch article first went live under "Answer Engine" slugs; keep those links working.

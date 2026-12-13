@@ -1,6 +1,6 @@
 # BixAI Studio | Agentes de IA, machine learning y datos
 
-Source: https://bixaistudio.github.io/es/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
+Source: https://bixaistudio.com/es/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
 
 BixAI Studio
 
@@ -8,7 +8,7 @@ BixAI Studio
 
 Empieza con un diagnóstico corto que puntúa tus opciones por valor y riesgo, muestra el retorno en cifras que tu equipo financiero acepta y termina en una hoja de ruta. Luego lo diseñamos, lo desplegamos y lo operamos.
 
-[Agenda una llamada](https://bixaistudio.github.io/es/contacto/)[Ver el diagnóstico de valor en IA](https://bixaistudio.github.io/es/diagnostico-ia/)
+[Agenda una llamada](https://bixaistudio.com/es/contacto/)[Ver el diagnóstico de valor en IA](https://bixaistudio.com/es/diagnostico-ia/)
 
 Cómo medimos el valor
 
@@ -43,9 +43,9 @@ La mayoría de las empresas no necesita un gran programa de IA el primer día. N
 
     Lo llevamos a producción, lo conectamos con tus sistemas, lo operamos mes a mes y seguimos midiendo el retorno.
 
-[¿Piensas en un asistente de WhatsApp? Haz las cuentas.](https://bixaistudio.github.io/es/asistente-whatsapp/)
+[¿Piensas en un asistente de WhatsApp? Haz las cuentas.](https://bixaistudio.com/es/asistente-whatsapp/)
 
-[Ver cómo funciona el diagnóstico](https://bixaistudio.github.io/es/diagnostico-ia/)
+[Ver cómo funciona el diagnóstico](https://bixaistudio.com/es/diagnostico-ia/)
 
 ## Cinco frentes, una sola operación
 
@@ -59,7 +59,7 @@ Asistentes que atienden clientes y ejecutan tareas dentro de tus sistemas.
 
 Ver detalle
 
-](https://bixaistudio.github.io/es/servicios/#ai-agents)[
+](https://bixaistudio.com/es/servicios/#ai-agents)[
 
 ### Sistemas multiagente
 
@@ -67,7 +67,7 @@ Equipos de agentes que se reparten el trabajo, se verifican entre sí y escalan 
 
 Ver detalle
 
-](https://bixaistudio.github.io/es/servicios/#multi-agent)[
+](https://bixaistudio.com/es/servicios/#multi-agent)[
 
 ### Aprendizaje automático
 
@@ -75,7 +75,7 @@ Modelos que pronostican demanda, segmentan clientes y detectan anomalías.
 
 Ver detalle
 
-](https://bixaistudio.github.io/es/servicios/#machine-learning)[
+](https://bixaistudio.com/es/servicios/#machine-learning)[
 
 ### Datos y MLOps
 
@@ -83,7 +83,7 @@ Pipelines, seguimiento de experimentos y despliegue continuo para que los modelo
 
 Ver detalle
 
-](https://bixaistudio.github.io/es/servicios/#data-mlops)[
+](https://bixaistudio.com/es/servicios/#data-mlops)[
 
 ### Estrategia y gobierno de datos e IA
 
@@ -91,7 +91,7 @@ Consultoría para planear, organizar y gobernar tus datos e IA, de modo que la d
 
 Ver detalle
 
-](https://bixaistudio.github.io/es/servicios/#ai-strategy-governance)
+](https://bixaistudio.com/es/servicios/#ai-strategy-governance)
 
 Nuevo
 
@@ -99,7 +99,7 @@ Nuevo
 
 Plataforma de analítica de voz que evalúa cumplimiento y calidad de cada llamada y deja a tu equipo de calidad solo lo que realmente necesita revisión humana.
 
-[ConversaIQ](https://bixaistudio.github.io/es/productos/conversaiq/)
+[ConversaIQ](https://bixaistudio.com/es/productos/conversaiq/)
 
 Ilustrativo
 
@@ -117,7 +117,7 @@ Agente conversacional y auditoría de llamadas con ConversaIQ: menos espera para
 
 Leer el caso
 
-](https://bixaistudio.github.io/es/casos-de-uso/maver/)[
+](https://bixaistudio.com/es/casos-de-uso/maver/)[
 
 Fintech y operación de cajeros
 
@@ -127,7 +127,7 @@ Analítica y agentes para detectar lavado de activos, fijar precios, pronosticar
 
 Leer el caso
 
-](https://bixaistudio.github.io/es/casos-de-uso/passport/)[
+](https://bixaistudio.com/es/casos-de-uso/passport/)[
 
 Educación en línea
 
@@ -137,7 +137,7 @@ Asistente en la plataforma de e-learning que responde las preguntas de los alumn
 
 Leer el caso
 
-](https://bixaistudio.github.io/es/casos-de-uso/convatec/)
+](https://bixaistudio.com/es/casos-de-uso/convatec/)
 
 ## Cómo trabajamos
 
@@ -205,4 +205,4 @@ Usamos las medidas que un equipo financiero ya acepta (periodo de recuperación,
 
 Agenda una llamada y cuéntanos qué te gustaría automatizar o predecir.
 
-[Agenda una llamada](https://bixaistudio.github.io/es/contacto/)[Escríbenos por WhatsApp](https://wa.me/573166182161?text=Hola%20BixAI%20Studio%2C%20quiero%20hablar%20sobre%20IA%20para%20mi%20negocio.)
+[Agenda una llamada](https://bixaistudio.com/es/contacto/)[Escríbenos por WhatsApp](https://wa.me/573166182161?text=Hola%20BixAI%20Studio%2C%20quiero%20hablar%20sobre%20IA%20para%20mi%20negocio.)

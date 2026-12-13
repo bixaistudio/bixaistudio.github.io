@@ -1,8 +1,8 @@
 # Maver: conversational agent and ConversaIQ | BixAI Studio
 
-Source: https://bixaistudio.github.io/en/use-cases/maver/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
+Source: https://bixaistudio.com/en/use-cases/maver/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
 
-[← Back to use cases](https://bixaistudio.github.io/en/use-cases/)
+[← Back to use cases](https://bixaistudio.com/en/use-cases/)
 
 # Conversational agent and call auditing
 
@@ -51,10 +51,10 @@ A conversational agent resolves routine interactions and escalates complex cases
 
 Speech analytics that audits every call.
 
-](https://bixaistudio.github.io/en/products/conversaiq/)
+](https://bixaistudio.com/en/products/conversaiq/)
 
 ## Let's talk about your project
 
 Book a call and tell us what you'd like to automate or predict.
 
-[Book a call](https://bixaistudio.github.io/en/contact/)[Write on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)
+[Book a call](https://bixaistudio.com/en/contact/)[Write on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)

@@ -1,12 +1,12 @@
 # Services | BixAI Studio
 
-Source: https://bixaistudio.github.io/en/services/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
+Source: https://bixaistudio.com/en/services/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
 
 # Services
 
 Five capabilities to turn data and AI into business results.
 
-[Not sure which service you need? Start with the AI Value Assessment.](https://bixaistudio.github.io/en/ai-assessment/)
+[Not sure which service you need? Start with the AI Value Assessment.](https://bixaistudio.com/en/ai-assessment/)
 
 ## AI Agents
 
@@ -18,7 +18,7 @@ Support and repetitive tasks handled around the clock, with your people focused 
 -   CRM and internal systems integration
 -   Supervision and evaluation dashboard
 
-[Thinking of a WhatsApp assistant? See whether it pays off.](https://bixaistudio.github.io/en/whatsapp-assistant/)
+[Thinking of a WhatsApp assistant? See whether it pays off.](https://bixaistudio.com/en/whatsapp-assistant/)
 
 How it works
 
@@ -86,4 +86,4 @@ We start with a diagnosis, define the strategy and its governance, and support t
 
 Book a call and tell us what you'd like to automate or predict.
 
-[Book a call](https://bixaistudio.github.io/en/contact/)[Write on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)
+[Book a call](https://bixaistudio.com/en/contact/)[Write on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)

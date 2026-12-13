@@ -1,6 +1,6 @@
 # ConversaIQ | Speech analytics | BixAI Studio
 
-Source: https://bixaistudio.github.io/en/products/conversaiq/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
+Source: https://bixaistudio.com/en/products/conversaiq/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
 
 New
 
@@ -12,7 +12,7 @@ ConversaIQ automatically audits all of your calls on two axes: compliance, again
 
 Built for Maver's operation.
 
-[Request a demo](https://bixaistudio.github.io/en/contact/)
+[Request a demo](https://bixaistudio.com/en/contact/)
 
 ## What it does
 
@@ -74,4 +74,4 @@ Illustrative: invented data, not real calls or clients.
 
 Tell us how many calls you handle and we will show you how it would look in your operation.
 
-[Request a demo](https://bixaistudio.github.io/en/contact/)[Write on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)
+[Request a demo](https://bixaistudio.com/en/contact/)[Write on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)

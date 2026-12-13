@@ -27,8 +27,8 @@ Empieza pequeño y avanza solo cuando las cifras lo respalden. Si continúas den
 
 ## Pages
 
-- AI Value Assessment: https://bixaistudio.github.io/en/ai-assessment/ (https://bixaistudio.github.io/es/diagnostico-ia/)
-- WhatsApp assistant and break-even calculator: https://bixaistudio.github.io/en/whatsapp-assistant/ (https://bixaistudio.github.io/es/asistente-whatsapp/)
-- Services: https://bixaistudio.github.io/en/services/ (https://bixaistudio.github.io/es/servicios/)
+- AI Value Assessment: https://bixaistudio.com/en/ai-assessment/ (https://bixaistudio.com/es/diagnostico-ia/)
+- WhatsApp assistant and break-even calculator: https://bixaistudio.com/en/whatsapp-assistant/ (https://bixaistudio.com/es/asistente-whatsapp/)
+- Services: https://bixaistudio.com/en/services/ (https://bixaistudio.com/es/servicios/)
 
 To get in touch, see the bixai-contact skill.

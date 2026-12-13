@@ -5,7 +5,7 @@ import { join } from "node:path";
 
 // Runs against the built site. Use `npm run test:dist` (builds first).
 const DIST = join(process.cwd(), "dist");
-const SITE = "https://bixaistudio.github.io";
+const SITE = "https://bixaistudio.com";
 
 const REDIRECTS: Record<string, string> = {
   "/es/index.html": "/es/",
@@ -107,7 +107,7 @@ describe.each(pages.map((p) => [urlOf(p), p]))("page %s", (url, file) => {
   const html = read(file);
   const locale = localeOf(file);
   it("has canonical", () => {
-    expect(html).toMatch(/<link rel="canonical" href="https:\/\/bixaistudio\.github\.io\//);
+    expect(html).toMatch(/<link rel="canonical" href="https:\/\/bixaistudio\.com\//);
   });
   it("has hreflang es/en/x-default", () => {
     for (const l of ["es", "en", "x-default"]) expect(html).toContain(`hreflang="${l}"`);
@@ -224,5 +224,20 @@ describe("internal links", () => {
       }
     }
     expect(broken).toEqual([]);
+  });
+});
+
+describe("custom domain", () => {
+  it("ships a CNAME file for bixaistudio.com", () => {
+    expect(read(join(DIST, "CNAME")).trim()).toBe("bixaistudio.com");
+  });
+
+  it("no built text file points at the old github.io address", () => {
+    const old = /(?<!github\.com\/bixaistudio\/)bixaistudio\.github\.io/;
+    const offenders = walk(DIST)
+      .filter((p) => /\.(html|xml|txt|json|md)$/.test(p))
+      .filter((p) => old.test(read(p)))
+      .map(rel);
+    expect(offenders).toEqual([]);
   });
 });

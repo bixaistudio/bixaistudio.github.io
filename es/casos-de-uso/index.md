@@ -1,6 +1,6 @@
 # Casos de uso | BixAI Studio
 
-Source: https://bixaistudio.github.io/es/casos-de-uso/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
+Source: https://bixaistudio.com/es/casos-de-uso/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
 
 # Casos de uso
 
@@ -16,7 +16,7 @@ Proyectos reales donde se ha aplicado nuestro trabajo.
 
     Leer el caso
 
-    ](https://bixaistudio.github.io/es/casos-de-uso/maver/)
+    ](https://bixaistudio.com/es/casos-de-uso/maver/)
 -   [
 
     ## Passport Technology
@@ -27,7 +27,7 @@ Proyectos reales donde se ha aplicado nuestro trabajo.
 
     Leer el caso
 
-    ](https://bixaistudio.github.io/es/casos-de-uso/passport/)
+    ](https://bixaistudio.com/es/casos-de-uso/passport/)
 -   [
 
     ## Convatec Colombia
@@ -38,10 +38,10 @@ Proyectos reales donde se ha aplicado nuestro trabajo.
 
     Leer el caso
 
-    ](https://bixaistudio.github.io/es/casos-de-uso/convatec/)
+    ](https://bixaistudio.com/es/casos-de-uso/convatec/)
 
 ## Hablemos de tu proyecto
 
 Agenda una llamada y cuéntanos qué te gustaría automatizar o predecir.
 
-[Agenda una llamada](https://bixaistudio.github.io/es/contacto/)[Escríbenos por WhatsApp](https://wa.me/573166182161?text=Hola%20BixAI%20Studio%2C%20quiero%20hablar%20sobre%20IA%20para%20mi%20negocio.)
+[Agenda una llamada](https://bixaistudio.com/es/contacto/)[Escríbenos por WhatsApp](https://wa.me/573166182161?text=Hola%20BixAI%20Studio%2C%20quiero%20hablar%20sobre%20IA%20para%20mi%20negocio.)

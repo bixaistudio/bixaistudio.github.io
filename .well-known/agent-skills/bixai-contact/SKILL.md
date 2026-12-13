@@ -10,7 +10,7 @@ Use this when someone wants to talk to BixAI Studio, ask for a quote, or start a
 ## Channels
 
 - WhatsApp: +57 316 6182161 — https://wa.me/573166182161
-- Contact form: https://bixaistudio.github.io/en/contact/ (Spanish: https://bixaistudio.github.io/es/contacto/)
+- Contact form: https://bixaistudio.com/en/contact/ (Spanish: https://bixaistudio.com/es/contacto/)
 - Email: eduardo.toledo@bixaistudio.com
 - LinkedIn: https://www.linkedin.com/company/bixaistudio
 

@@ -27,10 +27,10 @@ describe("blog helpers", () => {
   });
   it("alternatesFor lists every language version that exists", () => {
     expect(alternatesFor(enA, all)).toEqual([
-      { locale: "es", href: "https://bixaistudio.github.io/es/blog/a-es/" },
-      { locale: "en", href: "https://bixaistudio.github.io/en/blog/a-en/" },
+      { locale: "es", href: "https://bixaistudio.com/es/blog/a-es/" },
+      { locale: "en", href: "https://bixaistudio.com/en/blog/a-en/" },
     ]);
-    expect(alternatesFor(esOnly, all)).toEqual([{ locale: "es", href: "https://bixaistudio.github.io/es/blog/solo/" }]);
+    expect(alternatesFor(esOnly, all)).toEqual([{ locale: "es", href: "https://bixaistudio.com/es/blog/solo/" }]);
   });
   it("switchTarget goes to the other version, or to that language's blog index", () => {
     expect(switchTarget(enA, all)).toBe("/es/blog/a-es/");

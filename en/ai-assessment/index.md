@@ -1,6 +1,6 @@
 # AI Value Assessment | BixAI Studio
 
-Source: https://bixaistudio.github.io/en/ai-assessment/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
+Source: https://bixaistudio.com/en/ai-assessment/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
 
 AI Value Assessment
 
@@ -8,7 +8,7 @@ AI Value Assessment
 
 A fixed-scope assessment of 2 to 3 weeks that turns "we should do something with AI" into a scored list of use cases, a business case for the best ones and a roadmap you can defend to your leadership team.
 
-[Book a call](https://bixaistudio.github.io/en/contact/)
+[Book a call](https://bixaistudio.com/en/contact/)
 
 Fixed scope. Quote on request.
 
@@ -131,7 +131,7 @@ Illustrative only. Your numbers will differ, and we replace these with yours.
 
 Our break-even calculator for WhatsApp and chat assistants shows what share of contacts an assistant must resolve to pay off a quote.
 
-[Open the calculator →](https://bixaistudio.github.io/en/whatsapp-assistant/#calculator)
+[Open the calculator →](https://bixaistudio.com/en/whatsapp-assistant/#calculator)
 
 ## Where this approach has been applied
 
@@ -153,7 +153,7 @@ An AI agent serves customers and ConversaIQ audits every call in the operation.
 
 Aimed at shorter waits for customers and people freed up for complex cases.
 
-[Read the case: Maver →](https://bixaistudio.github.io/en/use-cases/maver/)
+[Read the case: Maver →](https://bixaistudio.com/en/use-cases/maver/)
 
 Fintech and ATM operations
 
@@ -171,7 +171,7 @@ Four data and AI solutions for ATM operations and fraud prevention.
 
 Higher revenue per transaction without losing volume, fewer cash-outs and much earlier defect detection.
 
-[Read the case: Passport Technology →](https://bixaistudio.github.io/en/use-cases/passport/)
+[Read the case: Passport Technology →](https://bixaistudio.com/en/use-cases/passport/)
 
 E-learning
 
@@ -189,7 +189,7 @@ An assistant on Convatec's e-learning platform that answers learners' questions 
 
 Learners get answers about the course offerings through the assistant.
 
-[Read the case: Convatec Colombia →](https://bixaistudio.github.io/en/use-cases/convatec/)
+[Read the case: Convatec Colombia →](https://bixaistudio.com/en/use-cases/convatec/)
 
 ## Is this right for you?
 
@@ -229,4 +229,4 @@ You can take the roadmap to your own team or another provider, or ask us to buil
 
 Book a call and we will confirm whether the assessment fits your situation.
 
-[Book a call](https://bixaistudio.github.io/en/contact/)[Write on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)
+[Book a call](https://bixaistudio.com/en/contact/)[Write on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)

@@ -1,6 +1,6 @@
 # Contact | BixAI Studio
 
-Source: https://bixaistudio.github.io/en/contact/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
+Source: https://bixaistudio.com/en/contact/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
 
 # Contact
 
