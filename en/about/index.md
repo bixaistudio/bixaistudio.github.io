@@ -56,10 +56,6 @@ Operations Manager
 
 Head of Software Development
 
-### Helberth Espíndola
-
-Senior Architect
-
 ### Paula Sánchez
 
 Head of Big Data

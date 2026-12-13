@@ -8,6 +8,8 @@ Dos pilares: soluciones de IA que construimos y operamos, y consultoría en gobe
 
 [¿No sabes qué servicio necesitas? Empieza con el diagnóstico de valor en IA.](https://bixaistudio.com/es/diagnostico-ia/)
 
+[Soluciones de IAAgentes, sistemas multiagente, aprendizaje automático, datos y MLOps, y AEO: los construimos y los operamos contigo.Ver servicios](https://bixaistudio.com/es/servicios/#ai-solutions) [Gobernanza y madurez de IAGobernanza, madurez y diagnóstico: usa la IA con reglas claras y conoce en qué nivel estás.Ver servicios](https://bixaistudio.com/es/servicios/#governance-maturity)
+
 ## Soluciones de IA
 
 ### Agentes de IA
