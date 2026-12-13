@@ -36,11 +36,12 @@ BixAI Studio sells two things in equal measure: AI and ML solutions it builds an
 - ES: "IA que se paga, gobernada desde el primer día." Subtitle: "Construimos soluciones de IA y aprendizaje automático, y te ayudamos a gobernarlas y a medir tu madurez en IA. Empieza con un diagnóstico corto que encuentra los casos de uso que valen la pena y los riesgos que conviene resolver primero."
 
 **Homepage services section.** Title: "Two pillars, one team" / "Dos pilares, un solo equipo". Subtitle: "The team that builds your AI also helps you govern it, so the advice is practical and the systems are accountable."
-- **AI Solutions:** the four existing items: agents, multi-agent systems, machine learning, data and MLOps.
+- **AI Solutions:** the four existing items (agents, multi-agent systems, machine learning, data and MLOps), plus a fifth:
+  - **Agentic Engine Optimization (AEO):** "Make your website readable and usable by AI agents: clear facts, structured data, a summary for language models and tools agents can use. We measure whether assistants find you." Added by the owner on 2026-12-12. AEO means Agentic Engine Optimization, never "answer engine".
 - **AI Governance & Maturity:** three items, each linking to the new page or to the assessment:
   - **AI governance:** policies, owners, risk and responsible use.
   - **AI maturity:** where you stand on data, people, processes and technology, and the roadmap to the next level.
-  - **AI assessment:** the existing 2-to-3-week AI Value Assessment.
+  - **AI assessment:** the existing 2-to-3-week AI Value Assessment. It can include an agent-visibility review, as the measure-AEO post promises.
 
 **New page** (`/es/gobernanza-ia/`, `/en/ai-governance/`). Title: "AI Governance & Maturity". Sections:
 1. Hero.
@@ -52,7 +53,9 @@ BixAI Studio sells two things in equal measure: AI and ML solutions it builds an
 
 The page carries Service structured data, with no price.
 
-**Services page.** Two headings with the pillar names. The fifth service is renamed "AI Governance & Maturity consulting" and links to the new page.
+**Services page.** Two headings with the pillar names.
+- A new AEO entry under AI Solutions gives the outcome, how it works and the deliverables, and links to both AEO blog posts as proof. There is no separate AEO page.
+- The strategy and governance service is renamed "AI Governance & Maturity consulting" and links to the new page.
 
 **Meta descriptions**
 - Home title: "BixAI Studio | AI solutions and AI governance & maturity".
