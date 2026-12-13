@@ -469,7 +469,6 @@ export const en = {
       { initials: "ET", name: "Eduardo Toledo", role: "Chief AI Officer (CAIO) · AI Strategy & Governance" },
       { initials: "EP", name: "Eliana Pinto", role: "Operations Manager" },
       { initials: "AG", name: "Andrés Guataquirá", role: "Head of Software Development" },
-      { initials: "HE", name: "Helberth Espíndola", role: "Senior Architect" },
       { initials: "PS", name: "Paula Sánchez", role: "Head of Big Data" },
     ],
     ctaTitle: "Let's talk about your project",

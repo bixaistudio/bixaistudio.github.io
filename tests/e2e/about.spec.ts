@@ -5,14 +5,12 @@ const team = {
     ["Eduardo Toledo", "Chief AI Officer (CAIO) · Estrategia y Gobernanza de IA"],
     ["Eliana Pinto", "Gerente de Operaciones"],
     ["Andrés Guataquirá", "Líder de Desarrollo de Software"],
-    ["Helberth Espíndola", "Arquitecto Senior"],
     ["Paula Sánchez", "Directora de Big Data"],
   ],
   en: [
     ["Eduardo Toledo", "Chief AI Officer (CAIO) · AI Strategy & Governance"],
     ["Eliana Pinto", "Operations Manager"],
     ["Andrés Guataquirá", "Head of Software Development"],
-    ["Helberth Espíndola", "Senior Architect"],
     ["Paula Sánchez", "Head of Big Data"],
   ],
 } as const;
@@ -32,11 +30,11 @@ for (const c of cases) {
       await expect(page.locator("main h2")).toHaveCount(4);
     });
 
-    test("exactly five team cards with names and roles", async ({ page }) => {
+    test("exactly four team cards with names and roles", async ({ page }) => {
       await page.goto(c.path);
       const cards = page.locator("main .team-card");
-      await expect(cards).toHaveCount(5);
-      for (let i = 0; i < 5; i++) {
+      await expect(cards).toHaveCount(4);
+      for (let i = 0; i < team[c.locale].length; i++) {
         await expect(cards.nth(i).locator("h3")).toHaveText(team[c.locale][i][0]);
         await expect(cards.nth(i)).toContainText(team[c.locale][i][1]);
       }

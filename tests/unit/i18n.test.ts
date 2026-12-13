@@ -51,8 +51,8 @@ describe("dictionaries", () => {
       for (const [k, v] of flatten(d))
         for (const re of forbidden) expect(re.test(v as string), `${k} matches ${re}`).toBe(false);
   });
-  it("carries over the five team members", () => {
-    expect(en.about.team.map((m) => m.initials)).toEqual(["ET", "EP", "AG", "HE", "PS"]);
+  it("carries over the four team members", () => {
+    expect(en.about.team.map((m) => m.initials)).toEqual(["ET", "EP", "AG", "PS"]);
     expect(es.about.team.map((m) => m.name)).toEqual(en.about.team.map((m) => m.name));
   });
   it("uses the exact primary CTA labels", () => {
@@ -71,7 +71,7 @@ describe("dictionaries", () => {
     for (const d of [es, en]) {
       expect(d.home.pillars.groups.flatMap((g) => g.items)).toHaveLength(8);
       expect(d.solutions.pillars).toHaveLength(6);
-      expect(d.about.team).toHaveLength(5);
+      expect(d.about.team).toHaveLength(4);
       expect(d.home.faq.items.length).toBeGreaterThanOrEqual(4);
       expect(d.home.how.steps).toHaveLength(4);
       expect(d.offers.steps.map((s) => s.key)).toEqual(["assess", "pilot", "build"]);
