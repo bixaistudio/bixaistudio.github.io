@@ -523,7 +523,7 @@ export const es = {
     whyTitle: "Práctico, no solo en papel",
     why: "Como el mismo equipo construye y opera sistemas de IA y datos, cada política y recomendación es viable técnicamente. No te entregamos un marco que no puedas poner en práctica.",
     startTitle: "Cómo empezar",
-    startBody: "La mayoría de los clientes empieza con el Diagnóstico de valor en IA: de 2 a 3 semanas para encontrar los casos de uso que se pagan, con una revisión rápida de gobernanza incluida. Desde ahí, ampliamos a un trabajo completo de gobernanza y madurez si lo necesitas.",
+    startBody: "El primer paso habitual es el Diagnóstico de valor en IA: de 2 a 3 semanas para encontrar los casos de uso que se pagan, con una revisión rápida de gobernanza incluida. Desde ahí, ampliamos a un trabajo completo de gobernanza y madurez si lo necesitas.",
     startCta: "Ver el diagnóstico de valor en IA"
   },
   footer: {

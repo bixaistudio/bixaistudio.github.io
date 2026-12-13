@@ -227,3 +227,16 @@ describe("round 9 polish: posts", () => {
     }
   });
 });
+
+describe("aeoPosts", () => {
+  it("lists only the AEO articles for a language, newest first", async () => {
+    const { aeoPosts } = await import("../../src/lib/blog/posts");
+    const all = [
+      mk({ locale: "en", slug: "launch", translationKey: "aeo-launch", pubDate: new Date("2026-12-01") }),
+      mk({ locale: "en", slug: "measure", translationKey: "measure-aeo", pubDate: new Date("2026-12-12") }),
+      mk({ locale: "en", slug: "other-topic", translationKey: "whatsapp-pilots", pubDate: new Date("2026-12-20") }),
+      mk({ locale: "es", slug: "lanzamiento", translationKey: "aeo-launch", pubDate: new Date("2026-12-01") }),
+    ];
+    expect(aeoPosts(all, "en").map((p) => p.slug)).toEqual(["measure", "launch"]);
+  });
+});

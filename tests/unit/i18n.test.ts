@@ -159,3 +159,12 @@ describe("two pillars", () => {
     expect(es.meta.home.title).toBe("BixAI Studio | Soluciones de IA y gobernanza y madurez de IA");
   });
 });
+
+describe("governance page claims", () => {
+  it("describes the assessment as the usual first step, not as what most clients do", () => {
+    expect(en.governance.startBody).not.toMatch(/most clients/i);
+    expect(es.governance.startBody).not.toMatch(/la mayoría de los clientes/i);
+    expect(en.governance.startBody).toMatch(/usual first step/);
+    expect(es.governance.startBody).toMatch(/primer paso habitual/);
+  });
+});

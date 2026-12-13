@@ -5,7 +5,7 @@ import CtaBand from "../components/ui/CtaBand.astro";
 import type { IconName } from "../components/ui/icons";
 import { localePath, site, t, type Locale } from "../i18n";
 import { loadPosts } from "../lib/blog/collection";
-import { postPath, sortedPosts } from "../lib/blog/posts";
+import { aeoPosts as pickAeoPosts, postPath } from "../lib/blog/posts";
 
 interface Props {
   locale: Locale;
@@ -24,7 +24,7 @@ const icons: Record<string, IconName> = {
 };
 const byId = new Map(s.pillars.map((p) => [p.id, p]));
 // The AEO service links to our own AEO articles, newest first.
-const aeoPosts = sortedPosts(await loadPosts(), locale);
+const aeoPosts = pickAeoPosts(await loadPosts(), locale);
 const jsonLd = s.pillars.map((p) => ({
   "@context": "https://schema.org",
   "@type": "Service",

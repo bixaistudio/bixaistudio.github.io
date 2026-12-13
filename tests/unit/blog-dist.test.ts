@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { readPostsMeta } from "../../src/lib/blog/readPosts";
+import { AEO_POST_KEYS } from "../../src/lib/blog/posts";
 import { localePath, t } from "../../src/i18n";
 
 // Blog checks against the built site. Run via `npm run test:dist` (builds first).
@@ -217,7 +218,7 @@ describe("two pillars on the built site", () => {
   for (const locale of ["es", "en"] as const) {
     it(`${locale}: services page links to both AEO posts and the governance page`, () => {
       const html = page(localePath("solutions", locale));
-      for (const p of posts.filter((p) => p.locale === locale)) expect(html, p.slug).toContain(`href="/${locale}/blog/${p.slug}/"`);
+      for (const p of posts.filter((p) => p.locale === locale && AEO_POST_KEYS.includes(p.translationKey))) expect(html, p.slug).toContain(`href="/${locale}/blog/${p.slug}/"`);
       expect(html).toContain(`href="${localePath("governance", locale)}"`);
     });
   }

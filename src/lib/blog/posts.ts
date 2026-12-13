@@ -22,6 +22,14 @@ export function sortedPosts(all: readonly PostMeta[], locale: Locale): PostMeta[
   return all.filter((p) => p.locale === locale).sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());
 }
 
+/** translationKeys of our AEO articles; the Services page AEO entry links to these. Add a key when a new AEO post ships. */
+export const AEO_POST_KEYS: readonly string[] = ["aeo-launch", "measure-aeo"];
+
+/** Our AEO articles in one language, newest first. */
+export function aeoPosts(all: readonly PostMeta[], locale: Locale): PostMeta[] {
+  return sortedPosts(all, locale).filter((p) => AEO_POST_KEYS.includes(p.translationKey));
+}
+
 const versions = (p: PostMeta, all: readonly PostMeta[]) => all.filter((x) => x.translationKey === p.translationKey);
 
 /** hreflang alternates: only the language versions that exist, in site locale order. */
