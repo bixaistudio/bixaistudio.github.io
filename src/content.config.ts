@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { TOPICS } from "./lib/blog/topics";
 
 const source = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
@@ -25,6 +26,7 @@ const blog = defineCollection({
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date(),
       author: z.string(),
+      topics: z.array(z.enum(TOPICS)).min(1),
       sources: z.array(source).default([]),
     })
     .refine((d) => d.updatedDate >= d.pubDate, { message: "updatedDate must not be before pubDate" }),

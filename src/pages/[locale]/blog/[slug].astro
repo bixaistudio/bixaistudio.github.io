@@ -9,6 +9,7 @@ import { localePath, t, type Locale } from "../../../i18n";
 import { loadPosts } from "../../../lib/blog/collection";
 import { alternatesFor, bodyText, formatDate, postPath, readingMinutes, switchTarget, type PostMeta } from "../../../lib/blog/posts";
 import { blogPosting, breadcrumbs } from "../../../lib/schema";
+import { topicPath, type Topic } from "../../../lib/blog/topics";
 
 export async function getStaticPaths() {
   const all = await loadPosts();
@@ -45,6 +46,7 @@ const sameDay = day(post.pubDate) === day(post.updatedDate);
   <article class="post container">
     <header class="post-head">
       <Breadcrumbs locale={locale} trail={trail} />
+      <p class="topics">{b.topicLabel}: {post.topics.map((k, i) => <>{i > 0 && ", "}<a href={topicPath(k as Topic, locale)}>{b.topics[k as Topic].name}</a></>)}</p>
       <h1>{post.title}</h1>
       <p class="meta">
         {b.published} <time datetime={day(post.pubDate)}>{formatDate(post.pubDate, locale)}</time>
@@ -66,6 +68,7 @@ const sameDay = day(post.pubDate) === day(post.updatedDate);
   .post-head { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
   .post-head h1 { margin: 0; font-size: var(--step-4); overflow-wrap: anywhere; }
   .meta { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+  .topics { margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
   .prose :global(h2) { font-size: var(--step-2); margin: var(--space-7) 0 var(--space-3); }
   .prose :global(h3) { font-size: var(--step-1); margin: var(--space-6) 0 var(--space-2); }
   .prose :global(p), .prose :global(li) { line-height: 1.7; }

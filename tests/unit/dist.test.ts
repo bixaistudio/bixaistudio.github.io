@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readPostsMeta } from "../../src/lib/blog/readPosts";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { topicPath, topicsWithPosts } from "../../src/lib/blog/topics";
 
 // Runs against the built site. Use `npm run test:dist` (builds first).
 const DIST = join(process.cwd(), "dist");
@@ -93,13 +94,15 @@ describe("visibleText self-test", () => {
 });
 
 describe("page set", () => {
-  it("has exactly the 24 site pages, the 2 blog indexes and one page per post", () => {
+  it("has exactly the 24 site pages, the 2 blog indexes, one page per post and one per used topic", () => {
     const es = ["", "servicios/", "casos-de-uso/", "casos-de-uso/maver/", "casos-de-uso/passport/", "casos-de-uso/convatec/", "productos/conversaiq/", "nosotros/", "contacto/", "diagnostico-ia/", "asistente-whatsapp/", "gobernanza-ia/", "blog/"].map((s) => "/es/" + s);
     const en = ["", "services/", "use-cases/", "use-cases/maver/", "use-cases/passport/", "use-cases/convatec/", "products/conversaiq/", "about/", "contact/", "ai-assessment/", "whatsapp-assistant/", "ai-governance/", "blog/"].map((s) => "/en/" + s);
     // Posts come from the content folder, so a new article needs no edit here.
-    const posts = readPostsMeta("src/content/blog").map((p) => `/${p.locale}/blog/${p.slug}/`);
-    expect(pages.map(urlOf).sort()).toEqual([...es, ...en, ...posts].sort());
-    expect(pages).toHaveLength(26 + posts.length);
+    const meta = readPostsMeta("src/content/blog");
+    const posts = meta.map((p) => `/${p.locale}/blog/${p.slug}/`);
+    const topics = (["es", "en"] as const).flatMap((l) => topicsWithPosts(meta, l).map((t) => topicPath(t, l)));
+    expect(pages.map(urlOf).sort()).toEqual([...es, ...en, ...posts, ...topics].sort());
+    expect(pages).toHaveLength(26 + posts.length + topics.length);
   });
 });
 
@@ -315,5 +318,20 @@ describe("design phase 2: hero scorecard", () => {
     expect((h.match(/role="rowheader"/g) ?? []).length).toBe(3);
     expect((h.match(/role="cell"/g) ?? []).length).toBe(12);
     expect((h.match(/role="row"/g) ?? []).length).toBe(4);
+  });
+});
+
+describe("blog topic pages", () => {
+  it("exist only for topics that have posts", () => {
+    expect(existsSync(join(DIST, "es", "blog", "tema", "estrategia-ia", "index.html"))).toBe(true);
+    expect(existsSync(join(DIST, "en", "blog", "topic", "ai-strategy", "index.html"))).toBe(true);
+    expect(existsSync(join(DIST, "es", "blog", "tema", "fraude-aml", "index.html"))).toBe(false);
+    expect(existsSync(join(DIST, "en", "blog", "topic", "cliodynamics", "index.html"))).toBe(false);
+  });
+  it("list their posts and link to the other language", () => {
+    const html = readFileSync(join(DIST, "es", "blog", "tema", "estrategia-ia", "index.html"), "utf8");
+    expect(html).toMatch(/<h1[^>]*>Estrategia de IA<\/h1>/);
+    expect(html).toContain('href="/es/blog/como-medir-el-aeo/"');
+    expect(html).toContain('hreflang="en" href="https://bixaistudio.com/en/blog/topic/ai-strategy/"');
   });
 });

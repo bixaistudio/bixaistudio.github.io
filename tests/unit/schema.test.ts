@@ -90,7 +90,7 @@ describe("schema: person", () => {
 describe("schema: blog", () => {
   const post = {
     locale: "en" as const, slug: "x-post", translationKey: "x", title: "A title that is long enough", description: "D", summary: "S",
-    pubDate: new Date("2026-12-01"), updatedDate: new Date("2026-12-05"), author: "Eduardo Toledo",
+    pubDate: new Date("2026-12-01"), updatedDate: new Date("2026-12-05"), author: "Eduardo Toledo", topics: ["strategy"],
     sources: [{ id: "s1", publisher: "Pub", title: "Report", year: 2026, url: "https://example.org/r", checked: "2026-12-01" }],
   };
   it("blogPosting describes the post, its author and its sources", () => {

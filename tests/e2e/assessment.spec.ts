@@ -68,8 +68,8 @@ for (const c of cases) {
       await expect(page.locator("header").locator(`a[hreflang][href="${c.other}"]`)).toHaveCount(1);
     });
 
-    test("nav marks this page as current", async ({ page }) => {
-      await expect(page.locator('header nav a[aria-current="page"]')).toHaveAttribute("href", c.path);
+    test("this page is not in the 5-link menu, so no menu link is current", async ({ page }) => {
+      await expect(page.locator('header nav a[aria-current="page"]')).toHaveCount(0);
     });
 
     test("calculator lives on the WhatsApp landing page; this page links to it", async ({ page }) => {

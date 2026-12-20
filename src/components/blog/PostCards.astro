@@ -1,0 +1,41 @@
+---
+import Card from "../ui/Card.astro";
+import { t, type Locale } from "../../i18n";
+import { bodyText, formatDate, postPath, readingMinutes } from "../../lib/blog/posts";
+import type { loadPosts } from "../../lib/blog/collection";
+import type { Topic } from "../../lib/blog/topics";
+
+interface Props {
+  locale: Locale;
+  posts: Awaited<ReturnType<typeof loadPosts>>;
+}
+const { locale, posts } = Astro.props;
+const b = t(locale).blog;
+---
+
+<ul class="posts container">
+  {posts.map((p) => (
+    <li>
+      <Card as="a" href={postPath(p)}>
+        <article class="card-body">
+          <p class="topics">{p.topics.map((k) => <span class="topic">{b.topics[k as Topic].name}</span>)}</p>
+          <h2>{p.title}</h2>
+          <p class="meta"><time datetime={p.pubDate.toISOString().slice(0, 10)}>{formatDate(p.pubDate, locale)}</time> · {readingMinutes(bodyText(p.entry.body ?? ""))} {b.minRead}</p>
+          <p>{p.summary}</p>
+          <span class="read">{b.readPost}</span>
+        </article>
+      </Card>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .posts { list-style: none; margin-block: 0; padding: 0 0 var(--space-8); display: grid; gap: var(--space-5); max-width: 48rem; margin-inline: auto; }
+  .card-body { display: grid; gap: var(--space-3); justify-items: start; }
+  h2 { margin: 0; font-size: var(--step-2); overflow-wrap: anywhere; }
+  p { margin: 0; color: var(--text-muted); }
+  .meta { font-size: 0.9rem; }
+  .topics { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .topic { color: var(--accent-a); font-size: 0.9rem; font-weight: 600; }
+  .read { color: var(--accent-a); font-weight: 600; }
+</style>

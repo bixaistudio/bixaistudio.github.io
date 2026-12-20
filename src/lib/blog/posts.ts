@@ -11,6 +11,7 @@ export type PostMeta = {
   pubDate: Date;
   updatedDate: Date;
   author: string;
+  topics: string[];
   sources: Source[];
 };
 

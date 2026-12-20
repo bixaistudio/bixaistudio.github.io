@@ -4,7 +4,7 @@ import { readBlogDates, readPostsMeta } from "../../src/lib/blog/readPosts";
 import { t } from "../../src/i18n";
 import { trafficShare } from "../../src/lib/blog/stats";
 
-const base = { title: "T", description: "D", summary: "S", author: "Eduardo Toledo", sources: [] };
+const base = { title: "T", description: "D", summary: "S", author: "Eduardo Toledo", topics: ["strategy"], sources: [] };
 const mk = (o: Partial<PostMeta> & Pick<PostMeta, "locale" | "slug" | "translationKey">): PostMeta => ({
   ...base,
   pubDate: new Date("2026-12-01"),
@@ -69,7 +69,7 @@ describe("real posts", () => {
 });
 
 describe("readBlogDates", () => {
-  it("maps each post and blog index to its update date", () => {
+  it("maps each post, blog index and topic page to its update date", () => {
     const posts = readPostsMeta("src/content/blog");
     const dates = readBlogDates("src/content/blog");
     for (const p of posts) expect(dates.get(`/${p.locale}/blog/${p.slug}/`)).toBe(p.updatedDate.toISOString().slice(0, 10));
@@ -77,7 +77,9 @@ describe("readBlogDates", () => {
       const newest = posts.filter((p) => p.locale === l).map((p) => p.updatedDate.toISOString().slice(0, 10)).sort().at(-1);
       expect(dates.get(`/${l}/blog/`)).toBe(newest);
     }
-    expect(dates.size).toBe(posts.length + 2);
+    // plus one entry per topic page in use: the strategy topic in each language
+    expect(dates.get("/es/blog/tema/estrategia-ia/")).toBe(dates.get("/es/blog/"));
+    expect(dates.size).toBe(posts.length + 2 + 2);
   });
 });
 
