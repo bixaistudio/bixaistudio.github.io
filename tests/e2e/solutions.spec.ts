@@ -35,7 +35,7 @@ for (const c of cases) {
 
     test("home pillar links reach existing anchors", async ({ page }) => {
       await page.goto(c.home);
-      expect(await page.locator("#pillars a").count()).toBe(8);
+      expect(await page.locator("#pillars a").count()).toBe(9);
       for (let i = 0; i < 5; i++) {
         await page.goto(c.home);
         await page.locator("#pillars a").nth(i).click();

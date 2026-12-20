@@ -18,6 +18,13 @@ import cloud from "lucide-static/icons/cloud.svg?raw";
 import clipboardCheck from "lucide-static/icons/clipboard-check.svg?raw";
 import scanSearch from "lucide-static/icons/scan-search.svg?raw";
 import gauge from "lucide-static/icons/gauge.svg?raw";
+import compass from "lucide-static/icons/compass.svg?raw";
+import tag from "lucide-static/icons/tag.svg?raw";
+import banknote from "lucide-static/icons/banknote.svg?raw";
+import bug from "lucide-static/icons/bug.svg?raw";
+import shieldAlert from "lucide-static/icons/shield-alert.svg?raw";
+import bookSearch from "lucide-static/icons/book-search.svg?raw";
+import audioLines from "lucide-static/icons/audio-lines.svg?raw";
 
 const sources = {
   bot,
@@ -39,6 +46,13 @@ const sources = {
   "clipboard-check": clipboardCheck,
   "scan-search": scanSearch,
   gauge,
+  compass,
+  tag,
+  banknote,
+  bug,
+  "shield-alert": shieldAlert,
+  "book-search": bookSearch,
+  "audio-lines": audioLines,
 } as const;
 
 export type IconName = keyof typeof sources;
