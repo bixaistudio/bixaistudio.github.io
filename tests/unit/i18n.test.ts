@@ -73,7 +73,6 @@ describe("dictionaries", () => {
       expect(d.solutions.pillars).toHaveLength(6);
       expect(d.about.team).toHaveLength(4);
       expect(d.home.faq.items.length).toBeGreaterThanOrEqual(4);
-      expect(d.home.how.steps).toHaveLength(4);
       expect(d.offers.steps.map((s) => s.key)).toEqual(["assess", "pilot", "build"]);
       expect(d.offers.steps.map((s) => "credit" in s)).toEqual([true, true, false]); // only assess and pilot fees are credited forward
       // credits are conditional: the intro must say so and must not promise "never pay twice"

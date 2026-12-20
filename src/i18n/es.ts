@@ -83,16 +83,6 @@ export const es = {
         { client: "Convatec Colombia", sector: "Educación en línea", outcome: "Asistente en la plataforma de e-learning que responde las preguntas de los alumnos sobre los cursos ofrecidos." },
       ],
     },
-    how: {
-      title: "Cómo trabajamos",
-      subtitle: "Un proceso corto y medible, de la idea a la operación.",
-      steps: [
-        { title: "Descubrir", body: "Empieza con el diagnóstico de valor en IA: entendemos tu operación y tus datos, y qué resultado vale la pena mover." },
-        { title: "Prototipar", body: "Probamos rápido con datos reales para validar antes de invertir más." },
-        { title: "Desplegar", body: "Llevamos la solución a producción, integrada a tus sistemas." },
-        { title: "Operar", body: "Monitoreamos, medimos y mejoramos de forma continua." },
-      ],
-    },
     stack: {
       title: "Tecnología que usamos",
       subtitle: "Solo herramientas que usamos en proyectos reales.",

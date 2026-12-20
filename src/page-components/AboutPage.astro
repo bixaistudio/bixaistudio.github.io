@@ -12,7 +12,7 @@ interface Props {
 const { locale } = Astro.props;
 const dict = t(locale);
 const a = dict.about;
-const how = dict.home.how;
+const how = { title: dict.offers.title, steps: dict.offers.steps.map((s) => ({ title: s.name, body: s.body })) };
 const meta = dict.meta.about;
 // Order matches about.values: real experience, technology backing, practical approach.
 const icons = ["clipboard-check", "cloud", "workflow"] as const;
@@ -59,7 +59,6 @@ const jsonLd = [
 
   <section class="block container narrow" aria-labelledby="how-title">
     <h2 id="how-title">{how.title}</h2>
-    <p class="sub">{how.subtitle}</p>
     <Steps items={how.steps} />
   </section>
 

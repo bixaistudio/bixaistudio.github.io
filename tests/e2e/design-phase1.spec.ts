@@ -74,3 +74,22 @@ for (const [path, title] of [["/es/nosotros/", "IA práctica, para negocios real
     await expect(page.locator("main .page-head .lead")).toHaveCount(0);
   });
 }
+
+for (const h of homes) {
+  test(`${h.path}: pillar rows show a visible link cue and use valid block markup`, async ({ page }) => {
+    await page.goto(h.path);
+    await expect(page.locator("#pillars a.row .go")).toHaveCount(9);
+    await expect(page.locator("#pillars a.row span h4")).toHaveCount(0);
+  });
+}
+
+test("contact page title starts on the same left edge as other inner pages", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const x = async (path: string) => {
+    await page.goto(path);
+    return page.locator("main h1").evaluate((e) => Math.round(e.getBoundingClientRect().left));
+  };
+  const about = await x("/es/nosotros/");
+  const contact = await x("/es/contacto/");
+  expect(Math.abs(about - contact)).toBeLessThanOrEqual(2);
+});

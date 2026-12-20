@@ -83,16 +83,6 @@ export const en = {
         { client: "Convatec Colombia", sector: "E-learning", outcome: "An assistant on the e-learning platform that answers learners' questions about the courses offered." },
       ],
     },
-    how: {
-      title: "How we work",
-      subtitle: "A short, measurable process from idea to operation.",
-      steps: [
-        { title: "Discover", body: "It starts with the AI Value Assessment: we understand your operation and data, and which outcome is worth moving." },
-        { title: "Prototype", body: "We test fast with real data to validate before investing more." },
-        { title: "Deploy", body: "We take the solution to production, integrated with your systems." },
-        { title: "Operate", body: "We monitor, measure and keep improving." },
-      ],
-    },
     stack: {
       title: "Technology we use",
       subtitle: "Only tools we use on real projects.",

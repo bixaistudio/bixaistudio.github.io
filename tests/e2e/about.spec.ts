@@ -40,10 +40,11 @@ for (const c of cases) {
       }
     });
 
-    test("three why-cards and four how-we-work steps", async ({ page }) => {
+    test("three why-cards and the same three steps as the homepage", async ({ page }) => {
       await page.goto(c.path);
       await expect(page.locator("main .why-card")).toHaveCount(3);
-      await expect(page.locator("main ol li")).toHaveCount(4);
+      await expect(page.locator("main ol li")).toHaveCount(3);
+      await expect(page.locator("main ol li h3")).toHaveText(c.locale === "es" ? ["Evaluar", "Piloto", "Construir y operar"] : ["Assess", "Pilot", "Build & run"]);
     });
 
     test("CTA links to contact", async ({ page }) => {
