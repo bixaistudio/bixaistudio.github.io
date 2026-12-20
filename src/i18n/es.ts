@@ -22,10 +22,10 @@ export const es = {
   },
   home: {
     hero: {
-      eyebrow: "BixAI Studio",
       title: "IA que se paga, gobernada desde el primer día.",
       subtitle:
-        "Construimos soluciones de IA y aprendizaje automático, y te ayudamos a gobernarlas y a medir tu madurez en IA. Empieza con un diagnóstico corto que encuentra los casos de uso que valen la pena y los riesgos que conviene resolver primero.",
+        "Construimos soluciones de IA y te ayudamos a planearlas y gobernarlas. Empieza con un diagnóstico corto: qué casos de uso se pagan y qué riesgos resolver primero.",
+      measures: "Medimos lo que importa a finanzas: periodo de recuperación, costo por tarea y tiempo hasta el valor.",
       diagram: {
         planner: "Planificador",
         tools: "Agente de herramientas",
@@ -34,10 +34,6 @@ export const es = {
         caption:
           "Diagrama de un sistema multiagente: un planificador delega en agentes de herramientas y una capa de datos y memoria, que producen un resultado",
       },
-    },
-    proof: {
-      title: "Cómo medimos el valor",
-      items: ["Periodo de recuperación", "Costo por tarea", "Tiempo hasta el valor", "Retorno de inteligencia"],
     },
     start: {
       title: "Empieza aquí, no con un proyecto grande",

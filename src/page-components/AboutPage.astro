@@ -38,8 +38,7 @@ const jsonLd = [
 
 <BaseLayout locale={locale} routeKey="about" title={meta.title} description={meta.description} jsonLd={jsonLd}>
   <header class="page-head container">
-    <h1>{a.title}</h1>
-    <p class="lead">{a.heading}</p>
+    <h1>{a.heading}</h1>
     <p class="intro">{a.intro}</p>
   </header>
 
@@ -83,12 +82,12 @@ const jsonLd = [
 </BaseLayout>
 
 <style>
-  .page-head { padding-block: var(--space-8) var(--space-4); display: grid; gap: var(--space-3); max-width: 48rem; margin-inline: auto; }
+  .page-head { padding-block: var(--space-8) var(--space-4); display: grid; gap: var(--space-3); }
+  .page-head > * { max-width: 48rem; }
   .page-head h1 { margin: 0; overflow-wrap: anywhere; }
-  .lead { margin: 0; font-size: var(--step-2); font-family: var(--font-display); font-weight: 700; overflow-wrap: anywhere; }
   .intro { margin: 0; color: var(--text-muted); font-size: var(--step-1); }
   .block { padding-block: var(--space-6); display: grid; gap: var(--space-5); }
-  .narrow { max-width: 48rem; margin-inline: auto; }
+  .narrow > * { max-width: 48rem; }
   .block h2 { margin: 0; font-size: var(--step-2); overflow-wrap: anywhere; }
   .sub { margin: 0; color: var(--text-muted); }
   .grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }

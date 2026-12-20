@@ -67,7 +67,7 @@ describe("agent: markdown copies", () => {
     expect(existsSync(mdOf(p))).toBe(true);
     const md = read(mdOf(p));
     expect(md.startsWith("# ")).toBe(true);
-    const h1 = h1Of(read(p)).replace(/&amp;/g, "&");
+    const h1 = h1Of(read(p)).replace(/&amp;/g, "&").replace(/&#39;/g, "'");
     expect(h1.length).toBeGreaterThan(0);
     expect(md.replace(/\\/g, "").replace(/\s+/g, " ")).toContain(h1);
     expect(md).not.toContain("<script");

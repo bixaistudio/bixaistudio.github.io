@@ -1,5 +1,4 @@
 ---
-import Card from "../ui/Card.astro";
 import Icon from "../ui/Icon.astro";
 import type { IconName } from "../ui/icons";
 import { localePath, t, type Locale, type RouteKey } from "../../i18n";
@@ -28,23 +27,26 @@ const govIcons: IconName[] = ["compass", "shield-check", "gauge", "clipboard-che
     <h2 id="pillars-title">{p.title}</h2>
     <p>{p.subtitle}</p>
   </header>
-  {p.groups.map((g, gi) => (
-    <div class="group">
-      <h3>{g.name}</h3>
-      <div class:list={["grid", { even: g.items.length % 2 === 0 && g.items.length % 3 !== 0 }]}>
-        {g.items.map((item, i) => (
-          <Card as="a" href={href(item.to)}>
-            <div class="inner">
-              <span class="icon"><Icon name={gi === 0 ? icons[item.to] : govIcons[i]} size={28} /></span>
-              <h4>{item.title}</h4>
-              <p>{item.body}</p>
-              <span class="more">{p.learnMore} <span aria-hidden="true">→</span></span>
-            </div>
-          </Card>
-        ))}
+  <div class="groups">
+    {p.groups.map((g, gi) => (
+      <div class="group">
+        <h3>{g.name}</h3>
+        <ul class="rows">
+          {g.items.map((item, i) => (
+            <li>
+              <a class="row" href={href(item.to)}>
+                <span class="icon"><Icon name={gi === 0 ? icons[item.to] : govIcons[i]} size={22} /></span>
+                <span class="text">
+                  <h4>{item.title}</h4>
+                  <p>{item.body}</p>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
-  ))}
+    ))}
+  </div>
 </section>
 
 <style>
@@ -52,21 +54,19 @@ const govIcons: IconName[] = ["compass", "shield-check", "gauge", "clipboard-che
   header { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); max-width: 44rem; }
   h2 { margin: 0; }
   header p { margin: 0; color: var(--text-muted); font-size: var(--step-1); }
-  .group { display: grid; gap: var(--space-4); }
-  .group + .group { margin-top: var(--space-7); }
+  .groups { display: grid; gap: var(--space-7); }
+  .group { display: grid; gap: var(--space-3); align-content: start; }
   h3 { margin: 0; font-size: var(--step-2); }
-  .grid { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
-  .grid > :global(.card) { height: 100%; }
-  .inner { display: grid; gap: var(--space-3); align-content: start; }
-  .icon { display: inline-grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--radius-md); background: var(--surface-2); color: var(--accent-a); }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .rows li { border-bottom: 1px solid var(--border); }
+  .row { display: grid; grid-template-columns: auto 1fr; gap: var(--space-4); align-items: start; padding: var(--space-4) var(--space-2); color: inherit; text-decoration: none; border-radius: var(--radius-sm); }
+  .row:hover { background: var(--surface); }
+  .row:hover h4 { color: var(--accent-a); }
+  .icon { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-sm); background: var(--surface-2); color: var(--accent-a); }
+  .text { display: grid; gap: var(--space-1); }
   h4 { margin: 0; font-size: var(--step-1); }
   p { margin: 0; color: var(--text-muted); }
-  .more { color: var(--accent-a); font-weight: 600; }
-  @media (min-width: 40rem) {
-    .grid { grid-template-columns: repeat(2, 1fr); }
-  }
   @media (min-width: 64rem) {
-    .grid { grid-template-columns: repeat(3, 1fr); }
-    .grid.even { grid-template-columns: repeat(2, 1fr); }
+    .groups { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
   }
 </style>

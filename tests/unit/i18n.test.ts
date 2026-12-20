@@ -84,7 +84,7 @@ describe("dictionaries", () => {
       expect(fees).not.toMatch(/directly to your business account|directamente a la cuenta/i);
       expect(fees).toMatch(/provider|proveedor/i);
       expect(JSON.stringify(d.offers)).not.toMatch(/\$|COP\s?\d|USD\s?\d/); // no prices on the ladder
-      expect(d.home.proof.items).toHaveLength(4);
+      expect(d.home.hero.subtitle.length).toBeLessThanOrEqual(170);
       expect(d.assessment.get).toHaveLength(6);
       expect(d.assessment.timeline.steps).toHaveLength(3);
       expect(Object.keys(d.assessment.calculator.fields)).toEqual(Object.keys(es.assessment.calculator.fields));

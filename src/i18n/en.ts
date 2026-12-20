@@ -22,10 +22,10 @@ export const en = {
   },
   home: {
     hero: {
-      eyebrow: "BixAI Studio",
       title: "AI that pays back, governed from day one.",
       subtitle:
-        "We build AI and machine learning solutions, and we help you govern them and measure your AI maturity. Start with a short assessment that finds the use cases worth doing and the risks worth settling first.",
+        "We build AI solutions and help you plan and govern them. Start with a short assessment: which use cases pay back and which risks to settle first.",
+      measures: "We measure what finance cares about: payback period, cost per task and time to value.",
       diagram: {
         planner: "Planner",
         tools: "Tool agent",
@@ -34,10 +34,6 @@ export const en = {
         caption:
           "Diagram of a multi-agent system: a planner delegates to tool agents and a data/memory layer, which produce an output",
       },
-    },
-    proof: {
-      title: "How we measure value",
-      items: ["Payback period", "Cost per task", "Time to value", "Return on intelligence"],
     },
     start: {
       title: "Start here, not with a big project",
