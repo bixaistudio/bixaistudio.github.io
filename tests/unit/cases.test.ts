@@ -74,3 +74,19 @@ describe("product cards", () => {
     });
   }
 });
+
+describe("case claims stay as hedged as the proof cards", () => {
+  it("Maver outcome and agent result say 'aimed at', not achieved", () => {
+    expect(t("en").cases.maver.outcome).toMatch(/aimed at/i);
+    expect(t("es").cases.maver.outcome).toMatch(/orientad/i);
+    expect(t("en").cases.maver.sections[0].result).toMatch(/aimed at/i);
+    expect(t("es").cases.maver.sections[0].result).toMatch(/orientad/i);
+  });
+  it("Spanish never calls the agent 'de recuperación'", () => {
+    expect(JSON.stringify(t("es"))).not.toMatch(/agente (conversacional )?de recuperación|agente de recuperación/);
+  });
+  it("Passport AML result does not claim the model keeps improving", () => {
+    expect(t("en").cases.passport.sections[0].result).not.toMatch(/keeps improving/);
+    expect(t("es").cases.passport.sections[0].result).not.toMatch(/sigue mejorando/);
+  });
+});
