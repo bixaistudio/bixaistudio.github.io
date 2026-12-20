@@ -24,6 +24,52 @@ describe("brand identity (JPG sheet, approved 2026-12-12)", () => {
     }
   });
 
+  it("the mint node is an AI star: a main star plus a tiny star, no dot (owner, 2026-12-20)", () => {
+    expect(logoData.icon.stars).toHaveLength(2);
+    for (const d of logoData.icon.stars) expect(d).toMatch(/^M[\d. ]+(Q[\d. ]+){4}Z$/);
+    expect((logoData.icon as Record<string, unknown>).node).toBeUndefined();
+    for (const f of ["favicon", "logo-compact-dark", "logo-compact-light", "logo-horizontal-dark", "logo-stacked-light", "logo-mark-dark"]) {
+      const svg = read(`public/img/${f}.svg`);
+      expect(svg, f).not.toContain("<circle");
+      for (const d of logoData.icon.stars) expect(svg, f).toContain(d);
+    }
+  });
+
+  it("the stars keep clear of the B and the bracket (at least 3 units beyond the stroke)", () => {
+    const strokes: [number, number, number, number, number][] = [
+      [61, 29, 96, 70, logoData.icon.stroke], // B upper diagonal
+      [96, 70, 61, 93, logoData.icon.stroke], // B lower diagonal
+      [61, 93, 61, 110, logoData.icon.stroke], // B stem
+      [31, 35, 31, 104, logoData.icon.bracketStroke], // bracket
+    ];
+    const seg = (px: number, py: number, [ax, ay, bx, by]: number[]) => {
+      const dx = bx - ax, dy = by - ay;
+      const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
+      return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+    };
+    for (const d of logoData.icon.stars) {
+      const n = d.match(/-?[\d.]+/g)!.map(Number); // M x y, then 4 × Q cx cy x y
+      const pts: [number, number][] = [];
+      let [x0, y0] = [n[0], n[1]];
+      for (let q = 0; q < 4; q++) {
+        const [cx, cy, x1, y1] = n.slice(2 + q * 4, 6 + q * 4);
+        for (let i = 0; i <= 20; i++) {
+          const t = i / 20;
+          pts.push([(1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * x1, (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t * t * y1]);
+        }
+        [x0, y0] = [x1, y1];
+      }
+      for (const s of strokes) {
+        const gap = Math.min(...pts.map(([x, y]) => seg(x, y, s))) - s[4] / 2;
+        expect(gap, `${d.slice(0, 12)} vs ${s.slice(0, 4).join(",")}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
+  it("the old dot logo is backed up", () => {
+    expect(read("docs/brand/logo-v1-dot/favicon.svg")).toContain("<circle");
+  });
+
   it("the favicon is the navy tile with the mint node", () => {
     const svg = read("public/img/favicon.svg");
     expect(svg).toContain('fill="#0B132B"');
