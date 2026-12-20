@@ -36,7 +36,7 @@ test("blog cards show the topic; the post header links to the topic page", async
   await page.goto("/es/blog/");
   const card = page.locator("main .posts li", { has: page.locator('a[href="/es/blog/como-medir-el-aeo/"]') });
   await expect(card.locator(".topic")).toHaveText("Estrategia de IA");
-  const aml = page.locator("main .posts li", { has: page.locator('a[href="/es/blog/lavado-de-dinero-con-ia/"]') });
+  const aml = page.locator("main .posts li", { has: page.locator('a[href="/es/blog/lavado-de-activos-con-ia/"]') });
   await expect(aml.locator(".topic")).toHaveText("Fraude y AML");
   await page.goto("/es/blog/como-medir-el-aeo/");
   await page.locator('main a[href="/es/blog/tema/estrategia-ia/"]').first().click();

@@ -13,7 +13,7 @@ topics: [fraud-aml]
 
 A payments company asked us a question before investing in a tool: is the data we already have enough to spot money-laundering patterns?
 
-The question had a catch. There were almost no confirmed laundering cases to teach a model with. And launderers don't sit still: when a rule catches them, they change how they do it.
+The question had a catch: launderers don't sit still. When a rule catches them, they change how they do it.
 
 So we didn't look for "laundering". We looked for **what doesn't behave like everything else**, and then explained to a person why.
 
@@ -39,13 +39,13 @@ This is the step most teams forget. An anti-money-laundering model doesn't fail 
 
 ## What we built
 
-A hybrid machine-learning and language-model system on an MLOps foundation, aimed at spotting suspicious patterns earlier and improving with every cycle.
+A system that flags unusual behaviour, sorts it by type, explains it and keeps an eye on itself, aimed at spotting what's suspicious earlier.
 
 Alerts now arrive grouped by type with their explanation, so analysts start with the clearest ones. And every model version is recorded, so the team can see when the data starts to shift.
 
 ## Technical notes
 
-For the technical detail, we wrote a series of articles: [the full pipeline](https://medium.com/@etechoptimist/mlops-in-action-building-a-real-anti-money-laundering-detection-pipeline-for-gambling-and-fintech-cebed4e86887), [explainable AI in AML](https://medium.com/@etechoptimist/anti-money-laundering-in-gambling-finance-detecting-risk-with-explainable-ai-4bc73bdca813), [data drift](https://medium.com/@etechoptimist/detecting-data-drift-in-anti-money-laudering-with-nannyml-55c888c6b206) and [when an AML model starts to fail](https://medium.com/@etechoptimist/mlops-in-action-when-an-aml-model-starts-to-fail-and-how-to-detect-it-065ded4939d4).
+For the technical detail, we wrote two articles: [data drift](https://medium.com/@etechoptimist/detecting-data-drift-in-anti-money-laudering-with-nannyml-55c888c6b206) and [when an AML model starts to fail](https://medium.com/@etechoptimist/mlops-in-action-when-an-aml-model-starts-to-fail-and-how-to-detect-it-065ded4939d4).
 
 ## Your turn
 

@@ -557,7 +557,7 @@ export const es = {
     topicCta: {
       "fraud-aml": {
         title: "¿Tu equipo puede explicar sus alertas?",
-        text: "Podemos revisar tus datos y tus alertas, y mostrarte por dónde empezar a detectar patrones de fraude y lavado de dinero con IA.",
+        text: "Podemos revisar tus datos y tus alertas, y mostrarte por dónde empezar a detectar patrones de fraude y lavado de activos con IA.",
       },
     },
   },
