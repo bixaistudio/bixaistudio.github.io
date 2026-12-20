@@ -24,6 +24,21 @@ describe("brand identity (JPG sheet, approved 2026-12-12)", () => {
     }
   });
 
+  it("the mint node is an AI star: a main star plus a tiny star, no dot (owner, 2026-12-20)", () => {
+    expect(logoData.icon.stars).toHaveLength(2);
+    for (const d of logoData.icon.stars) expect(d).toMatch(/^M[\d. ]+(Q[\d. ]+){4}Z$/);
+    expect((logoData.icon as Record<string, unknown>).node).toBeUndefined();
+    for (const f of ["favicon", "logo-compact-dark", "logo-compact-light", "logo-horizontal-dark", "logo-stacked-light", "logo-mark-dark"]) {
+      const svg = read(`public/img/${f}.svg`);
+      expect(svg, f).not.toContain("<circle");
+      for (const d of logoData.icon.stars) expect(svg, f).toContain(d);
+    }
+  });
+
+  it("the old dot logo is backed up", () => {
+    expect(read("docs/brand/logo-v1-dot/favicon.svg")).toContain("<circle");
+  });
+
   it("the favicon is the navy tile with the mint node", () => {
     const svg = read("public/img/favicon.svg");
     expect(svg).toContain('fill="#0B132B"');

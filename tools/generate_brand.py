@@ -12,8 +12,8 @@ Needs fontTools (pip install fonttools). Reads the self-hosted font files from n
 
 Then run `node tools/render_brand.mjs` for the PNG favicons, touch icon, org logo and Open Graph image.
 
-The mark (brand identity sheet, 2026-12): a navy rounded tile with a white bracket, a cyan-to-mint B and a mint
-node. Wordmark "BixAIStudio" in Inter (Bix and AI bold, Studio regular). The tile keeps its colours in both themes.
+The mark (brand identity sheet, 2026-12): a navy rounded tile with a white bracket, a cyan-to-mint B and two mint
+AI stars (a main star plus a tiny star; replaced the mint dot on 2026-12-20, backup in docs/brand/logo-v1-dot). Wordmark "BixAIStudio" in Inter (Bix and AI bold, Studio regular). The tile keeps its colours in both themes.
 """
 import json
 from pathlib import Path
@@ -51,7 +51,7 @@ def text_path(font, s, size, tracking_em):
     return " ".join(parts), x
 
 
-# Brand identity sheet (2026-12): navy tile, white bracket, cyan-to-mint B, mint node. Icon colours are fixed;
+# Brand identity sheet (2026-12): navy tile, white bracket, cyan-to-mint B, mint AI stars. Icon colours are fixed;
 # the wordmark follows the theme. Dark adds a cyan ring so the navy tile reads on the navy page.
 NAVY, CYAN_A, CYAN_B, MINT = "#0B132B", "#00B4D8", "#00D2FF", "#00F5A0"
 THEMES = {
@@ -64,7 +64,17 @@ ICON = 140  # tile size in viewBox units
 BRACKET = "M47 29H37Q31 29 31 35V104Q31 110 37 110H47"
 B_PATH = ("M61 29L96 70L61 93V110H88C102 110 112 101 112 90C112 79 105 73 96 70"
           "C103 65 107 58 107 49C107 37 97 29 84 29Z")
-NODE = (63, 70, 9.5)
+
+
+def star(cx, cy, r, k):
+    """Four-point AI star centred at (cx, cy) with tip radius r; k sets how full the sides are (0 = needle-thin)."""
+    c = round(r * k, 2)
+    return (f"M{cx} {cy - r}Q{cx + c} {cy - c} {cx + r} {cy}Q{cx + c} {cy + c} {cx} {cy + r}"
+            f"Q{cx - c} {cy + c} {cx - r} {cy}Q{cx - c} {cy - c} {cx} {cy - r}Z")
+
+
+# Owner's pick (version B, 2026-12-20): a fuller main star where the ">" points, and a tiny star up and to the left.
+STARS = (star(64, 74, 12.5, 0.32), star(49, 51, 7.5, 0.3))
 SW = 9.5
 BRACKET_SW = 9
 SIZE, TRACK, GAP = 64, -1.2 / 64, 32  # wordmark size, tracking (em), gap between tile and text
@@ -80,7 +90,7 @@ def icon(uid, tx, ty, s, ring=None):
         f'<rect width="{ICON}" height="{ICON}" rx="32" fill="{NAVY}"/>{r}'
         f'<path d="{BRACKET}" fill="none" stroke="#FFFFFF" stroke-width="{BRACKET_SW}"/>'
         f'<path d="{B_PATH}" fill="none" stroke="url(#{uid}-g)" stroke-width="{SW}" stroke-linejoin="round"/>'
-        f'<circle cx="{NODE[0]}" cy="{NODE[1]}" r="{NODE[2]}" fill="{MINT}"/></g>'
+        + "".join(f'<path d="{d}" fill="{MINT}"/>' for d in STARS) + '</g>'
     )
 
 
@@ -153,7 +163,7 @@ def main():
 
     L, W = compact_layout(), words()
     data = {
-        "icon": {"size": ICON, "bracket": BRACKET, "b": B_PATH, "node": list(NODE), "stroke": SW, "bracketStroke": BRACKET_SW,
+        "icon": {"size": ICON, "bracket": BRACKET, "b": B_PATH, "stars": list(STARS), "stroke": SW, "bracketStroke": BRACKET_SW,
                  "colors": {"navy": NAVY, "a": CYAN_A, "b": CYAN_B, "mint": MINT}},
         "compact": {
             "viewBox": f"0 0 {L['W']:.0f} {L['H']:.0f}", "pad": L["pad"],
