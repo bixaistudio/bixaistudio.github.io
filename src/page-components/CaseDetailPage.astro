@@ -2,6 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Card from "../components/ui/Card.astro";
 import Badge from "../components/ui/Badge.astro";
+import Icon from "../components/ui/Icon.astro";
+import type { IconName } from "../components/ui/icons";
 import CtaBand from "../components/ui/CtaBand.astro";
 import { localePath, site, t, type Locale, type RouteKey } from "../i18n";
 import { breadcrumbs } from "../lib/schema";
@@ -20,7 +22,9 @@ const meta = dict.meta[routeKey as "case-maver" | "case-passport" | "case-convat
 const link = CLIENT_LINKS[caseKey];
 const stack: readonly string[] = c.stack;
 const hasStack = showStack(stack);
-const sections = c.sections;
+type Section = { title: string; body: string; how: string; icon?: IconName; result?: string };
+const sections: readonly Section[] = c.sections as readonly Section[];
+const productCards = caseKey !== "convatec";
 const jsonLd = [
   {
     "@context": "https://schema.org",
@@ -67,13 +71,17 @@ const jsonLd = [
       <p>{c.solution}</p>
     </section>
 
-    {caseKey === "passport" ? (
+    {productCards ? (
       <div class="cards">
         {sections.map((s) => (
           <Card>
-            <div class="sec">
+            <div class="sec product-card">
+              {s.icon && <span class="picon"><Icon name={s.icon} size={24} /></span>}
               <h3>{s.title}</h3>
               <p>{s.body}</p>
+              {s.result && (
+                <p class="result"><span class="rlabel">{labels.result}:</span> {s.result}</p>
+              )}
               <details class="how">
                 <summary>{labels.how}</summary>
                 <p>{s.how}</p>
@@ -148,4 +156,7 @@ const jsonLd = [
   .how p { padding: 0 var(--space-4) var(--space-4); color: var(--text-muted); }
   .stack-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .cross { font-size: var(--step-1); }
+  .picon { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-md); background: var(--surface-2); color: var(--accent-a); }
+  .result { padding: var(--space-2) var(--space-3); border-inline-start: 3px solid var(--accent-a); background: var(--surface-2); border-radius: var(--radius-sm); }
+  .rlabel { font-weight: 700; }
 </style>

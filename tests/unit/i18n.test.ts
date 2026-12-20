@@ -69,7 +69,7 @@ describe("dictionaries", () => {
   });
   it("has required list lengths in both locales", () => {
     for (const d of [es, en]) {
-      expect(d.home.pillars.groups.flatMap((g) => g.items)).toHaveLength(8);
+      expect(d.home.pillars.groups.flatMap((g) => g.items)).toHaveLength(9);
       expect(d.solutions.pillars).toHaveLength(6);
       expect(d.about.team).toHaveLength(4);
       expect(d.home.faq.items.length).toBeGreaterThanOrEqual(4);
@@ -133,11 +133,12 @@ describe("round 9 polish: copy", () => {
 });
 
 describe("two pillars", () => {
-  const names = { en: ["AI Solutions", "AI Governance & Maturity"], es: ["Soluciones de IA", "Gobernanza y madurez de IA"] };
+  const names = { en: ["AI Solutions", "AI Strategy, Governance & Maturity"], es: ["Soluciones de IA", "Estrategia, gobernanza y madurez de IA"] };
   for (const [locale, d] of [["en", en], ["es", es]] as const) {
     it(`${locale}: homepage groups services under the two pillar names`, () => {
       expect(d.home.pillars.groups.map((g) => g.name)).toEqual(names[locale]);
-      expect(d.home.pillars.groups.map((g) => g.items.length)).toEqual([5, 3]);
+      expect(d.home.pillars.groups.map((g) => g.items.length)).toEqual([5, 4]);
+      expect(d.home.pillars.groups[1].items[0].title).toMatch(/^(AI strategy|Estrategia de IA)$/);
       expect(d.home.pillars.groups[0].items.at(-1)!.title).toContain("AEO");
     });
     it(`${locale}: services page lists AEO and the renamed governance service`, () => {
@@ -155,8 +156,8 @@ describe("two pillars", () => {
   it("hero and home titles name both pillars", () => {
     expect(en.home.hero.title).toBe("AI that pays back, governed from day one.");
     expect(es.home.hero.title).toBe("IA que se paga, gobernada desde el primer día.");
-    expect(en.meta.home.title).toBe("BixAI Studio | AI solutions and AI governance & maturity");
-    expect(es.meta.home.title).toBe("BixAI Studio | Soluciones de IA y gobernanza y madurez de IA");
+    expect(en.meta.home.title).toBe("BixAI Studio | AI solutions and AI strategy, governance & maturity");
+    expect(es.meta.home.title).toBe("BixAI Studio | Soluciones de IA y estrategia, gobernanza y madurez de IA");
   });
 });
 
@@ -194,5 +195,21 @@ describe("Services overview cards", () => {
       expect(d.solutions.jumpLabel.length).toBeGreaterThan(3);
     }
     expect(es.solutions.groups[0].summary).not.toEqual(en.solutions.groups[0].summary);
+  });
+});
+
+describe("pillar renamed to strategy, governance & maturity", () => {
+  it("old pillar name is gone", () => {
+    expect(JSON.stringify(en)).not.toMatch(/AI Governance & Maturity/);
+    expect(JSON.stringify(es)).not.toMatch(/Gobernanza y madurez de IA/);
+  });
+  it("CAIO role matches the pillar", () => {
+    expect(en.about.team[0].role).toBe("Chief AI Officer (CAIO) · AI Strategy, Governance & Maturity");
+    expect(es.about.team[0].role).toBe("Chief AI Officer (CAIO) · Estrategia, gobernanza y madurez de IA");
+  });
+  it("governance page lists strategy first", () => {
+    expect(en.governance.what[0].title).toBe("AI strategy and roadmap");
+    expect(es.governance.what[0].title).toBe("Estrategia de IA y hoja de ruta");
+    expect(en.governance.what).toHaveLength(3);
   });
 });

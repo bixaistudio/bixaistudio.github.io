@@ -26,6 +26,8 @@ Un portafolio de modelos y agentes que cubre detección de lavado de activos, pr
 
 Detección híbrida con aprendizaje automático y modelos de lenguaje de patrones sospechosos en transacciones, con prácticas de MLOps para mejora continua y escala.
 
+Resultado: Patrones sospechosos detectados, sobre una base MLOps pensada para la mejora continua.
+
 Cómo funciona
 
 Ingeniería de variables, detección de anomalías, LLM, MLflow, DVC.
@@ -33,6 +35,8 @@ Ingeniería de variables, detección de anomalías, LLM, MLflow, DVC.
 ### Precios dinámicos
 
 Segmentación de clientes y modelado de demanda que elevó los ingresos por comisión sin perder volumen.
+
+Resultado: Más ingresos por comisión sin perder volumen.
 
 Cómo funciona
 
@@ -42,6 +46,8 @@ KMeans, XGBoost.
 
 Pronóstico de demanda de efectivo por casete y estimación de inventario de seguridad por denominación, que redujo de forma significativa los faltantes de efectivo y mejoró la disponibilidad.
 
+Resultado: Menos faltantes de efectivo y mejor disponibilidad.
+
 Cómo funciona
 
 XGBoost, N-BEATS.
@@ -49,6 +55,8 @@ XGBoost, N-BEATS.
 ### Detección de defectos
 
 Detección temprana de defectos de software y hardware, con análisis de causa raíz asistido por modelos de lenguaje, que mejoró notablemente las tasas de detección.
+
+Resultado: Detección de defectos mucho más temprana.
 
 Cómo funciona
 

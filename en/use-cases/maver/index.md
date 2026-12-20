@@ -4,11 +4,11 @@ Source: https://bixaistudio.com/en/use-cases/maver/ (language: en). Markdown cop
 
 [← Back to use cases](https://bixaistudio.com/en/use-cases/)
 
-# Conversational agent and call auditing
+# Two products for a BPO operation
 
 MaverContact centers
 
-[www.maver.com](https://www.maver.com/)
+[www.invmaver.com](https://www.invmaver.com/)
 
 ## The outcome
 
@@ -20,23 +20,27 @@ A contact center operation needs shorter customer waits and a way to check compl
 
 ## The solution
 
-A conversational agent resolves routine interactions and escalates complex cases to people. ConversaIQ scores compliance and quality on every call.
+Two products work side by side. A conversational agent answers Maver's staff and customers from Maver's own knowledge and hands complex cases to people. ConversaIQ scores compliance and quality on every call.
 
--   ### Conversational agent
+### Conversational agent
 
-    Handles customer interactions and hands over to a person when the case calls for it.
+A conversational agent that retrieves answers in Maver's procedures and knowledge base, for Maver's staff and its customers, and hands over to a person when the case calls for it.
 
-    How it works
+Result: Aimed at shorter waits for customers and people freed up for complex cases.
 
-    Language-model agent with tools into Maver's systems and human escalation.
+How it works
 
--   ### ConversaIQ
+Language-model agent with retrieval over Maver's knowledge, tools into Maver's systems and human escalation.
 
-    Audits every call for compliance and quality and prioritizes what the team should review.
+### ConversaIQ
 
-    How it works
+Audits every call for compliance and quality and prioritizes what the team should review.
 
-    Transcription, language-model evaluation and escalation of uncertain verdicts to a stronger model.
+Result: Every call in the operation audited, not a sample.
+
+How it works
+
+Transcription, language-model evaluation and escalation of uncertain verdicts to a stronger model.
 
 ## Technology
 

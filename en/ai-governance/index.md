@@ -1,14 +1,18 @@
-# AI Governance & Maturity | BixAI Studio
+# AI Strategy, Governance & Maturity | BixAI Studio
 
 Source: https://bixaistudio.com/en/ai-governance/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
 
-# AI Governance & Maturity
+# AI Strategy, Governance & Maturity
 
 Govern your AI, and know where you stand.
 
 AI only pays back if people trust it. We help you set clear policies, owners and risk controls, measure your AI maturity and plan the next steps, with a team that also builds and runs AI.
 
 ## What we do
+
+### AI strategy and roadmap
+
+Priorities, an operating model and indicators to plan and track your AI initiatives.
 
 ### AI governance framework
 
@@ -17,10 +21,6 @@ Policies, owners, data quality, risk management and responsible use, written for
 ### AI maturity assessment
 
 Where you stand on data, people, processes and technology, step by step, so you know what to strengthen first.
-
-### Strategy and roadmap
-
-Priorities, an operating model and indicators to plan and track your AI initiatives.
 
 ## Typical deliverables
 

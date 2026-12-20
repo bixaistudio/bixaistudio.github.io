@@ -127,7 +127,7 @@ Podemos revisar qué leen hoy de ti los asistentes y agentes de IA, y qué convi
 
 [Hablemos](https://bixaistudio.com/es/contacto/)[Ver el Diagnóstico de valor en IA](https://bixaistudio.com/es/diagnostico-ia/)
 
-Autor: [Eduardo Toledo](https://www.linkedin.com/in/etechoptimist/), Chief AI Officer (CAIO) · Estrategia y Gobernanza de IA, BixAI Studio
+Autor: [Eduardo Toledo](https://www.linkedin.com/in/etechoptimist/), Chief AI Officer (CAIO) · Estrategia, gobernanza y madurez de IA, BixAI Studio
 
 ## Fuentes
 

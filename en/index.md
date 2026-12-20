@@ -1,4 +1,4 @@
-# BixAI Studio | AI solutions and AI governance & maturity
+# BixAI Studio | AI solutions and AI strategy, governance & maturity
 
 Source: https://bixaistudio.com/en/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
 
@@ -95,9 +95,17 @@ See details
 
 ](https://bixaistudio.com/en/services/#aeo)
 
-### AI Governance & Maturity
+### AI Strategy, Governance & Maturity
 
 [
+
+#### AI strategy
+
+Priorities, a use-case portfolio and a roadmap tied to your business goals.
+
+See details
+
+](https://bixaistudio.com/en/ai-governance/)[
 
 #### AI governance
 
@@ -143,7 +151,7 @@ Contact centers
 
 ### Maver
 
-A conversational agent and call auditing with ConversaIQ: shorter waits for customers and people freed up for complex cases.
+Two products: a conversational agent that answers from Maver's knowledge to support the BPO operation, and ConversaIQ to audit every call.
 
 Read the case
 

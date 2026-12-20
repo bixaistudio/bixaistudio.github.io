@@ -19,8 +19,8 @@ const icons: Record<string, IconName> = {
   "#data-mlops": "database",
   "#aeo": "scan-search",
 };
-// Governance group cards, in order: governance, maturity, assessment.
-const govIcons: IconName[] = ["shield-check", "gauge", "clipboard-check"];
+// Governance group cards, in order: strategy, governance, maturity, assessment.
+const govIcons: IconName[] = ["compass", "shield-check", "gauge", "clipboard-check"];
 ---
 
 <section id="pillars" class="section container" aria-labelledby="pillars-title">
@@ -31,7 +31,7 @@ const govIcons: IconName[] = ["shield-check", "gauge", "clipboard-check"];
   {p.groups.map((g, gi) => (
     <div class="group">
       <h3>{g.name}</h3>
-      <div class="grid">
+      <div class:list={["grid", { even: g.items.length % 2 === 0 && g.items.length % 3 !== 0 }]}>
         {g.items.map((item, i) => (
           <Card as="a" href={href(item.to)}>
             <div class="inner">
@@ -67,5 +67,6 @@ const govIcons: IconName[] = ["shield-check", "gauge", "clipboard-check"];
   }
   @media (min-width: 64rem) {
     .grid { grid-template-columns: repeat(3, 1fr); }
+    .grid.even { grid-template-columns: repeat(2, 1fr); }
   }
 </style>

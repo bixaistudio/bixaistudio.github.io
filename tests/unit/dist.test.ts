@@ -269,8 +269,8 @@ describe("round 9 polish: built pages", () => {
   });
 });
 
-describe("AI Governance & Maturity page", () => {
-  for (const [u, name, assess] of [["es/gobernanza-ia", "Gobernanza y madurez de IA", "/es/diagnostico-ia/"], ["en/ai-governance", "AI Governance & Maturity", "/en/ai-assessment/"]] as const) {
+describe("AI Strategy, Governance & Maturity page", () => {
+  for (const [u, name, assess] of [["es/gobernanza-ia", "Estrategia, gobernanza y madurez de IA", "/es/diagnostico-ia/"], ["en/ai-governance", "AI Strategy, Governance & Maturity", "/en/ai-assessment/"]] as const) {
     const file = join(DIST, u, "index.html");
     it(`${u}: one h1 with the pillar name`, () => {
       const h1s = [...read(file).matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => decodeEntities(m[1].replace(/<[^>]+>/g, "").trim()));

@@ -14,6 +14,6 @@ export function caseKeyFromRoute(routeKey: string): CaseKey {
 
 /** External client sites (URLs, not copy). Convatec intentionally has none. */
 export const CLIENT_LINKS: Partial<Record<CaseKey, string>> = {
-  maver: "https://www.maver.com",
+  maver: "https://www.invmaver.com",
   passport: "https://passporttechnology.com",
 };

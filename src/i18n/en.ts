@@ -61,8 +61,9 @@ export const en = {
           ],
         },
         {
-          name: "AI Governance & Maturity",
+          name: "AI Strategy, Governance & Maturity",
           items: [
+            { title: "AI strategy", body: "Priorities, a use-case portfolio and a roadmap tied to your business goals.", to: "governance" },
             { title: "AI governance", body: "Policies, owners, risk management and responsible use, so your AI is accountable from the start.", to: "governance" },
             { title: "AI maturity", body: "Where you stand on data, people, processes and technology, and the roadmap to the next level.", to: "governance" },
             { title: "AI assessment", body: "A 2 to 3 week assessment that finds the use cases that pay back. It can include an agent-visibility review.", to: "assessment" },
@@ -81,7 +82,7 @@ export const en = {
       subtitle: "Three areas where our work has been applied.",
       readCase: "Read the case",
       items: [
-        { client: "Maver", sector: "Contact centers", outcome: "A conversational agent and call auditing with ConversaIQ: shorter waits for customers and people freed up for complex cases." },
+        { client: "Maver", sector: "Contact centers", outcome: "Two products: a conversational agent that answers from Maver's knowledge to support the BPO operation, and ConversaIQ to audit every call." },
         { client: "Passport Technology", sector: "Fintech and ATM operations", outcome: "Analytics and agents for money-laundering detection, pricing, cash forecasting and defect detection." },
         { client: "Convatec Colombia", sector: "E-learning", outcome: "An assistant on the e-learning platform that answers learners' questions about the courses offered." },
       ],
@@ -154,12 +155,12 @@ export const en = {
   solutions: {
     agentsLandingLink: "Thinking of a WhatsApp assistant? See whether it pays off.",
     title: "Services",
-    subtitle: "Two pillars: AI solutions we build and run, and AI governance & maturity consulting.",
+    subtitle: "Two pillars: AI solutions we build and run, and AI strategy, governance & maturity consulting.",
     assessmentLink: "Not sure which service you need? Start with the AI Value Assessment.",
     howLabel: "How it works",
     groups: [
       { id: "ai-solutions", name: "AI Solutions", summary: "Agents, multi-agent systems, machine learning, data & MLOps and AEO: we build them and run them with you.", ids: ["ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"] },
-      { id: "governance-maturity", name: "AI Governance & Maturity", summary: "Governance, maturity and assessment: use AI with clear rules and know where you stand.", ids: ["ai-governance-maturity"] },
+      { id: "governance-maturity", name: "AI Strategy, Governance & Maturity", summary: "Strategy, governance, maturity and assessment: know where AI pays back, use it with clear rules and know where you stand.", ids: ["ai-governance-maturity"] },
     ],
     jumpLabel: "See services",
     deliverablesLabel: "Typical deliverables",
@@ -202,8 +203,8 @@ export const en = {
       },
       {
         id: "ai-governance-maturity",
-        title: "AI Governance & Maturity consulting",
-        pageLink: "See AI Governance & Maturity",
+        title: "AI Strategy, Governance & Maturity consulting",
+        pageLink: "See AI Strategy, Governance & Maturity",
         outcome: "We turn data and AI into reliable inputs for your organization's planning. We help you decide what to prioritize, how to organize and how to govern it, so your initiatives get delivered. This is a larger engagement than the AI Value Assessment, which is the usual first step.",
         how: "We start with a diagnosis, define the strategy and its governance, and support the implementation. Because the same team builds and runs AI and data systems, the recommendations are technically feasible and not just on paper.",
         deliverables: [
@@ -410,19 +411,19 @@ export const en = {
       subtitle: "Real projects where our work has been applied.",
       readCase: "Read the case",
     },
-    labels: { problem: "The challenge", solution: "The solution", outcome: "The outcome", stack: "Technology", how: "How it works", back: "Back to use cases" },
+    labels: { problem: "The challenge", solution: "The solution", outcome: "The outcome", stack: "Technology", how: "How it works", result: "Result", back: "Back to use cases" },
     maver: {
       client: "Maver",
       sector: "Contact centers",
-      title: "Conversational agent and call auditing",
-      summary: "An AI agent serves customers and ConversaIQ audits every call in the operation.",
+      title: "Two products for a BPO operation",
+      summary: "Two BixAI products support Maver's BPO operation: a conversational agent that answers from Maver's knowledge base, and ConversaIQ, which audits every call.",
       problem: "A contact center operation needs shorter customer waits and a way to check compliance and quality across its calls.",
-      solution: "A conversational agent resolves routine interactions and escalates complex cases to people. ConversaIQ scores compliance and quality on every call.",
+      solution: "Two products work side by side. A conversational agent answers Maver's staff and customers from Maver's own knowledge and hands complex cases to people. ConversaIQ scores compliance and quality on every call.",
       outcome: "An agent aimed at shorter waits for customers and people freed up for complex cases, and ConversaIQ to audit every call in the operation.",
       stack: ["AWS", "LLM", "Whisper", "Serverless"],
       sections: [
-        { title: "Conversational agent", body: "Handles customer interactions and hands over to a person when the case calls for it.", how: "Language-model agent with tools into Maver's systems and human escalation." },
-        { title: "ConversaIQ", body: "Audits every call for compliance and quality and prioritizes what the team should review.", how: "Transcription, language-model evaluation and escalation of uncertain verdicts to a stronger model." },
+        { title: "Conversational agent", icon: "book-search", body: "A conversational agent that retrieves answers in Maver's procedures and knowledge base, for Maver's staff and its customers, and hands over to a person when the case calls for it.", result: "Aimed at shorter waits for customers and people freed up for complex cases.", how: "Language-model agent with retrieval over Maver's knowledge, tools into Maver's systems and human escalation." },
+        { title: "ConversaIQ", icon: "audio-lines", body: "Audits every call for compliance and quality and prioritizes what the team should review.", result: "Every call in the operation audited, not a sample.", how: "Transcription, language-model evaluation and escalation of uncertain verdicts to a stronger model." },
       ],
     },
     passport: {
@@ -435,10 +436,10 @@ export const en = {
       outcome: "Higher revenue per transaction without losing volume, fewer cash-outs and much earlier defect detection.",
       stack: ["MLflow", "DVC", "XGBoost", "KMeans", "N-BEATS", "BERT", "LangGraph"],
       sections: [
-        { title: "AML detection", body: "Hybrid ML and LLM detection of suspicious transaction patterns, built on MLOps practices for continuous improvement and scale.", how: "Feature engineering, anomaly detection, LLM, MLflow, DVC." },
-        { title: "Dynamic pricing", body: "Customer segmentation and demand modeling that raised transaction-fee revenue while holding volume.", how: "KMeans, XGBoost." },
-        { title: "Cash forecasting", body: "Per-cassette cash demand forecasting and safety-stock estimates by denomination that meaningfully reduced cash-out events and improved uptime.", how: "XGBoost, N-BEATS." },
-        { title: "Defect detection", body: "Early detection of software and hardware defects with LLM-assisted root-cause analysis, sharply improving detection rates.", how: "BERT, LangGraph." },
+        { title: "AML detection", icon: "shield-alert", result: "Suspicious patterns flagged, on an MLOps base built for continuous improvement.", body: "Hybrid ML and LLM detection of suspicious transaction patterns, built on MLOps practices for continuous improvement and scale.", how: "Feature engineering, anomaly detection, LLM, MLflow, DVC." },
+        { title: "Dynamic pricing", icon: "tag", result: "Higher transaction-fee revenue while holding volume.", body: "Customer segmentation and demand modeling that raised transaction-fee revenue while holding volume.", how: "KMeans, XGBoost." },
+        { title: "Cash forecasting", icon: "banknote", result: "Fewer cash-out events and better uptime.", body: "Per-cassette cash demand forecasting and safety-stock estimates by denomination that meaningfully reduced cash-out events and improved uptime.", how: "XGBoost, N-BEATS." },
+        { title: "Defect detection", icon: "bug", result: "Much earlier defect detection.", body: "Early detection of software and hardware defects with LLM-assisted root-cause analysis, sharply improving detection rates.", how: "BERT, LangGraph." },
       ],
     },
     convatec: {
@@ -467,7 +468,7 @@ export const en = {
     whyTitle: "Why BixAI Studio",
     teamTitle: "Our team",
     team: [
-      { initials: "ET", name: "Eduardo Toledo", role: "Chief AI Officer (CAIO) · AI Strategy & Governance" },
+      { initials: "ET", name: "Eduardo Toledo", role: "Chief AI Officer (CAIO) · AI Strategy, Governance & Maturity" },
       { initials: "EP", name: "Eliana Pinto", role: "Operations Manager" },
       { initials: "AG", name: "Andrés Guataquirá", role: "Head of Software Development" },
       { initials: "PS", name: "Paula Sánchez", role: "Head of Big Data" },
@@ -507,16 +508,16 @@ export const en = {
     whatTitle: "What we do",
     what: [
       {
+        title: "AI strategy and roadmap",
+        body: "Priorities, an operating model and indicators to plan and track your AI initiatives."
+      },
+      {
         title: "AI governance framework",
         body: "Policies, owners, data quality, risk management and responsible use, written for how your company actually works."
       },
       {
         title: "AI maturity assessment",
         body: "Where you stand on data, people, processes and technology, step by step, so you know what to strengthen first."
-      },
-      {
-        title: "Strategy and roadmap",
-        body: "Priorities, an operating model and indicators to plan and track your AI initiatives."
       }
     ],
     deliverablesTitle: "Typical deliverables",
@@ -530,7 +531,7 @@ export const en = {
     tagline: "Practical AI for real businesses.",
     rights: "© {year} BixAI Studio",
     linkedin: "LinkedIn",
-    governance: "AI governance",
+    governance: "AI strategy & governance",
     navLabel: "Footer",
   },
   blog: {
@@ -564,17 +565,17 @@ export const en = {
   },
   meta: {
     whatsapp: { title: "WhatsApp assistant: does it pay off? | BixAI Studio", description: "Enter a quote and see what share of WhatsApp and chat contacts an AI assistant must resolve to pay off. Then test it with a 4 to 6 week pilot." },
-    home: { title: "BixAI Studio | AI solutions and AI governance & maturity", description: "We build AI agents, machine learning and data solutions, and help companies govern their AI and grow their AI maturity, in Colombia and Latin America." },
-    solutions: { title: "Services | BixAI Studio", description: "AI solutions (agents, machine learning, data and MLOps, AEO) and AI governance & maturity consulting: what we do and how it works." },
+    home: { title: "BixAI Studio | AI solutions and AI strategy, governance & maturity", description: "We build AI agents, machine learning and data solutions, and help companies plan, govern and mature their AI, in Colombia and Latin America." },
+    solutions: { title: "Services | BixAI Studio", description: "AI solutions (agents, machine learning, data and MLOps, AEO) and AI strategy, governance & maturity consulting: what we do and how it works." },
     assessment: { title: "AI Value Assessment | BixAI Studio", description: "A fixed-scope assessment of 2 to 3 weeks that finds the AI use cases that pay back, with a business case and a roadmap." },
     conversaiq: { title: "ConversaIQ | Speech analytics | BixAI Studio", description: "ConversaIQ automatically audits compliance and quality on every call, with a human review queue and cost visibility." },
     cases: { title: "Use cases | BixAI Studio", description: "AI projects for Maver, Passport Technology and Convatec Colombia: conversational agents, call auditing, analytics and learning assistants." },
-    "case-maver": { title: "Maver: conversational agent and ConversaIQ | BixAI Studio", description: "How an AI agent and call auditing with ConversaIQ improve a contact center: shorter waits and people freed up for complex cases." },
+    "case-maver": { title: "Maver: conversational agent and ConversaIQ | BixAI Studio", description: "Two BixAI products for a BPO: a conversational agent on Maver's knowledge base for staff and customers, and ConversaIQ to audit every call." },
     "case-passport": { title: "Passport Technology: analytics and agents | BixAI Studio", description: "Analytics and agents for Passport Technology: money-laundering detection, dynamic pricing, cash forecasting and defect detection for ATMs." },
     "case-convatec": { title: "Convatec Colombia: learning assistant | BixAI Studio", description: "How BixAI built an assistant on Convatec Colombia's e-learning platform that answers learners' questions about the courses offered." },
     about: { title: "About | BixAI Studio", description: "Meet the BixAI Studio team and the practical approach we take to putting AI, machine learning and data into real operations." },
     blog: { title: "Blog | BixAI Studio", description: "Stories and practical guides on AI agents, agentic engine optimization and data for businesses in Colombia and Latin America." },
-    governance: { title: "AI Governance & Maturity | BixAI Studio", description: "AI governance and AI maturity consulting in Colombia: policies, owners, risk and responsible use, a maturity assessment and a roadmap." },
+    governance: { title: "AI Strategy, Governance & Maturity | BixAI Studio", description: "AI strategy, governance and maturity consulting in Colombia: a roadmap, policies, owners, risk and responsible use, and a maturity assessment." },
     contact: { title: "Contact | BixAI Studio", description: "Contact BixAI Studio by WhatsApp, email or form. Tell us about your business and what you want to automate with artificial intelligence." },
   },
 } satisfies Dictionary;

@@ -61,8 +61,9 @@ export const es = {
           ],
         },
         {
-          name: "Gobernanza y madurez de IA",
+          name: "Estrategia, gobernanza y madurez de IA",
           items: [
+            { title: "Estrategia de IA", body: "Prioridades, un portafolio de casos de uso y una hoja de ruta ligados a los objetivos de tu negocio.", to: "governance" },
             { title: "Gobernanza de IA", body: "Políticas, responsables, gestión de riesgos y uso responsable, para que tu IA tenga responsables claros desde el inicio.", to: "governance" },
             { title: "Madurez en IA", body: "Dónde estás en datos, personas, procesos y tecnología, y la hoja de ruta para el siguiente nivel.", to: "governance" },
             { title: "Diagnóstico de IA", body: "Un diagnóstico de 2 a 3 semanas que encuentra los casos de uso que se pagan. Puede incluir una revisión de visibilidad para agentes.", to: "assessment" },
@@ -81,7 +82,7 @@ export const es = {
       subtitle: "Tres frentes donde hemos aplicado nuestro trabajo.",
       readCase: "Leer el caso",
       items: [
-        { client: "Maver", sector: "Centros de contacto", outcome: "Agente conversacional y auditoría de llamadas con ConversaIQ: menos espera para el cliente y personas libres para los casos complejos." },
+        { client: "Maver", sector: "Centros de contacto", outcome: "Dos productos: un agente conversacional que consulta el conocimiento de Maver para apoyar la operación BPO, y ConversaIQ para auditar cada llamada." },
         { client: "Passport Technology", sector: "Fintech y operación de cajeros", outcome: "Analítica y agentes para detectar lavado de activos, fijar precios, pronosticar efectivo y detectar fallas." },
         { client: "Convatec Colombia", sector: "Educación en línea", outcome: "Asistente en la plataforma de e-learning que responde las preguntas de los alumnos sobre los cursos ofrecidos." },
       ],
@@ -154,12 +155,12 @@ export const es = {
   solutions: {
     agentsLandingLink: "¿Piensas en un asistente de WhatsApp? Mira si se paga.",
     title: "Servicios",
-    subtitle: "Dos pilares: soluciones de IA que construimos y operamos, y consultoría en gobernanza y madurez de IA.",
+    subtitle: "Dos pilares: soluciones de IA que construimos y operamos, y consultoría en estrategia, gobernanza y madurez de IA.",
     assessmentLink: "¿No sabes qué servicio necesitas? Empieza con el diagnóstico de valor en IA.",
     howLabel: "Cómo funciona",
     groups: [
       { id: "ai-solutions", name: "Soluciones de IA", summary: "Agentes, sistemas multiagente, aprendizaje automático, datos y MLOps, y AEO: los construimos y los operamos contigo.", ids: ["ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"] },
-      { id: "governance-maturity", name: "Gobernanza y madurez de IA", summary: "Gobernanza, madurez y diagnóstico: usa la IA con reglas claras y conoce en qué nivel estás.", ids: ["ai-governance-maturity"] },
+      { id: "governance-maturity", name: "Estrategia, gobernanza y madurez de IA", summary: "Estrategia, gobernanza, madurez y diagnóstico: descubre dónde se paga la IA, úsala con reglas claras y conoce en qué nivel estás.", ids: ["ai-governance-maturity"] },
     ],
     jumpLabel: "Ver servicios",
     deliverablesLabel: "Entregables típicos",
@@ -202,8 +203,8 @@ export const es = {
       },
       {
         id: "ai-governance-maturity",
-        title: "Consultoría en gobernanza y madurez de IA",
-        pageLink: "Ver Gobernanza y madurez de IA",
+        title: "Consultoría en estrategia, gobernanza y madurez de IA",
+        pageLink: "Ver Estrategia, gobernanza y madurez de IA",
         outcome: "Convertimos los datos y la IA en insumos confiables para la planeación de tu organización. Te acompañamos a definir qué priorizar, cómo organizarte y cómo gobernarlo, para que las iniciativas se cumplan. Es un trabajo más amplio que el Diagnóstico de valor en IA, que suele ser el primer paso.",
         how: "Partimos de un diagnóstico, definimos la estrategia y su gobernanza, y acompañamos la implementación. Como el mismo equipo construye y opera sistemas de IA y datos, las recomendaciones son viables técnicamente y no solo en papel.",
         deliverables: [
@@ -410,19 +411,19 @@ export const es = {
       subtitle: "Proyectos reales donde se ha aplicado nuestro trabajo.",
       readCase: "Leer el caso",
     },
-    labels: { problem: "El reto", solution: "La solución", outcome: "El resultado", stack: "Tecnología", how: "Cómo funciona", back: "Volver a casos de uso" },
+    labels: { problem: "El reto", solution: "La solución", outcome: "El resultado", stack: "Tecnología", how: "Cómo funciona", result: "Resultado", back: "Volver a casos de uso" },
     maver: {
       client: "Maver",
       sector: "Centros de contacto",
-      title: "Agente conversacional y auditoría de llamadas",
-      summary: "Un agente de IA atiende a los clientes y ConversaIQ audita cada llamada de la operación.",
+      title: "Dos productos para una operación BPO",
+      summary: "Dos productos de BixAI apoyan la operación BPO de Maver: un agente conversacional que consulta el conocimiento de Maver y ConversaIQ, que audita cada llamada.",
       problem: "Una operación de contact center necesita reducir las esperas de los clientes y revisar el cumplimiento y la calidad de sus llamadas.",
-      solution: "Un agente conversacional resuelve las interacciones habituales y escala los casos complejos a personas. ConversaIQ evalúa cumplimiento y calidad de todas las llamadas.",
+      solution: "Dos productos trabajan juntos. Un agente conversacional responde al equipo de Maver y a sus clientes con el conocimiento propio de Maver y pasa los casos complejos a personas. ConversaIQ evalúa cumplimiento y calidad de todas las llamadas.",
       outcome: "Un agente orientado a menos espera para los clientes y a dejar a las personas libres para los casos complejos, y ConversaIQ para auditar todas las llamadas de la operación.",
       stack: ["AWS", "LLM", "Whisper", "Serverless"],
       sections: [
-        { title: "Agente conversacional", body: "Atiende las interacciones con clientes y entrega a una persona cuando el caso lo requiere.", how: "Agente con modelo de lenguaje, herramientas hacia los sistemas de Maver y escalamiento a humanos." },
-        { title: "ConversaIQ", body: "Audita cada llamada en cumplimiento y calidad, y prioriza lo que debe revisar el equipo.", how: "Transcripción, evaluación con modelo de lenguaje y escalamiento de veredictos inciertos a un modelo más potente." },
+        { title: "Agente conversacional", icon: "book-search", body: "Un agente que encuentra respuestas en los procedimientos y la base de conocimiento de Maver, para el equipo de Maver y para sus clientes, y entrega a una persona cuando el caso lo requiere.", result: "Orientado a menos espera para los clientes y a dejar personas libres para los casos complejos.", how: "Agente con modelo de lenguaje, recuperación sobre el conocimiento de Maver, herramientas hacia sus sistemas y escalamiento a humanos." },
+        { title: "ConversaIQ", icon: "audio-lines", body: "Audita cada llamada en cumplimiento y calidad, y prioriza lo que debe revisar el equipo.", result: "Todas las llamadas de la operación auditadas, no una muestra.", how: "Transcripción, evaluación con modelo de lenguaje y escalamiento de veredictos inciertos a un modelo más potente." },
       ],
     },
     passport: {
@@ -435,10 +436,10 @@ export const es = {
       outcome: "Mayores ingresos por transacción sin perder volumen, menos faltantes de efectivo y una detección de defectos mucho más temprana.",
       stack: ["MLflow", "DVC", "XGBoost", "KMeans", "N-BEATS", "BERT", "LangGraph"],
       sections: [
-        { title: "Detección de lavado de activos", body: "Detección híbrida con aprendizaje automático y modelos de lenguaje de patrones sospechosos en transacciones, con prácticas de MLOps para mejora continua y escala.", how: "Ingeniería de variables, detección de anomalías, LLM, MLflow, DVC." },
-        { title: "Precios dinámicos", body: "Segmentación de clientes y modelado de demanda que elevó los ingresos por comisión sin perder volumen.", how: "KMeans, XGBoost." },
-        { title: "Pronóstico de efectivo", body: "Pronóstico de demanda de efectivo por casete y estimación de inventario de seguridad por denominación, que redujo de forma significativa los faltantes de efectivo y mejoró la disponibilidad.", how: "XGBoost, N-BEATS." },
-        { title: "Detección de defectos", body: "Detección temprana de defectos de software y hardware, con análisis de causa raíz asistido por modelos de lenguaje, que mejoró notablemente las tasas de detección.", how: "BERT, LangGraph." },
+        { title: "Detección de lavado de activos", icon: "shield-alert", result: "Patrones sospechosos detectados, sobre una base MLOps pensada para la mejora continua.", body: "Detección híbrida con aprendizaje automático y modelos de lenguaje de patrones sospechosos en transacciones, con prácticas de MLOps para mejora continua y escala.", how: "Ingeniería de variables, detección de anomalías, LLM, MLflow, DVC." },
+        { title: "Precios dinámicos", icon: "tag", result: "Más ingresos por comisión sin perder volumen.", body: "Segmentación de clientes y modelado de demanda que elevó los ingresos por comisión sin perder volumen.", how: "KMeans, XGBoost." },
+        { title: "Pronóstico de efectivo", icon: "banknote", result: "Menos faltantes de efectivo y mejor disponibilidad.", body: "Pronóstico de demanda de efectivo por casete y estimación de inventario de seguridad por denominación, que redujo de forma significativa los faltantes de efectivo y mejoró la disponibilidad.", how: "XGBoost, N-BEATS." },
+        { title: "Detección de defectos", icon: "bug", result: "Detección de defectos mucho más temprana.", body: "Detección temprana de defectos de software y hardware, con análisis de causa raíz asistido por modelos de lenguaje, que mejoró notablemente las tasas de detección.", how: "BERT, LangGraph." },
       ],
     },
     convatec: {
@@ -467,7 +468,7 @@ export const es = {
     whyTitle: "Por qué BixAI Studio",
     teamTitle: "Nuestro equipo",
     team: [
-      { initials: "ET", name: "Eduardo Toledo", role: "Chief AI Officer (CAIO) · Estrategia y Gobernanza de IA" },
+      { initials: "ET", name: "Eduardo Toledo", role: "Chief AI Officer (CAIO) · Estrategia, gobernanza y madurez de IA" },
       { initials: "EP", name: "Eliana Pinto", role: "Gerente de Operaciones" },
       { initials: "AG", name: "Andrés Guataquirá", role: "Líder de Desarrollo de Software" },
       { initials: "PS", name: "Paula Sánchez", role: "Directora de Big Data" },
@@ -507,16 +508,16 @@ export const es = {
     whatTitle: "Qué hacemos",
     what: [
       {
+        title: "Estrategia de IA y hoja de ruta",
+        body: "Prioridades, un modelo operativo e indicadores para planear y dar seguimiento a tus iniciativas de IA."
+      },
+      {
         title: "Marco de gobernanza de IA",
         body: "Políticas, responsables, calidad de datos, gestión de riesgos y uso responsable, pensados para cómo funciona tu empresa en realidad."
       },
       {
         title: "Diagnóstico de madurez en IA",
         body: "Dónde estás en datos, personas, procesos y tecnología, paso a paso, para que sepas qué fortalecer primero."
-      },
-      {
-        title: "Estrategia y hoja de ruta",
-        body: "Prioridades, un modelo operativo e indicadores para planear y dar seguimiento a tus iniciativas de IA."
       }
     ],
     deliverablesTitle: "Entregables típicos",
@@ -530,7 +531,7 @@ export const es = {
     tagline: "IA práctica para negocios reales.",
     rights: "© {year} BixAI Studio",
     linkedin: "LinkedIn",
-    governance: "Gobernanza de IA",
+    governance: "Estrategia y gobernanza de IA",
     navLabel: "Pie de página",
   },
   blog: {
@@ -564,17 +565,17 @@ export const es = {
   },
   meta: {
     whatsapp: { title: "Asistente de WhatsApp: ¿se paga? | BixAI Studio", description: "Ingresa una cotización y mira qué proporción de contactos de WhatsApp y chat debe resolver un asistente de IA para pagarse. Pruébalo con un piloto." },
-    home: { title: "BixAI Studio | Soluciones de IA y gobernanza y madurez de IA", description: "Construimos agentes de IA, aprendizaje automático y soluciones de datos, y ayudamos a gobernar la IA y a crecer en madurez, en Colombia y Latinoamérica." },
-    solutions: { title: "Servicios | BixAI Studio", description: "Soluciones de IA (agentes, aprendizaje automático, datos y MLOps, AEO) y consultoría en gobernanza y madurez de IA: qué hacemos y cómo funciona." },
+    home: { title: "BixAI Studio | Soluciones de IA y estrategia, gobernanza y madurez de IA", description: "Construimos agentes de IA, aprendizaje automático y soluciones de datos, y ayudamos a planear, gobernar y hacer crecer tu IA, en Colombia y Latinoamérica." },
+    solutions: { title: "Servicios | BixAI Studio", description: "Soluciones de IA (agentes, aprendizaje automático, datos y MLOps, AEO) y consultoría en estrategia, gobernanza y madurez de IA: qué hacemos y cómo funciona." },
     assessment: { title: "Diagnóstico de valor en IA | BixAI Studio", description: "Un diagnóstico de alcance fijo, de 2 a 3 semanas, que identifica los casos de uso de IA que se pagan, con caso de negocio y hoja de ruta." },
     conversaiq: { title: "ConversaIQ | Analítica de voz | BixAI Studio", description: "Audita automáticamente el cumplimiento y la calidad de cada llamada, con cola de revisión humana y visibilidad de costos." },
     cases: { title: "Casos de uso | BixAI Studio", description: "Proyectos de IA para Maver, Passport Technology y Convatec Colombia: agentes conversacionales, auditoría de llamadas, analítica y asistentes." },
-    "case-maver": { title: "Maver: agente conversacional y ConversaIQ | BixAI Studio", description: "Cómo un agente de IA y la auditoría de llamadas con ConversaIQ mejoran un centro de contacto: menos espera y más tiempo para casos complejos." },
+    "case-maver": { title: "Maver: agente conversacional y ConversaIQ | BixAI Studio", description: "Dos productos para un BPO: un agente conversacional con el conocimiento de Maver, para el equipo y los clientes, y ConversaIQ para auditar cada llamada." },
     "case-passport": { title: "Passport Technology: analítica y agentes | BixAI Studio", description: "Detección de lavado de activos, precios dinámicos, pronóstico de efectivo y detección de defectos para cajeros automáticos." },
     "case-convatec": { title: "Convatec Colombia: asistente de aprendizaje | BixAI Studio", description: "Cómo BixAI creó un asistente en la plataforma de e-learning de Convatec Colombia que responde las preguntas de los alumnos sobre los cursos." },
     about: { title: "Nosotros | BixAI Studio", description: "Conoce al equipo de BixAI Studio y el enfoque práctico con el que llevamos la IA, el machine learning y los datos a operaciones reales." },
     blog: { title: "Blog | BixAI Studio", description: "Historias y guías prácticas sobre agentes de IA, optimización agéntica y datos para empresas de Colombia y Latinoamérica." },
-    governance: { title: "Gobernanza y madurez de IA | BixAI Studio", description: "Consultoría en gobernanza y madurez de IA en Colombia: políticas, responsables, riesgos y uso responsable, un diagnóstico de madurez y una hoja de ruta." },
+    governance: { title: "Estrategia, gobernanza y madurez de IA | BixAI Studio", description: "Consultoría en estrategia, gobernanza y madurez de IA en Colombia: hoja de ruta, políticas, responsables, riesgos y un diagnóstico de madurez." },
     contact: { title: "Contacto | BixAI Studio", description: "Contacta a BixAI Studio por WhatsApp, correo o formulario. Cuéntanos sobre tu negocio y qué quieres automatizar con inteligencia artificial." },
   } as Record<RouteKey, { title: string; description: string }>,
 };

@@ -2,8 +2,8 @@ import { expect, test } from "./fixtures";
 
 const data = {
   en: {
-    groups: ["AI Solutions", "AI Governance & Maturity"],
-    pillarHrefs: ["/en/services/#ai-agents", "/en/services/#multi-agent", "/en/services/#machine-learning", "/en/services/#data-mlops", "/en/services/#aeo", "/en/ai-governance/", "/en/ai-governance/", "/en/ai-assessment/"],
+    groups: ["AI Solutions", "AI Strategy, Governance & Maturity"],
+    pillarHrefs: ["/en/services/#ai-agents", "/en/services/#multi-agent", "/en/services/#machine-learning", "/en/services/#data-mlops", "/en/services/#aeo", "/en/ai-governance/", "/en/ai-governance/", "/en/ai-governance/", "/en/ai-assessment/"],
     cta: "Book a call",
     contact: "/en/contact/",
     assessment: "/en/ai-assessment/",
@@ -14,8 +14,8 @@ const data = {
     cases: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"],
   },
   es: {
-    groups: ["Soluciones de IA", "Gobernanza y madurez de IA"],
-    pillarHrefs: ["/es/servicios/#ai-agents", "/es/servicios/#multi-agent", "/es/servicios/#machine-learning", "/es/servicios/#data-mlops", "/es/servicios/#aeo", "/es/gobernanza-ia/", "/es/gobernanza-ia/", "/es/diagnostico-ia/"],
+    groups: ["Soluciones de IA", "Estrategia, gobernanza y madurez de IA"],
+    pillarHrefs: ["/es/servicios/#ai-agents", "/es/servicios/#multi-agent", "/es/servicios/#machine-learning", "/es/servicios/#data-mlops", "/es/servicios/#aeo", "/es/gobernanza-ia/", "/es/gobernanza-ia/", "/es/gobernanza-ia/", "/es/diagnostico-ia/"],
     cta: "Agenda una llamada",
     contact: "/es/contacto/",
     assessment: "/es/diagnostico-ia/",
@@ -39,9 +39,9 @@ for (const locale of ["en", "es"] as const) {
       await expect(page.locator("h1")).toHaveCount(1);
     });
 
-    test("two pillar groups with eight cards", async ({ page }) => {
+    test("two pillar groups with nine cards", async ({ page }) => {
       await expect(page.locator("#pillars h3")).toHaveText([...d.groups]);
-      await expect(page.locator("#pillars h4")).toHaveCount(8);
+      await expect(page.locator("#pillars h4")).toHaveCount(9);
     });
 
     test("pillar cards link to services anchors, the governance page and the assessment", async ({ page }) => {
@@ -128,3 +128,14 @@ for (const locale of ["en", "es"] as const) {
     });
   });
 }
+
+test("four-card governance group shows as two rows of two on desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/en/");
+  const cards = page.locator("#pillars .group").nth(1).locator(".grid > *");
+  await expect(cards).toHaveCount(4);
+  const tops = await cards.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(tops[0]).toBe(tops[1]);
+  expect(tops[2]).toBe(tops[3]);
+  expect(tops[2]).toBeGreaterThan(tops[0]);
+});

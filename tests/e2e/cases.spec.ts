@@ -73,3 +73,13 @@ for (const loc of ["es", "en"] as const) {
     });
   });
 }
+
+for (const [path, n] of [["/es/casos-de-uso/maver/", 2], ["/en/use-cases/maver/", 2], ["/es/casos-de-uso/passport/", 4], ["/en/use-cases/passport/", 4]] as const) {
+  test(`${path} shows ${n} product cards`, async ({ page }) => {
+    await page.goto(path);
+    const cards = page.locator("main .product-card");
+    await expect(cards).toHaveCount(n);
+    for (let i = 0; i < n; i++) await expect(cards.nth(i).locator("h3")).toHaveCount(1);
+    if (path.includes("maver")) await expect(page.locator('main a[href="https://www.invmaver.com"]')).toHaveCount(1);
+  });
+}

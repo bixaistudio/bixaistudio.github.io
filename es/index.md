@@ -1,4 +1,4 @@
-# BixAI Studio | Soluciones de IA y gobernanza y madurez de IA
+# BixAI Studio | Soluciones de IA y estrategia, gobernanza y madurez de IA
 
 Source: https://bixaistudio.com/es/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
 
@@ -95,9 +95,17 @@ Ver detalle
 
 ](https://bixaistudio.com/es/servicios/#aeo)
 
-### Gobernanza y madurez de IA
+### Estrategia, gobernanza y madurez de IA
 
 [
+
+#### Estrategia de IA
+
+Prioridades, un portafolio de casos de uso y una hoja de ruta ligados a los objetivos de tu negocio.
+
+Ver detalle
+
+](https://bixaistudio.com/es/gobernanza-ia/)[
 
 #### Gobernanza de IA
 
@@ -143,7 +151,7 @@ Centros de contacto
 
 ### Maver
 
-Agente conversacional y auditoría de llamadas con ConversaIQ: menos espera para el cliente y personas libres para los casos complejos.
+Dos productos: un agente conversacional que consulta el conocimiento de Maver para apoyar la operación BPO, y ConversaIQ para auditar cada llamada.
 
 Leer el caso
 

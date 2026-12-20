@@ -26,6 +26,8 @@ A portfolio of models and agents covering money-laundering detection, dynamic pr
 
 Hybrid ML and LLM detection of suspicious transaction patterns, built on MLOps practices for continuous improvement and scale.
 
+Result: Suspicious patterns flagged, on an MLOps base built for continuous improvement.
+
 How it works
 
 Feature engineering, anomaly detection, LLM, MLflow, DVC.
@@ -33,6 +35,8 @@ Feature engineering, anomaly detection, LLM, MLflow, DVC.
 ### Dynamic pricing
 
 Customer segmentation and demand modeling that raised transaction-fee revenue while holding volume.
+
+Result: Higher transaction-fee revenue while holding volume.
 
 How it works
 
@@ -42,6 +46,8 @@ KMeans, XGBoost.
 
 Per-cassette cash demand forecasting and safety-stock estimates by denomination that meaningfully reduced cash-out events and improved uptime.
 
+Result: Fewer cash-out events and better uptime.
+
 How it works
 
 XGBoost, N-BEATS.
@@ -49,6 +55,8 @@ XGBoost, N-BEATS.
 ### Defect detection
 
 Early detection of software and hardware defects with LLM-assisted root-cause analysis, sharply improving detection rates.
+
+Result: Much earlier defect detection.
 
 How it works
 

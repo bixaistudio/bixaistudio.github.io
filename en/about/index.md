@@ -46,7 +46,7 @@ A short, measurable process from idea to operation.
 
 ### Eduardo Toledo
 
-Chief AI Officer (CAIO) · AI Strategy & Governance
+Chief AI Officer (CAIO) · AI Strategy, Governance & Maturity
 
 ### Eliana Pinto
 
