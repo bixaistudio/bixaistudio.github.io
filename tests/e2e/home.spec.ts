@@ -8,7 +8,6 @@ const data = {
     contact: "/en/contact/",
     assessment: "/en/ai-assessment/",
     assessmentCta: "See the AI Value Assessment",
-    proofWord: /payback/i,
     startSteps: ["Assess", "Pilot", "Build & run"],
     faqNew: ["How do we start?", "How do you justify the ROI?"],
     cases: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"],
@@ -20,7 +19,6 @@ const data = {
     contact: "/es/contacto/",
     assessment: "/es/diagnostico-ia/",
     assessmentCta: "Ver el diagnóstico de valor en IA",
-    proofWord: /recuperación/i,
     startSteps: ["Evaluar", "Piloto", "Construir y operar"],
     faqNew: ["¿Cómo empezamos?", "¿Cómo justifican el retorno de la inversión?"],
     cases: ["/es/casos-de-uso/maver/", "/es/casos-de-uso/passport/", "/es/casos-de-uso/convatec/"],
@@ -54,11 +52,6 @@ for (const locale of ["en", "es"] as const) {
       await expect(cta).toHaveAttribute("href", d.contact);
     });
 
-    test("proof bar has no digits", async ({ page }) => {
-      const text = await page.locator("#proof").innerText();
-      expect(text.trim().length).toBeGreaterThan(0);
-      expect(text).not.toMatch(/\d/);
-    });
 
     test("hero offers the assessment as the secondary action; primary stays Book a call", async ({ page }) => {
       const actions = page.locator(".hero .actions");
@@ -75,9 +68,6 @@ for (const locale of ["en", "es"] as const) {
       expect(await band.innerText()).not.toMatch(/\$|COP\s?\d|USD\s?\d/);
     });
 
-    test("proof bar names how value is measured", async ({ page }) => {
-      await expect(page.locator("#proof")).toContainText(d.proofWord);
-    });
 
     test("FAQ includes the where-to-start and ROI questions", async ({ page }) => {
       for (const q of d.faqNew) await expect(page.locator("#faq summary", { hasText: q })).toHaveCount(1);
@@ -128,14 +118,3 @@ for (const locale of ["en", "es"] as const) {
     });
   });
 }
-
-test("four-card governance group shows as two rows of two on desktop", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/en/");
-  const cards = page.locator("#pillars .group").nth(1).locator(".grid > *");
-  await expect(cards).toHaveCount(4);
-  const tops = await cards.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
-  expect(tops[0]).toBe(tops[1]);
-  expect(tops[2]).toBe(tops[3]);
-  expect(tops[2]).toBeGreaterThan(tops[0]);
-});

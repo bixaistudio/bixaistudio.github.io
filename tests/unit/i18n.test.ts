@@ -73,7 +73,6 @@ describe("dictionaries", () => {
       expect(d.solutions.pillars).toHaveLength(6);
       expect(d.about.team).toHaveLength(4);
       expect(d.home.faq.items.length).toBeGreaterThanOrEqual(4);
-      expect(d.home.how.steps).toHaveLength(4);
       expect(d.offers.steps.map((s) => s.key)).toEqual(["assess", "pilot", "build"]);
       expect(d.offers.steps.map((s) => "credit" in s)).toEqual([true, true, false]); // only assess and pilot fees are credited forward
       // credits are conditional: the intro must say so and must not promise "never pay twice"
@@ -84,7 +83,7 @@ describe("dictionaries", () => {
       expect(fees).not.toMatch(/directly to your business account|directamente a la cuenta/i);
       expect(fees).toMatch(/provider|proveedor/i);
       expect(JSON.stringify(d.offers)).not.toMatch(/\$|COP\s?\d|USD\s?\d/); // no prices on the ladder
-      expect(d.home.proof.items).toHaveLength(4);
+      expect(d.home.hero.subtitle.length).toBeLessThanOrEqual(170);
       expect(d.assessment.get).toHaveLength(6);
       expect(d.assessment.timeline.steps).toHaveLength(3);
       expect(Object.keys(d.assessment.calculator.fields)).toEqual(Object.keys(es.assessment.calculator.fields));

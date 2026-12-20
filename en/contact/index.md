@@ -2,9 +2,7 @@
 
 Source: https://bixaistudio.com/en/contact/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
 
-# Contact
-
-Let's talk
+# Let's talk
 
 Tell us about your business and what you'd like to automate. We'll reach out to schedule a call.
 

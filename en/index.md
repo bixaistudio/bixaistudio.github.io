@@ -2,20 +2,13 @@
 
 Source: https://bixaistudio.com/en/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
 
-BixAI Studio
-
 # AI that pays back, governed from day one.
 
-We build AI and machine learning solutions, and we help you govern them and measure your AI maturity. Start with a short assessment that finds the use cases worth doing and the risks worth settling first.
+We build AI solutions and help you plan and govern them. Start with a short assessment: which use cases pay back and which risks to settle first.
 
 [Book a call](https://bixaistudio.com/en/contact/)[See the AI Value Assessment](https://bixaistudio.com/en/ai-assessment/)
 
-How we measure value
-
--   Payback period
--   Cost per task
--   Time to value
--   Return on intelligence
+We measure what finance cares about: payback period, cost per task and time to value.
 
 ## Start here, not with a big project
 
@@ -53,83 +46,72 @@ The team that builds your AI also helps you govern it, so the advice is practica
 
 ### AI Solutions
 
-[
+-   [
 
-#### AI Agents
+    #### AI Agents
 
-Assistants that serve customers and carry out tasks inside your systems.
+    Assistants that serve customers and carry out tasks inside your systems.
 
-See details
+    ](https://bixaistudio.com/en/services/#ai-agents)
+-   [
 
-](https://bixaistudio.com/en/services/#ai-agents)[
+    #### Multi-Agent Systems
 
-#### Multi-Agent Systems
+    Teams of agents that split the work, check each other and escalate to a person when needed.
 
-Teams of agents that split the work, check each other and escalate to a person when needed.
+    ](https://bixaistudio.com/en/services/#multi-agent)
+-   [
 
-See details
+    #### Machine Learning
 
-](https://bixaistudio.com/en/services/#multi-agent)[
+    Models that forecast demand, segment customers and detect anomalies.
 
-#### Machine Learning
+    ](https://bixaistudio.com/en/services/#machine-learning)
+-   [
 
-Models that forecast demand, segment customers and detect anomalies.
+    #### Data & MLOps
 
-See details
+    Pipelines, experiment tracking and continuous deployment so models keep working in production.
 
-](https://bixaistudio.com/en/services/#machine-learning)[
+    ](https://bixaistudio.com/en/services/#data-mlops)
+-   [
 
-#### Data & MLOps
+    #### Agentic Engine Optimization (AEO)
 
-Pipelines, experiment tracking and continuous deployment so models keep working in production.
+    Make your website readable and usable by AI agents, and measure whether assistants find you.
 
-See details
-
-](https://bixaistudio.com/en/services/#data-mlops)[
-
-#### Agentic Engine Optimization (AEO)
-
-Make your website readable and usable by AI agents, and measure whether assistants find you.
-
-See details
-
-](https://bixaistudio.com/en/services/#aeo)
+    ](https://bixaistudio.com/en/services/#aeo)
 
 ### AI Strategy, Governance & Maturity
 
-[
+-   [
 
-#### AI strategy
+    #### AI strategy
 
-Priorities, a use-case portfolio and a roadmap tied to your business goals.
+    Priorities, a use-case portfolio and a roadmap tied to your business goals.
 
-See details
+    ](https://bixaistudio.com/en/ai-governance/)
+-   [
 
-](https://bixaistudio.com/en/ai-governance/)[
+    #### AI governance
 
-#### AI governance
+    Policies, owners, risk management and responsible use, so your AI is accountable from the start.
 
-Policies, owners, risk management and responsible use, so your AI is accountable from the start.
+    ](https://bixaistudio.com/en/ai-governance/)
+-   [
 
-See details
+    #### AI maturity
 
-](https://bixaistudio.com/en/ai-governance/)[
+    Where you stand on data, people, processes and technology, and the roadmap to the next level.
 
-#### AI maturity
+    ](https://bixaistudio.com/en/ai-governance/)
+-   [
 
-Where you stand on data, people, processes and technology, and the roadmap to the next level.
+    #### AI assessment
 
-See details
+    A 2 to 3 week assessment that finds the use cases that pay back. It can include an agent-visibility review.
 
-](https://bixaistudio.com/en/ai-governance/)[
-
-#### AI assessment
-
-A 2 to 3 week assessment that finds the use cases that pay back. It can include an agent-visibility review.
-
-See details
-
-](https://bixaistudio.com/en/ai-assessment/)
+    ](https://bixaistudio.com/en/ai-assessment/)
 
 New
 
@@ -176,26 +158,6 @@ An assistant on the e-learning platform that answers learners' questions about t
 Read the case
 
 ](https://bixaistudio.com/en/use-cases/convatec/)
-
-## How we work
-
-A short, measurable process from idea to operation.
-
-1.  ### Discover
-
-    It starts with the AI Value Assessment: we understand your operation and data, and which outcome is worth moving.
-
-2.  ### Prototype
-
-    We test fast with real data to validate before investing more.
-
-3.  ### Deploy
-
-    We take the solution to production, integrated with your systems.
-
-4.  ### Operate
-
-    We monitor, measure and keep improving.
 
 ## Technology we use
 

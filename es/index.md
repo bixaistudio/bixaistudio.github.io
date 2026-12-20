@@ -2,20 +2,13 @@
 
 Source: https://bixaistudio.com/es/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
 
-BixAI Studio
-
 # IA que se paga, gobernada desde el primer día.
 
-Construimos soluciones de IA y aprendizaje automático, y te ayudamos a gobernarlas y a medir tu madurez en IA. Empieza con un diagnóstico corto que encuentra los casos de uso que valen la pena y los riesgos que conviene resolver primero.
+Construimos soluciones de IA y te ayudamos a planearlas y gobernarlas. Empieza con un diagnóstico corto: qué casos de uso se pagan y qué riesgos resolver primero.
 
 [Agenda una llamada](https://bixaistudio.com/es/contacto/)[Ver el diagnóstico de valor en IA](https://bixaistudio.com/es/diagnostico-ia/)
 
-Cómo medimos el valor
-
--   Periodo de recuperación
--   Costo por tarea
--   Tiempo hasta el valor
--   Retorno de inteligencia
+Medimos lo que importa a finanzas: periodo de recuperación, costo por tarea y tiempo hasta el valor.
 
 ## Empieza aquí, no con un proyecto grande
 
@@ -53,83 +46,72 @@ El mismo equipo que construye tu IA te ayuda a gobernarla, de modo que los conse
 
 ### Soluciones de IA
 
-[
+-   [
 
-#### Agentes de IA
+    #### Agentes de IA
 
-Asistentes que atienden clientes y ejecutan tareas dentro de tus sistemas.
+    Asistentes que atienden clientes y ejecutan tareas dentro de tus sistemas.
 
-Ver detalle
+    ](https://bixaistudio.com/es/servicios/#ai-agents)
+-   [
 
-](https://bixaistudio.com/es/servicios/#ai-agents)[
+    #### Sistemas multiagente
 
-#### Sistemas multiagente
+    Equipos de agentes que se reparten el trabajo, se verifican entre sí y escalan a una persona cuando hace falta.
 
-Equipos de agentes que se reparten el trabajo, se verifican entre sí y escalan a una persona cuando hace falta.
+    ](https://bixaistudio.com/es/servicios/#multi-agent)
+-   [
 
-Ver detalle
+    #### Aprendizaje automático
 
-](https://bixaistudio.com/es/servicios/#multi-agent)[
+    Modelos que pronostican demanda, segmentan clientes y detectan anomalías.
 
-#### Aprendizaje automático
+    ](https://bixaistudio.com/es/servicios/#machine-learning)
+-   [
 
-Modelos que pronostican demanda, segmentan clientes y detectan anomalías.
+    #### Datos y MLOps
 
-Ver detalle
+    Pipelines, seguimiento de experimentos y despliegue continuo para que los modelos sigan funcionando en producción.
 
-](https://bixaistudio.com/es/servicios/#machine-learning)[
+    ](https://bixaistudio.com/es/servicios/#data-mlops)
+-   [
 
-#### Datos y MLOps
+    #### Optimización para motores agénticos (AEO)
 
-Pipelines, seguimiento de experimentos y despliegue continuo para que los modelos sigan funcionando en producción.
+    Haz que tu sitio web sea legible y útil para los agentes de IA, y mide si los asistentes te encuentran.
 
-Ver detalle
-
-](https://bixaistudio.com/es/servicios/#data-mlops)[
-
-#### Optimización para motores agénticos (AEO)
-
-Haz que tu sitio web sea legible y útil para los agentes de IA, y mide si los asistentes te encuentran.
-
-Ver detalle
-
-](https://bixaistudio.com/es/servicios/#aeo)
+    ](https://bixaistudio.com/es/servicios/#aeo)
 
 ### Estrategia, gobernanza y madurez de IA
 
-[
+-   [
 
-#### Estrategia de IA
+    #### Estrategia de IA
 
-Prioridades, un portafolio de casos de uso y una hoja de ruta ligados a los objetivos de tu negocio.
+    Prioridades, un portafolio de casos de uso y una hoja de ruta ligados a los objetivos de tu negocio.
 
-Ver detalle
+    ](https://bixaistudio.com/es/gobernanza-ia/)
+-   [
 
-](https://bixaistudio.com/es/gobernanza-ia/)[
+    #### Gobernanza de IA
 
-#### Gobernanza de IA
+    Políticas, responsables, gestión de riesgos y uso responsable, para que tu IA tenga responsables claros desde el inicio.
 
-Políticas, responsables, gestión de riesgos y uso responsable, para que tu IA tenga responsables claros desde el inicio.
+    ](https://bixaistudio.com/es/gobernanza-ia/)
+-   [
 
-Ver detalle
+    #### Madurez en IA
 
-](https://bixaistudio.com/es/gobernanza-ia/)[
+    Dónde estás en datos, personas, procesos y tecnología, y la hoja de ruta para el siguiente nivel.
 
-#### Madurez en IA
+    ](https://bixaistudio.com/es/gobernanza-ia/)
+-   [
 
-Dónde estás en datos, personas, procesos y tecnología, y la hoja de ruta para el siguiente nivel.
+    #### Diagnóstico de IA
 
-Ver detalle
+    Un diagnóstico de 2 a 3 semanas que encuentra los casos de uso que se pagan. Puede incluir una revisión de visibilidad para agentes.
 
-](https://bixaistudio.com/es/gobernanza-ia/)[
-
-#### Diagnóstico de IA
-
-Un diagnóstico de 2 a 3 semanas que encuentra los casos de uso que se pagan. Puede incluir una revisión de visibilidad para agentes.
-
-Ver detalle
-
-](https://bixaistudio.com/es/diagnostico-ia/)
+    ](https://bixaistudio.com/es/diagnostico-ia/)
 
 Nuevo
 
@@ -176,26 +158,6 @@ Asistente en la plataforma de e-learning que responde las preguntas de los alumn
 Leer el caso
 
 ](https://bixaistudio.com/es/casos-de-uso/convatec/)
-
-## Cómo trabajamos
-
-Un proceso corto y medible, de la idea a la operación.
-
-1.  ### Descubrir
-
-    Empieza con el diagnóstico de valor en IA: entendemos tu operación y tus datos, y qué resultado vale la pena mover.
-
-2.  ### Prototipar
-
-    Probamos rápido con datos reales para validar antes de invertir más.
-
-3.  ### Desplegar
-
-    Llevamos la solución a producción, integrada a tus sistemas.
-
-4.  ### Operar
-
-    Monitoreamos, medimos y mejoramos de forma continua.
 
 ## Tecnología que usamos
 

@@ -5,10 +5,8 @@ import Pillars from "../../components/home/Pillars.astro";
 import StartHere from "../../components/home/StartHere.astro";
 import FeaturedProduct from "../../components/home/FeaturedProduct.astro";
 import ClientWork from "../../components/home/ClientWork.astro";
-import HowWeWork from "../../components/home/HowWeWork.astro";
 import StackStrip from "../../components/home/StackStrip.astro";
 import Faq from "../../components/home/Faq.astro";
-import ProofBar from "../../components/ui/ProofBar.astro";
 import CtaBand from "../../components/ui/CtaBand.astro";
 import { locales, localePath, site, t, type Locale } from "../../i18n";
 import { faqPage, organization, website } from "../../lib/schema";
@@ -24,14 +22,10 @@ const jsonLd = [organization(locale), website(locale), faqPage(dict.home.faq.ite
 
 <BaseLayout locale={locale} routeKey="home" title={meta.title} description={meta.description} jsonLd={jsonLd}>
   <Hero locale={locale} />
-  <section id="proof" aria-label={dict.home.proof.title}>
-    <ProofBar title={dict.home.proof.title} items={dict.home.proof.items} />
-  </section>
   <StartHere locale={locale} />
   <Pillars locale={locale} />
   <FeaturedProduct locale={locale} />
   <ClientWork locale={locale} />
-  <HowWeWork locale={locale} />
   <StackStrip locale={locale} />
   <Faq locale={locale} />
   <CtaBand locale={locale}
