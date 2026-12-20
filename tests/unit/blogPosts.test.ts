@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { topicsWithPosts } from "../../src/lib/blog/topics";
 import { alternatesFor, bodyText, postPath, readingMinutes, sortedPosts, switchTarget, type PostMeta } from "../../src/lib/blog/posts";
 import { readBlogDates, readPostsMeta } from "../../src/lib/blog/readPosts";
 import { t } from "../../src/i18n";
@@ -79,7 +80,8 @@ describe("readBlogDates", () => {
     }
     // plus one entry per topic page in use: the strategy topic in each language
     expect(dates.get("/es/blog/tema/estrategia-ia/")).toBe(dates.get("/es/blog/"));
-    expect(dates.size).toBe(posts.length + 2 + 2);
+    const topicPages = topicsWithPosts(posts, "es").length + topicsWithPosts(posts, "en").length;
+    expect(dates.size).toBe(posts.length + 2 + topicPages);
   });
 });
 

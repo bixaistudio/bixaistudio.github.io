@@ -1,3 +1,4 @@
+import { readPostsMeta } from "../../src/lib/blog/readPosts";
 import { expect, test } from "./fixtures";
 
 const menus = {
@@ -37,7 +38,8 @@ test("blog cards show the topic; the post header links to the topic page", async
   await page.goto("/es/blog/como-medir-el-aeo/");
   await page.locator('main a[href="/es/blog/tema/estrategia-ia/"]').first().click();
   await expect(page).toHaveURL(/\/es\/blog\/tema\/estrategia-ia\/$/);
-  await expect(page.locator("main .posts li")).toHaveCount(2);
+  const strategy = readPostsMeta("src/content/blog").filter((p) => p.locale === "es" && p.topics.includes("strategy"));
+  await expect(page.locator("main .posts li")).toHaveCount(strategy.length);
 });
 
 test("the hero example table stays inside its frame at 1024px (Spanish labels)", async ({ page }) => {

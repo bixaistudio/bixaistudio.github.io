@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readPostsMeta } from "../../src/lib/blog/readPosts";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { topicPath, topicsWithPosts } from "../../src/lib/blog/topics";
+import { TOPICS, topicPath, topicsWithPosts } from "../../src/lib/blog/topics";
 
 // Runs against the built site. Use `npm run test:dist` (builds first).
 const DIST = join(process.cwd(), "dist");
@@ -325,8 +325,11 @@ describe("blog topic pages", () => {
   it("exist only for topics that have posts", () => {
     expect(existsSync(join(DIST, "es", "blog", "tema", "estrategia-ia", "index.html"))).toBe(true);
     expect(existsSync(join(DIST, "en", "blog", "topic", "ai-strategy", "index.html"))).toBe(true);
-    expect(existsSync(join(DIST, "es", "blog", "tema", "fraude-aml", "index.html"))).toBe(false);
-    expect(existsSync(join(DIST, "en", "blog", "topic", "cliodynamics", "index.html"))).toBe(false);
+    const meta = readPostsMeta("src/content/blog");
+    for (const l of ["es", "en"] as const) {
+      const used = topicsWithPosts(meta, l);
+      for (const t of TOPICS) expect(existsSync(join(DIST, topicPath(t, l).slice(1), "index.html")), `${l} ${t}`).toBe(used.includes(t));
+    }
   });
   it("list their posts and link to the other language", () => {
     const html = readFileSync(join(DIST, "es", "blog", "tema", "estrategia-ia", "index.html"), "utf8");

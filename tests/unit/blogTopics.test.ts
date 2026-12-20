@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readPostsMeta } from "../../src/lib/blog/readPosts";
 import { es, en } from "../../src/i18n";
 import { TOPICS, topicPath, topicsWithPosts } from "../../src/lib/blog/topics";
 
@@ -29,12 +28,11 @@ describe("blog topics (owner's six themes, 2026-12-20)", () => {
     expect(topicsWithPosts(posts, "es")).toEqual(["strategy"]);
     expect(topicsWithPosts(posts, "en")).toEqual(["strategy", "maturity"]);
   });
-  it("every post declares at least one topic; the AEO posts are AI strategy", () => {
-    for (const l of ["es", "en"]) {
-      for (const f of readdirSync(join("src/content/blog", l))) {
-        const fm = readFileSync(join("src/content/blog", l, f), "utf8").split("---")[1];
-        expect(fm, f).toMatch(/^topics: \[strategy\]$/m);
-      }
+  it("every post declares known topics; the two AEO posts are filed under AI strategy (owner's choice)", () => {
+    for (const p of readPostsMeta("src/content/blog")) {
+      expect(p.topics.length, p.slug).toBeGreaterThan(0);
+      for (const t of p.topics) expect(TOPICS, `${p.slug}: ${t}`).toContain(t);
+      if (["aeo-launch", "measure-aeo"].includes(p.translationKey)) expect(p.topics, p.slug).toContain("strategy");
     }
   });
 });
