@@ -4,11 +4,11 @@ Source: https://bixaistudio.com/en/services/ (language: en). Markdown copy of th
 
 # Services
 
-Two pillars: AI solutions we build and run, and AI governance & maturity consulting.
+Two pillars: AI solutions we build and run, and AI strategy, governance & maturity consulting.
 
 [Not sure which service you need? Start with the AI Value Assessment.](https://bixaistudio.com/en/ai-assessment/)
 
-[AI SolutionsAgents, multi-agent systems, machine learning, data & MLOps and AEO: we build them and run them with you.See services](https://bixaistudio.com/en/services/#ai-solutions) [AI Governance & MaturityGovernance, maturity and assessment: use AI with clear rules and know where you stand.See services](https://bixaistudio.com/en/services/#governance-maturity)
+[AI SolutionsAgents, multi-agent systems, machine learning, data & MLOps and AEO: we build them and run them with you.See services](https://bixaistudio.com/en/services/#ai-solutions) [AI Strategy, Governance & MaturityStrategy, governance, maturity and assessment: know where AI pays back, use it with clear rules and know where you stand.See services](https://bixaistudio.com/en/services/#governance-maturity)
 
 ## AI Solutions
 
@@ -89,9 +89,9 @@ How it works
 
 We put your key facts in plain text, add structured data, publish an llms.txt summary and a Markdown copy of every page, and add agent skills and browser tools where they help. Then, every month, we ask the assistants your customers use and track whether they find and describe you correctly.
 
-## AI Governance & Maturity
+## AI Strategy, Governance & Maturity
 
-### AI Governance & Maturity consulting
+### AI Strategy, Governance & Maturity consulting
 
 We turn data and AI into reliable inputs for your organization's planning. We help you decide what to prioritize, how to organize and how to govern it, so your initiatives get delivered. This is a larger engagement than the AI Value Assessment, which is the usual first step.
 
@@ -103,7 +103,7 @@ We turn data and AI into reliable inputs for your organization's planning. We he
 -   Data and AI governance framework: policies, owners, data quality, risk management and responsible use
 -   Indicators and dashboards to plan and track initiatives
 
-[See AI Governance & Maturity](https://bixaistudio.com/en/ai-governance/)
+[See AI Strategy, Governance & Maturity](https://bixaistudio.com/en/ai-governance/)
 
 How it works
 

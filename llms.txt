@@ -1,24 +1,24 @@
 # BixAI Studio
 
-> We build AI agents, machine learning and data solutions, and help companies govern their AI and grow their AI maturity, in Colombia and Latin America. At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We are based in Bogotá. We build AI and machine learning solutions and help companies govern their AI and grow their AI maturity, across Colombia and Latin America, in a way that is practical and fits their reality. Assess, pilot, then build and run; no published prices. Figures on the site are illustrative.
+> We build AI agents, machine learning and data solutions, and help companies plan, govern and mature their AI, in Colombia and Latin America. At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We are based in Bogotá. We build AI and machine learning solutions and help companies govern their AI and grow their AI maturity, across Colombia and Latin America, in a way that is practical and fits their reality. Assess, pilot, then build and run; no published prices. Figures on the site are illustrative.
 
-Spanish summary: Construimos agentes de IA, aprendizaje automático y soluciones de datos, y ayudamos a gobernar la IA y a crecer en madurez, en Colombia y Latinoamérica.
+Spanish summary: Construimos agentes de IA, aprendizaje automático y soluciones de datos, y ayudamos a planear, gobernar y hacer crecer tu IA, en Colombia y Latinoamérica.
 
 ## English
 
-- [BixAI Studio | AI solutions and AI governance & maturity](https://bixaistudio.com/en/index.md): We build AI agents, machine learning and data solutions, and help companies govern their AI and grow their AI maturity, in Colombia and Latin America.
-- [Services](https://bixaistudio.com/en/services/index.md): AI solutions (agents, machine learning, data and MLOps, AEO) and AI governance & maturity consulting: what we do and how it works.
+- [BixAI Studio | AI solutions and AI strategy, governance & maturity](https://bixaistudio.com/en/index.md): We build AI agents, machine learning and data solutions, and help companies plan, govern and mature their AI, in Colombia and Latin America.
+- [Services](https://bixaistudio.com/en/services/index.md): AI solutions (agents, machine learning, data and MLOps, AEO) and AI strategy, governance & maturity consulting: what we do and how it works.
 - [AI Value Assessment](https://bixaistudio.com/en/ai-assessment/index.md): A fixed-scope assessment of 2 to 3 weeks that finds the AI use cases that pay back, with a business case and a roadmap.
 - [WhatsApp assistant: does it pay off?](https://bixaistudio.com/en/whatsapp-assistant/index.md): Enter a quote and see what share of WhatsApp and chat contacts an AI assistant must resolve to pay off. Then test it with a 4 to 6 week pilot.
 - [ConversaIQ | Speech analytics](https://bixaistudio.com/en/products/conversaiq/index.md): ConversaIQ automatically audits compliance and quality on every call, with a human review queue and cost visibility.
 - [Use cases](https://bixaistudio.com/en/use-cases/index.md): AI projects for Maver, Passport Technology and Convatec Colombia: conversational agents, call auditing, analytics and learning assistants.
-- [Maver: conversational agent and ConversaIQ](https://bixaistudio.com/en/use-cases/maver/index.md): How an AI agent and call auditing with ConversaIQ improve a contact center: shorter waits and people freed up for complex cases.
+- [Maver: conversational agent and ConversaIQ](https://bixaistudio.com/en/use-cases/maver/index.md): Two BixAI products for a BPO: a conversational agent on Maver's knowledge base for staff and customers, and ConversaIQ to audit every call.
 - [Passport Technology: analytics and agents](https://bixaistudio.com/en/use-cases/passport/index.md): Analytics and agents for Passport Technology: money-laundering detection, dynamic pricing, cash forecasting and defect detection for ATMs.
 - [Convatec Colombia: learning assistant](https://bixaistudio.com/en/use-cases/convatec/index.md): How BixAI built an assistant on Convatec Colombia's e-learning platform that answers learners' questions about the courses offered.
 - [About](https://bixaistudio.com/en/about/index.md): Meet the BixAI Studio team and the practical approach we take to putting AI, machine learning and data into real operations.
 - [Contact](https://bixaistudio.com/en/contact/index.md): Contact BixAI Studio by WhatsApp, email or form. Tell us about your business and what you want to automate with artificial intelligence.
 - [Blog](https://bixaistudio.com/en/blog/index.md): Stories and practical guides on AI agents, agentic engine optimization and data for businesses in Colombia and Latin America.
-- [AI Governance & Maturity](https://bixaistudio.com/en/ai-governance/index.md): AI governance and AI maturity consulting in Colombia: policies, owners, risk and responsible use, a maturity assessment and a roadmap.
+- [AI Strategy, Governance & Maturity](https://bixaistudio.com/en/ai-governance/index.md): AI strategy, governance and maturity consulting in Colombia: a roadmap, policies, owners, risk and responsible use, and a maturity assessment.
 
 ### Blog
 
@@ -27,19 +27,19 @@ Spanish summary: Construimos agentes de IA, aprendizaje automático y soluciones
 
 ## Español
 
-- [BixAI Studio | Soluciones de IA y gobernanza y madurez de IA](https://bixaistudio.com/es/index.md): Construimos agentes de IA, aprendizaje automático y soluciones de datos, y ayudamos a gobernar la IA y a crecer en madurez, en Colombia y Latinoamérica.
-- [Servicios](https://bixaistudio.com/es/servicios/index.md): Soluciones de IA (agentes, aprendizaje automático, datos y MLOps, AEO) y consultoría en gobernanza y madurez de IA: qué hacemos y cómo funciona.
+- [BixAI Studio | Soluciones de IA y estrategia, gobernanza y madurez de IA](https://bixaistudio.com/es/index.md): Construimos agentes de IA, aprendizaje automático y soluciones de datos, y ayudamos a planear, gobernar y hacer crecer tu IA, en Colombia y Latinoamérica.
+- [Servicios](https://bixaistudio.com/es/servicios/index.md): Soluciones de IA (agentes, aprendizaje automático, datos y MLOps, AEO) y consultoría en estrategia, gobernanza y madurez de IA: qué hacemos y cómo funciona.
 - [Diagnóstico de valor en IA](https://bixaistudio.com/es/diagnostico-ia/index.md): Un diagnóstico de alcance fijo, de 2 a 3 semanas, que identifica los casos de uso de IA que se pagan, con caso de negocio y hoja de ruta.
 - [Asistente de WhatsApp: ¿se paga?](https://bixaistudio.com/es/asistente-whatsapp/index.md): Ingresa una cotización y mira qué proporción de contactos de WhatsApp y chat debe resolver un asistente de IA para pagarse. Pruébalo con un piloto.
 - [ConversaIQ | Analítica de voz](https://bixaistudio.com/es/productos/conversaiq/index.md): Audita automáticamente el cumplimiento y la calidad de cada llamada, con cola de revisión humana y visibilidad de costos.
 - [Casos de uso](https://bixaistudio.com/es/casos-de-uso/index.md): Proyectos de IA para Maver, Passport Technology y Convatec Colombia: agentes conversacionales, auditoría de llamadas, analítica y asistentes.
-- [Maver: agente conversacional y ConversaIQ](https://bixaistudio.com/es/casos-de-uso/maver/index.md): Cómo un agente de IA y la auditoría de llamadas con ConversaIQ mejoran un centro de contacto: menos espera y más tiempo para casos complejos.
+- [Maver: agente conversacional y ConversaIQ](https://bixaistudio.com/es/casos-de-uso/maver/index.md): Dos productos para un BPO: un agente conversacional con el conocimiento de Maver, para el equipo y los clientes, y ConversaIQ para auditar cada llamada.
 - [Passport Technology: analítica y agentes](https://bixaistudio.com/es/casos-de-uso/passport/index.md): Detección de lavado de activos, precios dinámicos, pronóstico de efectivo y detección de defectos para cajeros automáticos.
 - [Convatec Colombia: asistente de aprendizaje](https://bixaistudio.com/es/casos-de-uso/convatec/index.md): Cómo BixAI creó un asistente en la plataforma de e-learning de Convatec Colombia que responde las preguntas de los alumnos sobre los cursos.
 - [Nosotros](https://bixaistudio.com/es/nosotros/index.md): Conoce al equipo de BixAI Studio y el enfoque práctico con el que llevamos la IA, el machine learning y los datos a operaciones reales.
 - [Contacto](https://bixaistudio.com/es/contacto/index.md): Contacta a BixAI Studio por WhatsApp, correo o formulario. Cuéntanos sobre tu negocio y qué quieres automatizar con inteligencia artificial.
 - [Blog](https://bixaistudio.com/es/blog/index.md): Historias y guías prácticas sobre agentes de IA, optimización agéntica y datos para empresas de Colombia y Latinoamérica.
-- [Gobernanza y madurez de IA](https://bixaistudio.com/es/gobernanza-ia/index.md): Consultoría en gobernanza y madurez de IA en Colombia: políticas, responsables, riesgos y uso responsable, un diagnóstico de madurez y una hoja de ruta.
+- [Estrategia, gobernanza y madurez de IA](https://bixaistudio.com/es/gobernanza-ia/index.md): Consultoría en estrategia, gobernanza y madurez de IA en Colombia: hoja de ruta, políticas, responsables, riesgos y un diagnóstico de madurez.
 
 ### Blog
 

@@ -1,14 +1,18 @@
-# Gobernanza y madurez de IA | BixAI Studio
+# Estrategia, gobernanza y madurez de IA | BixAI Studio
 
 Source: https://bixaistudio.com/es/gobernanza-ia/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
 
-# Gobernanza y madurez de IA
+# Estrategia, gobernanza y madurez de IA
 
 Gobierna tu IA y conoce tu nivel de madurez.
 
 La IA solo se paga si la gente confía en ella. Te ayudamos a definir políticas, responsables y controles de riesgo claros, a medir tu madurez en IA y a planear los siguientes pasos, con un equipo que también construye y opera IA.
 
 ## Qué hacemos
+
+### Estrategia de IA y hoja de ruta
+
+Prioridades, un modelo operativo e indicadores para planear y dar seguimiento a tus iniciativas de IA.
 
 ### Marco de gobernanza de IA
 
@@ -17,10 +21,6 @@ Políticas, responsables, calidad de datos, gestión de riesgos y uso responsabl
 ### Diagnóstico de madurez en IA
 
 Dónde estás en datos, personas, procesos y tecnología, paso a paso, para que sepas qué fortalecer primero.
-
-### Estrategia y hoja de ruta
-
-Prioridades, un modelo operativo e indicadores para planear y dar seguimiento a tus iniciativas de IA.
 
 ## Entregables típicos
 

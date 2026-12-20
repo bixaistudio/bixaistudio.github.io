@@ -4,11 +4,11 @@ Source: https://bixaistudio.com/es/servicios/ (language: es). Markdown copy of t
 
 # Servicios
 
-Dos pilares: soluciones de IA que construimos y operamos, y consultoría en gobernanza y madurez de IA.
+Dos pilares: soluciones de IA que construimos y operamos, y consultoría en estrategia, gobernanza y madurez de IA.
 
 [¿No sabes qué servicio necesitas? Empieza con el diagnóstico de valor en IA.](https://bixaistudio.com/es/diagnostico-ia/)
 
-[Soluciones de IAAgentes, sistemas multiagente, aprendizaje automático, datos y MLOps, y AEO: los construimos y los operamos contigo.Ver servicios](https://bixaistudio.com/es/servicios/#ai-solutions) [Gobernanza y madurez de IAGobernanza, madurez y diagnóstico: usa la IA con reglas claras y conoce en qué nivel estás.Ver servicios](https://bixaistudio.com/es/servicios/#governance-maturity)
+[Soluciones de IAAgentes, sistemas multiagente, aprendizaje automático, datos y MLOps, y AEO: los construimos y los operamos contigo.Ver servicios](https://bixaistudio.com/es/servicios/#ai-solutions) [Estrategia, gobernanza y madurez de IAEstrategia, gobernanza, madurez y diagnóstico: descubre dónde se paga la IA, úsala con reglas claras y conoce en qué nivel estás.Ver servicios](https://bixaistudio.com/es/servicios/#governance-maturity)
 
 ## Soluciones de IA
 
@@ -89,9 +89,9 @@ Cómo funciona
 
 Ponemos tu información clave en texto claro, agregamos datos estructurados, publicamos un resumen llms.txt y una copia en Markdown de cada página, y sumamos habilidades para agentes y herramientas del navegador donde ayudan. Luego, cada mes, les preguntamos a los asistentes que usan tus clientes y medimos si te encuentran y te describen bien.
 
-## Gobernanza y madurez de IA
+## Estrategia, gobernanza y madurez de IA
 
-### Consultoría en gobernanza y madurez de IA
+### Consultoría en estrategia, gobernanza y madurez de IA
 
 Convertimos los datos y la IA en insumos confiables para la planeación de tu organización. Te acompañamos a definir qué priorizar, cómo organizarte y cómo gobernarlo, para que las iniciativas se cumplan. Es un trabajo más amplio que el Diagnóstico de valor en IA, que suele ser el primer paso.
 
@@ -103,7 +103,7 @@ Convertimos los datos y la IA en insumos confiables para la planeación de tu or
 -   Marco de gobernanza de datos e IA: políticas, responsables, calidad de datos, gestión de riesgos y uso responsable
 -   Indicadores y tableros para planear y dar seguimiento a las iniciativas
 
-[Ver Gobernanza y madurez de IA](https://bixaistudio.com/es/gobernanza-ia/)
+[Ver Estrategia, gobernanza y madurez de IA](https://bixaistudio.com/es/gobernanza-ia/)
 
 Cómo funciona
 

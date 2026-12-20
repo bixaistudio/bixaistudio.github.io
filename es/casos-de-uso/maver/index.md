@@ -4,11 +4,11 @@ Source: https://bixaistudio.com/es/casos-de-uso/maver/ (language: es). Markdown 
 
 [← Volver a casos de uso](https://bixaistudio.com/es/casos-de-uso/)
 
-# Agente conversacional y auditoría de llamadas
+# Dos productos para una operación BPO
 
 MaverCentros de contacto
 
-[www.maver.com](https://www.maver.com/)
+[www.invmaver.com](https://www.invmaver.com/)
 
 ## El resultado
 
@@ -20,23 +20,27 @@ Una operación de contact center necesita reducir las esperas de los clientes y 
 
 ## La solución
 
-Un agente conversacional resuelve las interacciones habituales y escala los casos complejos a personas. ConversaIQ evalúa cumplimiento y calidad de todas las llamadas.
+Dos productos trabajan juntos. Un agente conversacional responde al equipo de Maver y a sus clientes con el conocimiento propio de Maver y pasa los casos complejos a personas. ConversaIQ evalúa cumplimiento y calidad de todas las llamadas.
 
--   ### Agente conversacional
+### Agente conversacional
 
-    Atiende las interacciones con clientes y entrega a una persona cuando el caso lo requiere.
+Un agente que encuentra respuestas en los procedimientos y la base de conocimiento de Maver, para el equipo de Maver y para sus clientes, y entrega a una persona cuando el caso lo requiere.
 
-    Cómo funciona
+Resultado: Orientado a menos espera para los clientes y a dejar personas libres para los casos complejos.
 
-    Agente con modelo de lenguaje, herramientas hacia los sistemas de Maver y escalamiento a humanos.
+Cómo funciona
 
--   ### ConversaIQ
+Agente con modelo de lenguaje, recuperación sobre el conocimiento de Maver, herramientas hacia sus sistemas y escalamiento a humanos.
 
-    Audita cada llamada en cumplimiento y calidad, y prioriza lo que debe revisar el equipo.
+### ConversaIQ
 
-    Cómo funciona
+Audita cada llamada en cumplimiento y calidad, y prioriza lo que debe revisar el equipo.
 
-    Transcripción, evaluación con modelo de lenguaje y escalamiento de veredictos inciertos a un modelo más potente.
+Resultado: Todas las llamadas de la operación auditadas, no una muestra.
+
+Cómo funciona
+
+Transcripción, evaluación con modelo de lenguaje y escalamiento de veredictos inciertos a un modelo más potente.
 
 ## Tecnología
 

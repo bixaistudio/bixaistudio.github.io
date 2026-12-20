@@ -141,7 +141,7 @@ Contact centers
 
 ### Maver
 
-An AI agent serves customers and ConversaIQ audits every call in the operation.
+Two BixAI products support Maver's BPO operation: a conversational agent that answers from Maver's knowledge base, and ConversaIQ, which audits every call.
 
 #### What to measure
 

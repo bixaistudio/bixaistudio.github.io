@@ -12,7 +12,7 @@ Proyectos reales donde se ha aplicado nuestro trabajo.
 
     Centros de contacto
 
-    Un agente de IA atiende a los clientes y ConversaIQ audita cada llamada de la operación.
+    Dos productos de BixAI apoyan la operación BPO de Maver: un agente conversacional que consulta el conocimiento de Maver y ConversaIQ, que audita cada llamada.
 
     Leer el caso
 
