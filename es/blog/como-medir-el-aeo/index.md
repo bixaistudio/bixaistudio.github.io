@@ -6,6 +6,8 @@ Source: https://bixaistudio.com/es/blog/como-medir-el-aeo/ (language: es). Markd
 2.  [Blog](https://bixaistudio.com/es/blog/)
 3.  ¿Algún agente te está leyendo? Cómo medir el AEO
 
+Tema: [Estrategia de IA](https://bixaistudio.com/es/blog/tema/estrategia-ia/)
+
 # ¿Algún agente te está leyendo? Cómo medir el AEO
 
 Publicado 12 de diciembre de 2026 · 8 min de lectura

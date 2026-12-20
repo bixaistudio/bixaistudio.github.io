@@ -6,6 +6,8 @@ Source: https://bixaistudio.com/en/blog/how-to-measure-aeo/ (language: en). Mark
 2.  [Blog](https://bixaistudio.com/en/blog/)
 3.  Is any agent reading you? How to measure AEO
 
+Topic: [AI strategy](https://bixaistudio.com/en/blog/topic/ai-strategy/)
+
 # Is any agent reading you? How to measure AEO
 
 Published December 12, 2026 · 7 min read
