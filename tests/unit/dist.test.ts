@@ -293,3 +293,10 @@ describe("AI Strategy, Governance & Maturity page", () => {
     });
   }
 });
+
+describe("design phase 2: built pages", () => {
+  it("pages render light by default without JavaScript", () => {
+    const html = readFileSync(join(DIST, "es", "index.html"), "utf8");
+    expect(html).toMatch(/<html[^>]*data-theme="light"/);
+  });
+});

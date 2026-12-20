@@ -67,7 +67,7 @@ for (const a of aligned) {
   });
 }
 
-for (const [path, title] of [["/es/nosotros/", "IA práctica, para negocios reales"], ["/en/about/", "Practical AI, for real businesses"], ["/es/contacto/", "Hablemos"], ["/en/contact/", "Let's talk"]] as const) {
+for (const [path, title] of [["/es/nosotros/", "Un solo equipo construye tu IA y te ayuda a gobernarla"], ["/en/about/", "One team builds your AI and helps you govern it"], ["/es/contacto/", "Hablemos"], ["/en/contact/", "Let's talk"]] as const) {
   test(`${path}: a single, specific page title`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator("main h1")).toHaveText(title);

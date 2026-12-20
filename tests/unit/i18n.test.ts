@@ -212,3 +212,18 @@ describe("pillar renamed to strategy, governance & maturity", () => {
     expect(en.governance.what).toHaveLength(3);
   });
 });
+
+describe("design phase 2 copy", () => {
+  it("hero subtitle names maturity again", () => {
+    expect(es.home.hero.subtitle).toMatch(/madurez/);
+    expect(en.home.hero.subtitle).toMatch(/matur/);
+  });
+  it("Spanish measures line reads naturally", () => {
+    expect(es.home.hero.measures).toMatch(/^Medimos lo que le importa al área financiera/);
+  });
+  it("About title does not repeat the footer tagline", () => {
+    const norm = (s: string) => s.toLowerCase().replace(/[^a-záéíóúñ ]/g, "").trim();
+    expect(norm(es.about.heading)).not.toBe(norm(es.footer.tagline));
+    expect(norm(en.about.heading)).not.toBe(norm(en.footer.tagline));
+  });
+});

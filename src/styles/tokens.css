@@ -10,6 +10,7 @@
   --accent-a: #00d2ff;
   --accent-b: #00f5a0;
   --focus: #00f5a0;
+  --warn: #fb923c;
   --on-accent: #0b132b;
   --gradient: linear-gradient(135deg, #00b4d8 0%, #00d2ff 50%, #00f5a0 100%);
   --logo-bix: #ffffff;
@@ -65,6 +66,7 @@
   --accent-a: #006a9e;
   --accent-b: #047857;
   --focus: #006a9e;
+  --warn: #c2410c;
   --on-accent: #0b132b;
   --gradient: linear-gradient(135deg, #00b4d8 0%, #00d2ff 50%, #00f5a0 100%);
   --logo-bix: #0b132b;

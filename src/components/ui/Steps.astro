@@ -19,7 +19,7 @@ const Title = titleAs;
 <style>
   .steps { display: grid; gap: var(--space-5); margin: 0; padding: 0; list-style: none; counter-reset: step; }
   li { position: relative; padding-left: var(--space-8); counter-increment: step; }
-  li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-pill); background: var(--gradient); color: var(--on-accent); font-family: var(--font-display); font-weight: 700; }
+  li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-pill); background: var(--surface-2); color: var(--accent-a); border: 1px solid var(--border); font-family: var(--font-display); font-weight: 700; }
   h3 { margin: 0 0 var(--space-1); font-size: var(--step-1); }
   p { margin: 0; color: var(--text-muted); }
   .plain { color: var(--text); font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); }
