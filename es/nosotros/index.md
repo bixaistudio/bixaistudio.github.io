@@ -2,9 +2,7 @@
 
 Source: https://bixaistudio.com/es/nosotros/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
 
-# Nosotros
-
-IA práctica, para negocios reales
+# IA práctica, para negocios reales
 
 En BixAI Studio creemos que la inteligencia artificial debe dar resultados medibles en la operación diaria. Estamos en Bogotá. Construimos soluciones de IA y aprendizaje automático, y ayudamos a las empresas a gobernar su IA y a crecer en madurez, en Colombia y Latinoamérica, de forma práctica y adaptada a su realidad.
 
@@ -22,25 +20,19 @@ Construimos sobre infraestructura de AWS, con las prácticas de seguridad y esca
 
 Nos enfocamos en implementación, no solo en consultoría teórica: nuestro objetivo es que la IA funcione en tu operación diaria.
 
-## Cómo trabajamos
+## Cómo trabajar con nosotros: tres pasos
 
-Un proceso corto y medible, de la idea a la operación.
+1.  ### Evaluar
 
-1.  ### Descubrir
+    Puntuamos tus casos de uso por valor, viabilidad y riesgo, y armamos el caso de negocio y la hoja de ruta.
 
-    Empieza con el diagnóstico de valor en IA: entendemos tu operación y tus datos, y qué resultado vale la pena mover.
+2.  ### Piloto
 
-2.  ### Prototipar
+    Un canal y tus preguntas más frecuentes, con clientes reales. Medimos la proporción resuelta frente a tu punto de equilibrio y cerramos con un sí o un no claro.
 
-    Probamos rápido con datos reales para validar antes de invertir más.
+3.  ### Construir y operar
 
-3.  ### Desplegar
-
-    Llevamos la solución a producción, integrada a tus sistemas.
-
-4.  ### Operar
-
-    Monitoreamos, medimos y mejoramos de forma continua.
+    Lo llevamos a producción, lo conectamos con tus sistemas, lo operamos mes a mes y seguimos midiendo el retorno.
 
 ## Nuestro equipo
 

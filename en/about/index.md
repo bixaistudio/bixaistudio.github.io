@@ -2,9 +2,7 @@
 
 Source: https://bixaistudio.com/en/about/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
 
-# About
-
-Practical AI, for real businesses
+# Practical AI, for real businesses
 
 At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We are based in Bogotá. We build AI and machine learning solutions and help companies govern their AI and grow their AI maturity, across Colombia and Latin America, in a way that is practical and fits their reality.
 
@@ -22,25 +20,19 @@ We build on AWS infrastructure, with the security and scalability practices a re
 
 We focus on implementation, not just theoretical consulting: our goal is for AI to work in your daily operation.
 
-## How we work
+## How to work with us: three steps
 
-A short, measurable process from idea to operation.
+1.  ### Assess
 
-1.  ### Discover
+    We score your use cases on value, feasibility and risk, and build the business case and the roadmap.
 
-    It starts with the AI Value Assessment: we understand your operation and data, and which outcome is worth moving.
+2.  ### Pilot
 
-2.  ### Prototype
+    One channel and your most frequent questions, with real customers. We measure the share resolved against your break-even and end with a clear go or no-go.
 
-    We test fast with real data to validate before investing more.
+3.  ### Build & run
 
-3.  ### Deploy
-
-    We take the solution to production, integrated with your systems.
-
-4.  ### Operate
-
-    We monitor, measure and keep improving.
+    We take it to production, connect it to your systems, run it month to month and keep measuring the return.
 
 ## Our team
 

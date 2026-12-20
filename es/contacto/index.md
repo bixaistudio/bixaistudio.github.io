@@ -2,9 +2,7 @@
 
 Source: https://bixaistudio.com/es/contacto/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
 
-# Contacto
-
-Hablemos
+# Hablemos
 
 Cuéntanos sobre tu negocio y qué te gustaría automatizar. Te contactaremos para agendar una llamada.
 
