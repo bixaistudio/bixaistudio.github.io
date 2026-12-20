@@ -128,3 +128,14 @@ for (const locale of ["en", "es"] as const) {
     });
   });
 }
+
+test("four-card governance group shows as two rows of two on desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/en/");
+  const cards = page.locator("#pillars .group").nth(1).locator(".grid > *");
+  await expect(cards).toHaveCount(4);
+  const tops = await cards.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(tops[0]).toBe(tops[1]);
+  expect(tops[2]).toBe(tops[3]);
+  expect(tops[2]).toBeGreaterThan(tops[0]);
+});

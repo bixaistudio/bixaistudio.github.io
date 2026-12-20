@@ -419,7 +419,7 @@ export const en = {
       summary: "Two BixAI products support Maver's BPO operation: a retrieval conversational agent and ConversaIQ, which audits every call.",
       problem: "A contact center operation needs shorter customer waits and a way to check compliance and quality across its calls.",
       solution: "Two products work side by side. A retrieval conversational agent answers Maver's staff and customers from Maver's own knowledge and hands complex cases to people. ConversaIQ scores compliance and quality on every call.",
-      outcome: "An agent aimed at shorter waits for customers and people freed up for complex cases, and ConversaIQ to audit every call in the operation.",
+      outcome: "With both products: shorter waits for customers, people freed up for complex cases, and every call in the operation audited.",
       stack: ["AWS", "LLM", "Whisper", "Serverless"],
       sections: [
         { title: "Conversational agent", icon: "book-search", body: "A retrieval agent that finds answers in Maver's procedures and knowledge base, for Maver's staff and its customers, and hands over to a person when the case calls for it.", result: "Shorter waits for customers and people freed up for complex cases.", how: "Language-model agent with retrieval over Maver's knowledge, tools into Maver's systems and human escalation." },

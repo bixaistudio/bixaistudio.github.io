@@ -419,7 +419,7 @@ export const es = {
       summary: "Dos productos de BixAI apoyan la operación BPO de Maver: un agente conversacional de recuperación y ConversaIQ, que audita cada llamada.",
       problem: "Una operación de contact center necesita reducir las esperas de los clientes y revisar el cumplimiento y la calidad de sus llamadas.",
       solution: "Dos productos trabajan juntos. Un agente conversacional de recuperación responde al equipo de Maver y a sus clientes con el conocimiento propio de Maver y pasa los casos complejos a personas. ConversaIQ evalúa cumplimiento y calidad de todas las llamadas.",
-      outcome: "Un agente orientado a menos espera para los clientes y a dejar a las personas libres para los casos complejos, y ConversaIQ para auditar todas las llamadas de la operación.",
+      outcome: "Con los dos productos: menos espera para los clientes, personas libres para los casos complejos y todas las llamadas de la operación auditadas.",
       stack: ["AWS", "LLM", "Whisper", "Serverless"],
       sections: [
         { title: "Agente conversacional", icon: "book-search", body: "Un agente de recuperación que encuentra respuestas en los procedimientos y la base de conocimiento de Maver, para el equipo de Maver y para sus clientes, y entrega a una persona cuando el caso lo requiere.", result: "Menos espera para los clientes y personas libres para los casos complejos.", how: "Agente con modelo de lenguaje, recuperación sobre el conocimiento de Maver, herramientas hacia sus sistemas y escalamiento a humanos." },
