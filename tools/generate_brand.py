@@ -74,7 +74,7 @@ def star(cx, cy, r, k):
 
 
 # Owner's pick (version B, 2026-12-20): a fuller main star where the ">" points, and a tiny star up and to the left.
-STARS = (star(64, 74, 12.5, 0.32), star(49, 51, 7.5, 0.3))
+STARS = (star(61, 70, 12, 0.32), star(49, 51, 7.5, 0.3))
 SW = 9.5
 BRACKET_SW = 9
 SIZE, TRACK, GAP = 64, -1.2 / 64, 32  # wordmark size, tracking (em), gap between tile and text
