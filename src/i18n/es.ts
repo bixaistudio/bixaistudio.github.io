@@ -24,15 +24,20 @@ export const es = {
     hero: {
       title: "IA que se paga, gobernada desde el primer día.",
       subtitle:
-        "Construimos soluciones de IA y te ayudamos a planearlas y gobernarlas. Empieza con un diagnóstico corto: qué casos de uso se pagan y qué riesgos resolver primero.",
-      measures: "Medimos lo que importa a finanzas: periodo de recuperación, costo por tarea y tiempo hasta el valor.",
-      diagram: {
-        planner: "Planificador",
-        tools: "Agente de herramientas",
-        memory: "Datos y memoria",
-        output: "Resultado",
-        caption:
-          "Diagrama de un sistema multiagente: un planificador delega en agentes de herramientas y una capa de datos y memoria, que producen un resultado",
+        "Construimos IA y te ayudamos a planearla, gobernarla y crecer en madurez. Empieza con un diagnóstico corto: qué casos de uso se pagan y qué riesgos resolver primero.",
+      measures: "Medimos lo que le importa al área financiera: periodo de recuperación, costo por tarea y tiempo hasta el valor.",
+      scorecard: {
+        caption: "Ejemplo: así se ve el resultado de un diagnóstico",
+        columns: { useCase: "Caso de uso", value: "Valor", feasibility: "Factibilidad", risk: "Riesgo", payback: "Recuperación" },
+        levels: { high: "Alto", mid: "Medio", low: "Bajo" },
+        feasibility: { high: "Alta", mid: "Media", low: "Baja" },
+        payback: { high: "Rápida", mid: "Media", low: "Lenta" },
+        verdicts: { start: "Empieza aquí", govern: "Gobierna antes" },
+        rows: [
+          { name: "Preguntas frecuentes en WhatsApp", value: "high", feasibility: "high", risk: "low", payback: "high", verdict: "start" },
+          { name: "Auditoría de calidad de llamadas", value: "high", feasibility: "mid", risk: "low", payback: "mid", verdict: "none" },
+          { name: "Aprobación automática de créditos", value: "high", feasibility: "low", risk: "high", payback: "low", verdict: "govern" },
+        ],
       },
     },
     start: {
@@ -444,7 +449,7 @@ export const es = {
   },
   about: {
     title: "Nosotros",
-    heading: "IA práctica, para negocios reales",
+    heading: "Un solo equipo construye tu IA y te ayuda a gobernarla",
     intro: "En BixAI Studio creemos que la inteligencia artificial debe dar resultados medibles en la operación diaria. Estamos en Bogotá. Construimos soluciones de IA y aprendizaje automático, y ayudamos a las empresas a gobernar su IA y a crecer en madurez, en Colombia y Latinoamérica, de forma práctica y adaptada a su realidad.",
     values: [
       { title: "Experiencia real", body: "Hemos implementado soluciones de IA para clientes de centros de contacto, fintech y educación en línea, no solo demos de laboratorio." },

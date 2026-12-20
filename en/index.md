@@ -4,11 +4,17 @@ Source: https://bixaistudio.com/en/ (language: en). Markdown copy of the page fo
 
 # AI that pays back, governed from day one.
 
-We build AI solutions and help you plan and govern them. Start with a short assessment: which use cases pay back and which risks to settle first.
+We build AI solutions and help you plan, govern and mature them. Start with a short assessment: which use cases pay back and which risks to settle first.
 
 [Book a call](https://bixaistudio.com/en/contact/)[See the AI Value Assessment](https://bixaistudio.com/en/ai-assessment/)
 
 We measure what finance cares about: payback period, cost per task and time to value.
+
+| Use case | Value | Feasibility | Risk | Payback |
+| --- | --- | --- | --- | --- |
+| WhatsApp FAQ answersStart here | High | High | Low | Fast |
+| Call quality auditing | High | Medium | Low | Medium |
+| Automated credit approvalGovern first | High | Low | High | Slow |
 
 ## Start here, not with a big project
 

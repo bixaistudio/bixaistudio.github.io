@@ -54,29 +54,25 @@ describe("INLINE_THEME_SNIPPET", () => {
     expect(document.documentElement.dataset.theme).toBe("light");
   });
 
-  it("defaults to dark when nothing stored and no light preference", () => {
-    vi.stubGlobal("matchMedia", () => ({ matches: false }));
-    run();
-    expect(document.documentElement.dataset.theme).toBe("dark");
-    vi.unstubAllGlobals();
-  });
-
-  it("follows prefers-color-scheme: light when nothing stored", () => {
-    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+  it("defaults to light when nothing is stored, even if the device prefers dark", () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: true, media: "(prefers-color-scheme: dark)" }));
     run();
     expect(document.documentElement.dataset.theme).toBe("light");
     vi.unstubAllGlobals();
   });
 
-  it("does not throw and falls back to dark when storage and matchMedia throw", () => {
+  it("a stored dark choice wins over the light default", () => {
+    localStorage.setItem(KEY, "dark");
+    run();
+    expect(document.documentElement.dataset.theme).toBe("dark");
+  });
+
+  it("does not throw and falls back to light when storage throws", () => {
     vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
       throw new Error("denied");
     });
-    vi.stubGlobal("matchMedia", () => {
-      throw new Error("nope");
-    });
     expect(run).not.toThrow();
-    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(document.documentElement.dataset.theme).toBe("light");
     vi.unstubAllGlobals();
   });
 });

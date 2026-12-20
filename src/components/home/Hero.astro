@@ -1,5 +1,5 @@
 ---
-import AgentDiagram from "../AgentDiagram.astro";
+import UseCaseScorecard from "./UseCaseScorecard.astro";
 import Button from "../ui/Button.astro";
 import { localePath, t, type Locale } from "../../i18n";
 
@@ -13,8 +13,8 @@ const hero = dict.home.hero;
 
 <section class="hero">
   <div class="container grid">
+    <h1>{hero.title}</h1>
     <div class="copy">
-      <h1>{hero.title}</h1>
       <p class="sub">{hero.subtitle}</p>
       <div class="actions">
         <Button href={localePath("contact", locale)}>{dict.cta.primary}</Button>
@@ -22,20 +22,21 @@ const hero = dict.home.hero;
       </div>
       <p class="measures">{hero.measures}</p>
     </div>
-    <div class="art"><AgentDiagram labels={hero.diagram} idPrefix="hero" /></div>
+    <div class="art"><UseCaseScorecard locale={locale} /></div>
   </div>
 </section>
 
 <style>
-  .hero { padding-block: var(--space-7) var(--space-8); background: radial-gradient(60rem 30rem at 85% -10%, color-mix(in srgb, var(--accent-a) 14%, transparent), transparent 70%); }
-  .grid { display: grid; gap: var(--space-7); align-items: center; }
+  .hero { padding-block: var(--space-7) var(--space-8); }
+  .grid { display: grid; gap: var(--space-6) var(--space-7); align-items: start; }
   .copy { display: grid; gap: var(--space-5); justify-items: start; }
-  h1 { margin: 0; font-size: clamp(2.2rem, 1.5rem + 2.2vw, 3.25rem); max-width: 24ch; }
+  h1 { margin: 0; font-size: clamp(2.2rem, 1.5rem + 2.2vw, 3.5rem); max-width: 26ch; }
   .sub { margin: 0; color: var(--text-muted); font-size: var(--step-1); max-width: 40rem; }
   .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
   .measures { margin: 0; color: var(--text-muted); font-size: var(--step--1); max-width: 40rem; }
   .art { min-width: 0; }
   @media (min-width: 64rem) {
-    .grid { grid-template-columns: 1.8fr 1fr; }
+    .grid { grid-template-columns: 1.3fr 1fr; }
+    h1 { grid-column: 1 / -1; }
   }
 </style>

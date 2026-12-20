@@ -1,0 +1,15 @@
+/* The brand bracket "[ ]" from the logo, used as the one signature device: it frames a proof point.
+   Apply class="bracket" to a block; corners are drawn with two pseudo-elements. */
+.bracket { position: relative; padding: var(--space-4) var(--space-5); }
+.bracket::before,
+.bracket::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0.75rem;
+  border: 2px solid var(--accent-a);
+  pointer-events: none;
+}
+.bracket::before { left: 0; border-right: 0; border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.bracket::after { right: 0; border-left: 0; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }

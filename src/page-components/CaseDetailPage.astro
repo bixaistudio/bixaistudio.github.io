@@ -80,7 +80,7 @@ const jsonLd = [
               <h3>{s.title}</h3>
               <p>{s.body}</p>
               {s.result && (
-                <p class="result"><span class="rlabel">{labels.result}:</span> {s.result}</p>
+                <p class="result bracket"><span class="rlabel">{labels.result}:</span> {s.result}</p>
               )}
               <details class="how">
                 <summary>{labels.how}</summary>
@@ -157,6 +157,6 @@ const jsonLd = [
   .stack-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .cross { font-size: var(--step-1); }
   .picon { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-md); background: var(--surface-2); color: var(--accent-a); }
-  .result { padding: var(--space-2) var(--space-3); border-inline-start: 3px solid var(--accent-a); background: var(--surface-2); border-radius: var(--radius-sm); }
+  .result { padding: var(--space-2) var(--space-4); }
   .rlabel { font-weight: 700; }
 </style>

@@ -24,15 +24,20 @@ export const en = {
     hero: {
       title: "AI that pays back, governed from day one.",
       subtitle:
-        "We build AI solutions and help you plan and govern them. Start with a short assessment: which use cases pay back and which risks to settle first.",
+        "We build AI solutions and help you plan, govern and mature them. Start with a short assessment: which use cases pay back and which risks to settle first.",
       measures: "We measure what finance cares about: payback period, cost per task and time to value.",
-      diagram: {
-        planner: "Planner",
-        tools: "Tool agent",
-        memory: "Data & memory",
-        output: "Output",
-        caption:
-          "Diagram of a multi-agent system: a planner delegates to tool agents and a data/memory layer, which produce an output",
+      scorecard: {
+        caption: "Example: what an assessment result looks like",
+        columns: { useCase: "Use case", value: "Value", feasibility: "Feasibility", risk: "Risk", payback: "Payback" },
+        levels: { high: "High", mid: "Medium", low: "Low" },
+        feasibility: { high: "High", mid: "Medium", low: "Low" },
+        payback: { high: "Fast", mid: "Medium", low: "Slow" },
+        verdicts: { start: "Start here", govern: "Govern first" },
+        rows: [
+          { name: "WhatsApp FAQ answers", value: "high", feasibility: "high", risk: "low", payback: "high", verdict: "start" },
+          { name: "Call quality auditing", value: "high", feasibility: "mid", risk: "low", payback: "mid", verdict: "none" },
+          { name: "Automated credit approval", value: "high", feasibility: "low", risk: "high", payback: "low", verdict: "govern" },
+        ],
       },
     },
     start: {
@@ -444,7 +449,7 @@ export const en = {
   },
   about: {
     title: "About",
-    heading: "Practical AI, for real businesses",
+    heading: "One team builds your AI and helps you govern it",
     intro: "At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We are based in Bogotá. We build AI and machine learning solutions and help companies govern their AI and grow their AI maturity, across Colombia and Latin America, in a way that is practical and fits their reality.",
     values: [
       { title: "Real experience", body: "We've implemented AI solutions for contact center, fintech and e-learning clients, not just lab demos." },

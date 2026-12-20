@@ -26,5 +26,5 @@ export function toggleTheme(): Theme {
   return next;
 }
 
-/** Runs inline in <head> before paint. Never throws; defaults to dark. */
-export const INLINE_THEME_SNIPPET = `(function(){var t="dark";try{var s=localStorage.getItem("${KEY}");if(s==="light"||s==="dark"){t=s}else if(window.matchMedia("(prefers-color-scheme: light)").matches){t="light"}}catch(e){}document.documentElement.dataset.theme=t})();`;
+/** Runs inline in <head> before paint. Never throws; light by default (owner decision, 2026-12-19); a visitor's own choice wins. */
+export const INLINE_THEME_SNIPPET = `(function(){var t="light";try{var s=localStorage.getItem("${KEY}");if(s==="light"||s==="dark"){t=s}}catch(e){}document.documentElement.dataset.theme=t})();`;

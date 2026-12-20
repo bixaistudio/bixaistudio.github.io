@@ -293,3 +293,27 @@ describe("AI Strategy, Governance & Maturity page", () => {
     });
   }
 });
+
+describe("design phase 2: built pages", () => {
+  it("pages render light by default without JavaScript", () => {
+    const html = readFileSync(join(DIST, "es", "index.html"), "utf8");
+    expect(html).toMatch(/<html[^>]*data-theme="light"/);
+  });
+});
+
+describe("design phase 2: hero scorecard", () => {
+  const html = () => readFileSync(join(DIST, "es", "index.html"), "utf8");
+  it("Spanish feasibility levels agree with 'Factibilidad' (feminine)", () => {
+    const cells = [...html().matchAll(/data-label="Factibilidad"[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+    expect(cells.length).toBe(3);
+    for (const c of cells) expect(c).toMatch(/^(Alta|Media|Baja)$/);
+  });
+  it("keeps table semantics when the phone layout changes display (explicit roles)", () => {
+    const h = html();
+    expect(h).toMatch(/<table[^>]*class="scorecard[^"]*"[^>]*role="table"|<table[^>]*role="table"[^>]*class="scorecard/);
+    expect((h.match(/role="columnheader"/g) ?? []).length).toBe(5);
+    expect((h.match(/role="rowheader"/g) ?? []).length).toBe(3);
+    expect((h.match(/role="cell"/g) ?? []).length).toBe(12);
+    expect((h.match(/role="row"/g) ?? []).length).toBe(4);
+  });
+});

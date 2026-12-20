@@ -2,7 +2,7 @@
 
 Source: https://bixaistudio.com/es/nosotros/ (language: es). Markdown copy of the page for agents; the HTML page is authoritative.
 
-# IA práctica, para negocios reales
+# Un solo equipo construye tu IA y te ayuda a gobernarla
 
 En BixAI Studio creemos que la inteligencia artificial debe dar resultados medibles en la operación diaria. Estamos en Bogotá. Construimos soluciones de IA y aprendizaje automático, y ayudamos a las empresas a gobernar su IA y a crecer en madurez, en Colombia y Latinoamérica, de forma práctica y adaptada a su realidad.
 

@@ -1,0 +1,69 @@
+---
+import { t, type Locale } from "../../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t(locale).home.hero.scorecard;
+type Level = "high" | "mid" | "low";
+// For value and feasibility, high is good; for risk, low is good; payback is fast / medium / slow.
+const tone = (col: "value" | "feasibility" | "risk" | "payback", l: Level) =>
+  col === "risk" ? (l === "low" ? "good" : l === "high" ? "bad" : "mid") : l === "high" ? "good" : l === "low" ? "bad" : "mid";
+const cols = ["value", "feasibility", "risk", "payback"] as const;
+---
+
+<figure class="scorecard-wrap bracket">
+  <table class="scorecard" role="table">
+    <caption>{s.caption}</caption>
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">{s.columns.useCase}</th>
+        {cols.map((c) => <th scope="col" role="columnheader">{s.columns[c]}</th>)}
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {s.rows.map((r) => (
+        <tr role="row" class:list={[r.verdict !== "none" && `v-${r.verdict}`]}>
+          <th scope="row" role="rowheader">
+            <span class="name">{r.name}</span>
+            {r.verdict !== "none" && <span class="verdict">{s.verdicts[r.verdict as keyof typeof s.verdicts]}</span>}
+          </th>
+          {cols.map((c) => (
+            <td role="cell" data-label={s.columns[c]}>
+              <span class:list={["lvl", tone(c, r[c] as Level)]}>{c === "payback" ? s.payback[r[c] as Level] : c === "feasibility" ? s.feasibility[r[c] as Level] : s.levels[r[c] as Level]}</span>
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</figure>
+
+<style>
+  .scorecard-wrap { margin: 0; background: var(--surface); border-radius: var(--radius-md); }
+  .scorecard { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+  caption { caption-side: top; text-align: start; padding-bottom: var(--space-3); color: var(--text-muted); font-weight: 600; }
+  th, td { text-align: start; padding: var(--space-3) var(--space-2) var(--space-3) 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  thead th { color: var(--text-muted); font-weight: 600; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  th[scope="row"] { font-weight: 600; color: var(--text); width: 40%; }
+  thead th { white-space: nowrap; }
+  .name { display: block; }
+  .verdict { display: inline-block; white-space: nowrap; margin-top: var(--space-1); padding: 0 var(--space-2); border-radius: var(--radius-pill); border: 1px solid currentColor; font-size: 0.8em; font-weight: 600; }
+  .v-start .verdict { color: var(--accent-b); }
+  .v-govern .verdict { color: var(--accent-a); }
+  .lvl { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+  .lvl::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: currentColor; flex: none; }
+  .good { color: var(--accent-b); }
+  .mid { color: var(--text-muted); }
+  .bad { color: var(--warn); }
+  @media (max-width: 40rem) {
+    .scorecard thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .scorecard tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1) var(--space-3); padding-block: var(--space-3); border-bottom: 1px solid var(--border); }
+    .scorecard tbody tr:last-child { border-bottom: 0; }
+    .scorecard tbody th, .scorecard tbody td { display: block; padding: 0; border: 0; }
+    .scorecard tbody th { grid-column: 1 / -1; }
+    .scorecard tbody td::before { content: attr(data-label) " "; display: block; color: var(--text-muted); font-weight: 600; }
+  }
+</style>
