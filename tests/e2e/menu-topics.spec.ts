@@ -34,7 +34,10 @@ test("hero verdict reads 'Gobierna primero'", async ({ page }) => {
 
 test("blog cards show the topic; the post header links to the topic page", async ({ page }) => {
   await page.goto("/es/blog/");
-  await expect(page.locator("main .posts .topic").first()).toHaveText("Estrategia de IA");
+  const card = page.locator("main .posts li", { has: page.locator('a[href="/es/blog/como-medir-el-aeo/"]') });
+  await expect(card.locator(".topic")).toHaveText("Estrategia de IA");
+  const aml = page.locator("main .posts li", { has: page.locator('a[href="/es/blog/lavado-de-dinero-con-ia/"]') });
+  await expect(aml.locator(".topic")).toHaveText("Fraude y AML");
   await page.goto("/es/blog/como-medir-el-aeo/");
   await page.locator('main a[href="/es/blog/tema/estrategia-ia/"]').first().click();
   await expect(page).toHaveURL(/\/es\/blog\/tema\/estrategia-ia\/$/);

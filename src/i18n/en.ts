@@ -553,6 +553,13 @@ export const en = {
       contact: "Talk to us",
       assessment: "See the AI Value Assessment",
     },
+    // Closing box per topic; topics without one use `cta` above.
+    topicCta: {
+      "fraud-aml": {
+        title: "Can your team explain its alerts?",
+        text: "We can review your data and your alerts, and show you where to start spotting fraud and money-laundering patterns with AI.",
+      },
+    },
   },
   notFound: {
     title: "Page not found",
