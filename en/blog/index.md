@@ -9,6 +9,23 @@ Source: https://bixaistudio.com/en/blog/ (language: en). Markdown copy of the pa
 
 Stories about AI in real businesses: what is changing, why it matters and what to do about it.
 
+-   [All](https://bixaistudio.com/en/blog/)
+-   [AI strategy](https://bixaistudio.com/en/blog/topic/ai-strategy/)
+-   [Fraud & AML](https://bixaistudio.com/en/blog/topic/fraud-aml/)
+
+-   [
+
+    Fraud & AML
+
+    ## Money laundering: how to see what no rule tells you to look for
+
+    December 20, 2026 · 3 min read
+
+    A payments company wanted to know if its own data was enough to spot money laundering. Four steps to find what's suspicious and explain it.
+
+    Read the article
+
+    ](https://bixaistudio.com/en/blog/money-laundering-with-ai/)
 -   [
 
     AI strategy
