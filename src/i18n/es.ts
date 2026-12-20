@@ -30,6 +30,7 @@ export const es = {
         caption: "Ejemplo: así se ve el resultado de un diagnóstico",
         columns: { useCase: "Caso de uso", value: "Valor", feasibility: "Factibilidad", risk: "Riesgo", payback: "Recuperación" },
         levels: { high: "Alto", mid: "Medio", low: "Bajo" },
+        feasibility: { high: "Alta", mid: "Media", low: "Baja" },
         payback: { high: "Rápida", mid: "Media", low: "Lenta" },
         verdicts: { start: "Empieza aquí", govern: "Gobierna antes" },
         rows: [

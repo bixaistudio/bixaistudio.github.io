@@ -30,6 +30,7 @@ export const en = {
         caption: "Example: what an assessment result looks like",
         columns: { useCase: "Use case", value: "Value", feasibility: "Feasibility", risk: "Risk", payback: "Payback" },
         levels: { high: "High", mid: "Medium", low: "Low" },
+        feasibility: { high: "High", mid: "Medium", low: "Low" },
         payback: { high: "Fast", mid: "Medium", low: "Slow" },
         verdicts: { start: "Start here", govern: "Govern first" },
         rows: [

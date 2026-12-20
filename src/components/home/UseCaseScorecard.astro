@@ -14,24 +14,24 @@ const cols = ["value", "feasibility", "risk", "payback"] as const;
 ---
 
 <figure class="scorecard-wrap bracket">
-  <table class="scorecard">
+  <table class="scorecard" role="table">
     <caption>{s.caption}</caption>
-    <thead>
-      <tr>
-        <th scope="col">{s.columns.useCase}</th>
-        {cols.map((c) => <th scope="col">{s.columns[c]}</th>)}
+    <thead role="rowgroup">
+      <tr role="row">
+        <th scope="col" role="columnheader">{s.columns.useCase}</th>
+        {cols.map((c) => <th scope="col" role="columnheader">{s.columns[c]}</th>)}
       </tr>
     </thead>
-    <tbody>
+    <tbody role="rowgroup">
       {s.rows.map((r) => (
-        <tr class:list={[r.verdict !== "none" && `v-${r.verdict}`]}>
-          <th scope="row">
+        <tr role="row" class:list={[r.verdict !== "none" && `v-${r.verdict}`]}>
+          <th scope="row" role="rowheader">
             <span class="name">{r.name}</span>
             {r.verdict !== "none" && <span class="verdict">{s.verdicts[r.verdict as keyof typeof s.verdicts]}</span>}
           </th>
           {cols.map((c) => (
-            <td data-label={s.columns[c]}>
-              <span class:list={["lvl", tone(c, r[c] as Level)]}>{c === "payback" ? s.payback[r[c] as Level] : s.levels[r[c] as Level]}</span>
+            <td role="cell" data-label={s.columns[c]}>
+              <span class:list={["lvl", tone(c, r[c] as Level)]}>{c === "payback" ? s.payback[r[c] as Level] : c === "feasibility" ? s.feasibility[r[c] as Level] : s.levels[r[c] as Level]}</span>
             </td>
           ))}
         </tr>
