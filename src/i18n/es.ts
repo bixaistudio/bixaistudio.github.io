@@ -553,6 +553,13 @@ export const es = {
       contact: "Hablemos",
       assessment: "Ver el Diagnóstico de valor en IA",
     },
+    // Closing box per topic; topics without one use `cta` above.
+    topicCta: {
+      "fraud-aml": {
+        title: "¿Tu equipo puede explicar sus alertas?",
+        text: "Podemos revisar tus datos y tus alertas, y mostrarte por dónde empezar a detectar patrones de fraude y lavado de activos con IA.",
+      },
+    },
   },
   notFound: {
     title: "Página no encontrada",

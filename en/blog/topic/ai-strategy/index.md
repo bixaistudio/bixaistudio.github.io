@@ -10,6 +10,10 @@ Source: https://bixaistudio.com/en/blog/topic/ai-strategy/ (language: en). Markd
 
 Which AI use cases to prioritise, how AI agents find you and how to tie AI to business goals.
 
+-   [All](https://bixaistudio.com/en/blog/)
+-   [AI strategy](https://bixaistudio.com/en/blog/topic/ai-strategy/)
+-   [Fraud & AML](https://bixaistudio.com/en/blog/topic/fraud-aml/)
+
 -   [
 
     AI strategy

@@ -10,6 +10,10 @@ Source: https://bixaistudio.com/es/blog/tema/estrategia-ia/ (language: es). Mark
 
 Qué casos de uso de IA priorizar, cómo te encuentran los agentes de IA y cómo conectar la IA con los objetivos del negocio.
 
+-   [Todos](https://bixaistudio.com/es/blog/)
+-   [Estrategia de IA](https://bixaistudio.com/es/blog/tema/estrategia-ia/)
+-   [Fraude y AML](https://bixaistudio.com/es/blog/tema/fraude-aml/)
+
 -   [
 
     Estrategia de IA

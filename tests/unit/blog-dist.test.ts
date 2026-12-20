@@ -26,7 +26,7 @@ describe("blog index", () => {
       expect(html).toContain("<h1");
       for (const p of posts.filter((x) => x.locale === locale)) {
         expect(html).toContain(`href="/${locale}/blog/${p.slug}/"`);
-        expect(html).toContain(p.summary.replace(/&/g, "&amp;"));
+        expect(html).toContain(p.summary.replace(/&/g, "&amp;").replace(/'/g, "&#39;"));
         expect(html).toContain(`datetime="${p.pubDate.toISOString().slice(0, 10)}"`);
         expect(html).toMatch(/\d+ min/);
       }
@@ -63,6 +63,11 @@ describe("blog posts", () => {
       const cta = html.match(/<aside class="blog-cta[\s\S]*?<\/aside>/)?.[0] ?? "";
       expect(cta).toContain(`href="${localePath("contact", p.locale)}"`);
       expect(cta).toContain(`href="${localePath("assessment", p.locale)}"`);
+      // the closing box speaks to the post's first topic, falling back to the general (AEO) one
+      const b = t(p.locale).blog;
+      const ctaCopy = (b.topicCta as Partial<Record<string, { title: string }>>)[p.topics[0]] ?? b.cta;
+      expect(cta).toContain(ctaCopy.title.replace(/&/g, "&amp;").replace(/'/g, "&#39;"));
+      if (p.topics[0] === "fraud-aml") expect(cta).not.toContain(b.cta.title);
       const list = html.match(/<ol class="sources[\s\S]*?<\/ol>/)?.[0] ?? "";
       for (const s of p.sources) {
         expect(list).toContain(`id="source-${s.id}"`);

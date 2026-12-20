@@ -4,9 +4,13 @@ import Button from "../ui/Button.astro";
 
 interface Props {
   locale: Locale;
+  /** The post's first topic; picks a topic-specific title and text when one exists. */
+  topic?: string;
 }
-const { locale } = Astro.props;
-const c = t(locale).blog.cta;
+const { locale, topic } = Astro.props;
+const b = t(locale).blog;
+const own = topic ? (b.topicCta as Partial<Record<string, { title: string; text: string }>>)[topic] : undefined;
+const c = { ...b.cta, ...own };
 ---
 
 <aside class="blog-cta" aria-labelledby="blog-cta-title">

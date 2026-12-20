@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { topicsWithPosts } from "../../src/lib/blog/topics";
+import { topicPath, topicsWithPosts } from "../../src/lib/blog/topics";
 import { alternatesFor, bodyText, postPath, readingMinutes, sortedPosts, switchTarget, type PostMeta } from "../../src/lib/blog/posts";
 import { readBlogDates, readPostsMeta } from "../../src/lib/blog/readPosts";
 import { t } from "../../src/i18n";
@@ -78,8 +78,13 @@ describe("readBlogDates", () => {
       const newest = posts.filter((p) => p.locale === l).map((p) => p.updatedDate.toISOString().slice(0, 10)).sort().at(-1);
       expect(dates.get(`/${l}/blog/`)).toBe(newest);
     }
-    // plus one entry per topic page in use: the strategy topic in each language
-    expect(dates.get("/es/blog/tema/estrategia-ia/")).toBe(dates.get("/es/blog/"));
+    // plus one entry per topic page in use, dated by the newest post in that topic
+    for (const l of ["es", "en"] as const) {
+      for (const k of topicsWithPosts(posts, l)) {
+        const newest = posts.filter((p) => p.locale === l && p.topics.includes(k)).map((p) => p.updatedDate.toISOString().slice(0, 10)).sort().at(-1);
+        expect(dates.get(topicPath(k, l)), `${l} ${k}`).toBe(newest);
+      }
+    }
     const topicPages = topicsWithPosts(posts, "es").length + topicsWithPosts(posts, "en").length;
     expect(dates.size).toBe(posts.length + 2 + topicPages);
   });

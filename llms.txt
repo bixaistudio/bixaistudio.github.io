@@ -22,6 +22,7 @@ Spanish summary: Construimos agentes de IA, aprendizaje automático y soluciones
 
 ### Blog
 
+- [Money laundering: how to see what no rule tells you to look for](https://bixaistudio.com/en/blog/money-laundering-with-ai/index.md): How we helped a payments company spot money-laundering patterns with AI: behaviour, anomalies, explained alerts and watching the model after launch.
 - [Your next customer may not be human: why AEO matters now](https://bixaistudio.com/en/blog/agentic-engine-optimization/index.md): AI assistants and agents now research, compare and book for people. What Agentic Engine Optimization is, and how to make your business their choice.
 - [Is any agent reading you? How to measure AEO](https://bixaistudio.com/en/blog/how-to-measure-aeo/index.md): We asked three AI assistants about our own company. None found us. How to measure whether AI agents can find, read and recommend your business.
 
@@ -43,6 +44,7 @@ Spanish summary: Construimos agentes de IA, aprendizaje automático y soluciones
 
 ### Blog
 
+- [Lavado de activos: cómo ver lo que ninguna regla te dice que busques](https://bixaistudio.com/es/blog/lavado-de-activos-con-ia/index.md): Cómo ayudamos a una empresa de pagos a detectar patrones de lavado de activos con IA: comportamientos, anomalías, alertas explicadas y vigilancia del modelo.
 - [¿Algún agente te está leyendo? Cómo medir el AEO](https://bixaistudio.com/es/blog/como-medir-el-aeo/index.md): Les preguntamos a tres asistentes de IA por nuestra propia empresa. Ninguno nos encontró. Cómo medir si los agentes de IA te encuentran y te recomiendan.
 - [Tu próximo cliente quizá no sea humano: por qué importa el AEO](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/index.md): Los asistentes y agentes de IA ya investigan, comparan y reservan por las personas. Qué es la optimización para motores agénticos y cómo ser su elección.
 

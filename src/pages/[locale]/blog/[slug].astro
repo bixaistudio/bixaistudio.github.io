@@ -57,7 +57,7 @@ const sameDay = day(post.pubDate) === day(post.updatedDate);
     <div class="prose">
       <Content />
     </div>
-    <BlogCta locale={locale} />
+    <BlogCta locale={locale} topic={post.topics[0]} />
     <AuthorLine locale={locale} name={post.author} />
     <SourceList locale={locale} sources={post.sources} />
   </article>

@@ -338,3 +338,44 @@ describe("blog topic pages", () => {
     expect(html).toContain('hreflang="en" href="https://bixaistudio.com/en/blog/topic/ai-strategy/"');
   });
 });
+
+describe("Fraud & AML post", () => {
+  const POSTS = { es: "es/blog/lavado-de-activos-con-ia", en: "en/blog/money-laundering-with-ai" } as const;
+  const TOPIC = { es: "es/blog/tema/fraude-aml", en: "en/blog/topic/fraud-aml" } as const;
+  const read = (p: string) => readFileSync(join(DIST, p, "index.html"), "utf8");
+
+  it("the topic page lists the post in each language and links to the other language", () => {
+    const es = read(TOPIC.es);
+    expect(es).toMatch(/<h1[^>]*>Fraude y AML<\/h1>/);
+    expect(es).toContain(`href="/${POSTS.es}/"`);
+    expect(es).toContain('hreflang="en" href="https://bixaistudio.com/en/blog/topic/fraud-aml/"');
+    expect(read(TOPIC.en)).toContain(`href="/${POSTS.en}/"`);
+  });
+
+  it("the Spanish post says 'lavado de activos', like the rest of the site", () => {
+    const text = visibleText(read(POSTS.es));
+    expect(text).toContain("lavado de activos");
+    expect(text).not.toMatch(/lavado de dinero/i);
+  });
+
+  it("the blog index now shows the topic filter with both topics", () => {
+    const es = read("es/blog");
+    expect(es).toMatch(/<nav class="topic-nav[^"]*"[^>]*aria-label=/);
+    expect(es).toContain('href="/es/blog/tema/estrategia-ia/"');
+    expect(es).toContain('href="/es/blog/tema/fraude-aml/"');
+  });
+
+  it("keeps the client anonymous and quotes no figures", () => {
+    for (const p of Object.values(POSTS)) {
+      const html = read(p);
+      const text = visibleText(html);
+      expect(text).not.toMatch(/passport|casino|chip|\bATM\b|cajero|gambling|apuestas/i);
+      expect(html).not.toMatch(/casos-de-uso\/passport|use-cases\/passport/);
+      // no link whose address names the sector
+      expect(html).not.toMatch(/href="[^"]*gambling[^"]*"/);
+      // no wording lifted from the case card, which would point to the client
+      expect(text).not.toMatch(/MLOps|h[ií]brid|mejora continua|continuous improvement|every cycle|cada ciclo/i);
+      expect(text).not.toMatch(/\d+(?:[.,]\d+)?\s*%|0[.,]09/);
+    }
+  });
+});
