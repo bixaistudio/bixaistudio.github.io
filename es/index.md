@@ -14,7 +14,7 @@ Medimos lo que le importa al área financiera: periodo de recuperación, costo p
 | --- | --- | --- | --- | --- |
 | Preguntas frecuentes en WhatsAppEmpieza aquí | Alto | Alta | Bajo | Rápida |
 | Auditoría de calidad de llamadas | Alto | Media | Bajo | Media |
-| Aprobación automática de créditosGobierna antes | Alto | Baja | Alto | Lenta |
+| Aprobación automática de créditosGobierna primero | Alto | Baja | Alto | Lenta |
 
 ## Empieza aquí, no con un proyecto grande
 

@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../../../components/blog/Breadcrumbs.astro";
+import PostCards from "../../../../components/blog/PostCards.astro";
+import TopicNav from "../../../../components/blog/TopicNav.astro";
+import { locales, localePath, site, t, type Locale } from "../../../../i18n";
+import { loadPosts } from "../../../../lib/blog/collection";
+import { sortedPosts } from "../../../../lib/blog/posts";
+import { topicPath, topicSegment, topicSlug, topicsWithPosts, type Topic } from "../../../../lib/blog/topics";
+import { breadcrumbs } from "../../../../lib/schema";
+
+export async function getStaticPaths() {
+  const all = await loadPosts();
+  return locales.flatMap((locale) =>
+    topicsWithPosts(all, locale).map((topic) => ({
+      params: { locale, segment: topicSegment(locale), topic: topicSlug(topic, locale) },
+      props: { topic, all },
+    })),
+  );
+}
+const { topic, all } = Astro.props as { topic: Topic; all: Awaited<ReturnType<typeof loadPosts>> };
+const locale = Astro.params.locale as Locale;
+const other: Locale = locale === "es" ? "en" : "es";
+const dict = t(locale);
+const info = dict.blog.topics[topic];
+const posts = sortedPosts(all, locale).filter((p) => p.topics.includes(topic)) as typeof all;
+const path = topicPath(topic, locale);
+const otherHas = topicsWithPosts(all, other).includes(topic);
+const alternates = locales
+  .filter((l) => l === locale || (l === other && otherHas))
+  .map((l) => ({ locale: l, href: `${site.url}${topicPath(topic, l)}` }));
+const trail = [
+  { name: dict.nav.home, url: localePath("home", locale) },
+  { name: dict.nav.blog, url: localePath("blog", locale) },
+  { name: info.name, url: path },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  routeKey="blog"
+  title={`${info.name} | Blog | BixAI Studio`}
+  description={info.metaDescription}
+  path={path}
+  alternates={alternates}
+  switchHref={otherHas ? topicPath(topic, other) : localePath("blog", other)}
+  jsonLd={[breadcrumbs(trail)]}
+>
+  <header class="page-head container">
+    <Breadcrumbs locale={locale} trail={trail} />
+    <h1>{info.name}</h1>
+    <p>{info.description}</p>
+  </header>
+  <TopicNav locale={locale} topics={topicsWithPosts(all, locale)} current={topic} />
+  <PostCards locale={locale} posts={posts} />
+</BaseLayout>
+
+<style>
+  .page-head { padding-block: var(--space-8) var(--space-4); display: grid; gap: var(--space-3); max-width: 48rem; margin-inline: auto; }
+  .page-head h1 { margin: 0; }
+  .page-head p { margin: 0; color: var(--text-muted); font-size: var(--step-1); }
+</style>

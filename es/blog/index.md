@@ -11,6 +11,8 @@ Historias sobre IA en empresas reales: qué está cambiando, por qué importa y 
 
 -   [
 
+    Estrategia de IA
+
     ## ¿Algún agente te está leyendo? Cómo medir el AEO
 
     12 de diciembre de 2026 · 8 min de lectura
@@ -21,6 +23,8 @@ Historias sobre IA en empresas reales: qué está cambiando, por qué importa y 
 
     ](https://bixaistudio.com/es/blog/como-medir-el-aeo/)
 -   [
+
+    Estrategia de IA
 
     ## Tu próximo cliente quizá no sea humano: por qué importa el AEO
 

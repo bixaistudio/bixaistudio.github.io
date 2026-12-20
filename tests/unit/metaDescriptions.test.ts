@@ -13,3 +13,15 @@ describe("meta descriptions are 110-160 characters", () => {
     }
   }
 });
+
+describe("blog topic pages: meta descriptions are 110-160 characters", () => {
+  for (const [locale, dict] of [["es", es], ["en", en]] as const) {
+    for (const [key, topic] of Object.entries(dict.blog.topics)) {
+      it(`${locale} topic ${key}`, () => {
+        const len = topic.metaDescription.length;
+        expect(len, `${locale}.blog.topics.${key}.metaDescription is ${len} chars`).toBeGreaterThanOrEqual(110);
+        expect(len, `${locale}.blog.topics.${key}.metaDescription is ${len} chars`).toBeLessThanOrEqual(160);
+      });
+    }
+  }
+});

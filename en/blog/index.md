@@ -11,6 +11,8 @@ Stories about AI in real businesses: what is changing, why it matters and what t
 
 -   [
 
+    AI strategy
+
     ## Your next customer may not be human: why AEO matters now
 
     December 12, 2026 · 8 min read
@@ -21,6 +23,8 @@ Stories about AI in real businesses: what is changing, why it matters and what t
 
     ](https://bixaistudio.com/en/blog/agentic-engine-optimization/)
 -   [
+
+    AI strategy
 
     ## Is any agent reading you? How to measure AEO
 

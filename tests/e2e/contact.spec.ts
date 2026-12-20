@@ -90,12 +90,11 @@ for (const c of cases) {
       await expect(wa).toHaveAttribute("rel", /noopener/);
     });
 
-    test("switcher lands on the other contact URL; nav aria-current", async ({ page }) => {
+    test("switcher lands on the other contact URL; contact is reached by the header button, not a menu link", async ({ page }) => {
       await page.goto(c.path);
       await expect(page.locator(".lang-switch")).toHaveAttribute("href", c.other);
-      const current = page.locator('header nav a[aria-current="page"]');
-      await expect(current).toHaveCount(1);
-      await expect(current).toHaveAttribute("href", c.path);
+      await expect(page.locator('header nav a[aria-current="page"]')).toHaveCount(0);
+      await expect(page.locator(".site-header a.cta")).toHaveAttribute("href", c.path);
     });
 
     test("JSON-LD ContactPage parses", async ({ page }) => {

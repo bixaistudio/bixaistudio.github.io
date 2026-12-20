@@ -1,0 +1,34 @@
+---
+import { localePath, t, type Locale } from "../../i18n";
+import { topicPath, type Topic } from "../../lib/blog/topics";
+
+interface Props {
+  locale: Locale;
+  topics: Topic[];
+  current?: Topic;
+}
+const { locale, topics, current } = Astro.props;
+const b = t(locale).blog;
+// Shown only once two or more topics have posts: a filter with one option is noise.
+---
+
+{
+  topics.length >= 2 && (
+    <nav class="topic-nav container" aria-label={b.topicsLabel}>
+      <ul>
+        <li><a href={localePath("blog", locale)} aria-current={current ? undefined : "page"}>{b.allTopics}</a></li>
+        {topics.map((k) => (
+          <li><a href={topicPath(k, locale)} aria-current={current === k ? "page" : undefined}>{b.topics[k].name}</a></li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<style>
+  .topic-nav { max-width: 48rem; margin-inline: auto; padding-bottom: var(--space-5); }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  a { display: inline-block; padding: var(--space-1) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-pill); color: var(--text); text-decoration: none; font-weight: 600; }
+  a:hover, a:focus-visible { border-color: var(--accent-a); }
+  a[aria-current="page"] { border-color: var(--accent-a); color: var(--accent-a); }
+</style>

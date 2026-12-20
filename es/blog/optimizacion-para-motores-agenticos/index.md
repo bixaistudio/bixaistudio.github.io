@@ -6,6 +6,8 @@ Source: https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/ (la
 2.  [Blog](https://bixaistudio.com/es/blog/)
 3.  Tu próximo cliente quizá no sea humano: por qué importa el AEO
 
+Tema: [Estrategia de IA](https://bixaistudio.com/es/blog/tema/estrategia-ia/)
+
 # Tu próximo cliente quizá no sea humano: por qué importa el AEO
 
 Publicado 12 de diciembre de 2026 · 9 min de lectura

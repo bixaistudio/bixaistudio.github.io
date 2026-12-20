@@ -6,6 +6,8 @@ Source: https://bixaistudio.com/en/blog/agentic-engine-optimization/ (language: 
 2.  [Blog](https://bixaistudio.com/en/blog/)
 3.  Your next customer may not be human: why AEO matters now
 
+Topic: [AI strategy](https://bixaistudio.com/en/blog/topic/ai-strategy/)
+
 # Your next customer may not be human: why AEO matters now
 
 Published December 12, 2026 · 8 min read
