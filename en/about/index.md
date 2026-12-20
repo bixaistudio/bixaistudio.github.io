@@ -2,7 +2,7 @@
 
 Source: https://bixaistudio.com/en/about/ (language: en). Markdown copy of the page for agents; the HTML page is authoritative.
 
-# Practical AI, for real businesses
+# One team builds your AI and helps you govern it
 
 At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We are based in Bogotá. We build AI and machine learning solutions and help companies govern their AI and grow their AI maturity, across Colombia and Latin America, in a way that is practical and fits their reality.
 

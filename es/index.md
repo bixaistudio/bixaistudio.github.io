@@ -4,11 +4,17 @@ Source: https://bixaistudio.com/es/ (language: es). Markdown copy of the page fo
 
 # IA que se paga, gobernada desde el primer día.
 
-Construimos soluciones de IA y te ayudamos a planearlas y gobernarlas. Empieza con un diagnóstico corto: qué casos de uso se pagan y qué riesgos resolver primero.
+Construimos IA y te ayudamos a planearla, gobernarla y crecer en madurez. Empieza con un diagnóstico corto: qué casos de uso se pagan y qué riesgos resolver primero.
 
 [Agenda una llamada](https://bixaistudio.com/es/contacto/)[Ver el diagnóstico de valor en IA](https://bixaistudio.com/es/diagnostico-ia/)
 
-Medimos lo que importa a finanzas: periodo de recuperación, costo por tarea y tiempo hasta el valor.
+Medimos lo que le importa al área financiera: periodo de recuperación, costo por tarea y tiempo hasta el valor.
+
+| Caso de uso | Valor | Factibilidad | Riesgo | Recuperación |
+| --- | --- | --- | --- | --- |
+| Preguntas frecuentes en WhatsAppEmpieza aquí | Alto | Alta | Bajo | Rápida |
+| Auditoría de calidad de llamadas | Alto | Media | Bajo | Media |
+| Aprobación automática de créditosGobierna antes | Alto | Baja | Alto | Lenta |
 
 ## Empieza aquí, no con un proyecto grande
 
