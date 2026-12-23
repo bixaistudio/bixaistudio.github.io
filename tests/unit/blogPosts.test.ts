@@ -141,8 +141,8 @@ describe("launch article content", () => {
       const firstPara = p.body.replace(/^(import .*\n)+/m, "").trim().split(/\n\s*\n/).find((x) => !x.startsWith("#")) ?? "";
       expect(firstPara).toMatch(p.locale === "es" ? /Imagina/ : /Imagine/);
     });
-    it(`${p.locale}: nine sections, diagrams in place`, () => {
-      expect(p.body.match(/^## /gm)?.length).toBe(9);
+    it(`${p.locale}: eight sections, diagrams in place`, () => {
+      expect(p.body.match(/^## /gm)?.length).toBe(8);
       for (const d of ["<TrafficShare", "<ReadinessStats", "<JourneyCompare", "<FailureMemory", "<AgentSignals"]) expect(p.body).toContain(d);
       expect(p.body).not.toMatch(/Draft\.|Borrador\./);
     });
@@ -208,21 +208,20 @@ describe("launch article: one story from start to end", () => {
     it(`${p.locale}: the steps solve the second hotel's problem (details that disagree)`, () => {
       expect(sections[at(es ? "Cinco primeros pasos" : "Five first steps")]).toMatch(es ? /digan lo mismo/ : /say the same/);
     });
-    it(`${p.locale}: tells our own result honestly and links to the full test`, () => {
-      const own = sections.at(-1)!;
-      expect(own).toContain(es ? "Ninguno nos encontró" : "None of them found us");
-      expect(own).toContain(es ? "(/es/blog/como-medir-el-aeo/)" : "(/en/blog/how-to-measure-aeo/)");
+    it(`${p.locale}: our own result is one short, honest mention that links to the full test`, () => {
+      const steps = sections.at(-1)!;
+      expect(steps.startsWith(es ? "Cinco primeros pasos" : "Five first steps")).toBe(true);
+      expect(steps).toContain(es ? "ninguno de los tres asistentes nos encontró" : "none of the three assistants found us");
+      expect(steps).toContain(es ? "(/es/blog/como-medir-el-aeo/)" : "(/en/blog/how-to-measure-aeo/)");
+      expect(p.body).not.toMatch(/Lo hicimos en nuestro propio sitio|We did it on our own site/); // told in full in the measure post
     });
-    it(`${p.locale}: ends where it began, with Laura and a question for the reader`, () => {
-      const end = p.body.trim().split(/\n\s*\n/);
-      expect(end.slice(-3).join(" ")).toContain("Laura");
-      expect(end.at(-1)).toMatch(/\?$/);
+    it(`${p.locale}: ends with Laura and the test the reader can run`, () => {
+      const end = p.body.trim().split(/\n\s*\n/).at(-1)!;
+      expect(end).toContain("Laura");
+      expect(end).toMatch(es ? /tú sí puedes enterarte\.$/ : /you can find out\.$/);
     });
     it(`${p.locale}: our test is not presented as a test of bixaistudio.com, which came later`, () => {
-      const own = sections.at(-1)!;
-      expect(own).not.toContain("bixaistudio.com");
-      expect(own).toContain(es ? "Desde entonces estrenamos dominio propio" : "Since then we have moved to our own domain");
-      expect(own).not.toMatch(/lo que vamos a corregir|what we are going to fix/);
+      expect(p.body).not.toContain("bixaistudio.com");
     });
     it(`${p.locale}: the third hotel's three of five things are acknowledged`, () => {
       expect(sections[at(es ? "Lo que un agente necesita" : "What an agent needs")]).toContain(es ? "tres de las cinco" : "three of the five");
