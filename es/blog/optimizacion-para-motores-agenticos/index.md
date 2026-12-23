@@ -26,51 +26,51 @@ El tercero tiene una página sencilla. Dice, con palabras: “Desayuno incluido.
 
 Laura nunca entró a ninguno de los tres sitios. Los dos primeros hoteles nunca supieron que estaban en la lista, ni que perdieron un huésped.
 
-Es una historia imaginada, pero cada pieza ya existe. Este artículo trata de cómo ser el tercer hotel.
+La historia es imaginada, pero cada pieza ya existe. Y le deja una pregunta a cualquier empresa: cuando un asistente elige en nombre de tu cliente, ¿cuál de los tres hoteles eres tú?
 
 ## La web tiene visitantes nuevos
 
-**Respuesta corta: más de la mitad del tráfico web ya no lo hacen personas.** En 2025, el tráfico automatizado fue el 53 % de todo el tráfico web y las personas hicieron el otro 47 %, según el [Bad Bot Report 2026 de Thales (Imperva)](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-imperva-2026). El informe señala que 2024 fue el primer año en que los bots superaron a los humanos.
+El asistente de Laura no viajaba solo. En 2025, el tráfico automatizado fue el 53 % de todo el tráfico web y las personas hicieron el otro 47 %, según el [Bad Bot Report 2026 de Thales (Imperva)](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-imperva-2026). El informe señala que 2024 fue el primer año en que los bots superaron a los humanos.
 
 Proporción del tráfico web hecho por clientes automatizados (bots de todo tipo) y por personas, por año.
 
 2023
 
-Automatizado 49,6 %, humano 50,4 %. [Thales (Imperva), Bad Bot Report 2026](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-imperva-2026)
+Automatizado 49,6 %, humano 50,4 %. [Thales (Imperva), Bad Bot Report 2026](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-imperva-2026)
 
 2024
 
-Automatizado 51 %, humano 49 %. [Thales (Imperva), Bad Bot Report 2026](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-imperva-2026)
+Automatizado 51 %, humano 49 %. [Thales (Imperva), Bad Bot Report 2026](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-imperva-2026)
 
 2025
 
-Automatizado 53 %, humano 47 %. [Thales (Imperva), Bad Bot Report 2026](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-imperva-2026)
+Automatizado 53 %, humano 47 %. [Thales (Imperva), Bad Bot Report 2026](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-imperva-2026)
 
 Qué mide
 
 El tráfico automatizado cuenta todos los bots, buenos y malos: rastreadores de buscadores, scrapers, monitores y agentes de IA. No es lo mismo que agentes de IA.
 
-Vale la pena ser precisos con lo que significa esa cifra. “Tráfico automatizado” cuenta todos los bots: rastreadores de buscadores, programas que copian catálogos, monitores de disponibilidad, atacantes y asistentes de IA. La mayor parte no es un agente de IA comprando para alguien.
+Esa cifra hay que leerla con cuidado. “Tráfico automatizado” cuenta todos los bots: rastreadores de buscadores, programas que copian catálogos, monitores de disponibilidad, atacantes y asistentes de IA. La mayor parte no es un agente comprando para alguien.
 
 Cloudflare mira una porción más estrecha. Encontró que los bots de IA distintos al rastreador de Google hicieron cerca del [4,2 % de las solicitudes de páginas HTML en 2025](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-cloudflare-2025), y el propio rastreador de Google, otro 4,5 %.
 
-La lectura honesta es esta: las máquinas ya leen la web más que las personas, y los agentes de IA son una parte pequeña de esas máquinas, pero crecen rápido. Ese crecimiento es lo que le importa a tu negocio.
+Los asistentes como el de Laura son todavía una parte pequeña de ese tráfico. Pero son los que llegan en nombre de un cliente.
 
 ## De buscar a pedir
 
-**Respuesta corta: la gente empieza a pedirle a un asistente una respuesta, o que haga una tarea, en lugar de buscar y hacer clic en enlaces.** Dos datos y un hábito muestran hacia dónde vamos.
+Lo que hizo Laura parece un gesto menor: en lugar de buscar, pidió. Pero ese gesto ya se ve en los datos.
 
-Primero, Cloudflare midió cuántas veces un asistente de IA visita una página porque una persona le acaba de pedir algo. Lo llama rastreo por “acción del usuario”, y [creció más de 15 veces durante 2025](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-cloudflare-2025). No es un rastreador armando un índice: es un asistente leyendo tu página en nombre de alguien como Laura.
+Cloudflare midió cuántas veces un asistente de IA visita una página porque una persona le acaba de pedir algo. Lo llama rastreo por “acción del usuario”, y [creció más de 15 veces durante 2025](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-cloudflare-2025). Detrás de cada una de esas visitas hay alguien esperando una respuesta.
 
-Segundo, Adobe analizó la temporada de compras navideñas de 2025 en Estados Unidos. El tráfico hacia tiendas en línea que llegó desde herramientas de IA generativa, es decir, compradores que hicieron clic en un enlace que les dio un asistente, [creció un 693,4 % frente al año anterior](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-adobe-holiday-2025). Cuando algo crece desde un punto de partida pequeño, la cifra siempre impresiona; léela como una dirección, no como un tamaño. Pero la dirección es clara.
+En el comercio pasa algo parecido. Adobe analizó la temporada navideña de 2025 en Estados Unidos y encontró que las visitas a tiendas en línea desde herramientas de IA generativa, es decir, compradores que hicieron clic en un enlace que les dio un asistente, [crecieron un 693,4 % frente al año anterior](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-adobe-holiday-2025). Cuando se parte de una base pequeña, cualquier porcentaje de crecimiento impresiona; esta cifra muestra hacia dónde van las compras, no cuánto pesan ya los asistentes.
 
-Tercero, piensa en tus propios hábitos. ¿Cuántas veces le preguntas hoy a un chatbot lo que antes escribías en un buscador? Es probable que algunos de tus clientes ya hagan lo mismo.
+Quizá ya lo notas en ti. ¿Cuántas veces le preguntas hoy a un chatbot lo que antes escribías en un buscador? Es probable que algunos de tus clientes ya hagan lo mismo.
 
-El cambio no es que la búsqueda desaparezca. Es que aparece una capa nueva entre tu cliente y tu sitio web. Esa capa lee, compara y decide qué mostrar, o incluso qué comprar.
+La gente seguirá buscando. Pero entre tu cliente y tu sitio web hay ahora un intermediario que lee, compara y decide qué mostrar, o incluso qué comprar.
 
 ## ¿Qué es el AEO y en qué se diferencia del SEO?
 
-**Respuesta corta: la optimización para motores agénticos (AEO, por su sigla en inglés: Agentic Engine Optimization) es la práctica de estructurar tu sitio web, tu documentación y tus APIs para que los agentes de IA, y no solo los visitantes humanos o los rastreadores de búsqueda tradicionales, puedan descubrir, interpretar y usar tu producto o tu información.** El SEO busca que un enlace aparezca arriba en una página de resultados. El AEO busca que tú seas la respuesta, o el proveedor que el agente elige.
+Lo que el tercer hotel hizo bien tiene nombre. **La optimización para motores agénticos (AEO, por su sigla en inglés: Agentic Engine Optimization) es la práctica de estructurar tu sitio web, tu documentación y tus APIs para que los agentes de IA, y no solo los visitantes humanos o los rastreadores de búsqueda tradicionales, puedan descubrir, interpretar y usar tu producto o tu información.** El SEO busca que un enlace aparezca arriba en una página de resultados. El AEO busca que tú seas la respuesta, o el proveedor que el agente elige.
 
 |  | SEO | AEO |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ No son rivales. Un buen SEO es una base sólida para el AEO: un sitio rápido, p
 
 ## El mismo viaje, de dos maneras
 
-**Respuesta corta: cuando busca una persona, tu sitio tiene que convencer a un ser humano; cuando busca un agente, tiene que informar a una máquina que va a decidir por ese ser humano.** Esta es la reserva de Laura, a la manera de antes y a la nueva.
+Si Laura hubiera buscado por su cuenta, cada sitio web habría tenido la oportunidad de enamorarla. Esta vez decidió un asistente, y a un asistente no se le enamora: se le informa.
 
 ### Una persona, por su cuenta
 
@@ -103,30 +103,30 @@ No son rivales. Un buen SEO es una base sólida para el AEO: un sitio rápido, p
 
 La misma reserva de hotel, hecha por una persona y por un agente que actúa en su nombre.
 
-Mira el carril del agente. Cada paso depende de leer. Al agente no le dicen nada la música ni las fotos del primer hotel. Busca datos que pueda verificar y una forma de terminar la tarea. Si falta cualquiera de las dos cosas, sigue de largo, y tú nunca te enteras.
+En el carril del agente, cada paso depende de leer. La música y las fotos del primer hotel no le dicen nada. Busca datos que pueda verificar y una forma de terminar la tarea; si falta cualquiera de las dos cosas, sigue de largo, y tú nunca te enteras. Para una marca, **la confianza ya no se gana solo con lo que se ve, sino con lo que se puede comprobar.**
 
-Y puede que no vuelva. Algunos agentes ya guardan memoria entre sesiones: [Hermes Agent, por ejemplo, recuerda lo aprendido y crea habilidades a partir de su experiencia](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-hermes-docs). Ora explica que los agentes también [pueden llevar un registro de los sitios donde fallaron y revisarlo antes de la siguiente tarea](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-ora-course). Si el mes que viene Laura vuelve a pedir un hotel en Villa de Leyva, el primer hotel quizá ni siquiera entre en la lista.
+Y puede que el agente no vuelva. Algunos agentes ya guardan memoria entre sesiones: [Hermes Agent, por ejemplo, recuerda lo aprendido y crea habilidades a partir de su experiencia](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-hermes-docs). Ora explica que los agentes también [pueden llevar un registro de los sitios donde fallaron y revisarlo antes de la siguiente tarea](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-ora-course). Si el mes que viene Laura vuelve a pedir un hotel en Villa de Leyva, el primer hotel quizá ni siquiera entre en la lista.
 
 1.  El agente prueba tu sitio
 2.  La tarea falla
 3.  Anota el fallo en su memoria
-4.  Su próxima tarea te esquiva
+4.  En la próxima tarea, te salta
 
 Cómo un intento fallido puede costarte las visitas siguientes, no solo esta.
 
 ## Lo que vale que un agente te pueda leer
 
-**Respuesta corta: cuando un agente no puede leer tu sitio, no se detiene; arma la respuesta con lo que encuentra en otra parte, y te recomienda menos.** La historia de Laura es imaginada; estas cifras no. Ora midió lo que llama la [experiencia del agente (AX)](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-ora-2026) en 1.056 empresas con cuatro agentes de IA. Así como la UX es cómo las personas viven tu producto y la DX cómo lo viven los desarrolladores, [la AX es cómo lo vive un agente: si puede encontrarte, leerte, usarte y pagarte](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-ora-course). El AEO es el trabajo que mejora tu AX.
+¿Qué tan lejos está el caso de Laura de lo que ya hacen los agentes? Ora lo puso a prueba: midió lo que llama la [experiencia del agente (AX)](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-ora-2026) en 1.056 empresas con cuatro agentes de IA. Así como la UX es cómo las personas viven tu producto y la DX cómo lo viven los desarrolladores, [la AX es cómo lo vive un agente: si puede encontrarte, leerte, usarte y pagarte](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-ora-course). El AEO es el trabajo que mejora tu AX.
 
 1,9×
 
 más probable que te recomiende con claridad (hasta 2,6× según el agente)
 
-78 %
+78 %
 
-de las respuestas se arman con tus propias páginas cuando estás listo, frente a 58 % cuando no
+de las respuestas se arman con tus propias páginas cuando estás listo, frente a 58 % cuando no
 
-64 %
+64 %
 
 costo más alto por cada respuesta basada en tu sitio, para quien opera el agente, si no estás listo
 
@@ -134,13 +134,13 @@ costo más alto por cada respuesta basada en tu sitio, para quien opera el agent
 
 más probable que la respuesta no traiga ninguno de los datos pedidos cuando se arma con otras fuentes de la web
 
-≈99 %
+≈99 %
 
 de los recorridos que chocan con un muro en tu sitio terminan igual en una respuesta, armada sin ti
 
 2,1×
 
-más bloqueos cuando no estás listo, con 23 % más turnos por recorrido
+más bloqueos cuando no estás listo, con 23 % más turnos por recorrido
 
 Fuente
 
@@ -152,7 +152,7 @@ Ora vende evaluaciones de preparación para agentes y usa su propio puntaje para
 
 ## Lo que un agente necesita de tu negocio
 
-**Respuesta corta: cinco cosas — datos claros en texto, datos estructurados, un resumen escrito para máquinas, permiso para usar tu contenido y una forma de actuar.**
+Nosotros lo resumimos en cinco señales.
 
 El sitio web de tu empresa
 
@@ -164,17 +164,17 @@ El sitio web de tu empresa
 
 Lo que un agente lee en el sitio de una empresa antes de recomendarla o actuar.
 
-Con esa lista en la mano, vuelve a los tres hoteles.
+Con esa lista en la mano, la suerte de los tres hoteles deja de parecer suerte.
 
-**El primer hotel tenía la información, pero no en texto.** El desayuno estaba ahí, dentro de una imagen y de un PDF. Le basta con escribir en la página lo que el PDF ya dice.
+El primer hotel tenía la información, pero encerrada en imágenes y en un PDF: a la vista de cualquier persona, fuera del alcance del asistente.
 
-**El segundo hotel tenía datos que no coincidían.** Una plataforma decía que el parqueadero estaba incluido y la otra callaba. Ningún archivo técnico arregla eso. Alguien tiene que revisar cada lugar donde aparece el hotel y corregirlo.
+El segundo hotel tenía un problema de coherencia: una plataforma prometía parqueadero y la otra no decía nada. Eso no lo arregla ningún archivo técnico; le toca a alguien del hotel.
 
-**El tercer hotel no hizo nada extraordinario.** Escribió sus datos con palabras, los describió para las máquinas y ofreció un formulario simple. Son tres de las cinco cosas, y para esta reserva bastaron. Con el resumen y el permiso, el agente habría tenido además un mapa del sitio y reglas claras de uso.
+El tercer hotel no hizo nada extraordinario. Escribió sus datos con palabras, los describió para las máquinas y ofreció un formulario simple. Son tres de las cinco señales, y para esta reserva bastaron. Con el resumen y el permiso, el agente habría tenido además un mapa del sitio y reglas claras de uso.
 
 ## Cinco primeros pasos
 
-**Respuesta corta: empieza con lo que ya tienes y hazlo legible.** No necesitas un sitio web nuevo.
+Nada de esto exige un sitio web nuevo. Convertirse en el tercer hotel empieza con lo que ya tienes.
 
 1.  **Escribe los datos que más te preguntan los clientes.** Ponlos en tus páginas como texto, no dentro de imágenes o PDF: servicios, horarios, ubicación, políticas y qué está incluido. Luego revisa que tu sitio, las plataformas y los directorios donde apareces digan lo mismo.
 2.  **Agrega datos estructurados.** JSON-LD es un bloque pequeño de código que les dice a las máquinas, con un vocabulario estándar, quién eres y qué ofreces. Revísalo con la Prueba de resultados enriquecidos de Google.
@@ -192,7 +192,7 @@ Entonces hicimos la prueba que te acabamos de recomendar. Les preguntamos a Chat
 
 Pero cuando le dimos a ChatGPT nuestra dirección web, acertó en casi todo. Esa tarde aprendimos que **ser legible es la mitad del trabajo; la otra mitad es que te encuentren.** Desde entonces estrenamos dominio propio y ya decimos en qué ciudad estamos; nos falta repetir la prueba. La contamos completa, con nuestro tablero, en [cómo medir el AEO](https://bixaistudio.com/es/blog/como-medir-el-aeo/).
 
-Ahora vuelve a ese jueves en la noche. Laura ya tiene su reserva y empieza a empacar. En Villa de Leyva, el hotel más bonito de los tres todavía tiene una habitación libre para el sábado y no sabe por qué. Le faltó una frase escrita en su página: “Desayuno incluido”.
+Ahora vuelve a ese jueves en la noche. Laura ya tiene su reserva y empieza a empacar. En Villa de Leyva, el hotel del sitio web más bonito todavía tiene una habitación libre para el sábado y no sabe por qué. Le faltó una frase escrita en su página: “Desayuno incluido”.
 
 ¿Qué frase le falta a la tuya?
 

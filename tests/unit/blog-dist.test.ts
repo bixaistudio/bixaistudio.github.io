@@ -135,7 +135,7 @@ describe("blog structured data and discovery", () => {
   });
 });
 
-const READY_ES = ["1,9×", "2,6×", "78 %", "58 %", "64 %", "3,7×", "99 %", "2,1×", "23 %"];
+const READY_ES = ["1,9×", "2,6×", "78\u00a0%", "58\u00a0%", "64\u00a0%", "3,7×", "99\u00a0%", "2,1×", "23\u00a0%"];
 const READY_EN = ["1.9×", "2.6×", "78%", "58%", "64%", "3.7×", "99%", "2.1×", "23%"];
 
 describe("article diagrams", () => {
@@ -175,7 +175,7 @@ describe("article diagrams", () => {
       const f = figures.find((x) => x.includes('data-diagram="failure-memory"')) ?? "";
       const steps = [...f.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => strip(m[1]).trim());
       expect(steps).toHaveLength(4);
-      expect(steps[3]).toMatch(p.locale === "es" ? /te esquiva/ : /routes around you/);
+      expect(steps[3]).toMatch(p.locale === "es" ? /te salta/ : /routes around you/);
       expect(steps[1]).toBe(p.locale === "es" ? "La tarea falla" : "The task fails"); // memory is about failures, not cost
       expect(f).toMatch(/<ol[^>]*role="list"/);
     });
@@ -193,7 +193,7 @@ describe("article diagrams", () => {
     });
     it(`${p.locale}: the Markdown copy keeps every figure and source`, () => {
       const md = file(`${p.locale}/blog/${p.slug}/index.md`);
-      for (const v of p.locale === "es" ? ["49,6 %", "51 %", "53 %"] : ["49.6%", "51%", "53%"]) expect(md).toContain(v);
+      for (const v of p.locale === "es" ? ["49,6\u00a0%", "51\u00a0%", "53\u00a0%"] : ["49.6%", "51%", "53%"]) expect(md).toContain(v);
       for (const s of p.sources) expect(md).toContain(s.url);
     });
   }

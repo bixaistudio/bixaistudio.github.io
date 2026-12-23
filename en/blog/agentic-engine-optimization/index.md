@@ -26,11 +26,11 @@ The third hotel has a plain page. It says, in words: “Breakfast included. Free
 
 Laura never visited any of the three websites. The first two hotels never knew they were considered, and never knew they lost a guest.
 
-This is an imagined story, but every piece of it already exists. This article is about how to be the third hotel.
+The story is imagined, but every piece of it already exists. And it leaves any business with a question: when an assistant chooses on your customer’s behalf, which of the three hotels are you?
 
 ## The web has new visitors
 
-**Short answer: more than half of web traffic is no longer made by people.** In 2025, automated traffic was 53% of all web traffic and people made the other 47%, according to the [2026 Bad Bot Report by Thales (Imperva)](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-imperva-2026). The report says 2024 was the first year bots beat humans.
+Laura’s assistant had plenty of company. In 2025, automated traffic was 53% of all web traffic and people made the other 47%, according to the [2026 Bad Bot Report by Thales (Imperva)](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-imperva-2026). The report says 2024 was the first year bots beat humans.
 
 Share of all web traffic made by automated clients (bots of every kind) and by people, by year.
 
@@ -50,27 +50,27 @@ What it measures
 
 Automated traffic counts every bot, good and bad: search crawlers, scrapers, monitors and AI agents. It is not the same as AI agents.
 
-It is worth being precise about what that number means. “Automated traffic” counts every bot: search engine crawlers, price scrapers, uptime monitors, attackers and AI assistants. Most of it is not an AI agent shopping for someone.
+That number needs careful reading. “Automated traffic” counts every bot: search engine crawlers, price scrapers, uptime monitors, attackers and AI assistants. Most of it is not an agent shopping for someone.
 
 Cloudflare looks at a narrower slice. It found that AI bots other than Google’s crawler made about [4.2% of HTML requests in 2025](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-cloudflare-2025), and Google’s own crawler another 4.5%.
 
-So the honest reading is this: machines already read the web more than people do, and AI agents are a small but fast-growing part of those machines. That growth is what matters for your business.
+Assistants like Laura’s are still a small part of that traffic. But they are the ones that arrive on behalf of a customer.
 
 ## From searching to asking
 
-**Short answer: people are starting to ask an assistant for an answer, or for a task to be done, instead of searching and clicking through links.** Two numbers and one habit show the direction.
+What Laura did looks like a small gesture: instead of searching, she asked. But that gesture already shows in the data.
 
-First, Cloudflare measured how often AI assistants visit a page because a person asked them something right then. It calls this “user action” crawling, and it [grew more than 15 times during 2025](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-cloudflare-2025). That is not a crawler building an index. That is an assistant reading your page on behalf of someone like Laura.
+Cloudflare measured how often AI assistants visit a page because a person asked them something right then. It calls this “user action” crawling, and it [grew more than 15 times during 2025](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-cloudflare-2025). Behind each of those visits, someone is waiting for an answer.
 
-Second, Adobe looked at the 2025 holiday shopping season in the United States. Traffic to retail sites from generative AI tools, meaning shoppers who clicked a link from an AI assistant to a store, [rose 693.4% compared with the year before](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-adobe-holiday-2025). Growth from a small starting point always looks dramatic, so read this as a direction, not a size. But the direction is clear.
+Something similar is happening in retail. Adobe looked at the 2025 holiday season in the United States and found that visits to online stores from generative AI tools, meaning shoppers who clicked a link an assistant gave them, [rose 693.4% compared with the year before](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-adobe-holiday-2025). Growth from a small base always makes for a dramatic percentage; this one shows where shopping is heading, not how much of it assistants already drive.
 
-Third, think about your own habits. How often do you now ask a chatbot what you used to type into a search box? Some of your customers probably do the same.
+You may already notice it in yourself. How often do you now ask a chatbot what you used to type into a search box? Some of your customers probably do the same.
 
-The change is not that search disappears. It is that a new layer appears between your customer and your website. That layer reads, compares and decides what to show, or even what to buy.
+People will keep searching. But between your customer and your website there is now a go-between that reads, compares and decides what to show, or even what to buy.
 
 ## What is AEO, and how is it different from SEO?
 
-**Short answer: Agentic Engine Optimization (AEO) is the practice of structuring your website, documentation and APIs so AI agents, not just human visitors or traditional search crawlers, can discover, parse and use your product or information.** SEO aims to rank a link on a results page. AEO aims to be the answer, or the provider the agent chooses.
+What the third hotel did well has a name. **Agentic Engine Optimization (AEO) is the practice of structuring your website, documentation and APIs so AI agents, not just human visitors or traditional search crawlers, can discover, parse and use your product or information.** SEO aims to rank a link on a results page. AEO aims to be the answer, or the provider the agent chooses.
 
 |  | SEO | AEO |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ The two are not rivals. Good SEO is a strong base for AEO: a fast site, clear pa
 
 ## The same trip, two ways
 
-**Short answer: when a person searches, your website has to persuade a human; when an agent searches, it has to inform a machine that will decide for that human.** Here is Laura’s booking, done the old way and the new way.
+Had Laura searched on her own, each website would have had its chance to charm her. This time an assistant decided, and an assistant cannot be charmed, only informed.
 
 ### A person, on their own
 
@@ -103,9 +103,9 @@ The two are not rivals. Good SEO is a strong base for AEO: a fast site, clear pa
 
 The same hotel booking, done by a person and by an agent acting for that person.
 
-Look at the agent’s lane. Every step depends on reading. The first hotel’s music and photos mean nothing to the agent. It looks for facts it can verify, and for a way to finish the job. If either is missing, it moves on, and you never see it happen.
+In the agent’s lane, every step depends on reading. The first hotel’s music and photos mean nothing to it. It looks for facts it can verify, and for a way to finish the job; if either is missing, it moves on, and you never see it happen. For a brand, **trust is no longer won only by what people see, but by what can be checked.**
 
-And it may not come back. Some agents already keep memory between sessions: [Hermes Agent, for example, remembers what it learned and builds skills from experience](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-hermes-docs). Ora explains that agents can also [keep a log of the sites where they failed and check it before the next task](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-ora-course). If Laura asks again next month for a hotel in Villa de Leyva, the first hotel may not even make the list.
+And the agent may not come back. Some agents already keep memory between sessions: [Hermes Agent, for example, remembers what it learned and builds skills from experience](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-hermes-docs). Ora explains that agents can also [keep a log of the sites where they failed and check it before the next task](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-ora-course). If Laura asks again next month for a hotel in Villa de Leyva, the first hotel may not even make the list.
 
 1.  The agent tries your site
 2.  The task fails
@@ -116,7 +116,7 @@ How one failed attempt can cost you the next visits, not just this one.
 
 ## What it’s worth to be readable by agents
 
-**Short answer: when an agent can’t read your site, it doesn’t stop; it builds the answer from whatever it finds elsewhere, and recommends you less.** Laura’s story is imagined; these numbers are not. Ora measured what it calls the [agent experience (AX)](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-ora-2026) of 1,056 businesses with four AI agents. Just as UX is how people experience your product and DX how developers do, [AX is how an agent does: whether it can find you, read you, use you and pay you](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-ora-course). AEO is the work that improves your AX.
+How far is Laura’s case from what agents already do? Ora put it to the test: it measured what it calls the [agent experience (AX)](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-ora-2026) of 1,056 businesses with four AI agents. Just as UX is how people experience your product and DX how developers do, [AX is how an agent does: whether it can find you, read you, use you and pay you](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-ora-course). AEO is the work that improves your AX.
 
 1.9×
 
@@ -152,7 +152,7 @@ Ora sells agent-readiness assessments and uses its own score to decide which sit
 
 ## What an agent needs from your business
 
-**Short answer: five things — clear facts in text, structured data, a summary written for machines, permission to use your content, and a way to act.**
+We sum it up in five signals.
 
 Your business's website
 
@@ -164,17 +164,17 @@ Your business's website
 
 What an agent reads on a business's site before it recommends it or acts on it.
 
-With that list in hand, go back to the three hotels.
+With that list in hand, what happened to the three hotels stops looking like luck.
 
-**The first hotel had the information, but not as text.** Breakfast was there, inside an image and a PDF. All it has to do is write on the page what the PDF already says.
+The first hotel had the information, but locked inside images and a PDF: plain to any person, out of the assistant’s reach.
 
-**The second hotel had details that did not match.** One platform said parking was included and the other said nothing. No technical file fixes that. Someone has to check every place where the hotel appears and correct it.
+The second hotel had a consistency problem: one platform promised parking and the other said nothing. No technical file fixes that; someone at the hotel has to.
 
-**The third hotel did nothing extraordinary.** It wrote its facts in words, described them for machines and offered a simple form. That is three of the five, and for this booking it was enough. With the summary and the permission, the agent would also have had a map of the site and clear rules of use.
+The third hotel did nothing extraordinary. It wrote its facts in words, described them for machines and offered a simple form. That is three of the five signals, and for this booking it was enough. With the summary and the permission, the agent would also have had a map of the site and clear rules of use.
 
 ## Five first steps
 
-**Short answer: start with what you already have, and make it readable.** You do not need a new website.
+None of this calls for a new website. Becoming the third hotel starts with what you already have.
 
 1.  **Write down the facts customers ask about most.** Put them on your pages as text, not inside images or PDFs: services, hours, location, policies and what is included. Then check that your site, and the platforms and directories where you appear, all say the same.
 2.  **Add structured data.** JSON-LD is a small block of code that tells machines, in a standard vocabulary, who you are and what you offer. Check it with Google’s Rich Results Test.
@@ -192,7 +192,7 @@ Then we ran the test we just recommended to you. We asked ChatGPT, Gemini and Co
 
 But when we gave ChatGPT our web address, it got almost everything right. That afternoon taught us that **being readable is half the work; the other half is being found.** Since then we have moved to our own domain and we now say which city we are in; we have yet to repeat the test. The full story, with our scorecard, is in [how to measure AEO](https://bixaistudio.com/en/blog/how-to-measure-aeo/).
 
-Now go back to that Thursday night. Laura has her booking and starts to pack. In Villa de Leyva, the most beautiful of the three hotels still has a room free for Saturday and does not know why. It was missing one sentence on its page: “Breakfast included.”
+Now go back to that Thursday night. Laura has her booking and starts to pack. In Villa de Leyva, the hotel with the most beautiful website still has a room free for Saturday and does not know why. It was missing one sentence on its page: “Breakfast included.”
 
 Which sentence is missing from yours?
 
