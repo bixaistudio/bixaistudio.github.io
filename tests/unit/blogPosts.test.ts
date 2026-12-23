@@ -3,7 +3,7 @@ import { topicPath, topicsWithPosts } from "../../src/lib/blog/topics";
 import { alternatesFor, bodyText, postPath, readingMinutes, sortedPosts, switchTarget, type PostMeta } from "../../src/lib/blog/posts";
 import { readBlogDates, readPostsMeta } from "../../src/lib/blog/readPosts";
 import { t } from "../../src/i18n";
-import { agentReadiness, times, trafficShare } from "../../src/lib/blog/stats";
+import { agentReadiness, pct, times, trafficShare } from "../../src/lib/blog/stats";
 
 const base = { title: "T", description: "D", summary: "S", author: "Eduardo Toledo", topics: ["strategy"], sources: [] };
 const mk = (o: Partial<PostMeta> & Pick<PostMeta, "locale" | "slug" | "translationKey">): PostMeta => ({
@@ -150,6 +150,10 @@ describe("launch article content", () => {
 });
 
 describe("blog voice: narrative, not a manual", () => {
+  it("Spanish percentages in charts keep the number and % together", () => {
+    expect(pct(4.2, "es")).toBe("4,2\u00a0%");
+    expect(pct(4.2, "en")).toBe("4.2%");
+  });
   for (const p of readPostsMeta("src/content/blog")) {
     it(`${p.locale}/${p.slug}: no "short answer" labels`, () => {
       expect(p.body).not.toMatch(/respuesta corta|short answer/i);
@@ -164,6 +168,17 @@ describe("blog voice: narrative, not a manual", () => {
     });
     it(`${p.locale}: no numbered-argument openers`, () => {
       expect(p.body).not.toMatch(es ? /^(Primero|Segundo|Tercero),/m : /^(First|Second|Third),/m);
+    });
+    it(`${p.locale}: retelling keeps the caveats and the facts of the story`, () => {
+      // growth from a small base is a caveat on the figure, not a law
+      expect(p.body).not.toMatch(/siempre crece de forma impresionante|Anything that starts small grows/);
+      expect(p.body).toContain(es ? "no cuánto pesan ya los asistentes" : "not how much of it assistants already drive");
+      // the second platform says nothing about parking; it does not give another version
+      expect(p.body).not.toMatch(/dos versiones|two versions/);
+      // the study measures agents' behaviour, not what it costs a business
+      expect(p.body).not.toMatch(/Qué le cuesta a una empresa|What does it cost a business/);
+      // choosing for yourself is not a thing of the past
+      expect(p.body).not.toMatch(/Hace unos años|A few years ago/);
     });
     it(`${p.locale}: carries one central message`, () => {
       const msg = es ? "la confianza ya no se gana solo con lo que se ve, sino con lo que se puede comprobar" : "trust is no longer won only by what people see, but by what can be checked";

@@ -52,5 +52,5 @@ export function fmt(v: CardValue, locale: Locale): string {
 /** "53%" in English, "53 %" in Spanish (decimal comma, space before the sign). */
 export function pct(value: number, locale: Locale): string {
   const n = String(value);
-  return locale === "es" ? `${n.replace(".", ",")} %` : `${n}%`;
+  return locale === "es" ? `${n.replace(".", ",")}\u00a0%` : `${n}%`;
 }
