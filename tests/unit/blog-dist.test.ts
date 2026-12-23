@@ -131,12 +131,15 @@ describe("blog structured data and discovery", () => {
   });
 });
 
+const READY_ES = ["1,9×", "2,6×", "78 %", "58 %", "64 %", "3,7×", "99 %", "2,1×", "23 %"];
+const READY_EN = ["1.9×", "2.6×", "78%", "58%", "64%", "3.7×", "99%", "2.1×", "23%"];
+
 describe("article diagrams", () => {
   for (const p of posts.filter((x) => x.translationKey === "aeo-launch")) {
     const html = page(`${p.locale}/blog/${p.slug}`);
     const figures = html.match(/<figure class="diagram[\s\S]*?<\/figure>/g) ?? [];
-    it(`${p.locale}: three figures, each with a caption`, () => {
-      expect(figures).toHaveLength(3);
+    it(`${p.locale}: four figures, each with a caption`, () => {
+      expect(figures).toHaveLength(4);
       for (const f of figures) expect(f).toMatch(/<figcaption[\s\S]+?<\/figcaption>/);
     });
     it(`${p.locale}: traffic figure lists each year's share with its source, SVG hidden from AT`, () => {
@@ -145,6 +148,19 @@ describe("article diagrams", () => {
       const dl = f.match(/<dl[\s\S]*?<\/dl>/)?.[0] ?? "";
       for (const v of ["49,6", "51", "53"].map((x) => (p.locale === "es" ? x : x.replace(",", ".")))) expect(dl).toContain(`${v}`);
       expect(dl).toContain('href="#source-imperva-2026"');
+    });
+    it(`${p.locale}: agent-readiness figure lists each figure with its source`, () => {
+      const f = figures.find((x) => x.includes('data-diagram="agent-readiness"')) ?? "";
+      const dl = f.match(/<dl[\s\S]*?<\/dl>/)?.[0] ?? "";
+      const vals = p.locale === "es" ? READY_ES : READY_EN;
+      for (const v of vals) expect(dl, v).toContain(v);
+      expect(dl).toContain('href="#source-ora-2026"');
+    });
+    it(`${p.locale}: the Markdown copy keeps the readiness figures, the paper and the new section`, () => {
+      const md = file(`${p.locale}/blog/${p.slug}/index.md`);
+      for (const v of p.locale === "es" ? READY_ES : READY_EN) expect(md, v).toContain(v);
+      expect(md).toContain("https://arxiv.org/abs/2609.34951");
+      expect(md).toContain(p.locale === "es" ? "## Lo que vale que un agente te pueda leer" : "## What it\u2019s worth to be readable by agents");
     });
     it(`${p.locale}: concept diagrams show no numbers`, () => {
       for (const kind of ["journey", "agent-signals"]) {

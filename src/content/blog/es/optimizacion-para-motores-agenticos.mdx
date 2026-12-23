@@ -6,7 +6,7 @@ locale: es
 slug: optimizacion-para-motores-agenticos
 translationKey: aeo-launch
 pubDate: "2026-12-12"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-23"
 author: Eduardo Toledo
 topics: [strategy]
 sources:
@@ -28,10 +28,17 @@ sources:
     year: 2026
     url: https://news.adobe.com/news/downloads/pdfs/2026/01/010726-2025-holiday-shopping-season.pdf
     checked: "2026-12-12"
+  - id: ora-2026
+    publisher: Ora research (arXiv)
+    title: "AX is the New AEO"
+    year: 2026
+    url: https://arxiv.org/abs/2609.34951
+    checked: "2026-12-23"
 ---
 import TrafficShare from "../../../components/blog/diagrams/TrafficShare.astro";
 import JourneyCompare from "../../../components/blog/diagrams/JourneyCompare.astro";
 import AgentSignals from "../../../components/blog/diagrams/AgentSignals.astro";
+import ReadinessStats from "../../../components/blog/diagrams/ReadinessStats.astro";
 
 ## Un fin de semana, tres hoteles y una sola elección
 
@@ -73,6 +80,14 @@ Tercero, piensa en tus propios hábitos. ¿Cuántas veces le preguntas hoy a un 
 
 El cambio no es que la búsqueda desaparezca. Es que aparece una capa nueva entre tu cliente y tu sitio web. Esa capa lee, compara y decide qué mostrar, o incluso qué comprar.
 
+## Lo que vale que un agente te pueda leer
+
+**Respuesta corta: cuando un agente no puede leer tu sitio, no se detiene; arma la respuesta con lo que encuentra en otra parte, y te recomienda menos.** Un estudio de Ora con 1.056 empresas y cuatro agentes de IA le pone cifras a la historia de Laura.
+
+<ReadinessStats locale="es" sourceLabel="Ora, AX is the New AEO (2026)" />
+
+Es la versión medida de lo que les pasó a los dos primeros hoteles: [en cerca del 99 % de los recorridos que chocaron con un muro, el agente respondió igual](#source-ora-2026), con datos de otras fuentes, y esas respuestas tuvieron [3,7 veces más probabilidad de no traer ninguno de los datos pedidos](#source-ora-2026). Ora vende evaluaciones de preparación para agentes y usa su propio puntaje para decidir qué sitio está "listo", así que lee estas cifras como una dirección, no como una medida exacta.
+
 ## ¿Qué es el AEO y en qué se diferencia del SEO?
 
 **Respuesta corta: la optimización para motores agénticos (AEO, por su sigla en inglés: Agentic Engine Optimization) es la práctica de estructurar tu sitio web, tu documentación y tus APIs para que los agentes de IA, y no solo los visitantes humanos o los rastreadores de búsqueda tradicionales, puedan descubrir, interpretar y usar tu producto o tu información.** El SEO busca que un enlace aparezca arriba en una página de resultados. El AEO busca que tú seas la respuesta, o el proveedor que el agente elige.
@@ -96,7 +111,7 @@ Mira el carril del agente. Cada paso depende de leer. El agente no se emociona c
 
 ## Lo que un agente necesita de tu negocio
 
-**Respuesta corta: cinco cosas — datos claros en texto, datos estructurados, un resumen escrito para máquinas, permiso para usar tu contenido y una forma de actuar.**
+**Respuesta corta: cinco cosas — datos claros en texto, datos estructurados, un resumen escrito para máquinas, permiso para usar tu contenido y una forma de actuar.** Juntas responden las tres preguntas que un agente se hace con cada negocio: ¿te encuentro?, ¿te entiendo?, ¿puedo actuar contigo? Ora llama a esto la experiencia del agente (AX, por su sigla en inglés).
 
 <AgentSignals locale="es" />
 
@@ -108,7 +123,7 @@ Mira el carril del agente. Cada paso depende de leer. El agente no se emociona c
 
 **Permiso.** Tu archivo `robots.txt` ya no solo dice qué bots pueden entrar, sino qué puede hacer la IA con tu contenido: usarlo para búsqueda, para respuestas o para entrenamiento. Si no dices nada, otros deciden por ti.
 
-**Una forma de actuar.** Un agente que ya te eligió necesita un siguiente paso claro: un formulario sencillo, un enlace de reserva, un número de WhatsApp o una herramienta hecha para agentes. Propuestas de estándar para navegadores, como WebMCP, permitirían que una página ofrezca herramientas que un agente pueda usar directamente.
+**Una forma de actuar.** Un agente que ya te eligió necesita un siguiente paso claro: un formulario sencillo, un enlace de reserva, un número de WhatsApp o una herramienta hecha para agentes. Propuestas de estándar para navegadores, como WebMCP, permitirían que una página ofrezca herramientas que un agente pueda usar directamente. Y si vendes en línea, el último paso es pagar: un agente que llegó hasta ahí necesita un enlace de pago o de reserva que funcione sin obstáculos. Ya aparecen protocolos para que los agentes paguen directamente, pero todavía son nuevos.
 
 ## Cinco primeros pasos
 
@@ -118,7 +133,7 @@ Mira el carril del agente. Cada paso depende de leer. El agente no se emociona c
 2. **Agrega datos estructurados** para tu empresa, tus servicios y tus preguntas frecuentes. Revísalos con la Prueba de resultados enriquecidos de Google.
 3. **Publica un resumen para máquinas.** Empieza con un archivo `llms.txt` que liste tus páginas clave en una o dos líneas cada una.
 4. **Decide qué puede hacer la IA con tu contenido** y dilo en tu `robots.txt`.
-5. **Dale a los agentes una forma de actuar.** Asegúrate de que tu camino de contacto o de reserva funcione sin adivinanzas, y pruébalo pidiéndole a un asistente que lo use.
+5. **Dale a los agentes una forma de actuar.** Asegúrate de que tu camino de contacto o de reserva funcione sin adivinanzas, y pruébalo pidiéndole a un asistente que lo use. Si vendes en línea, incluye el pago en la prueba.
 
 Después, haz la prueba tú mismo. Pregúntales a dos o tres asistentes por tu negocio y tus servicios. Anota qué dicen bien, qué dicen mal y qué no logran encontrar. Esa lista es tu hoja de ruta.
 

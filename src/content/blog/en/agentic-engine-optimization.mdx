@@ -6,7 +6,7 @@ locale: en
 slug: agentic-engine-optimization
 translationKey: aeo-launch
 pubDate: "2026-12-12"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-23"
 author: Eduardo Toledo
 topics: [strategy]
 sources:
@@ -28,10 +28,17 @@ sources:
     year: 2026
     url: https://news.adobe.com/news/downloads/pdfs/2026/01/010726-2025-holiday-shopping-season.pdf
     checked: "2026-12-12"
+  - id: ora-2026
+    publisher: Ora research (arXiv)
+    title: "AX is the New AEO"
+    year: 2026
+    url: https://arxiv.org/abs/2609.34951
+    checked: "2026-12-23"
 ---
 import TrafficShare from "../../../components/blog/diagrams/TrafficShare.astro";
 import JourneyCompare from "../../../components/blog/diagrams/JourneyCompare.astro";
 import AgentSignals from "../../../components/blog/diagrams/AgentSignals.astro";
+import ReadinessStats from "../../../components/blog/diagrams/ReadinessStats.astro";
 
 ## A weekend, three hotels and one choice
 
@@ -73,6 +80,14 @@ Third, think about your own habits. How often do you now ask a chatbot what you 
 
 The change is not that search disappears. It is that a new layer appears between your customer and your website. That layer reads, compares and decides what to show, or even what to buy.
 
+## What it's worth to be readable by agents
+
+**Short answer: when an agent can't read your site, it doesn't stop; it builds the answer from whatever it finds elsewhere, and recommends you less.** A study by Ora of 1,056 businesses and four AI agents puts numbers on Laura's story.
+
+<ReadinessStats locale="en" sourceLabel="Ora, AX is the New AEO (2026)" />
+
+It is the measured version of what happened to the first two hotels: [in about 99% of journeys that hit a dead end, the agent answered anyway](#source-ora-2026), using other sources, and those answers were [3.7 times more likely to contain none of the facts asked](#source-ora-2026). Ora sells agent-readiness assessments and uses its own score to decide which sites count as "ready", so read these figures as a direction, not an exact measure.
+
 ## What is AEO, and how is it different from SEO?
 
 **Short answer: Agentic Engine Optimization (AEO) is the practice of structuring your website, documentation and APIs so AI agents, not just human visitors or traditional search crawlers, can discover, parse and use your product or information.** SEO aims to rank a link on a results page. AEO aims to be the answer, or the provider the agent chooses.
@@ -96,7 +111,7 @@ Look at the agent's lane. Every step depends on reading. The agent does not admi
 
 ## What an agent needs from your business
 
-**Short answer: five things — clear facts in text, structured data, a summary written for machines, permission to use your content, and a way to act.**
+**Short answer: five things — clear facts in text, structured data, a summary written for machines, permission to use your content, and a way to act.** Together they answer the three questions an agent asks of every business: can I find you, can I understand you, can I act with you? Ora calls this the agent experience (AX).
 
 <AgentSignals locale="en" />
 
@@ -108,7 +123,7 @@ Look at the agent's lane. Every step depends on reading. The agent does not admi
 
 **Permission.** Your `robots.txt` file can now say not only which bots may visit, but what AI may do with your content: use it for search, for answers, or for training. Silence leaves the decision to others.
 
-**A way to act.** An agent that has chosen you needs a clear next step: a simple form, a booking link, a WhatsApp number, or a tool built for agents. Proposed browser standards such as WebMCP would let a page offer tools that an agent can call directly.
+**A way to act.** An agent that has chosen you needs a clear next step: a simple form, a booking link, a WhatsApp number, or a tool built for agents. Proposed browser standards such as WebMCP would let a page offer tools that an agent can call directly. And if you sell online, the last step is paying: an agent that got that far needs a payment or booking link that works without obstacles. Protocols that let agents pay directly are appearing, but they are still new.
 
 ## Five first steps
 
@@ -118,7 +133,7 @@ Look at the agent's lane. Every step depends on reading. The agent does not admi
 2. **Add structured data** for your organization, your services and your FAQ. Check it with Google's Rich Results Test.
 3. **Publish a summary for machines.** Start with an `llms.txt` file that lists your key pages in one or two lines each.
 4. **Decide what AI may do with your content,** and say it in your `robots.txt`.
-5. **Give agents a way to act.** Make sure your contact or booking path works without guesswork, and test it by asking an assistant to use it.
+5. **Give agents a way to act.** Make sure your contact or booking path works without guesswork, and test it by asking an assistant to use it. If you sell online, include the payment in the test.
 
 Then try it yourself. Ask two or three assistants about your business and your services. Note what they get right, what they get wrong and what they cannot find. That list is your roadmap.
 

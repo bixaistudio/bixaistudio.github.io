@@ -1,0 +1,71 @@
+---
+import Figure from "../Figure.astro";
+import type { Locale } from "../../../i18n";
+import { agentReadiness, fmt } from "../../../lib/blog/stats";
+
+interface Props {
+  locale: Locale;
+  sourceLabel: string;
+}
+const { locale, sourceLabel } = Astro.props;
+type Key = (typeof agentReadiness)[number]["key"];
+// Each label receives the card's formatted values; the first one is the big number.
+const L: Record<Locale, { caption: string; source: string; prefix: Partial<Record<Key, string>>; label: Record<Key, (v: string[]) => string> }> = {
+  en: {
+    caption: "What changes for a business when an agent can read its site, according to an Ora study of 1,056 businesses and four AI agents.",
+    source: "Source",
+    prefix: { cost: "+", deadEnd: "~" },
+    label: {
+      recommended: (v) => `more likely to be clearly recommended (up to ${v[1]} depending on the agent)`,
+      ownPages: (v) => `of the answer comes from your own pages when you're ready, against ${v[1]} when you're not`,
+      cost: () => "more cost per answer built from your site, for whoever runs the agent, when you're not ready",
+      noFacts: () => "more likely the answer has none of the facts asked when it's built from elsewhere on the web",
+      deadEnd: () => "of journeys that hit a dead end on your site still end in an answer, built without you",
+      blocked: (v) => `more often blocked when you're not ready, with ${v[1]} more steps per journey`,
+    },
+  },
+  es: {
+    caption: "Lo que cambia para un negocio cuando un agente puede leer su sitio, según un estudio de Ora con 1.056 empresas y cuatro agentes de IA.",
+    source: "Fuente",
+    prefix: { cost: "+", deadEnd: "~" },
+    label: {
+      recommended: (v) => `más probable que te recomiende con claridad (hasta ${v[1]} según el agente)`,
+      ownPages: (v) => `de la respuesta sale de tus propias páginas cuando estás listo, frente a ${v[1]} cuando no`,
+      cost: () => "más costo por cada respuesta basada en tu sitio, para quien opera el agente, si no estás listo",
+      noFacts: () => "más probable que la respuesta no traiga ninguno de los datos pedidos cuando se arma con otras fuentes de la web",
+      deadEnd: () => "de los recorridos que chocan con un muro en tu sitio terminan igual en una respuesta, armada sin ti",
+      blocked: (v) => `más bloqueos cuando no estás listo, con ${v[1]} más pasos por recorrido`,
+    },
+  },
+};
+const t = L[locale];
+const cards = agentReadiness.map((c) => {
+  const v = c.values.map((x) => fmt(x, locale));
+  return { key: c.key, big: `${t.prefix[c.key] ?? ""}${v[0]}`, label: t.label[c.key](v) };
+});
+---
+
+<Figure kind="agent-readiness" caption={t.caption}>
+  <dl class="ready-cards">
+    {cards.map((c) => (
+      <div class="ready-card" data-card={c.key}>
+        <dt>{c.big}</dt>
+        <dd>{c.label}</dd>
+      </div>
+    ))}
+    <div class="ready-source">
+      <dt>{t.source}</dt>
+      <dd><a href="#source-ora-2026">{sourceLabel}</a></dd>
+    </div>
+  </dl>
+</Figure>
+
+<style>
+  .ready-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin: 0; }
+  @media (max-width: 48rem) { .ready-cards { grid-template-columns: 1fr; } }
+  .ready-card { padding: var(--space-4); border: 1px solid var(--border); border-top: 3px solid var(--accent-a); border-radius: var(--radius-md, 0.5rem); background: var(--surface-2); display: grid; gap: var(--space-2); align-content: start; }
+  .ready-card dt { font-family: var(--font-display); font-size: var(--step-3, 2rem); font-weight: 800; line-height: 1.1; color: var(--text); }
+  .ready-card dd { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+  .ready-source { grid-column: 1 / -1; display: flex; gap: var(--space-2); flex-wrap: wrap; font-size: 0.95rem; }
+  .ready-source dd { margin: 0; }
+</style>

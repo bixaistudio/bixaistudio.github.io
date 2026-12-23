@@ -3,7 +3,7 @@ import { topicPath, topicsWithPosts } from "../../src/lib/blog/topics";
 import { alternatesFor, bodyText, postPath, readingMinutes, sortedPosts, switchTarget, type PostMeta } from "../../src/lib/blog/posts";
 import { readBlogDates, readPostsMeta } from "../../src/lib/blog/readPosts";
 import { t } from "../../src/i18n";
-import { trafficShare } from "../../src/lib/blog/stats";
+import { agentReadiness, times, trafficShare } from "../../src/lib/blog/stats";
 
 const base = { title: "T", description: "D", summary: "S", author: "Eduardo Toledo", topics: ["strategy"], sources: [] };
 const mk = (o: Partial<PostMeta> & Pick<PostMeta, "locale" | "slug" | "translationKey">): PostMeta => ({
@@ -108,6 +108,24 @@ describe("diagram figures", () => {
   });
 });
 
+describe("agent-readiness figures (Ora, AX is the New AEO)", () => {
+  const posts = readPostsMeta("src/content/blog").filter((x) => x.translationKey === "aeo-launch");
+  it("every figure cites a source listed in both launch posts", () => {
+    for (const p of posts) {
+      const ids = p.sources.map((s) => s.id);
+      for (const c of agentReadiness) for (const v of c.values) expect(ids, `${p.locale} ${c.key}`).toContain(v.sourceId);
+    }
+  });
+  it("carries the paper's figures, without the banned 15%", () => {
+    expect(agentReadiness.map((c) => c.key)).toEqual(["recommended", "ownPages", "cost", "noFacts", "deadEnd", "blocked"]);
+    expect(agentReadiness.flatMap((c) => c.values.map((v) => v.value))).toEqual([1.9, 2.6, 78, 58, 64, 3.7, 99, 2.1, 23]);
+  });
+  it("formats ratios per locale", () => {
+    expect(times(2.6, "es")).toBe("2,6×");
+    expect(times(2.6, "en")).toBe("2.6×");
+  });
+});
+
 describe("launch article content", () => {
   const launch = readPostsMeta("src/content/blog").filter((p) => p.translationKey === "aeo-launch");
   for (const p of launch) {
@@ -123,9 +141,9 @@ describe("launch article content", () => {
       const firstPara = p.body.replace(/^(import .*\n)+/m, "").trim().split(/\n\s*\n/).find((x) => !x.startsWith("#")) ?? "";
       expect(firstPara).toMatch(p.locale === "es" ? /Imagina/ : /Imagine/);
     });
-    it(`${p.locale}: eight sections, diagrams in place`, () => {
-      expect(p.body.match(/^## /gm)?.length).toBe(8);
-      for (const d of ["<TrafficShare", "<JourneyCompare", "<AgentSignals"]) expect(p.body).toContain(d);
+    it(`${p.locale}: nine sections, diagrams in place`, () => {
+      expect(p.body.match(/^## /gm)?.length).toBe(9);
+      for (const d of ["<TrafficShare", "<ReadinessStats", "<JourneyCompare", "<AgentSignals"]) expect(p.body).toContain(d);
       expect(p.body).not.toMatch(/Draft\.|Borrador\./);
     });
   }
@@ -137,6 +155,10 @@ describe("launch article: claims described as their sources do", () => {
     it(`${p.locale}: Cloudflare's 4.2% is presented as a narrower slice, with Googlebot's 4.5%, not as a conflicting count`, () => {
       expect(p.body).not.toMatch(/Different networks, different definitions|Redes distintas, definiciones distintas/);
       expect(p.body).toContain(p.locale === "es" ? "4,5\u00a0%" : "4.5%");
+    });
+    it(`${p.locale}: Ora's figures are framed as a vendor's study, read as a direction`, () => {
+      expect(p.body).toContain(p.locale === "es" ? "Ora vende evaluaciones" : "Ora sells agent-readiness assessments");
+      expect(p.body).toContain(p.locale === "es" ? "como una dirección, no como una medida exacta" : "as a direction, not an exact measure");
     });
     it(`${p.locale}: WebMCP is a proposal, not a standard`, () => {
       expect(p.body).not.toMatch(/New browser standards such as WebMCP|Estándares nuevos de los navegadores, como WebMCP/);
