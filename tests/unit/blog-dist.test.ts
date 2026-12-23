@@ -179,6 +179,11 @@ describe("article diagrams", () => {
       expect(steps[1]).toBe(p.locale === "es" ? "La tarea falla" : "The task fails"); // memory is about failures, not cost
       expect(f).toMatch(/<ol[^>]*role="list"/);
     });
+    it(`${p.locale}: the signals diagram leaves the technical names to the steps`, () => {
+      const f = figures.find((x) => x.includes('data-diagram="agent-signals"')) ?? "";
+      expect(f).not.toBe("");
+      expect(strip(f)).not.toMatch(/llms\.txt|robots\.txt|JSON-LD|WebMCP|Markdown/);
+    });
     it(`${p.locale}: concept diagrams show no numbers`, () => {
       for (const kind of ["journey", "agent-signals", "failure-memory"]) {
         const f = figures.find((x) => x.includes(`data-diagram="${kind}"`)) ?? "";

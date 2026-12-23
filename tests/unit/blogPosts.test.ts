@@ -180,6 +180,18 @@ describe("launch article: one story from start to end", () => {
       expect(end.slice(-3).join(" ")).toContain("Laura");
       expect(end.at(-1)).toMatch(/\?$/);
     });
+    it(`${p.locale}: our test is not presented as a test of bixaistudio.com, which came later`, () => {
+      const own = sections.at(-1)!;
+      expect(own).not.toContain("bixaistudio.com");
+      expect(own).toContain(es ? "Desde entonces estrenamos dominio propio" : "Since then we have moved to our own domain");
+      expect(own).not.toMatch(/lo que vamos a corregir|what we are going to fix/);
+    });
+    it(`${p.locale}: the third hotel's three of five things are acknowledged`, () => {
+      expect(sections[at(es ? "Lo que un agente necesita" : "What an agent needs")]).toContain(es ? "tres de las cinco" : "three of the five");
+    });
+    it(`${p.locale}: "you don't need a new website" is said once`, () => {
+      expect(p.body.match(es ? /sitio web nuevo|otro diseño/g : /new website|another design/g)?.length).toBe(1);
+    });
     it(`${p.locale}: no unsourced speed or customer claims`, () => {
       expect(p.body).not.toMatch(/en segundos|in seconds|Tus clientes están haciendo lo mismo|Your customers are doing the same/);
     });
