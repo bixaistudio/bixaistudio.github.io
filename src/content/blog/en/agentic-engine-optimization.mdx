@@ -67,7 +67,7 @@ The third hotel has a plain page. It says, in words: "Breakfast included. Free p
 
 Laura never visited any of the three websites. The first two hotels never knew they were considered, and never knew they lost a guest.
 
-This is an imagined story. But every piece of it already exists, and it is the reason this article exists.
+This is an imagined story, but every piece of it already exists. This article is about how to be the third hotel.
 
 ## The web has new visitors
 
@@ -75,7 +75,7 @@ This is an imagined story. But every piece of it already exists, and it is the r
 
 <TrafficShare locale="en" sourceLabel="Thales (Imperva), 2026 Bad Bot Report" />
 
-It is worth being precise about what that number means. "Automated traffic" counts every bot: search engine crawlers, price scrapers, uptime monitors, attackers and AI assistants. Most of it is not an AI agent shopping for someone. The same report counts 40% of traffic as bad bots and 13% as good bots.
+It is worth being precise about what that number means. "Automated traffic" counts every bot: search engine crawlers, price scrapers, uptime monitors, attackers and AI assistants. Most of it is not an AI agent shopping for someone.
 
 Cloudflare looks at a narrower slice. It found that AI bots other than Google's crawler made about [4.2% of HTML requests in 2025](#source-cloudflare-2025), and Google's own crawler another 4.5%.
 
@@ -89,17 +89,9 @@ First, Cloudflare measured how often AI assistants visit a page because a person
 
 Second, Adobe looked at the 2025 holiday shopping season in the United States. Traffic to retail sites from generative AI tools, meaning shoppers who clicked a link from an AI assistant to a store, [rose 693.4% compared with the year before](#source-adobe-holiday-2025). Growth from a small starting point always looks dramatic, so read this as a direction, not a size. But the direction is clear.
 
-Third, think about your own habits. How often do you now ask a chatbot what you used to type into a search box? Your customers are doing the same.
+Third, think about your own habits. How often do you now ask a chatbot what you used to type into a search box? Some of your customers probably do the same.
 
 The change is not that search disappears. It is that a new layer appears between your customer and your website. That layer reads, compares and decides what to show, or even what to buy.
-
-## What it's worth to be readable by agents
-
-**Short answer: when an agent can't read your site, it doesn't stop; it builds the answer from whatever it finds elsewhere, and recommends you less.** A study by Ora puts numbers on Laura's story: it measured what it calls the [agent experience (AX)](#source-ora-2026) of 1,056 businesses with four AI agents. Just as UX is how people experience your product and DX how developers do, [AX is how an agent does: whether it can find you, read you, use you and pay you](#source-ora-course).
-
-<ReadinessStats locale="en" sourceLabel="Ora research (2026)" />
-
-Ora sells agent-readiness assessments and uses its own score to decide which sites count as "ready", so read these figures as a direction, not an exact measure. Its paper's title uses "AEO" in another sense; here AEO means Agentic Engine Optimization, the work that improves your AX, explained next.
 
 ## What is AEO, and how is it different from SEO?
 
@@ -112,7 +104,7 @@ Ora sells agent-readiness assessments and uses its own score to decide which sit
 | What wins | Relevant pages, links, speed | Clear facts, structured data, permission and a way to act |
 | How you lose | You appear on page two | The agent cannot confirm a fact, so it picks someone else |
 
-The two are not rivals. Good SEO is a strong base for AEO: a fast site, clear pages and honest content help both. AEO adds one question to everything you publish: could a machine read this, trust it and use it without guessing?
+The two are not rivals. Good SEO is a strong base for AEO: a fast site, clear pages and honest content help both. AEO adds one question to everything you publish: could a machine read this, trust it and use it without guessing? The third hotel passed that test. The other two did not.
 
 ## The same trip, two ways
 
@@ -120,11 +112,19 @@ The two are not rivals. Good SEO is a strong base for AEO: a fast site, clear pa
 
 <JourneyCompare locale="en" />
 
-Look at the agent's lane. Every step depends on reading. The agent does not admire your photos or feel your brand. It looks for facts it can verify, and for a way to finish the job. If either is missing, it moves on in seconds, and you never see it happen.
+Look at the agent's lane. Every step depends on reading. The first hotel's music and photos mean nothing to the agent. It looks for facts it can verify, and for a way to finish the job. If either is missing, it moves on, and you never see it happen.
 
 And it may not come back. Some agents already keep memory between sessions: [Hermes Agent, for example, remembers what it learned and builds skills from experience](#source-hermes-docs). Ora explains that agents can also [keep a log of the sites where they failed and check it before the next task](#source-ora-course). If Laura asks again next month for a hotel in Villa de Leyva, the first hotel may not even make the list.
 
 <FailureMemory locale="en" />
+
+## What it's worth to be readable by agents
+
+**Short answer: when an agent can't read your site, it doesn't stop; it builds the answer from whatever it finds elsewhere, and recommends you less.** Laura's story is imagined; these numbers are not. Ora measured what it calls the [agent experience (AX)](#source-ora-2026) of 1,056 businesses with four AI agents. Just as UX is how people experience your product and DX how developers do, [AX is how an agent does: whether it can find you, read you, use you and pay you](#source-ora-course). AEO is the work that improves your AX.
+
+<ReadinessStats locale="en" sourceLabel="Ora research (2026)" />
+
+Ora sells agent-readiness assessments and uses its own score to decide which sites count as "ready", so read these figures as a direction, not an exact measure. One note: its paper's title uses "AEO" in another sense.
 
 ## What an agent needs from your business
 
@@ -132,32 +132,34 @@ And it may not come back. Some agents already keep memory between sessions: [Her
 
 <AgentSignals locale="en" />
 
-**Clear facts in text.** Write your services, hours, location, policies and what is included as normal text on the page. Information locked inside images, PDFs or pop-ups is easy for people to miss and hard for machines to trust.
+With that list in hand, go back to the three hotels.
 
-**Structured data.** JSON-LD is a small block of code that tells machines, in a standard vocabulary, who you are: your business, your services, your frequently asked questions, your articles. Search engines have used it for years, and it gives any machine reading your page the same clear facts.
+**The first hotel had the information, but not as text.** Breakfast was there, inside an image and a PDF. It does not need another design. It needs to write on the page what the PDF already says.
 
-**A summary for machines.** A file called `llms.txt` gives an assistant a short map of your site. Markdown copies of your pages give it clean text without menus and scripts. Both reduce the chance that an agent misreads you.
+**The second hotel had details that did not match.** One platform said parking was included and the other said nothing. No technical file fixes that. Someone has to check every place where the hotel appears and correct it.
 
-**Permission.** Your `robots.txt` file can now say not only which bots may visit, but what AI may do with your content: use it for search, for answers, or for training. Silence leaves the decision to others.
-
-**A way to act.** An agent that has chosen you needs a clear next step: a simple form, a booking link, a WhatsApp number, or a tool built for agents. Proposed browser standards such as WebMCP would let a page offer tools that an agent can call directly. If you sell online, that step includes paying, so make sure the payment works for an agent too.
+**The third hotel did nothing extraordinary.** It wrote its facts in words, described them for machines and offered a simple form. That was enough.
 
 ## Five first steps
 
 **Short answer: start with what you already have, and make it readable.** You do not need a new website.
 
-1. **Write down the facts customers ask about most.** Put them on your pages as plain text, and answer common questions in a short FAQ.
-2. **Add structured data** for your organization, your services and your FAQ. Check it with Google's Rich Results Test.
-3. **Publish a summary for machines.** Start with an `llms.txt` file that lists your key pages in one or two lines each.
-4. **Decide what AI may do with your content,** and say it in your `robots.txt`.
-5. **Give agents a way to act.** Make sure your contact or booking path works without guesswork, and test it by asking an assistant to use it. If you sell online, include the payment in the test.
+1. **Write down the facts customers ask about most.** Put them on your pages as text, not inside images or PDFs: services, hours, location, policies and what is included. Then check that your site, and the platforms and directories where you appear, all say the same.
+2. **Add structured data.** JSON-LD is a small block of code that tells machines, in a standard vocabulary, who you are and what you offer. Check it with Google's Rich Results Test.
+3. **Publish a summary for machines.** An `llms.txt` file is a short map of your site: your key pages, in one or two lines each. If you can, add Markdown copies of your pages, clean text without menus or scripts.
+4. **Decide what AI may do with your content.** Your `robots.txt` file can say whether it may be used for search, for answers or for training. Silence leaves the decision to others.
+5. **Give agents a way to act.** A simple form, a booking link or a WhatsApp number. If you sell online, that step includes paying. Ask an assistant to walk the whole path and see where it stops. Proposed browser standards such as WebMCP would also let a page offer tools that an agent can call directly.
 
-Then try it yourself. Ask two or three assistants about your business and your services. Note what they get right, what they get wrong and what they cannot find. That list is your roadmap.
+Then ask two or three assistants about your business and your services. Note what they get right, what they get wrong and what they cannot find. That list is your roadmap.
 
-## We did it on our own site
+## We did it on our own site, and it was not enough
 
-**Short answer: we applied every step above to bixaistudio.com before writing about it.** Our site has a `robots.txt` that states what AI may do with our content, an `llms.txt` summary, a Markdown copy of every page, structured data for our company, services and FAQs, agent skills that explain our offer and how to contact us, and browser tools that let an agent run our break-even calculation.
+On paper, we are the third hotel. Before writing this article, we prepared bixaistudio.com for agents: facts in text, structured data, an `llms.txt` summary, a Markdown copy of every page and a `robots.txt` that states what AI may do with our content. It even has browser tools that let an agent run our break-even calculation.
 
-We did not do it to chase a score. We did it because the next person who asks an assistant "who can help me put AI to work in my company?" deserves an accurate answer, and we want the assistant to be able to give it.
+Then we ran the test we just recommended to you. We asked ChatGPT, Gemini and Copilot about BixAI Studio. **None of them found us.**
 
-The web is gaining a new kind of visitor. It does not scroll, it does not admire, and it does not forgive missing facts. It reads, it compares and it acts. The businesses it can understand will be the ones it recommends.
+But when we gave ChatGPT our web address, it got almost everything right. That afternoon taught us that **being readable is half the work; the other half is being found.** We tell the whole test, with our scorecard and what we are going to fix, in [how to measure AEO](/en/blog/how-to-measure-aeo/).
+
+Now go back to that Thursday night. Laura has her booking and starts to pack. In Villa de Leyva, the most beautiful of the three hotels has an empty room and does not know why. It does not need a new website. It needs one sentence written on its page: "Breakfast included."
+
+Which sentence is missing from yours?

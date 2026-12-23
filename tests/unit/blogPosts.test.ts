@@ -149,6 +149,43 @@ describe("launch article content", () => {
   }
 });
 
+describe("launch article: one story from start to end", () => {
+  const launch = readPostsMeta("src/content/blog").filter((p) => p.translationKey === "aeo-launch");
+  for (const p of launch) {
+    const es = p.locale === "es";
+    const sections = p.body.split(/^## /m).slice(1);
+    const at = (h: string) => sections.findIndex((x) => x.startsWith(h));
+    it(`${p.locale}: AEO is defined before the trip, and the trip comes before what it costs`, () => {
+      const order = (es
+        ? ["¿Qué es el AEO", "El mismo viaje", "Lo que vale", "Lo que un agente necesita"]
+        : ["What is AEO", "The same trip", "What it's worth", "What an agent needs"]).map(at);
+      expect(order).not.toContain(-1);
+      expect(order).toEqual([...order].sort((a, b) => a - b));
+    });
+    it(`${p.locale}: the needs section diagnoses the three hotels instead of repeating the five steps`, () => {
+      const needs = sections[at(es ? "Lo que un agente necesita" : "What an agent needs")];
+      for (const h of es ? ["El primer hotel", "El segundo hotel", "El tercer hotel"] : ["The first hotel", "The second hotel", "The third hotel"]) expect(needs).toContain(h);
+      expect(needs).not.toMatch(/llms\.txt|robots\.txt|JSON-LD/); // explained once, in the steps
+    });
+    it(`${p.locale}: the steps solve the second hotel's problem (details that disagree)`, () => {
+      expect(sections[at(es ? "Cinco primeros pasos" : "Five first steps")]).toMatch(es ? /digan lo mismo/ : /say the same/);
+    });
+    it(`${p.locale}: tells our own result honestly and links to the full test`, () => {
+      const own = sections.at(-1)!;
+      expect(own).toContain(es ? "Ninguno nos encontró" : "None of them found us");
+      expect(own).toContain(es ? "(/es/blog/como-medir-el-aeo/)" : "(/en/blog/how-to-measure-aeo/)");
+    });
+    it(`${p.locale}: ends where it began, with Laura and a question for the reader`, () => {
+      const end = p.body.trim().split(/\n\s*\n/);
+      expect(end.slice(-3).join(" ")).toContain("Laura");
+      expect(end.at(-1)).toMatch(/\?$/);
+    });
+    it(`${p.locale}: no unsourced speed or customer claims`, () => {
+      expect(p.body).not.toMatch(/en segundos|in seconds|Tus clientes están haciendo lo mismo|Your customers are doing the same/);
+    });
+  }
+});
+
 describe("launch article: claims described as their sources do", () => {
   const launch = readPostsMeta("src/content/blog").filter((p) => p.translationKey === "aeo-launch");
   for (const p of launch) {
