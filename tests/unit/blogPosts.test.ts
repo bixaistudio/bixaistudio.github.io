@@ -218,10 +218,11 @@ describe("launch article: one story from start to end", () => {
     it(`${p.locale}: ends with Laura and the test the reader can run`, () => {
       const end = p.body.trim().split(/\n\s*\n/).at(-1)!;
       expect(end).toContain("Laura");
-      expect(end).toMatch(es ? /tú sí puedes enterarte\.$/ : /you can find out\.$/);
+      expect(end).toMatch(es ? /tú sí puedes enterarte\.$/ : /With this test, you can\.$/);
     });
     it(`${p.locale}: our test is not presented as a test of bixaistudio.com, which came later`, () => {
       expect(p.body).not.toContain("bixaistudio.com");
+      expect(p.body).toContain(es ? "antes de estrenar dominio propio" : "before we moved to our own domain");
     });
     it(`${p.locale}: the third hotel's three of five things are acknowledged`, () => {
       expect(sections[at(es ? "Lo que un agente necesita" : "What an agent needs")]).toContain(es ? "tres de las cinco" : "three of the five");
