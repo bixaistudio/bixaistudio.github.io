@@ -34,11 +34,24 @@ sources:
     year: 2026
     url: https://arxiv.org/abs/2609.34951
     checked: "2026-12-23"
+  - id: ora-course
+    publisher: DeepLearning.AI and Ora
+    title: "Adapting Web Applications for AI Agents: Why Agents Fail on Your Site"
+    year: 2026
+    url: https://www.deeplearning.ai/courses/adapting-web-applications-for-ai-agents/lesson/53f8u6/why-agents-fail-on-your-site
+    checked: "2026-12-23"
+  - id: hermes-docs
+    publisher: Nous Research
+    title: "Hermes Agent documentation"
+    year: 2026
+    url: https://hermesagent.com/docs
+    checked: "2026-12-23"
 ---
 import TrafficShare from "../../../components/blog/diagrams/TrafficShare.astro";
 import JourneyCompare from "../../../components/blog/diagrams/JourneyCompare.astro";
 import AgentSignals from "../../../components/blog/diagrams/AgentSignals.astro";
 import ReadinessStats from "../../../components/blog/diagrams/ReadinessStats.astro";
+import FailureMemory from "../../../components/blog/diagrams/FailureMemory.astro";
 
 ## Un fin de semana, tres hoteles y una sola elección
 
@@ -82,11 +95,11 @@ El cambio no es que la búsqueda desaparezca. Es que aparece una capa nueva entr
 
 ## Lo que vale que un agente te pueda leer
 
-**Respuesta corta: cuando un agente no puede leer tu sitio, no se detiene; arma la respuesta con lo que encuentra en otra parte, y te recomienda menos.** Un estudio de Ora le pone cifras a la historia de Laura: midió lo que llama la [experiencia del agente (AX)](#source-ora-2026) en 1.056 empresas con cuatro agentes de IA.
+**Respuesta corta: cuando un agente no puede leer tu sitio, no se detiene; arma la respuesta con lo que encuentra en otra parte, y te recomienda menos.** Un estudio de Ora le pone cifras a la historia de Laura: midió lo que llama la [experiencia del agente (AX)](#source-ora-2026) en 1.056 empresas con cuatro agentes de IA. Así como la UX es cómo las personas viven tu producto y la DX cómo lo viven los desarrolladores, [la AX es cómo lo vive un agente: si puede encontrarte, leerte, usarte y pagarte](#source-ora-course).
 
 <ReadinessStats locale="es" sourceLabel="Ora research (2026)" />
 
-Ora vende evaluaciones de preparación para agentes y usa su propio puntaje para decidir qué sitio está "listo", así que lee estas cifras como una dirección, no como una medida exacta. El título de su estudio usa la sigla "AEO" en otro sentido; aquí AEO es la optimización para motores agénticos, que explicamos enseguida.
+Ora vende evaluaciones de preparación para agentes y usa su propio puntaje para decidir qué sitio está "listo", así que lee estas cifras como una dirección, no como una medida exacta. El título de su estudio usa la sigla "AEO" en otro sentido; aquí AEO es la optimización para motores agénticos, el trabajo que mejora tu AX, y la explicamos enseguida.
 
 ## ¿Qué es el AEO y en qué se diferencia del SEO?
 
@@ -108,6 +121,10 @@ No son rivales. Un buen SEO es una base sólida para el AEO: un sitio rápido, p
 <JourneyCompare locale="es" />
 
 Mira el carril del agente. Cada paso depende de leer. El agente no se emociona con tus fotos ni siente tu marca. Busca datos que pueda verificar y una forma de terminar la tarea. Si falta cualquiera de las dos cosas, sigue de largo en segundos, y tú nunca te enteras.
+
+Y puede que no vuelva. Algunos agentes ya guardan memoria entre sesiones: [Hermes Agent, por ejemplo, recuerda lo aprendido y crea habilidades a partir de su experiencia](#source-hermes-docs). Ora explica que los agentes también [anotan los sitios donde fallaron y los evitan en la siguiente tarea](#source-ora-course). Si el mes que viene Laura vuelve a pedir un hotel en Villa de Leyva, el primer hotel quizá ni siquiera entre en la lista.
+
+<FailureMemory locale="es" />
 
 ## Lo que un agente necesita de tu negocio
 

@@ -262,7 +262,7 @@ describe("company location on the built site", () => {
 describe("round 9 polish: built pages", () => {
   it("decorative arrows are hidden from screen readers", () => {
     const bad = pages.filter((p) => {
-      const body = read(p).replace(/<script[\s\S]*?<\/script>/g, "").replace(/<span aria-hidden="true"[^>]*>→<\/span>/g, "");
+      const body = read(p).replace(/<script[\s\S]*?<\/script>/g, "").replace(/<span aria-hidden="true"[^>]*>→<\/span>/g, "").replace(/content:\s*"→"\s*\/\s*""/g, ""); // CSS arrows with empty alt text are silent too
       return body.includes("→");
     }).map(urlOf);
     expect(bad).toEqual([]);

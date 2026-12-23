@@ -143,7 +143,7 @@ describe("launch article content", () => {
     });
     it(`${p.locale}: nine sections, diagrams in place`, () => {
       expect(p.body.match(/^## /gm)?.length).toBe(9);
-      for (const d of ["<TrafficShare", "<ReadinessStats", "<JourneyCompare", "<AgentSignals"]) expect(p.body).toContain(d);
+      for (const d of ["<TrafficShare", "<ReadinessStats", "<JourneyCompare", "<FailureMemory", "<AgentSignals"]) expect(p.body).toContain(d);
       expect(p.body).not.toMatch(/Draft\.|Borrador\./);
     });
   }
@@ -175,6 +175,21 @@ describe("launch article: claims described as their sources do", () => {
       // payment: no repeated booking link, no unsourced claim about protocols
       expect(p.body).not.toMatch(/Protocols that let agents pay|protocolos para que los agentes paguen/);
       expect(p.body).toContain(es ? "ese paso incluye pagar" : "that step includes paying");
+    });
+    it(`${p.locale}: agent memory continues Laura's story and is credited to its sources, hedged`, () => {
+      const es = p.locale === "es";
+      const trip = p.body.split(es ? "## El mismo viaje, de dos maneras" : "## The same trip, two ways")[1]?.split("\n## ")[0] ?? "";
+      expect(trip).toContain("<FailureMemory");
+      expect(trip).toContain("(#source-hermes-docs)");
+      expect(trip).toContain("(#source-ora-course)");
+      expect(trip).toMatch(es ? /Laura vuelve/ : /Laura asks again/);
+      expect(trip).toMatch(es ? /quizá/ : /may/);
+    });
+    it(`${p.locale}: AX is defined once, beside UX and DX, with paying, and tied to AEO`, () => {
+      const es = p.locale === "es";
+      expect(p.body.match(/\(AX\)/g)?.length).toBe(1);
+      expect(p.body).toMatch(/UX[\s\S]{0,120}DX[\s\S]{0,160}(pagarte|pay you)\]\(#source-ora-course\)/);
+      expect(p.body).toContain(es ? "el trabajo que mejora tu AX" : "the work that improves your AX");
     });
     it(`${p.locale}: WebMCP is a proposal, not a standard`, () => {
       expect(p.body).not.toMatch(/New browser standards such as WebMCP|Estándares nuevos de los navegadores, como WebMCP/);

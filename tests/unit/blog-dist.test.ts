@@ -138,8 +138,8 @@ describe("article diagrams", () => {
   for (const p of posts.filter((x) => x.translationKey === "aeo-launch")) {
     const html = page(`${p.locale}/blog/${p.slug}`);
     const figures = html.match(/<figure class="diagram[\s\S]*?<\/figure>/g) ?? [];
-    it(`${p.locale}: four figures, each with a caption`, () => {
-      expect(figures).toHaveLength(4);
+    it(`${p.locale}: five figures, each with a caption`, () => {
+      expect(figures).toHaveLength(5);
       for (const f of figures) expect(f).toMatch(/<figcaption[\s\S]+?<\/figcaption>/);
     });
     it(`${p.locale}: traffic figure lists each year's share with its source, SVG hidden from AT`, () => {
@@ -167,8 +167,14 @@ describe("article diagrams", () => {
       expect(md).toContain("https://arxiv.org/abs/2609.34951");
       expect(md).toContain(p.locale === "es" ? "## Lo que vale que un agente te pueda leer" : "## What it\u2019s worth to be readable by agents");
     });
+    it(`${p.locale}: failure-memory flow lists its four steps in order, ending with the agent routing around you`, () => {
+      const f = figures.find((x) => x.includes('data-diagram="failure-memory"')) ?? "";
+      const steps = [...f.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => strip(m[1]).trim());
+      expect(steps).toHaveLength(4);
+      expect(steps[3]).toMatch(p.locale === "es" ? /te esquiva/ : /routes around you/);
+    });
     it(`${p.locale}: concept diagrams show no numbers`, () => {
-      for (const kind of ["journey", "agent-signals"]) {
+      for (const kind of ["journey", "agent-signals", "failure-memory"]) {
         const f = figures.find((x) => x.includes(`data-diagram="${kind}"`)) ?? "";
         expect(f, kind).not.toBe("");
         expect(strip(f).replace(/&#\d+;/g, "'"), kind).not.toMatch(/\d/);

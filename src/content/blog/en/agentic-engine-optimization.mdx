@@ -34,11 +34,24 @@ sources:
     year: 2026
     url: https://arxiv.org/abs/2609.34951
     checked: "2026-12-23"
+  - id: ora-course
+    publisher: DeepLearning.AI and Ora
+    title: "Adapting Web Applications for AI Agents: Why Agents Fail on Your Site"
+    year: 2026
+    url: https://www.deeplearning.ai/courses/adapting-web-applications-for-ai-agents/lesson/53f8u6/why-agents-fail-on-your-site
+    checked: "2026-12-23"
+  - id: hermes-docs
+    publisher: Nous Research
+    title: "Hermes Agent documentation"
+    year: 2026
+    url: https://hermesagent.com/docs
+    checked: "2026-12-23"
 ---
 import TrafficShare from "../../../components/blog/diagrams/TrafficShare.astro";
 import JourneyCompare from "../../../components/blog/diagrams/JourneyCompare.astro";
 import AgentSignals from "../../../components/blog/diagrams/AgentSignals.astro";
 import ReadinessStats from "../../../components/blog/diagrams/ReadinessStats.astro";
+import FailureMemory from "../../../components/blog/diagrams/FailureMemory.astro";
 
 ## A weekend, three hotels and one choice
 
@@ -82,11 +95,11 @@ The change is not that search disappears. It is that a new layer appears between
 
 ## What it's worth to be readable by agents
 
-**Short answer: when an agent can't read your site, it doesn't stop; it builds the answer from whatever it finds elsewhere, and recommends you less.** A study by Ora puts numbers on Laura's story: it measured what it calls the [agent experience (AX)](#source-ora-2026) of 1,056 businesses with four AI agents.
+**Short answer: when an agent can't read your site, it doesn't stop; it builds the answer from whatever it finds elsewhere, and recommends you less.** A study by Ora puts numbers on Laura's story: it measured what it calls the [agent experience (AX)](#source-ora-2026) of 1,056 businesses with four AI agents. Just as UX is how people experience your product and DX how developers do, [AX is how an agent does: whether it can find you, read you, use you and pay you](#source-ora-course).
 
 <ReadinessStats locale="en" sourceLabel="Ora research (2026)" />
 
-Ora sells agent-readiness assessments and uses its own score to decide which sites count as "ready", so read these figures as a direction, not an exact measure. Its paper's title uses "AEO" in another sense; here AEO means Agentic Engine Optimization, explained next.
+Ora sells agent-readiness assessments and uses its own score to decide which sites count as "ready", so read these figures as a direction, not an exact measure. Its paper's title uses "AEO" in another sense; here AEO means Agentic Engine Optimization, the work that improves your AX, explained next.
 
 ## What is AEO, and how is it different from SEO?
 
@@ -108,6 +121,10 @@ The two are not rivals. Good SEO is a strong base for AEO: a fast site, clear pa
 <JourneyCompare locale="en" />
 
 Look at the agent's lane. Every step depends on reading. The agent does not admire your photos or feel your brand. It looks for facts it can verify, and for a way to finish the job. If either is missing, it moves on in seconds, and you never see it happen.
+
+And it may not come back. Some agents already keep memory between sessions: [Hermes Agent, for example, remembers what it learned and builds skills from experience](#source-hermes-docs). Ora explains that agents also [log the sites where they failed and avoid them on the next task](#source-ora-course). If Laura asks again next month for a hotel in Villa de Leyva, the first hotel may not even make the list.
+
+<FailureMemory locale="en" />
 
 ## What an agent needs from your business
 
