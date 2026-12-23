@@ -70,7 +70,7 @@ The change is not that search disappears. It is that a new layer appears between
 
 ## What it’s worth to be readable by agents
 
-**Short answer: when an agent can’t read your site, it doesn’t stop; it builds the answer from whatever it finds elsewhere, and recommends you less.** A study by Ora puts numbers on Laura’s story: it measured what it calls the [agent experience (AX)](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-ora-2026) of 1,056 businesses with four AI agents.
+**Short answer: when an agent can’t read your site, it doesn’t stop; it builds the answer from whatever it finds elsewhere, and recommends you less.** A study by Ora puts numbers on Laura’s story: it measured what it calls the [agent experience (AX)](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-ora-2026) of 1,056 businesses with four AI agents. Just as UX is how people experience your product and DX how developers do, [AX is how an agent does: whether it can find you, read you, use you and pay you](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-ora-course).
 
 1.9×
 
@@ -102,7 +102,7 @@ Source
 
 What changes for a business when an agent can read its site.
 
-Ora sells agent-readiness assessments and uses its own score to decide which sites count as “ready”, so read these figures as a direction, not an exact measure. Its paper’s title uses “AEO” in another sense; here AEO means Agentic Engine Optimization, explained next.
+Ora sells agent-readiness assessments and uses its own score to decide which sites count as “ready”, so read these figures as a direction, not an exact measure. Its paper’s title uses “AEO” in another sense; here AEO means Agentic Engine Optimization, the work that improves your AX, explained next.
 
 ## What is AEO, and how is it different from SEO?
 
@@ -140,6 +140,15 @@ The two are not rivals. Good SEO is a strong base for AEO: a fast site, clear pa
 The same hotel booking, done by a person and by an agent acting for that person.
 
 Look at the agent’s lane. Every step depends on reading. The agent does not admire your photos or feel your brand. It looks for facts it can verify, and for a way to finish the job. If either is missing, it moves on in seconds, and you never see it happen.
+
+And it may not come back. Some agents already keep memory between sessions: [Hermes Agent, for example, remembers what it learned and builds skills from experience](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-hermes-docs). Ora explains that agents can also [keep a log of the sites where they failed and check it before the next task](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-ora-course). If Laura asks again next month for a hotel in Villa de Leyva, the first hotel may not even make the list.
+
+1.  The agent tries your site
+2.  The task fails
+3.  It writes the failure to its memory
+4.  Its next task routes around you
+
+How one failed attempt can cost you the next visits, not just this one.
 
 ## What an agent needs from your business
 
@@ -199,3 +208,5 @@ Author: [Eduardo Toledo](https://www.linkedin.com/in/etechoptimist/), Chief AI O
 2.  Cloudflare, [Cloudflare Radar 2025 Year in Review](https://blog.cloudflare.com/radar-2025-year-in-review/) (2025). checked 2026-12-12
 3.  Adobe, [Adobe: Holiday Shopping Season Drove a Record $257.8 Billion Online with Consumers Embracing Generative AI Tools](https://news.adobe.com/news/downloads/pdfs/2026/01/010726-2025-holiday-shopping-season.pdf) (2026). checked 2026-12-12
 4.  Ora research (arXiv), [AX is the New AEO](https://arxiv.org/abs/2609.34951) (2026). checked 2026-12-23
+5.  DeepLearning.AI and Ora, [Adapting Web Applications for AI Agents: Why Agents Fail on Your Site](https://www.deeplearning.ai/courses/adapting-web-applications-for-ai-agents/lesson/53f8u6/why-agents-fail-on-your-site) (2026). checked 2026-12-23
+6.  Nous Research, [Hermes Agent documentation](https://hermesagent.com/docs) (2026). checked 2026-12-23

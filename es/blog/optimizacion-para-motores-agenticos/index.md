@@ -10,7 +10,7 @@ Tema: [Estrategia de IA](https://bixaistudio.com/es/blog/tema/estrategia-ia/)
 
 # Tu próximo cliente quizá no sea humano: por qué importa el AEO
 
-Publicado 12 de diciembre de 2026 · Actualizado 23 de diciembre de 2026 · 9 min de lectura
+Publicado 12 de diciembre de 2026 · Actualizado 23 de diciembre de 2026 · 10 min de lectura
 
 ## Un fin de semana, tres hoteles y una sola elección
 
@@ -70,7 +70,7 @@ El cambio no es que la búsqueda desaparezca. Es que aparece una capa nueva entr
 
 ## Lo que vale que un agente te pueda leer
 
-**Respuesta corta: cuando un agente no puede leer tu sitio, no se detiene; arma la respuesta con lo que encuentra en otra parte, y te recomienda menos.** Un estudio de Ora le pone cifras a la historia de Laura: midió lo que llama la [experiencia del agente (AX)](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-ora-2026) en 1.056 empresas con cuatro agentes de IA.
+**Respuesta corta: cuando un agente no puede leer tu sitio, no se detiene; arma la respuesta con lo que encuentra en otra parte, y te recomienda menos.** Un estudio de Ora le pone cifras a la historia de Laura: midió lo que llama la [experiencia del agente (AX)](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-ora-2026) en 1.056 empresas con cuatro agentes de IA. Así como la UX es cómo las personas viven tu producto y la DX cómo lo viven los desarrolladores, [la AX es cómo lo vive un agente: si puede encontrarte, leerte, usarte y pagarte](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-ora-course).
 
 1,9×
 
@@ -102,7 +102,7 @@ Fuente
 
 Lo que cambia para un negocio cuando un agente puede leer su sitio.
 
-Ora vende evaluaciones de preparación para agentes y usa su propio puntaje para decidir qué sitio está “listo”, así que lee estas cifras como una dirección, no como una medida exacta. El título de su estudio usa la sigla “AEO” en otro sentido; aquí AEO es la optimización para motores agénticos, que explicamos enseguida.
+Ora vende evaluaciones de preparación para agentes y usa su propio puntaje para decidir qué sitio está “listo”, así que lee estas cifras como una dirección, no como una medida exacta. El título de su estudio usa la sigla “AEO” en otro sentido; aquí AEO es la optimización para motores agénticos, el trabajo que mejora tu AX, y la explicamos enseguida.
 
 ## ¿Qué es el AEO y en qué se diferencia del SEO?
 
@@ -140,6 +140,15 @@ No son rivales. Un buen SEO es una base sólida para el AEO: un sitio rápido, p
 La misma reserva de hotel, hecha por una persona y por un agente que actúa en su nombre.
 
 Mira el carril del agente. Cada paso depende de leer. El agente no se emociona con tus fotos ni siente tu marca. Busca datos que pueda verificar y una forma de terminar la tarea. Si falta cualquiera de las dos cosas, sigue de largo en segundos, y tú nunca te enteras.
+
+Y puede que no vuelva. Algunos agentes ya guardan memoria entre sesiones: [Hermes Agent, por ejemplo, recuerda lo aprendido y crea habilidades a partir de su experiencia](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-hermes-docs). Ora explica que los agentes también [pueden llevar un registro de los sitios donde fallaron y revisarlo antes de la siguiente tarea](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-ora-course). Si el mes que viene Laura vuelve a pedir un hotel en Villa de Leyva, el primer hotel quizá ni siquiera entre en la lista.
+
+1.  El agente prueba tu sitio
+2.  La tarea falla
+3.  Anota el fallo en su memoria
+4.  Su próxima tarea te esquiva
+
+Cómo un intento fallido puede costarte las visitas siguientes, no solo esta.
 
 ## Lo que un agente necesita de tu negocio
 
@@ -199,3 +208,5 @@ Autor: [Eduardo Toledo](https://www.linkedin.com/in/etechoptimist/), Chief AI Of
 2.  Cloudflare, [Cloudflare Radar 2025 Year in Review](https://blog.cloudflare.com/radar-2025-year-in-review/) (2025). consultada 2026-12-12
 3.  Adobe, [Adobe: Holiday Shopping Season Drove a Record $257.8 Billion Online with Consumers Embracing Generative AI Tools](https://news.adobe.com/news/downloads/pdfs/2026/01/010726-2025-holiday-shopping-season.pdf) (2026). consultada 2026-12-12
 4.  Ora research (arXiv), [AX is the New AEO](https://arxiv.org/abs/2609.34951) (2026). consultada 2026-12-23
+5.  DeepLearning.AI y Ora, [Adapting Web Applications for AI Agents: Why Agents Fail on Your Site](https://www.deeplearning.ai/courses/adapting-web-applications-for-ai-agents/lesson/53f8u6/why-agents-fail-on-your-site) (2026). consultada 2026-12-23
+6.  Nous Research, [Hermes Agent documentation](https://hermesagent.com/docs) (2026). consultada 2026-12-23
