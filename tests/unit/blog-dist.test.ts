@@ -155,6 +155,11 @@ describe("article diagrams", () => {
       const vals = p.locale === "es" ? READY_ES : READY_EN;
       for (const v of vals) expect(dl, v).toContain(v);
       expect(dl).toContain('href="#source-ora-2026"');
+      const txt = strip(dl);
+      expect(txt).toContain(p.locale === "es" ? "de las respuestas se arman con tus propias páginas" : "of answers are built from your own pages");
+      expect(txt).not.toMatch(/~|\+\d|'|AX is the New AEO/); // no tilde or doubled "+…more", curly apostrophes, no clashing AEO title
+      expect(txt).toContain("≈99");
+      expect(txt).toContain(p.locale === "es" ? "más turnos" : "more turns");
     });
     it(`${p.locale}: the Markdown copy keeps the readiness figures, the paper and the new section`, () => {
       const md = file(`${p.locale}/blog/${p.slug}/index.md`);

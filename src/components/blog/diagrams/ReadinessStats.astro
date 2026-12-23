@@ -12,29 +12,29 @@ type Key = (typeof agentReadiness)[number]["key"];
 // Each label receives the card's formatted values; the first one is the big number.
 const L: Record<Locale, { caption: string; source: string; prefix: Partial<Record<Key, string>>; label: Record<Key, (v: string[]) => string> }> = {
   en: {
-    caption: "What changes for a business when an agent can read its site, according to an Ora study of 1,056 businesses and four AI agents.",
+    caption: "What changes for a business when an agent can read its site.",
     source: "Source",
-    prefix: { cost: "+", deadEnd: "~" },
+    prefix: { deadEnd: "≈" },
     label: {
       recommended: (v) => `more likely to be clearly recommended (up to ${v[1]} depending on the agent)`,
-      ownPages: (v) => `of the answer comes from your own pages when you're ready, against ${v[1]} when you're not`,
-      cost: () => "more cost per answer built from your site, for whoever runs the agent, when you're not ready",
-      noFacts: () => "more likely the answer has none of the facts asked when it's built from elsewhere on the web",
+      ownPages: (v) => `of answers are built from your own pages when you’re ready, against ${v[1]} when you’re not`,
+      cost: () => "higher cost per answer built from your site, for whoever runs the agent, when you’re not ready",
+      noFacts: () => "more likely the answer has none of the facts asked when it’s built from elsewhere on the web",
       deadEnd: () => "of journeys that hit a dead end on your site still end in an answer, built without you",
-      blocked: (v) => `more often blocked when you're not ready, with ${v[1]} more steps per journey`,
+      blocked: (v) => `more often blocked when you’re not ready, with ${v[1]} more turns per journey`,
     },
   },
   es: {
-    caption: "Lo que cambia para un negocio cuando un agente puede leer su sitio, según un estudio de Ora con 1.056 empresas y cuatro agentes de IA.",
+    caption: "Lo que cambia para un negocio cuando un agente puede leer su sitio.",
     source: "Fuente",
-    prefix: { cost: "+", deadEnd: "~" },
+    prefix: { deadEnd: "≈" },
     label: {
       recommended: (v) => `más probable que te recomiende con claridad (hasta ${v[1]} según el agente)`,
-      ownPages: (v) => `de la respuesta sale de tus propias páginas cuando estás listo, frente a ${v[1]} cuando no`,
-      cost: () => "más costo por cada respuesta basada en tu sitio, para quien opera el agente, si no estás listo",
+      ownPages: (v) => `de las respuestas se arman con tus propias páginas cuando estás listo, frente a ${v[1]} cuando no`,
+      cost: () => "costo más alto por cada respuesta basada en tu sitio, para quien opera el agente, si no estás listo",
       noFacts: () => "más probable que la respuesta no traiga ninguno de los datos pedidos cuando se arma con otras fuentes de la web",
       deadEnd: () => "de los recorridos que chocan con un muro en tu sitio terminan igual en una respuesta, armada sin ti",
-      blocked: (v) => `más bloqueos cuando no estás listo, con ${v[1]} más pasos por recorrido`,
+      blocked: (v) => `más bloqueos cuando no estás listo, con ${v[1]} más turnos por recorrido`,
     },
   },
 };

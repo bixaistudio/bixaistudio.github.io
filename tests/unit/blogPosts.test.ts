@@ -116,7 +116,7 @@ describe("agent-readiness figures (Ora, AX is the New AEO)", () => {
       for (const c of agentReadiness) for (const v of c.values) expect(ids, `${p.locale} ${c.key}`).toContain(v.sourceId);
     }
   });
-  it("carries the paper's figures, without the banned 15%", () => {
+  it("carries the paper's figures (the slide's banned 15% is left out)", () => {
     expect(agentReadiness.map((c) => c.key)).toEqual(["recommended", "ownPages", "cost", "noFacts", "deadEnd", "blocked"]);
     expect(agentReadiness.flatMap((c) => c.values.map((v) => v.value))).toEqual([1.9, 2.6, 78, 58, 64, 3.7, 99, 2.1, 23]);
   });
@@ -159,6 +159,22 @@ describe("launch article: claims described as their sources do", () => {
     it(`${p.locale}: Ora's figures are framed as a vendor's study, read as a direction`, () => {
       expect(p.body).toContain(p.locale === "es" ? "Ora vende evaluaciones" : "Ora sells agent-readiness assessments");
       expect(p.body).toContain(p.locale === "es" ? "como una dirección, no como una medida exacta" : "as a direction, not an exact measure");
+    });
+    it(`${p.locale}: the readiness section adds numbers without repeating its own cards or the rest of the post`, () => {
+      const es = p.locale === "es";
+      const section = p.body.split(es ? "## Lo que vale que un agente te pueda leer" : "## What it's worth to be readable by agents")[1]?.split("\n## ")[0] ?? "";
+      expect(section).not.toBe("");
+      const prose = section.replace(/<ReadinessStats[^>]*\/>/, "");
+      expect(prose).not.toMatch(/99|3[.,]7/); // already on the cards
+      expect(prose.match(/Laura/g)?.length).toBe(1);
+      expect(prose).toContain(es ? "[experiencia del agente (AX)](#source-ora-2026)" : "[agent experience (AX)](#source-ora-2026)");
+      expect(section).toContain('sourceLabel="Ora research (2026)"');
+      expect(prose).toContain(es ? "en otro sentido" : "in another sense");
+      // the find/read/act line repeated the AEO definition
+      expect(p.body).not.toMatch(/can I find you|¿te encuentro\?/);
+      // payment: no repeated booking link, no unsourced claim about protocols
+      expect(p.body).not.toMatch(/Protocols that let agents pay|protocolos para que los agentes paguen/);
+      expect(p.body).toContain(es ? "ese paso incluye pagar" : "that step includes paying");
     });
     it(`${p.locale}: WebMCP is a proposal, not a standard`, () => {
       expect(p.body).not.toMatch(/New browser standards such as WebMCP|Estándares nuevos de los navegadores, como WebMCP/);
