@@ -22,7 +22,7 @@ Which AI use cases to prioritise, how AI agents find you and how to tie AI to bu
 
     December 12, 2026 · 9 min read
 
-    A traveller asks her phone to book a quiet hotel. Three hotels had a chance; only one could be read. Why AI agents change how customers find you.
+    A traveller asks her phone to book a quiet hotel. Three hotels had a chance; only one gave the assistant facts it could trust. Why AI agents change how customers find you.
 
     Read the article
 
