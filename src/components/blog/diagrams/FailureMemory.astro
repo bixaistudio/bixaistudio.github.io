@@ -1,0 +1,44 @@
+---
+import Figure from "../Figure.astro";
+import type { Locale } from "../../../i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+// A concept, not a measurement: no numbers. The last step is the cost: the next visit never comes.
+const L = {
+  en: {
+    caption: "How one failed attempt can cost you the next visits, not just this one.",
+    steps: ["The agent tries your site", "The task fails", "It writes the failure to its memory", "Its next task routes around you"],
+  },
+  es: {
+    caption: "Cómo un intento fallido puede costarte las visitas siguientes, no solo esta.",
+    steps: ["El agente prueba tu sitio", "La tarea falla", "Anota el fallo en su memoria", "Su próxima tarea te esquiva"],
+  },
+}[locale];
+---
+
+<Figure kind="failure-memory" caption={L.caption}>
+  <div class="flow-wrap"><ol class="flow" role="list">
+    {L.steps.map((s, i) => (
+      <li class:list={[{ last: i === L.steps.length - 1, fail: i > 0 }]}>{s}</li>
+    ))}
+  </ol></div>
+</Figure>
+
+<style>
+  /* .flow-wrap prefix: outranks the article's .prose ol/li rules. */
+  .flow-wrap .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .flow-wrap .flow li { position: relative; display: grid; place-items: center; text-align: center; min-height: 5.5rem; padding: var(--space-3); border: 2px solid var(--border); border-radius: var(--radius-md); background: var(--surface-2); font-weight: 600; font-size: 0.95rem; color: var(--text); }
+  .flow-wrap .flow li.fail { border-color: var(--warn); }
+  /* Text stays --text (orange text on --surface-2 is under 4.5:1 in light); the border carries the warning. */
+  .flow-wrap .flow li.last { border-width: 3px; }
+  /* Arrows between steps: right on wide screens, down when the steps stack. */
+  .flow-wrap .flow li:not(:last-child)::after { content: "\2192" / ""; position: absolute; right: calc(-1 * var(--space-5)); top: 50%; width: var(--space-5); transform: translateY(-50%); text-align: center; font-size: 1.3rem; color: var(--text-muted); }
+  @media (max-width: 48rem) {
+    .flow-wrap .flow { grid-template-columns: 1fr; }
+    .flow-wrap .flow li { min-height: 0; }
+    .flow-wrap .flow li:not(:last-child)::after { content: "\2193" / ""; right: auto; left: 50%; top: auto; bottom: calc(-1 * var(--space-5)); width: auto; transform: translateX(-50%); }
+  }
+</style>

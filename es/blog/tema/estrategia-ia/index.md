@@ -33,9 +33,9 @@ Qué casos de uso de IA priorizar, cómo te encuentran los agentes de IA y cómo
 
     ## Tu próximo cliente quizá no sea humano: por qué importa el AEO
 
-    12 de diciembre de 2026 · 9 min de lectura
+    12 de diciembre de 2026 · 10 min de lectura
 
-    Una viajera le pide a su teléfono que reserve un hotel tranquilo. Tres hoteles tenían la oportunidad; solo uno se dejó leer. Por qué los agentes cambian cómo te encuentran.
+    Una viajera le pide a su teléfono que reserve un hotel tranquilo. Tres hoteles tenían la oportunidad; solo uno le dio al asistente datos en los que podía confiar. Por qué los agentes cambian cómo te encuentran.
 
     Leer el artículo
 

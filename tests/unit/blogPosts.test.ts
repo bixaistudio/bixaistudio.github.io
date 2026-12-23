@@ -3,7 +3,7 @@ import { topicPath, topicsWithPosts } from "../../src/lib/blog/topics";
 import { alternatesFor, bodyText, postPath, readingMinutes, sortedPosts, switchTarget, type PostMeta } from "../../src/lib/blog/posts";
 import { readBlogDates, readPostsMeta } from "../../src/lib/blog/readPosts";
 import { t } from "../../src/i18n";
-import { trafficShare } from "../../src/lib/blog/stats";
+import { agentReadiness, times, trafficShare } from "../../src/lib/blog/stats";
 
 const base = { title: "T", description: "D", summary: "S", author: "Eduardo Toledo", topics: ["strategy"], sources: [] };
 const mk = (o: Partial<PostMeta> & Pick<PostMeta, "locale" | "slug" | "translationKey">): PostMeta => ({
@@ -108,6 +108,24 @@ describe("diagram figures", () => {
   });
 });
 
+describe("agent-readiness figures (Ora, AX is the New AEO)", () => {
+  const posts = readPostsMeta("src/content/blog").filter((x) => x.translationKey === "aeo-launch");
+  it("every figure cites a source listed in both launch posts", () => {
+    for (const p of posts) {
+      const ids = p.sources.map((s) => s.id);
+      for (const c of agentReadiness) for (const v of c.values) expect(ids, `${p.locale} ${c.key}`).toContain(v.sourceId);
+    }
+  });
+  it("carries the paper's figures (the slide's banned 15% is left out)", () => {
+    expect(agentReadiness.map((c) => c.key)).toEqual(["recommended", "ownPages", "cost", "noFacts", "deadEnd", "blocked"]);
+    expect(agentReadiness.flatMap((c) => c.values.map((v) => v.value))).toEqual([1.9, 2.6, 78, 58, 64, 3.7, 99, 2.1, 23]);
+  });
+  it("formats ratios per locale", () => {
+    expect(times(2.6, "es")).toBe("2,6×");
+    expect(times(2.6, "en")).toBe("2.6×");
+  });
+});
+
 describe("launch article content", () => {
   const launch = readPostsMeta("src/content/blog").filter((p) => p.translationKey === "aeo-launch");
   for (const p of launch) {
@@ -123,10 +141,59 @@ describe("launch article content", () => {
       const firstPara = p.body.replace(/^(import .*\n)+/m, "").trim().split(/\n\s*\n/).find((x) => !x.startsWith("#")) ?? "";
       expect(firstPara).toMatch(p.locale === "es" ? /Imagina/ : /Imagine/);
     });
-    it(`${p.locale}: eight sections, diagrams in place`, () => {
-      expect(p.body.match(/^## /gm)?.length).toBe(8);
-      for (const d of ["<TrafficShare", "<JourneyCompare", "<AgentSignals"]) expect(p.body).toContain(d);
+    it(`${p.locale}: nine sections, diagrams in place`, () => {
+      expect(p.body.match(/^## /gm)?.length).toBe(9);
+      for (const d of ["<TrafficShare", "<ReadinessStats", "<JourneyCompare", "<FailureMemory", "<AgentSignals"]) expect(p.body).toContain(d);
       expect(p.body).not.toMatch(/Draft\.|Borrador\./);
+    });
+  }
+});
+
+describe("launch article: one story from start to end", () => {
+  const launch = readPostsMeta("src/content/blog").filter((p) => p.translationKey === "aeo-launch");
+  for (const p of launch) {
+    const es = p.locale === "es";
+    const sections = p.body.split(/^## /m).slice(1);
+    const at = (h: string) => sections.findIndex((x) => x.startsWith(h));
+    it(`${p.locale}: AEO is defined before the trip, and the trip comes before what it costs`, () => {
+      const order = (es
+        ? ["¿Qué es el AEO", "El mismo viaje", "Lo que vale", "Lo que un agente necesita"]
+        : ["What is AEO", "The same trip", "What it's worth", "What an agent needs"]).map(at);
+      expect(order).not.toContain(-1);
+      expect(order).toEqual([...order].sort((a, b) => a - b));
+    });
+    it(`${p.locale}: the needs section diagnoses the three hotels instead of repeating the five steps`, () => {
+      const needs = sections[at(es ? "Lo que un agente necesita" : "What an agent needs")];
+      for (const h of es ? ["El primer hotel", "El segundo hotel", "El tercer hotel"] : ["The first hotel", "The second hotel", "The third hotel"]) expect(needs).toContain(h);
+      expect(needs).not.toMatch(/llms\.txt|robots\.txt|JSON-LD/); // explained once, in the steps
+    });
+    it(`${p.locale}: the steps solve the second hotel's problem (details that disagree)`, () => {
+      expect(sections[at(es ? "Cinco primeros pasos" : "Five first steps")]).toMatch(es ? /digan lo mismo/ : /say the same/);
+    });
+    it(`${p.locale}: tells our own result honestly and links to the full test`, () => {
+      const own = sections.at(-1)!;
+      expect(own).toContain(es ? "Ninguno nos encontró" : "None of them found us");
+      expect(own).toContain(es ? "(/es/blog/como-medir-el-aeo/)" : "(/en/blog/how-to-measure-aeo/)");
+    });
+    it(`${p.locale}: ends where it began, with Laura and a question for the reader`, () => {
+      const end = p.body.trim().split(/\n\s*\n/);
+      expect(end.slice(-3).join(" ")).toContain("Laura");
+      expect(end.at(-1)).toMatch(/\?$/);
+    });
+    it(`${p.locale}: our test is not presented as a test of bixaistudio.com, which came later`, () => {
+      const own = sections.at(-1)!;
+      expect(own).not.toContain("bixaistudio.com");
+      expect(own).toContain(es ? "Desde entonces estrenamos dominio propio" : "Since then we have moved to our own domain");
+      expect(own).not.toMatch(/lo que vamos a corregir|what we are going to fix/);
+    });
+    it(`${p.locale}: the third hotel's three of five things are acknowledged`, () => {
+      expect(sections[at(es ? "Lo que un agente necesita" : "What an agent needs")]).toContain(es ? "tres de las cinco" : "three of the five");
+    });
+    it(`${p.locale}: "you don't need a new website" is said once`, () => {
+      expect(p.body.match(es ? /sitio web nuevo|otro diseño/g : /new website|another design/g)?.length).toBe(1);
+    });
+    it(`${p.locale}: no unsourced speed or customer claims`, () => {
+      expect(p.body).not.toMatch(/en segundos|in seconds|Tus clientes están haciendo lo mismo|Your customers are doing the same/);
     });
   }
 });
@@ -137,6 +204,44 @@ describe("launch article: claims described as their sources do", () => {
     it(`${p.locale}: Cloudflare's 4.2% is presented as a narrower slice, with Googlebot's 4.5%, not as a conflicting count`, () => {
       expect(p.body).not.toMatch(/Different networks, different definitions|Redes distintas, definiciones distintas/);
       expect(p.body).toContain(p.locale === "es" ? "4,5\u00a0%" : "4.5%");
+    });
+    it(`${p.locale}: Ora's figures are framed as a vendor's study, read as a direction`, () => {
+      expect(p.body).toContain(p.locale === "es" ? "Ora vende evaluaciones" : "Ora sells agent-readiness assessments");
+      expect(p.body).toContain(p.locale === "es" ? "como una dirección, no como una medida exacta" : "as a direction, not an exact measure");
+    });
+    it(`${p.locale}: the readiness section adds numbers without repeating its own cards or the rest of the post`, () => {
+      const es = p.locale === "es";
+      const section = p.body.split(es ? "## Lo que vale que un agente te pueda leer" : "## What it's worth to be readable by agents")[1]?.split("\n## ")[0] ?? "";
+      expect(section).not.toBe("");
+      const prose = section.replace(/<ReadinessStats[^>]*\/>/, "");
+      expect(prose).not.toMatch(/99|3[.,]7/); // already on the cards
+      expect(prose.match(/Laura/g)?.length).toBe(1);
+      expect(prose).toContain(es ? "[experiencia del agente (AX)](#source-ora-2026)" : "[agent experience (AX)](#source-ora-2026)");
+      expect(section).toContain('sourceLabel="Ora research (2026)"');
+      expect(prose).toContain(es ? "en otro sentido" : "in another sense");
+      // the find/read/act line repeated the AEO definition
+      expect(p.body).not.toMatch(/can I find you|¿te encuentro\?/);
+      // payment: no repeated booking link, no unsourced claim about protocols
+      expect(p.body).not.toMatch(/Protocols that let agents pay|protocolos para que los agentes paguen/);
+      expect(p.body).toContain(es ? "ese paso incluye pagar" : "that step includes paying");
+    });
+    it(`${p.locale}: agent memory continues Laura's story and is credited to its sources, hedged`, () => {
+      const es = p.locale === "es";
+      const trip = p.body.split(es ? "## El mismo viaje, de dos maneras" : "## The same trip, two ways")[1]?.split("\n## ")[0] ?? "";
+      expect(trip).toContain("<FailureMemory");
+      expect(trip).toContain("(#source-hermes-docs)");
+      expect(trip).toContain("(#source-ora-course)");
+      expect(trip).toMatch(es ? /Laura vuelve/ : /Laura asks again/);
+      expect(trip).toMatch(es ? /quizá/ : /may/);
+      // what the course says: agents keep a log and check it; "avoiding" would be our inference
+      expect(trip).not.toMatch(/avoid them|los evitan/);
+      expect(trip).toContain(es ? "revisarlo antes de la siguiente tarea" : "check it before the next task");
+    });
+    it(`${p.locale}: AX is defined once, beside UX and DX, with paying, and tied to AEO`, () => {
+      const es = p.locale === "es";
+      expect(p.body.match(/\(AX\)/g)?.length).toBe(1);
+      expect(p.body).toMatch(/UX[\s\S]{0,120}DX[\s\S]{0,160}(pagarte|pay you)\]\(#source-ora-course\)/);
+      expect(p.body).toContain(es ? "el trabajo que mejora tu AX" : "the work that improves your AX");
     });
     it(`${p.locale}: WebMCP is a proposal, not a standard`, () => {
       expect(p.body).not.toMatch(/New browser standards such as WebMCP|Estándares nuevos de los navegadores, como WebMCP/);

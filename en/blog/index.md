@@ -32,9 +32,9 @@ Stories about AI in real businesses: what is changing, why it matters and what t
 
     ## Your next customer may not be human: why AEO matters now
 
-    December 12, 2026 · 8 min read
+    December 12, 2026 · 9 min read
 
-    A traveller asks her phone to book a quiet hotel. Three hotels had a chance; only one could be read. Why AI agents change how customers find you.
+    A traveller asks her phone to book a quiet hotel. Three hotels had a chance; only one gave the assistant facts it could trust. Why AI agents change how customers find you.
 
     Read the article
 
