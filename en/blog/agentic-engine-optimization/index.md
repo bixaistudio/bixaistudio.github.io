@@ -10,7 +10,7 @@ Topic: [AI strategy](https://bixaistudio.com/en/blog/topic/ai-strategy/)
 
 # Your next customer may not be human: why AEO matters now
 
-Published December 12, 2026 · 8 min read
+Published December 12, 2026 · Updated December 23, 2026 · 9 min read
 
 ## A weekend, three hotels and one choice
 
@@ -67,6 +67,42 @@ Second, Adobe looked at the 2025 holiday shopping season in the United States. T
 Third, think about your own habits. How often do you now ask a chatbot what you used to type into a search box? Your customers are doing the same.
 
 The change is not that search disappears. It is that a new layer appears between your customer and your website. That layer reads, compares and decides what to show, or even what to buy.
+
+## What it’s worth to be readable by agents
+
+**Short answer: when an agent can’t read your site, it doesn’t stop; it builds the answer from whatever it finds elsewhere, and recommends you less.** A study by Ora puts numbers on Laura’s story: it measured what it calls the [agent experience (AX)](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-ora-2026) of 1,056 businesses with four AI agents.
+
+1.9×
+
+more likely to be clearly recommended (up to 2.6× depending on the agent)
+
+78%
+
+of answers are built from your own pages when you’re ready, against 58% when you’re not
+
+64%
+
+higher cost per answer built from your site, for whoever runs the agent, when you’re not ready
+
+3.7×
+
+more likely the answer has none of the facts asked when it’s built from elsewhere on the web
+
+≈99%
+
+of journeys that hit a dead end on your site still end in an answer, built without you
+
+2.1×
+
+more often blocked when you’re not ready, with 23% more turns per journey
+
+Source
+
+[Ora research (2026)](https://bixaistudio.com/en/blog/agentic-engine-optimization/#source-ora-2026)
+
+What changes for a business when an agent can read its site.
+
+Ora sells agent-readiness assessments and uses its own score to decide which sites count as “ready”, so read these figures as a direction, not an exact measure. Its paper’s title uses “AEO” in another sense; here AEO means Agentic Engine Optimization, explained next.
 
 ## What is AEO, and how is it different from SEO?
 
@@ -127,7 +163,7 @@ What an agent reads on a business's site before it recommends it or acts on it.
 
 **Permission.** Your `robots.txt` file can now say not only which bots may visit, but what AI may do with your content: use it for search, for answers, or for training. Silence leaves the decision to others.
 
-**A way to act.** An agent that has chosen you needs a clear next step: a simple form, a booking link, a WhatsApp number, or a tool built for agents. Proposed browser standards such as WebMCP would let a page offer tools that an agent can call directly.
+**A way to act.** An agent that has chosen you needs a clear next step: a simple form, a booking link, a WhatsApp number, or a tool built for agents. Proposed browser standards such as WebMCP would let a page offer tools that an agent can call directly. If you sell online, that step includes paying, so make sure the payment works for an agent too.
 
 ## Five first steps
 
@@ -137,7 +173,7 @@ What an agent reads on a business's site before it recommends it or acts on it.
 2.  **Add structured data** for your organization, your services and your FAQ. Check it with Google’s Rich Results Test.
 3.  **Publish a summary for machines.** Start with an `llms.txt` file that lists your key pages in one or two lines each.
 4.  **Decide what AI may do with your content,** and say it in your `robots.txt`.
-5.  **Give agents a way to act.** Make sure your contact or booking path works without guesswork, and test it by asking an assistant to use it.
+5.  **Give agents a way to act.** Make sure your contact or booking path works without guesswork, and test it by asking an assistant to use it. If you sell online, include the payment in the test.
 
 Then try it yourself. Ask two or three assistants about your business and your services. Note what they get right, what they get wrong and what they cannot find. That list is your roadmap.
 
@@ -162,3 +198,4 @@ Author: [Eduardo Toledo](https://www.linkedin.com/in/etechoptimist/), Chief AI O
 1.  Thales (Imperva), [2026 Bad Bot Report](https://www.imperva.com/bad-bot-report/) (2026). checked 2026-12-12
 2.  Cloudflare, [Cloudflare Radar 2025 Year in Review](https://blog.cloudflare.com/radar-2025-year-in-review/) (2025). checked 2026-12-12
 3.  Adobe, [Adobe: Holiday Shopping Season Drove a Record $257.8 Billion Online with Consumers Embracing Generative AI Tools](https://news.adobe.com/news/downloads/pdfs/2026/01/010726-2025-holiday-shopping-season.pdf) (2026). checked 2026-12-12
+4.  Ora research (arXiv), [AX is the New AEO](https://arxiv.org/abs/2609.34951) (2026). checked 2026-12-23

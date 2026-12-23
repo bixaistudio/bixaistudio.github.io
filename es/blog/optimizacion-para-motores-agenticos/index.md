@@ -10,7 +10,7 @@ Tema: [Estrategia de IA](https://bixaistudio.com/es/blog/tema/estrategia-ia/)
 
 # Tu próximo cliente quizá no sea humano: por qué importa el AEO
 
-Publicado 12 de diciembre de 2026 · 9 min de lectura
+Publicado 12 de diciembre de 2026 · Actualizado 23 de diciembre de 2026 · 9 min de lectura
 
 ## Un fin de semana, tres hoteles y una sola elección
 
@@ -67,6 +67,42 @@ Segundo, Adobe analizó la temporada de compras navideñas de 2025 en Estados Un
 Tercero, piensa en tus propios hábitos. ¿Cuántas veces le preguntas hoy a un chatbot lo que antes escribías en un buscador? Tus clientes están haciendo lo mismo.
 
 El cambio no es que la búsqueda desaparezca. Es que aparece una capa nueva entre tu cliente y tu sitio web. Esa capa lee, compara y decide qué mostrar, o incluso qué comprar.
+
+## Lo que vale que un agente te pueda leer
+
+**Respuesta corta: cuando un agente no puede leer tu sitio, no se detiene; arma la respuesta con lo que encuentra en otra parte, y te recomienda menos.** Un estudio de Ora le pone cifras a la historia de Laura: midió lo que llama la [experiencia del agente (AX)](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-ora-2026) en 1.056 empresas con cuatro agentes de IA.
+
+1,9×
+
+más probable que te recomiende con claridad (hasta 2,6× según el agente)
+
+78 %
+
+de las respuestas se arman con tus propias páginas cuando estás listo, frente a 58 % cuando no
+
+64 %
+
+costo más alto por cada respuesta basada en tu sitio, para quien opera el agente, si no estás listo
+
+3,7×
+
+más probable que la respuesta no traiga ninguno de los datos pedidos cuando se arma con otras fuentes de la web
+
+≈99 %
+
+de los recorridos que chocan con un muro en tu sitio terminan igual en una respuesta, armada sin ti
+
+2,1×
+
+más bloqueos cuando no estás listo, con 23 % más turnos por recorrido
+
+Fuente
+
+[Ora research (2026)](https://bixaistudio.com/es/blog/optimizacion-para-motores-agenticos/#source-ora-2026)
+
+Lo que cambia para un negocio cuando un agente puede leer su sitio.
+
+Ora vende evaluaciones de preparación para agentes y usa su propio puntaje para decidir qué sitio está “listo”, así que lee estas cifras como una dirección, no como una medida exacta. El título de su estudio usa la sigla “AEO” en otro sentido; aquí AEO es la optimización para motores agénticos, que explicamos enseguida.
 
 ## ¿Qué es el AEO y en qué se diferencia del SEO?
 
@@ -127,7 +163,7 @@ Lo que un agente lee en el sitio de una empresa antes de recomendarla o actuar.
 
 **Permiso.** Tu archivo `robots.txt` ya no solo dice qué bots pueden entrar, sino qué puede hacer la IA con tu contenido: usarlo para búsqueda, para respuestas o para entrenamiento. Si no dices nada, otros deciden por ti.
 
-**Una forma de actuar.** Un agente que ya te eligió necesita un siguiente paso claro: un formulario sencillo, un enlace de reserva, un número de WhatsApp o una herramienta hecha para agentes. Propuestas de estándar para navegadores, como WebMCP, permitirían que una página ofrezca herramientas que un agente pueda usar directamente.
+**Una forma de actuar.** Un agente que ya te eligió necesita un siguiente paso claro: un formulario sencillo, un enlace de reserva, un número de WhatsApp o una herramienta hecha para agentes. Propuestas de estándar para navegadores, como WebMCP, permitirían que una página ofrezca herramientas que un agente pueda usar directamente. Si vendes en línea, ese paso incluye pagar, así que asegúrate de que el pago también funcione para un agente.
 
 ## Cinco primeros pasos
 
@@ -137,7 +173,7 @@ Lo que un agente lee en el sitio de una empresa antes de recomendarla o actuar.
 2.  **Agrega datos estructurados** para tu empresa, tus servicios y tus preguntas frecuentes. Revísalos con la Prueba de resultados enriquecidos de Google.
 3.  **Publica un resumen para máquinas.** Empieza con un archivo `llms.txt` que liste tus páginas clave en una o dos líneas cada una.
 4.  **Decide qué puede hacer la IA con tu contenido** y dilo en tu `robots.txt`.
-5.  **Dale a los agentes una forma de actuar.** Asegúrate de que tu camino de contacto o de reserva funcione sin adivinanzas, y pruébalo pidiéndole a un asistente que lo use.
+5.  **Dale a los agentes una forma de actuar.** Asegúrate de que tu camino de contacto o de reserva funcione sin adivinanzas, y pruébalo pidiéndole a un asistente que lo use. Si vendes en línea, incluye el pago en la prueba.
 
 Después, haz la prueba tú mismo. Pregúntales a dos o tres asistentes por tu negocio y tus servicios. Anota qué dicen bien, qué dicen mal y qué no logran encontrar. Esa lista es tu hoja de ruta.
 
@@ -162,3 +198,4 @@ Autor: [Eduardo Toledo](https://www.linkedin.com/in/etechoptimist/), Chief AI Of
 1.  Thales (Imperva), [2026 Bad Bot Report](https://www.imperva.com/bad-bot-report/) (2026). consultada 2026-12-12
 2.  Cloudflare, [Cloudflare Radar 2025 Year in Review](https://blog.cloudflare.com/radar-2025-year-in-review/) (2025). consultada 2026-12-12
 3.  Adobe, [Adobe: Holiday Shopping Season Drove a Record $257.8 Billion Online with Consumers Embracing Generative AI Tools](https://news.adobe.com/news/downloads/pdfs/2026/01/010726-2025-holiday-shopping-season.pdf) (2026). consultada 2026-12-12
+4.  Ora research (arXiv), [AX is the New AEO](https://arxiv.org/abs/2609.34951) (2026). consultada 2026-12-23
