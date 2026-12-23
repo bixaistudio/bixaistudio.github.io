@@ -74,6 +74,10 @@ describe("blog posts", () => {
         expect(list).toContain(`href="${s.url}"`);
       }
     });
+    it(`${path}: the source list is in the page's language`, () => {
+      const list = html.match(/<ol class="sources[\s\S]*?<\/ol>/)?.[0] ?? "";
+      if (p.locale === "es") expect(list).not.toMatch(/\band Ora\b/);
+    });
     it(`${path}: no scripts beyond what every page loads`, () => {
       expect(scriptsNoLd(html)).toEqual(scriptsNoLd(page(`${p.locale}/${p.locale === "es" ? "nosotros" : "about"}`)));
     });
@@ -172,6 +176,8 @@ describe("article diagrams", () => {
       const steps = [...f.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => strip(m[1]).trim());
       expect(steps).toHaveLength(4);
       expect(steps[3]).toMatch(p.locale === "es" ? /te esquiva/ : /routes around you/);
+      expect(steps[1]).toBe(p.locale === "es" ? "La tarea falla" : "The task fails"); // memory is about failures, not cost
+      expect(f).toMatch(/<ol[^>]*role="list"/);
     });
     it(`${p.locale}: concept diagrams show no numbers`, () => {
       for (const kind of ["journey", "agent-signals", "failure-memory"]) {

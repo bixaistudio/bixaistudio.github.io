@@ -184,6 +184,9 @@ describe("launch article: claims described as their sources do", () => {
       expect(trip).toContain("(#source-ora-course)");
       expect(trip).toMatch(es ? /Laura vuelve/ : /Laura asks again/);
       expect(trip).toMatch(es ? /quizá/ : /may/);
+      // what the course says: agents keep a log and check it; "avoiding" would be our inference
+      expect(trip).not.toMatch(/avoid them|los evitan/);
+      expect(trip).toContain(es ? "revisarlo antes de la siguiente tarea" : "check it before the next task");
     });
     it(`${p.locale}: AX is defined once, beside UX and DX, with paying, and tied to AEO`, () => {
       const es = p.locale === "es";
