@@ -149,6 +149,29 @@ describe("launch article content", () => {
   }
 });
 
+describe("blog voice: narrative, not a manual", () => {
+  for (const p of readPostsMeta("src/content/blog")) {
+    it(`${p.locale}/${p.slug}: no "short answer" labels`, () => {
+      expect(p.body).not.toMatch(/respuesta corta|short answer/i);
+    });
+  }
+  for (const p of readPostsMeta("src/content/blog").filter((x) => x.translationKey === "aeo-launch")) {
+    const es = p.locale === "es";
+    it(`${p.locale}: sections open in prose; only the AEO definition is a bold opening`, () => {
+      const paras = p.body.split(/\n\s*\n/).map((x) => x.trim());
+      expect(paras.filter((x) => x.startsWith("**"))).toEqual([]);
+      expect(p.body).toMatch(es ? /\*\*La optimización para motores agénticos \(AEO/ : /\*\*Agentic Engine Optimization \(AEO\)/);
+    });
+    it(`${p.locale}: no numbered-argument openers`, () => {
+      expect(p.body).not.toMatch(es ? /^(Primero|Segundo|Tercero),/m : /^(First|Second|Third),/m);
+    });
+    it(`${p.locale}: carries one central message`, () => {
+      const msg = es ? "la confianza ya no se gana solo con lo que se ve, sino con lo que se puede comprobar" : "trust is no longer won only by what people see, but by what can be checked";
+      expect(p.body.split(msg).length - 1).toBe(1);
+    });
+  }
+});
+
 describe("launch article: one story from start to end", () => {
   const launch = readPostsMeta("src/content/blog").filter((p) => p.translationKey === "aeo-launch");
   for (const p of launch) {
