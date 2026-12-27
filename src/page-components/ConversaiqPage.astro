@@ -136,6 +136,7 @@ const shots = await Promise.all(
               sizes={s.key === "dashboard" ? "(min-width: 72rem) 70rem, 92vw" : "(min-width: 56rem) 34rem, 92vw"}
               loading="lazy"
             />
+            <span class="sr-only">{c.enlarge}</span>
           </a>
           <figcaption><strong>{s.title}</strong> &middot; {c.illustrative}</figcaption>
         </figure>
@@ -167,7 +168,8 @@ const shots = await Promise.all(
   .ico { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-md); background: var(--surface-2); color: var(--accent-a); }
   .shots { display: grid; gap: var(--space-6) var(--space-5); }
   .shot { margin: 0; display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
-  .shot a { display: block; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-2); }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .shot a { position: relative; display: block; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-2); }
   .shot img { display: block; width: 100%; height: auto; }
   @media (min-width: 56rem) {
     .shots { grid-template-columns: 1fr 1fr; }

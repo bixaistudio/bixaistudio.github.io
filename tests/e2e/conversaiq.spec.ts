@@ -35,10 +35,25 @@ for (const loc of ["es", "en"] as const) {
         await expect(img).toHaveAttribute("loading", "lazy");
         await expect(img).toHaveAttribute("width", /\d+/);
         const full = await fig.locator("a").getAttribute("href");
-        expect(full).toMatch(/^\/_astro\/.+\.webp$/);
-        }
+        expect(full).toMatch(new RegExp(`^/_astro/(dashboard|report|queue)-${loc}\\..+\\.webp$`));
+        await expect(fig.locator("a")).toHaveAccessibleName(loc === "es" ? /Ver más grande$/ : /View larger$/);
+        const width = await page.evaluate(async (src) => {
+          const el = new Image();
+          el.src = src;
+          await el.decode();
+          return el.naturalWidth;
+        }, full!);
+        expect(width).toBe(1920);
+      }
       const text = await page.locator("body").innerText();
       for (const f of FORBIDDEN) expect(text).not.toContain(f);
+    });
+
+    test("shows no address of the ConversaIQ app", async ({ page }) => {
+      await page.goto(c.url);
+      const hosts = await page.locator("main a[href^='http']").evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).hostname));
+      expect(hosts.filter((h) => h !== "wa.me")).toEqual([]);
+      expect(await page.content()).not.toMatch(/cloudfront\.net|amazonaws\.com|\/org\//);
     });
 
     test("covers calls, chat and email", async ({ page }) => {

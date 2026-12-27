@@ -26,6 +26,19 @@ describe.each(["es", "en"] as const)("ConversaIQ covers three channels (%s)", (l
     expect(c.channels.note).toMatch(l === "es" ? /archivos/ : /files/);
   });
 
+  it("promises one recommendation for the advisor per batch, as the product writes it", () => {
+    expect(c.howSteps[3]).toMatch(l === "es" ? /una recomendación de mejora para el asesor/ : /an improvement recommendation for the advisor/);
+    expect(c.howSteps[3]).not.toMatch(/por (llamada|conversación)|per-call|each conversation/);
+  });
+
+  it("does not sell cost visibility in search results: customers do not see that panel", () => {
+    expect(d.meta.conversaiq.description).not.toMatch(/cost/i);
+  });
+
+  it("explains the language mix of the screens", () => {
+    expect(c.mockupsNote).toMatch(l === "es" ? /interfaz está en inglés/ : /labels appear in Spanish/);
+  });
+
   it("says the preview is real screens with invented data", () => {
     expect(c.mockupsNote).toMatch(l === "es" ? /^Ilustrativo: pantallas reales.*datos inventados/ : /^Illustrative: real.*invented data/);
     for (const s of Object.values(c.mockups)) expect(s.alt.length).toBeGreaterThan(40);
