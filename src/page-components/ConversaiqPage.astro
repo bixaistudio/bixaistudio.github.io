@@ -6,9 +6,13 @@ import Button from "../components/ui/Button.astro";
 import Steps from "../components/ui/Steps.astro";
 import Icon from "../components/ui/Icon.astro";
 import CtaBand from "../components/ui/CtaBand.astro";
-import DashboardMockup from "../components/mockups/DashboardMockup.astro";
-import ComplianceMatrixMockup from "../components/mockups/ComplianceMatrixMockup.astro";
-import QaQueueMockup from "../components/mockups/QaQueueMockup.astro";
+import { getImage, Image } from "astro:assets";
+import dashboardEs from "../assets/conversaiq/dashboard-es.png";
+import dashboardEn from "../assets/conversaiq/dashboard-en.png";
+import reportEs from "../assets/conversaiq/report-es.png";
+import reportEn from "../assets/conversaiq/report-en.png";
+import queueEs from "../assets/conversaiq/queue-es.png";
+import queueEn from "../assets/conversaiq/queue-en.png";
 import type { IconName } from "../components/ui/icons";
 import { localePath, site, t, type Locale, type RouteKey } from "../i18n";
 import { breadcrumbs } from "../lib/schema";
@@ -39,11 +43,19 @@ const jsonLd = [
     { name: c.title, url: localePath(routeKey, locale) },
   ]),
 ];
-const mockups = [
-  { key: "dashboard", title: c.mockups.dashboard },
-  { key: "matrix", title: c.mockups.matrix },
-  { key: "queue", title: c.mockups.queue },
-] as const;
+// Real ConversaIQ screens captured with invented data: no real conversation or client appears.
+const images = {
+  es: { dashboard: dashboardEs, report: reportEs, queue: queueEs },
+  en: { dashboard: dashboardEn, report: reportEn, queue: queueEn },
+}[locale];
+const shots = await Promise.all(
+  (["dashboard", "report", "queue"] as const).map(async (key) => ({
+    key,
+    ...c.mockups[key],
+    src: images[key],
+    full: (await getImage({ src: images[key], format: "webp" })).src,
+  })),
+);
 ---
 
 <BaseLayout locale={locale} routeKey={routeKey} title={meta.title} description={meta.description} jsonLd={jsonLd}>
@@ -54,6 +66,23 @@ const mockups = [
     <p class="body">{c.body}</p>
     <p class="built">{c.builtFor}</p>
     <div class="actions"><Button href={contact}>{dict.cta.demo}</Button></div>
+  </section>
+
+  <section class="section container" aria-labelledby="channels-title">
+    <h2 id="channels-title">{c.channels.title}</h2>
+    <ul class="channels">
+      {c.channels.items.map((ch) => (
+        <li>
+          <Card>
+            <div class="feat">
+              <h3>{ch.title}</h3>
+              <p>{ch.body}</p>
+            </div>
+          </Card>
+        </li>
+      ))}
+    </ul>
+    <p class="note">{c.channels.note}</p>
   </section>
 
   <section class="section container" aria-labelledby="what-title">
@@ -95,16 +124,20 @@ const mockups = [
   <section class="section container" aria-labelledby="mock-title">
     <h2 id="mock-title">{c.mockupsTitle}</h2>
     <p class="note">{c.mockupsNote}</p>
-    <div class="mockups">
-      {mockups.map((m) => (
-        <figure class="mockup-fig">
-          <div class="frame" aria-hidden="true">
-            <div class="bar"><i></i><i></i><i></i></div>
-            {m.key === "dashboard" && <DashboardMockup campaign={c.mockupLabels.campaign} />}
-            {m.key === "matrix" && <ComplianceMatrixMockup clause={c.mockupLabels.clause} agent={c.mockupLabels.agent} />}
-            {m.key === "queue" && <QaQueueMockup call={c.mockupLabels.call} />}
-          </div>
-          <figcaption><strong>{m.title}</strong> &middot; {c.illustrative}</figcaption>
+    <div class="shots">
+      {shots.map((s) => (
+        <figure class:list={["shot", s.key === "dashboard" && "wide"]}>
+          <a href={s.full}>
+            <Image
+              src={s.src}
+              alt={s.alt}
+              format="webp"
+              widths={[480, 800, 1200, 1920]}
+              sizes={s.key === "dashboard" ? "(min-width: 72rem) 70rem, 92vw" : "(min-width: 56rem) 34rem, 92vw"}
+              loading="lazy"
+            />
+          </a>
+          <figcaption><strong>{s.title}</strong> &middot; {c.illustrative}</figcaption>
         </figure>
       ))}
     </div>
@@ -125,18 +158,21 @@ const mockups = [
   .note { color: var(--text-muted); }
   .axes { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
   .axes > :global(.card) { height: 100%; }
-  .features { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
-  .features li { display: grid; }
-  .features li > :global(.card) { height: 100%; }
+  .features, .channels { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .features li, .channels li { display: grid; }
+  .features li > :global(.card), .channels li > :global(.card) { height: 100%; }
   .feat { display: grid; gap: var(--space-3); }
   .feat h3 { margin: 0; font-size: var(--step-1); }
   .feat p { margin: 0; color: var(--text-muted); }
   .ico { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-md); background: var(--surface-2); color: var(--accent-a); }
-  .mockups { align-items: start; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
-  .mockup-fig { margin: 0; display: grid; gap: var(--space-2); align-content: start; min-width: 0; }
-  .frame { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); overflow: hidden; }
-  .bar { display: flex; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); background: var(--surface-2); }
-  .bar i { width: 0.6rem; height: 0.6rem; border-radius: var(--radius-pill); background: var(--border); }
+  .shots { display: grid; gap: var(--space-6) var(--space-5); }
+  .shot { margin: 0; display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
+  .shot a { display: block; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-2); }
+  .shot img { display: block; width: 100%; height: auto; }
+  @media (min-width: 56rem) {
+    .shots { grid-template-columns: 1fr 1fr; }
+    .shot.wide { grid-column: 1 / -1; }
+  }
   figcaption { color: var(--text-muted); font-size: var(--step--1); text-align: center; }
   figcaption strong { color: var(--text); }
 </style>
