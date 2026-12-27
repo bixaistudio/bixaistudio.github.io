@@ -53,7 +53,7 @@ Transcription, language-model evaluation and escalation of uncertain verdicts to
 
 ## ConversaIQ
 
-Speech analytics that audits every call.
+Conversation analytics for calls, chat and email.
 
 ](https://bixaistudio.com/en/products/conversaiq/)
 

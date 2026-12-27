@@ -121,9 +121,9 @@ El mismo equipo que construye tu IA te ayuda a gobernarla, de modo que los conse
 
 Nuevo
 
-## ConversaIQ: audita todas tus llamadas, sin escuchar una por una.
+## ConversaIQ: audita todas tus conversaciones, sin revisarlas una por una.
 
-Plataforma de analítica de voz que evalúa cumplimiento y calidad de cada llamada y deja a tu equipo de calidad solo lo que realmente necesita revisión humana.
+Plataforma que evalúa el cumplimiento y la calidad de tus llamadas, chats y correos, y deja a tu equipo de calidad solo lo que realmente necesita revisión humana.
 
 [ConversaIQ](https://bixaistudio.com/es/productos/conversaiq/)
 
