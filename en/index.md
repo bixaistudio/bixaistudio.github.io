@@ -121,9 +121,9 @@ The team that builds your AI also helps you govern it, so the advice is practica
 
 New
 
-## ConversaIQ: audit every call without listening to them one by one.
+## ConversaIQ: audit every conversation without reviewing them one by one.
 
-A speech analytics platform that scores compliance and quality on every call and leaves your QA team only what truly needs human review.
+A platform that scores compliance and quality on your calls, chats and emails, and leaves your QA team only what truly needs human review.
 
 [ConversaIQ](https://bixaistudio.com/en/products/conversaiq/)
 

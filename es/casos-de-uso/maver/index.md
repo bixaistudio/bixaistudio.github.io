@@ -53,7 +53,7 @@ Transcripción, evaluación con modelo de lenguaje y escalamiento de veredictos 
 
 ## ConversaIQ
 
-Analítica de voz que audita cada llamada.
+Analítica de conversaciones para llamadas, chat y correo.
 
 ](https://bixaistudio.com/es/productos/conversaiq/)
 

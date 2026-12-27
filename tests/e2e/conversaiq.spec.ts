@@ -1,9 +1,9 @@
 import { expect, test } from "./fixtures";
 
 const L = {
-  es: { url: "/es/productos/conversaiq/", other: "/en/products/conversaiq/", badge: "Nuevo", ill: "Ilustrativo", contact: "/es/contacto/", maver: "/es/casos-de-uso/maver/" },
-  en: { url: "/en/products/conversaiq/", other: "/es/productos/conversaiq/", badge: "New", ill: "Illustrative", contact: "/en/contact/", maver: "/en/use-cases/maver/" },
-} as const;
+  es: { url: "/es/productos/conversaiq/", other: "/en/products/conversaiq/", badge: "Nuevo", ill: "Ilustrativo", contact: "/es/contacto/", maver: "/es/casos-de-uso/maver/", channels: ["Llamadas", "Chat", "Correo"] },
+  en: { url: "/en/products/conversaiq/", other: "/es/productos/conversaiq/", badge: "New", ill: "Illustrative", contact: "/en/contact/", maver: "/en/use-cases/maver/", channels: ["Calls", "Chat", "Email"] },
+};
 const FORBIDDEN = ["10–12", "10-12", "15%", "30%", "80%", "$0.09", "0.09"];
 
 for (const loc of ["es", "en"] as const) {
@@ -21,21 +21,44 @@ for (const loc of ["es", "en"] as const) {
       await expect(demo).toHaveAttribute("href", c.contact);
     });
 
-    test("three illustrative mockups, no images, no forbidden numbers", async ({ page }) => {
+    test("three real product screens, labelled illustrative, that open larger", async ({ page }) => {
       await page.goto(c.url);
-      const figs = page.locator("main figure.mockup-fig");
+      const figs = page.locator("main figure.shot");
       await expect(figs).toHaveCount(3);
       for (let i = 0; i < 3; i++) {
-        await expect(figs.nth(i).locator("figcaption")).toContainText(c.ill);
-        await expect(figs.nth(i).locator('[aria-hidden="true"]').first()).toBeAttached();
+        const fig = figs.nth(i);
+        await expect(fig.locator("figcaption")).toContainText(c.ill);
+        const img = fig.locator("a img");
+        await img.scrollIntoViewIfNeeded();
+        await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+        expect(((await img.getAttribute("alt")) ?? "").length).toBeGreaterThan(40);
+        await expect(img).toHaveAttribute("loading", "lazy");
+        await expect(img).toHaveAttribute("width", /\d+/);
+        const full = await fig.locator("a").getAttribute("href");
+        expect(full).toMatch(new RegExp(`^/_astro/(dashboard|report|queue)-${loc}\\..+\\.webp$`));
+        await expect(fig.locator("a")).toHaveAccessibleName(loc === "es" ? /Ver más grande$/ : /View larger$/);
+        const width = await page.evaluate(async (src) => {
+          const el = new Image();
+          el.src = src;
+          await el.decode();
+          return el.naturalWidth;
+        }, full!);
+        expect(width).toBe(1920);
       }
-      await expect(page.locator("main img")).toHaveCount(0);
-      const mockText = (await page.locator("main .frame").allInnerTexts()).join(" ");
-      const bad = loc === "es" ? ["Clause", "Campaign", "Agent ", "Call "] : ["Cláusula", "Campaña", "Asesor", "Llamada"];
-      for (const w of bad) expect(mockText).not.toContain(w);
-      expect(mockText.length).toBeGreaterThan(20);
       const text = await page.locator("body").innerText();
       for (const f of FORBIDDEN) expect(text).not.toContain(f);
+    });
+
+    test("shows no address of the ConversaIQ app", async ({ page }) => {
+      await page.goto(c.url);
+      const hosts = await page.locator("main a[href^='http']").evaluateAll((as) => as.map((a) => new URL((a as HTMLAnchorElement).href).hostname));
+      expect(hosts.filter((h) => h !== "wa.me")).toEqual([]);
+      expect(await page.content()).not.toMatch(/cloudfront\.net|amazonaws\.com|\/org\//);
+    });
+
+    test("covers calls, chat and email", async ({ page }) => {
+      await page.goto(c.url);
+      await expect(page.locator("main .channels > li h3")).toHaveText(c.channels);
     });
 
     test("JSON-LD SoftwareApplication without offers or ratings", async ({ page }) => {
