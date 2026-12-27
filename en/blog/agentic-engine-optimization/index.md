@@ -10,7 +10,7 @@ Topic: [AI strategy](https://bixaistudio.com/en/blog/topic/ai-strategy/)
 
 # Your next customer may not be human: why AEO matters now
 
-Published December 12, 2026 · Updated December 23, 2026 · 9 min read
+Published December 12, 2026 · Updated December 23, 2026 · 8 min read
 
 ## A weekend, three hotels and one choice
 
@@ -184,17 +184,9 @@ None of this calls for a new website. Becoming the third hotel starts with what 
 
 Then ask two or three assistants about your business and your services. Note what they get right, what they get wrong and what they cannot find. That list is your roadmap.
 
-## We did it on our own site, and it was not enough
+We ran that test on BixAI Studio before we moved to our own domain, and none of the three assistants found us. We tell what happened and what we learned in [how to measure AEO](https://bixaistudio.com/en/blog/how-to-measure-aeo/).
 
-On paper, we are the third hotel. Before writing this article, we prepared our own site for agents: facts in text, structured data, an `llms.txt` summary, a Markdown copy of every page and a `robots.txt` that states what AI may do with our content. It even has experimental tools that a compatible agent can use to run our break-even calculation.
-
-Then we ran the test we just recommended to you. We asked ChatGPT, Gemini and Copilot about BixAI Studio. **None of them found us.**
-
-But when we gave ChatGPT our web address, it got almost everything right. That afternoon taught us that **being readable is half the work; the other half is being found.** Since then we have moved to our own domain and we now say which city we are in; we have yet to repeat the test. The full story, with our scorecard, is in [how to measure AEO](https://bixaistudio.com/en/blog/how-to-measure-aeo/).
-
-Now go back to that Thursday night. Laura has her booking and starts to pack. In Villa de Leyva, the hotel with the most beautiful website still has a room free for Saturday and does not know why. It was missing one sentence on its page: “Breakfast included.”
-
-Which sentence is missing from yours?
+The hotels Laura did not choose never found out they had lost her. With this test, you can.
 
 ## Do agents understand your business?
 

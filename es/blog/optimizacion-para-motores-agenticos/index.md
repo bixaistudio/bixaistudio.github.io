@@ -10,7 +10,7 @@ Tema: [Estrategia de IA](https://bixaistudio.com/es/blog/tema/estrategia-ia/)
 
 # Tu próximo cliente quizá no sea humano: por qué importa el AEO
 
-Publicado 12 de diciembre de 2026 · Actualizado 23 de diciembre de 2026 · 10 min de lectura
+Publicado 12 de diciembre de 2026 · Actualizado 23 de diciembre de 2026 · 9 min de lectura
 
 ## Un fin de semana, tres hoteles y una sola elección
 
@@ -184,17 +184,9 @@ Nada de esto exige un sitio web nuevo. Convertirse en el tercer hotel empieza co
 
 Después, pregúntales a dos o tres asistentes por tu negocio y tus servicios. Anota qué dicen bien, qué dicen mal y qué no logran encontrar. Esa lista es tu hoja de ruta.
 
-## Lo hicimos en nuestro propio sitio, y no bastó
+Nosotros hicimos esa prueba con BixAI Studio antes de estrenar dominio propio, y ninguno de los tres asistentes nos encontró. Contamos qué pasó y qué aprendimos en [cómo medir el AEO](https://bixaistudio.com/es/blog/como-medir-el-aeo/).
 
-En el papel, somos el tercer hotel. Antes de escribir este artículo, preparamos nuestro sitio para los agentes: datos en texto, datos estructurados, un resumen `llms.txt`, una copia en Markdown de cada página y un `robots.txt` que dice qué puede hacer la IA con nuestro contenido. Incluso tiene herramientas experimentales con las que un agente compatible puede hacer nuestro cálculo de punto de equilibrio.
-
-Entonces hicimos la prueba que te acabamos de recomendar. Les preguntamos a ChatGPT, Gemini y Copilot por BixAI Studio. **Ninguno nos encontró.**
-
-Pero cuando le dimos a ChatGPT nuestra dirección web, acertó en casi todo. Esa tarde aprendimos que **ser legible es la mitad del trabajo; la otra mitad es que te encuentren.** Desde entonces estrenamos dominio propio y ya decimos en qué ciudad estamos; nos falta repetir la prueba. La contamos completa, con nuestro tablero, en [cómo medir el AEO](https://bixaistudio.com/es/blog/como-medir-el-aeo/).
-
-Ahora vuelve a ese jueves en la noche. Laura ya tiene su reserva y empieza a empacar. En Villa de Leyva, el hotel del sitio web más bonito todavía tiene una habitación libre para el sábado y no sabe por qué. Le faltó una frase escrita en su página: “Desayuno incluido”.
-
-¿Qué frase le falta a la tuya?
+Los hoteles que Laura no eligió nunca se enteraron de que la perdieron. Con esta prueba, tú sí puedes enterarte.
 
 ## ¿Los agentes entienden tu negocio?
 
