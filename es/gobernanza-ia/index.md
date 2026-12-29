@@ -50,7 +50,7 @@ Como el mismo equipo construye y opera sistemas de IA y datos, cada política y 
 
 ## Cómo empezar
 
-El primer paso habitual es el Diagnóstico de valor en IA: de 2 a 3 semanas para encontrar los casos de uso que se pagan, con una revisión rápida de gobernanza incluida. Desde ahí, ampliamos a un trabajo completo de gobernanza y madurez si lo necesitas.
+El primer paso habitual es el Diagnóstico de valor en IA: de 2 a 3 semanas para encontrar los casos de uso que se pagan, con una revisión rápida de gobernanza incluida. Desde ahí, ampliamos a un trabajo completo de gobernanza, madurez, datos o arquitectura si lo necesitas.
 
 [Ver el diagnóstico de valor en IA](https://bixaistudio.com/es/diagnostico-ia/)
 

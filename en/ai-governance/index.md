@@ -24,7 +24,7 @@ Where you stand on data, people, processes and technology, step by step, so you 
 
 ## What your AI stands on
 
-An AI project stalls when nobody owns the data or the systems don't talk to each other. So we work on that base too.
+An AI project stalls when nobody owns the data or when the systems don't talk to each other. So we work on that base too.
 
 ### Data governance
 
@@ -50,7 +50,7 @@ Because the same team builds and runs AI and data systems, every policy and reco
 
 ## How to start
 
-The usual first step is the AI Value Assessment: 2 to 3 weeks that find the use cases that pay back, with a quick governance check included. From there, we extend into a full governance and maturity engagement if you need it.
+The usual first step is the AI Value Assessment: 2 to 3 weeks that find the use cases that pay back, with a quick governance check included. From there, we extend into a full engagement on governance, maturity, data or architecture if you need it.
 
 [See the AI Value Assessment](https://bixaistudio.com/en/ai-assessment/)
 
