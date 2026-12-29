@@ -388,3 +388,23 @@ describe("Fraud & AML post", () => {
     }
   });
 });
+
+describe("four-step flow on the built site", () => {
+  for (const [home, services, names] of [
+    ["es", "es/servicios", ["Arquitectura empresarial", "Estrategia y gobernanza de datos", "Estrategia, gobernanza y madurez de IA", "Soluciones y productos de IA"]],
+    ["en", "en/services", ["Enterprise architecture", "Data strategy and governance", "AI Strategy, Governance & Maturity", "AI solutions and products"]],
+  ] as const) {
+    it(`${home}: Markdown copies list the four steps in order`, () => {
+      for (const u of [home, services]) {
+        const md = read(join(DIST, u, "index.md"));
+        const at = names.map((n) => md.indexOf(n));
+        expect(at.every((x) => x >= 0), u).toBe(true);
+        expect([...at].sort((a, b) => a - b), u).toEqual(at);
+      }
+    });
+    it(`${home}: every in-page target of the flow exists once on Services`, () => {
+      const html = read(join(DIST, services, "index.html"));
+      for (const id of ["enterprise-architecture", "data-governance", "governance-maturity", "ai-solutions"]) expect(html.split(`id="${id}"`).length - 1, id).toBe(1);
+    });
+  }
+});

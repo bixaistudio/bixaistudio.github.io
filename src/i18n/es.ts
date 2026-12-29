@@ -20,6 +20,17 @@ export const es = {
     whatsapp: "Escríbenos por WhatsApp",
     whatsappGreeting: "Hola BixAI Studio, quiero hablar sobre IA para mi negocio.",
   },
+  flow: {
+    title: "Cuatro pasos, un solo equipo",
+    intro: "De la arquitectura a la IA en producción. Empieza en el paso que necesites: no todas las empresas tienen que recorrerlos todos.",
+    steps: [
+      { id: "enterprise-architecture", name: "Arquitectura empresarial", body: "Cómo encajan tus procesos, sistemas y datos, y qué hay que cambiar.", services: ["enterprise-architecture"] },
+      { id: "data-governance", name: "Estrategia y gobernanza de datos", body: "Qué datos importan, quién responde por ellos y si puedes confiar en ellos.", services: ["data-governance"] },
+      { id: "governance-maturity", name: "Estrategia, gobernanza y madurez de IA", body: "Dónde se paga la IA, con qué reglas y qué tan lista está tu empresa.", services: ["ai-governance-maturity"] },
+      { id: "ai-solutions", name: "Soluciones y productos de IA", body: "Agentes, aprendizaje automático, AEO y ConversaIQ, construidos y funcionando.", services: ["ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"] },
+    ],
+    help: { question: "¿No sabes en qué paso estás?", link: "Empieza con el diagnóstico de valor en IA." },
+  },
   home: {
     hero: {
       title: "IA que se paga, gobernada desde el primer día.",
@@ -45,33 +56,6 @@ export const es = {
       body: "La mayoría de las empresas no necesita un gran programa de IA el primer día. Necesita saber qué caso de uso se paga primero.",
       cta: "Ver cómo funciona el diagnóstico",
       whatsappLink: "¿Piensas en un asistente de WhatsApp? Haz las cuentas.",
-    },
-    pillars: {
-      title: "Dos pilares, un solo equipo",
-      subtitle: "El mismo equipo que construye tu IA te ayuda a gobernarla, de modo que los consejos son prácticos y cada sistema tiene responsables claros.",
-      learnMore: "Ver detalle",
-      groups: [
-        {
-          name: "Soluciones de IA",
-          items: [
-            { title: "Agentes de IA", body: "Asistentes que atienden clientes y ejecutan tareas dentro de tus sistemas.", to: "#ai-agents" },
-            { title: "Sistemas multiagente", body: "Equipos de agentes que se reparten el trabajo, se verifican entre sí y escalan a una persona cuando hace falta.", to: "#multi-agent" },
-            { title: "Aprendizaje automático", body: "Modelos que pronostican demanda, segmentan clientes y detectan anomalías.", to: "#machine-learning" },
-            { title: "Datos y MLOps", body: "Pipelines, seguimiento de experimentos y despliegue continuo para que los modelos sigan funcionando en producción.", to: "#data-mlops" },
-            { title: "Optimización para motores agénticos (AEO)", body: "Haz que tu sitio web sea legible y útil para los agentes de IA, y mide si los asistentes te encuentran.", to: "#aeo" },
-          ],
-        },
-        {
-          name: "Estrategia, gobernanza y madurez de IA",
-          items: [
-            { title: "Estrategia de IA", body: "Prioridades, un portafolio de casos de uso y una hoja de ruta ligados a los objetivos de tu negocio.", to: "governance" },
-            { title: "Gobernanza de IA", body: "Políticas, responsables, gestión de riesgos y uso responsable, para que tu IA tenga responsables claros desde el inicio.", to: "governance" },
-            { title: "Madurez en IA", body: "Dónde estás en datos, personas, procesos y tecnología, y la hoja de ruta para el siguiente nivel.", to: "governance" },
-            { title: "Datos y arquitectura para la IA", body: "Gobernanza de datos y arquitectura empresarial: la base que tu IA necesita para funcionar.", to: "governance#foundations" },
-            { title: "Diagnóstico de IA", body: "Un diagnóstico de 2 a 3 semanas que encuentra los casos de uso que se pagan. Puede incluir una revisión de visibilidad para agentes.", to: "assessment" },
-          ],
-        },
-      ],
     },
     product: {
       badge: "Nuevo",
@@ -147,16 +131,48 @@ export const es = {
   solutions: {
     agentsLandingLink: "¿Piensas en un asistente de WhatsApp? Mira si se paga.",
     title: "Servicios",
-    subtitle: "Dos pilares: soluciones de IA que construimos y operamos, y consultoría en estrategia, gobernanza y madurez de IA.",
-    assessmentLink: "¿No sabes qué servicio necesitas? Empieza con el diagnóstico de valor en IA.",
     howLabel: "Cómo funciona",
-    groups: [
-      { id: "ai-solutions", name: "Soluciones de IA", summary: "Agentes, sistemas multiagente, aprendizaje automático, datos y MLOps, y AEO: los construimos y los operamos contigo.", ids: ["ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"] },
-      { id: "governance-maturity", name: "Estrategia, gobernanza y madurez de IA", summary: "Estrategia, gobernanza, madurez y diagnóstico, más la gobernanza de datos y la arquitectura empresarial que la IA necesita.", ids: ["ai-governance-maturity"] },
-    ],
-    jumpLabel: "Ver servicios",
+    productLink: "Conoce ConversaIQ, nuestro producto para auditar llamadas, chats y correos.",
     deliverablesLabel: "Entregables típicos",
     pillars: [
+      {
+        id: "enterprise-architecture",
+        title: "Arquitectura empresarial",
+        outcome: "Cuando cada área compra su propia tecnología, los sistemas dejan de entenderse y cada proyecto nuevo cuesta más. Te mostramos cómo está armada tu empresa hoy, a dónde conviene llevarla y en qué orden.",
+        how: "Partimos de los objetivos del negocio y hablamos con quienes usan los sistemas. Primero dibujamos lo que existe, luego acordamos el destino. Si tu empresa necesita un marco formal, trabajamos con uno como TOGAF.",
+        deliverables: [
+          "Mapa actual de procesos, sistemas, datos e integraciones",
+          "Arquitectura objetivo y hoja de ruta por etapas",
+          "Principios y estándares para las decisiones de tecnología",
+          "Proceso de revisión para que los sistemas nuevos encajen",
+        ],
+      },
+      {
+        id: "data-governance",
+        title: "Estrategia y gobernanza de datos",
+        outcome: "Si dos informes dan cifras distintas para la misma pregunta, la IA heredará el problema. Te ayudamos a decidir qué datos necesita el negocio, quién responde por ellos y cómo mantenerlos confiables.",
+        how: "Empezamos por los datos de una decisión o un proceso importante, no por todos a la vez. Definimos responsables y reglas, los ponemos a prueba allí y luego los extendemos al resto.",
+        deliverables: [
+          "Estrategia de datos: prioridades ligadas a las decisiones del negocio",
+          "Responsables y reglas de acceso, privacidad y uso",
+          "Catálogo de datos con definiciones compartidas",
+          "Controles de calidad y tablero de seguimiento",
+        ],
+      },
+      {
+        id: "ai-governance-maturity",
+        title: "Consultoría en estrategia, gobernanza y madurez de IA",
+        pageLink: "Ver Estrategia, gobernanza y madurez de IA",
+        outcome: "Convertimos los datos y la IA en insumos confiables para la planeación de tu organización. Te acompañamos a definir qué priorizar, cómo organizarte y cómo gobernarlo, para que las iniciativas se cumplan. Es un trabajo más amplio que el Diagnóstico de valor en IA, que suele ser el primer paso.",
+        how: "Partimos de un diagnóstico, definimos la estrategia y su gobernanza, y acompañamos la implementación. Como el mismo equipo construye y opera sistemas de IA y datos, las recomendaciones son viables técnicamente y no solo en papel.",
+        deliverables: [
+          "Diagnóstico de madurez en IA y mapa de oportunidades priorizadas",
+          "Estrategia y hoja de ruta de IA alineada a los objetivos del negocio",
+          "Modelo operativo: roles, equipos, procesos y gestión del cambio",
+          "Marco de gobernanza de IA: políticas, responsables, gestión de riesgos y uso responsable",
+          "Indicadores y tableros para planear y dar seguimiento a las iniciativas",
+        ],
+      },
       {
         id: "ai-agents",
         title: "Agentes de IA",
@@ -193,22 +209,6 @@ export const es = {
         deliverables: ["Auditoría de preparación para agentes de tu sitio", "Datos estructurados, llms.txt y copias en Markdown", "Tablero mensual de visibilidad"],
         postsLink: "Cómo lo hacemos en nuestro propio sitio: lee nuestros artículos sobre AEO",
       },
-      {
-        id: "ai-governance-maturity",
-        title: "Consultoría en estrategia, gobernanza y madurez de IA",
-        pageLink: "Ver Estrategia, gobernanza y madurez de IA",
-        outcome: "Convertimos los datos y la IA en insumos confiables para la planeación de tu organización. Te acompañamos a definir qué priorizar, cómo organizarte y cómo gobernarlo, para que las iniciativas se cumplan. Es un trabajo más amplio que el Diagnóstico de valor en IA, que suele ser el primer paso.",
-        how: "Partimos de un diagnóstico, definimos la estrategia y su gobernanza, y acompañamos la implementación. Como el mismo equipo construye y opera sistemas de IA y datos, las recomendaciones son viables técnicamente y no solo en papel.",
-        deliverables: [
-          "Diagnóstico de madurez en datos e IA y mapa de oportunidades priorizadas",
-          "Estrategia y hoja de ruta de datos, ML e IA alineada a los objetivos del negocio",
-          "Modelo operativo: roles, equipos, procesos y gestión del cambio",
-          "Marco de gobernanza de IA: políticas, responsables, gestión de riesgos y uso responsable",
-          "Marco de gobernanza de datos: responsables, calidad, acceso, privacidad y catálogo de datos",
-          "Arquitectura empresarial: mapa actual, arquitectura objetivo, principios y hoja de ruta",
-          "Indicadores y tableros para planear y dar seguimiento a las iniciativas",
-        ],
-      },
     ],
   },
   assessment: {
@@ -217,7 +217,7 @@ export const es = {
       eyebrow: "Diagnóstico de valor en IA",
       title: "¿No sabes por dónde empezar con IA? Empieza por una respuesta clara.",
       lead: "Un diagnóstico de alcance fijo, de 2 a 3 semanas, que convierte el \"deberíamos hacer algo con IA\" en una lista priorizada de casos de uso, un caso de negocio para los mejores y una hoja de ruta que puedes defender ante tu equipo directivo.",
-      note: "Alcance fijo. Cotización bajo solicitud.",
+      note: "Alcance fijo. Cotización bajo solicitud. Puede incluir una revisión de visibilidad para agentes.",
     },
     getTitle: "Lo que recibes",
     get: [
@@ -603,7 +603,7 @@ export const es = {
   meta: {
     whatsapp: { title: "Asistente de WhatsApp: ¿se paga? | BixAI Studio", description: "Ingresa una cotización y mira qué proporción de contactos de WhatsApp y chat debe resolver un asistente de IA para pagarse. Pruébalo con un piloto." },
     home: { title: "BixAI Studio | Soluciones de IA y estrategia, gobernanza y madurez de IA", description: "Construimos agentes de IA, aprendizaje automático y soluciones de datos, y ayudamos a planear, gobernar y hacer crecer tu IA, en Colombia y Latinoamérica." },
-    solutions: { title: "Servicios | BixAI Studio", description: "Soluciones de IA (agentes, aprendizaje automático, datos y MLOps, AEO) y consultoría en estrategia, gobernanza y madurez de IA: qué hacemos y cómo funciona." },
+    solutions: { title: "Servicios | BixAI Studio", description: "Cuatro pasos hacia la IA en producción: arquitectura empresarial, gobernanza de datos, estrategia y gobernanza de IA, y soluciones y productos de IA." },
     assessment: { title: "Diagnóstico de valor en IA | BixAI Studio", description: "Un diagnóstico de alcance fijo, de 2 a 3 semanas, que identifica los casos de uso de IA que se pagan, con caso de negocio y hoja de ruta." },
     conversaiq: { title: "ConversaIQ | Llamadas, chat y correo | BixAI Studio", description: "Audita automáticamente el cumplimiento y la calidad de llamadas, chats y correos, con una matriz propia por campaña y cola de revisión humana." },
     cases: { title: "Casos de uso | BixAI Studio", description: "Proyectos de IA para Maver, Passport Technology y Convatec Colombia: agentes conversacionales, auditoría de llamadas, analítica y asistentes." },

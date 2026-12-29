@@ -19,7 +19,6 @@ import clipboardCheck from "lucide-static/icons/clipboard-check.svg?raw";
 import scanSearch from "lucide-static/icons/scan-search.svg?raw";
 import gauge from "lucide-static/icons/gauge.svg?raw";
 import compass from "lucide-static/icons/compass.svg?raw";
-import layers from "lucide-static/icons/layers.svg?raw";
 import tag from "lucide-static/icons/tag.svg?raw";
 import banknote from "lucide-static/icons/banknote.svg?raw";
 import bug from "lucide-static/icons/bug.svg?raw";
@@ -48,7 +47,6 @@ const sources = {
   "scan-search": scanSearch,
   gauge,
   compass,
-  layers,
   tag,
   banknote,
   bug,

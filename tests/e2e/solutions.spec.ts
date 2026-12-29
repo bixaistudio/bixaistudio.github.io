@@ -1,19 +1,20 @@
 import { expect, test } from "./fixtures";
 
-const ids = ["ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo", "ai-governance-maturity"];
+const steps = ["enterprise-architecture", "data-governance", "governance-maturity", "ai-solutions"];
+const ids = ["enterprise-architecture", "data-governance", "ai-governance-maturity", "ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"];
 const cases = [
-  { locale: "es", home: "/es/", path: "/es/servicios/", assessment: "/es/diagnostico-ia/", how: "Cómo funciona" },
-  { locale: "en", home: "/en/", path: "/en/services/", assessment: "/en/ai-assessment/", how: "How it works" },
+  { locale: "es", home: "/es/", path: "/es/servicios/", assessment: "/es/diagnostico-ia/", how: "Cómo funciona", product: "/es/productos/conversaiq/" },
+  { locale: "en", home: "/en/", path: "/en/services/", assessment: "/en/ai-assessment/", how: "How it works", product: "/en/products/conversaiq/" },
 ] as const;
 
 for (const c of cases) {
   test.describe(`solutions ${c.locale}`, () => {
-    test("six sections under two pillar headings, single h1", async ({ page }) => {
+    test("eight services under four step headings, single h1", async ({ page }) => {
       await page.goto(c.path);
-      for (const id of ids) await expect(page.locator(`main section#${id}`)).toHaveCount(1);
+      for (const id of ids) await expect(page.locator(`main #${id}`)).toHaveCount(1);
       await expect(page.locator("h1")).toHaveCount(1);
-      await expect(page.locator("main h2.group")).toHaveCount(2);
-      await expect(page.locator("main section.pillar h3")).toHaveCount(6);
+      await expect(page.locator("main h2.group")).toHaveCount(4);
+      await expect(page.locator("main section.pillar .head h3")).toHaveCount(5); // single-service steps use the step heading
     });
 
     test("services page points to the assessment", async ({ page }) => {
@@ -23,9 +24,9 @@ for (const c of cases) {
 
     test("each How it works opens with keyboard Enter", async ({ page }) => {
       await page.goto(c.path);
-      for (const id of ids) {
-        const d = page.locator(`#${id} details`);
-        await expect(d).toHaveCount(1);
+      await expect(page.locator("main details")).toHaveCount(ids.length);
+      for (let i = 0; i < ids.length; i++) {
+        const d = page.locator("main details").nth(i);
         await d.locator("summary").focus();
         await expect(d.locator("summary")).toContainText(c.how);
         await page.keyboard.press("Enter");
@@ -33,23 +34,26 @@ for (const c of cases) {
       }
     });
 
-    test("home pillar links reach existing anchors", async ({ page }) => {
-      await page.goto(c.home);
-      expect(await page.locator("#pillars a").count()).toBe(10);
-      for (let i = 0; i < 5; i++) {
-        await page.goto(c.home);
-        await page.locator("#pillars a").nth(i).click();
-        await expect(page).toHaveURL(new RegExp(`${c.path}#${ids[i]}$`));
-        await expect(page.locator(`#${ids[i]}`)).toBeVisible();
-      }
-    });
+    for (const width of [1280, 390]) {
+      test(`${width}px: home steps land on their Services section, clear of the sticky header`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 800 });
+        for (const [i, id] of steps.entries()) {
+          await page.goto(c.home);
+          await page.locator("#flow ol a").nth(i).click();
+          await expect(page).toHaveURL(new RegExp(`${c.path}#${id}$`));
+          const gap = () => page.evaluate((n) => {
+            const h = document.querySelectorAll("main h2.group")[n].getBoundingClientRect();
+            const bar = document.querySelector(".site-header")!.getBoundingClientRect();
+            return h.top >= bar.bottom && h.top < innerHeight / 2;
+          }, i);
+          await expect.poll(gap, { message: id }).toBe(true);
+        }
+      });
+    }
 
-    test("home line for data and architecture lands on its section", async ({ page }) => {
-      await page.goto(c.home);
-      await page.locator('#pillars a[href$="#foundations"]').click();
-      await expect(page).toHaveURL(/\/(gobernanza-ia|ai-governance)\/#foundations$/);
-      await expect(page.locator("#foundations h2")).toBeInViewport();
-      await expect(page.locator("#foundations h3")).toHaveCount(2);
+    test("the solutions step links to ConversaIQ", async ({ page }) => {
+      await page.goto(c.path);
+      await expect(page.locator(`main a[href="${c.product}"]`)).toHaveCount(1);
     });
 
     test("nav marks only the current page with aria-current", async ({ page }) => {
@@ -69,16 +73,12 @@ for (const c of cases) {
 }
 
 for (const path of ["/es/servicios/", "/en/services/"]) {
-  test(`${path} opens with two compact pillar cards that jump to each group`, async ({ page }) => {
+  test(`${path} opens with the four steps, each one click from its section`, async ({ page }) => {
     await page.goto(path);
-    const cards = page.locator("main .overview a.overview-card");
-    await expect(cards).toHaveCount(2);
-    await expect(cards.nth(0)).toHaveAttribute("href", "#ai-solutions");
-    await expect(cards.nth(1)).toHaveAttribute("href", "#governance-maturity");
-    await expect(page.locator("main h2.group#ai-solutions")).toHaveCount(1);
-    await expect(page.locator("main h2.group#governance-maturity")).toHaveCount(1);
-    await cards.nth(1).click();
-    await expect(page).toHaveURL(/#governance-maturity$/);
-    await expect(page.locator("#governance-maturity")).toBeInViewport();
+    const cards = page.locator("main #flow ol a");
+    expect(await cards.evaluateAll((as) => as.map((a) => a.getAttribute("href")))).toEqual(steps.map((id) => `#${id}`));
+    await cards.nth(0).click();
+    await expect(page).toHaveURL(/#enterprise-architecture$/);
+    await expect(page.locator("main h2.group").first()).toBeInViewport();
   });
 }
