@@ -528,7 +528,7 @@ export const en = {
       }
     ],
     foundationsTitle: "What your AI stands on",
-    foundationsLead: "An AI project stalls when nobody owns the data or the systems don't talk to each other. So we work on that base too.",
+    foundationsLead: "An AI project stalls when nobody owns the data or when the systems don't talk to each other. So we work on that base too.",
     foundations: [
       {
         title: "Data governance",
@@ -543,7 +543,7 @@ export const en = {
     whyTitle: "Practical, not just on paper",
     why: "Because the same team builds and runs AI and data systems, every policy and recommendation is technically feasible. We do not hand you a framework you cannot put into practice.",
     startTitle: "How to start",
-    startBody: "The usual first step is the AI Value Assessment: 2 to 3 weeks that find the use cases that pay back, with a quick governance check included. From there, we extend into a full governance and maturity engagement if you need it.",
+    startBody: "The usual first step is the AI Value Assessment: 2 to 3 weeks that find the use cases that pay back, with a quick governance check included. From there, we extend into a full engagement on governance, maturity, data or architecture if you need it.",
     startCta: "See the AI Value Assessment"
   },
   footer: {

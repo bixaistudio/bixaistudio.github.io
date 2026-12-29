@@ -19,7 +19,7 @@ New section after "What we do", with id `foundations` in both languages and two 
 | | Spanish | English |
 |---|---|---|
 | Heading | Sobre qué se apoya tu IA | What your AI stands on |
-| Intro | Un proyecto de IA se frena cuando nadie responde por los datos o cuando los sistemas no se comunican entre sí. Por eso trabajamos también en esa base. | An AI project stalls when nobody owns the data or the systems don't talk to each other. So we work on that base too. |
+| Intro | Un proyecto de IA se frena cuando nadie responde por los datos o cuando los sistemas no se comunican entre sí. Por eso trabajamos también en esa base. | An AI project stalls when nobody owns the data or when the systems don't talk to each other. So we work on that base too. |
 | Card 1 | **Gobernanza de datos.** Quién responde por cada dato, qué calidad debe tener, quién puede usarlo y cómo se protege, para que tu IA trabaje con información confiable. | **Data governance.** Who owns each piece of data, how good it must be, who can use it and how it is protected, so your AI works with information you can trust. |
 | Card 2 | **Arquitectura empresarial.** Un mapa de tus procesos, sistemas y datos, la arquitectura a la que quieres llegar y las reglas para decidir sobre tecnología. Si lo necesitas, con un marco formal como TOGAF. | **Enterprise architecture.** A map of your processes, systems and data, the architecture you want to reach, and the rules for technology decisions. If you need it, with a formal framework such as TOGAF. |
 

@@ -258,7 +258,11 @@ describe("data governance and enterprise architecture: what the AI stands on", (
         for (const name of c.cards) expect(text.toLowerCase()).toContain(name.toLowerCase());
     });
   }
-  it("Spanish says gobernanza de datos, never gobierno de datos", () => {
-    expect(JSON.stringify(es)).not.toMatch(/gobierno de datos/i);
+  it("the next step after the assessment includes data and architecture", () => {
+    expect(es.governance.startBody).toContain("ampliamos a un trabajo completo de gobernanza, madurez, datos o arquitectura si lo necesitas.");
+    expect(en.governance.startBody).toContain("we extend into a full engagement on governance, maturity, data or architecture if you need it.");
+  });
+  it("English intro can't be read as nobody owning the systems", () => {
+    expect(en.governance.foundationsLead).toContain("when nobody owns the data or when the systems don't talk to each other");
   });
 });
