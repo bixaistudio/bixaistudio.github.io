@@ -46,11 +46,11 @@ const jsonLd = s.pillars.map((p) => ({
     const single = services.length === 1;
     const heading = `${i + 1}. ${step.name}`;
     return (
-    <div class="step container">
+    <div id={single && services[0].id !== step.id ? services[0].id : undefined} class="step container">
       <h2 id={step.id} class="group">{heading}</h2>
-      {!single && <p class="landing-link"><a href={localePath("conversaiq", locale)}>{s.productLink}</a></p>}
+      {step.id === "ai-solutions" && <p class="landing-link"><a href={localePath("conversaiq", locale)}>{s.productLink}</a></p>}
       {services.map((p) => (
-        <section id={p.id === step.id ? undefined : p.id} class:list={["pillar", { single }]} aria-labelledby={single ? step.id : `${p.id}-title`}>
+        <section id={single ? undefined : p.id} class:list={["pillar", { single }]} aria-labelledby={single ? step.id : `${p.id}-title`}>
           {!single && (
             <div class="head">
               <span class="icon"><Icon name={icons[p.id]} size={28} /></span>

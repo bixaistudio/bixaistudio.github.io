@@ -217,9 +217,10 @@ export const en = {
       eyebrow: "AI Value Assessment",
       title: "Not sure where to start with AI? Start with a clear answer.",
       lead: "A fixed-scope assessment of 2 to 3 weeks that turns \"we should do something with AI\" into a scored list of use cases, a business case for the best ones and a roadmap you can defend to your leadership team.",
-      note: "Fixed scope. Quote on request. It can include an agent-visibility review.",
+      note: "Fixed scope. Quote on request.",
     },
     getTitle: "What you get",
+    getExtra: "It can also include an agent-visibility review: whether AI assistants find your company and describe it correctly.",
     get: [
       { title: "A map of your candidate processes", body: "We review where time and money go today and which data already exists to support AI." },
       { title: "Use cases scored on value, feasibility and risk", body: "A ranked list so the first project is the right one, not the loudest one." },
@@ -532,10 +533,12 @@ export const en = {
     foundations: [
       {
         title: "Data governance",
+        service: "data-governance",
         body: "Who owns each piece of data, how good it must be, who can use it and how it is protected, so your AI works with information you can trust."
       },
       {
         title: "Enterprise architecture",
+        service: "enterprise-architecture",
         body: "A map of your processes, systems and data, the architecture you want to reach, and the rules for technology decisions. If you need it, with a formal framework such as TOGAF."
       }
     ],
@@ -603,7 +606,7 @@ export const en = {
   meta: {
     whatsapp: { title: "WhatsApp assistant: does it pay off? | BixAI Studio", description: "Enter a quote and see what share of WhatsApp and chat contacts an AI assistant must resolve to pay off. Then test it with a 4 to 6 week pilot." },
     home: { title: "BixAI Studio | AI solutions and AI strategy, governance & maturity", description: "We build AI agents, machine learning and data solutions, and help companies plan, govern and mature their AI, in Colombia and Latin America." },
-    solutions: { title: "Services | BixAI Studio", description: "Four steps to AI in production: enterprise architecture, data governance, AI strategy, governance & maturity, and AI solutions and products." },
+    solutions: { title: "Services | BixAI Studio", description: "Enterprise architecture, data governance, AI strategy, governance & maturity, and AI solutions: start at the step you need." },
     assessment: { title: "AI Value Assessment | BixAI Studio", description: "A fixed-scope assessment of 2 to 3 weeks that finds the AI use cases that pay back, with a business case and a roadmap." },
     conversaiq: { title: "ConversaIQ | Calls, chat and email | BixAI Studio", description: "ConversaIQ automatically audits compliance and quality on calls, chats and emails, with a matrix for each campaign and a human review queue." },
     cases: { title: "Use cases | BixAI Studio", description: "AI projects for Maver, Passport Technology and Convatec Colombia: conversational agents, call auditing, analytics and learning assistants." },

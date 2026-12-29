@@ -16,14 +16,15 @@ const f = t(locale).flow;
     <h2 id="flow-title">{f.title}</h2>
     <p>{f.intro}</p>
   </header>
-  <ol>
+  <!-- role="list": Safari drops list semantics when list-style is none, and the visible numbers are decorative. -->
+  <ol role="list">
     {f.steps.map((s, i) => (
       <li>
         <a href={`${base}#${s.id}`}>
           <span class="num" aria-hidden="true">{i + 1}</span>
           <h3>{s.name}</h3>
           <p>{s.body}</p>
-          <span class="go" aria-hidden="true">{base ? "→" : "↓"}</span>
+          <span aria-hidden="true" class="go">{base ? "→" : "↓"}</span>
         </a>
       </li>
     ))}

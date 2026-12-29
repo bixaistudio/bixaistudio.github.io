@@ -51,6 +51,15 @@ for (const c of cases) {
       });
     }
 
+    test("the older AI governance address still shows its heading", async ({ page }) => {
+      await page.goto(`${c.path}#ai-governance-maturity`);
+      const ok = () => page.evaluate(() => {
+        const h = document.querySelector("#governance-maturity")!.getBoundingClientRect();
+        return h.top >= document.querySelector(".site-header")!.getBoundingClientRect().bottom && h.top < innerHeight / 2;
+      });
+      await expect.poll(ok).toBe(true);
+    });
+
     test("the solutions step links to ConversaIQ", async ({ page }) => {
       await page.goto(c.path);
       await expect(page.locator(`main a[href="${c.product}"]`)).toHaveCount(1);

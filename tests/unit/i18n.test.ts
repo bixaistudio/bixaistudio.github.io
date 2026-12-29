@@ -227,6 +227,19 @@ describe("design phase 2 copy", () => {
   });
 });
 
+describe("four-step flow: search text and assessment extra", () => {
+  it("the Services description names every step, in both languages, and says where to start", () => {
+    for (const w of ["Arquitectura empresarial", "gobernanza de datos", "madurez de IA", "soluciones de IA", "empieza en el paso que necesites"]) expect(es.meta.solutions.description).toContain(w);
+    for (const w of ["Enterprise architecture", "data governance", "AI strategy, governance & maturity", "AI solutions", "start at the step you need"]) expect(en.meta.solutions.description).toContain(w);
+  });
+  it("the optional visibility review is explained below what you get, not squeezed into the quote note", () => {
+    expect(es.assessment.hero.note).toBe("Alcance fijo. Cotización bajo solicitud.");
+    expect(en.assessment.hero.note).toBe("Fixed scope. Quote on request.");
+    expect(es.assessment.getExtra).toMatch(/asistentes de IA encuentran tu empresa/);
+    expect(en.assessment.getExtra).toMatch(/AI assistants find your company/);
+  });
+});
+
 describe("data and architecture on the AI pillar page", () => {
   const cases = [
     { d: es, title: "Sobre qué se apoya tu IA", cards: ["Gobernanza de datos", "Arquitectura empresarial"], quality: /calidad/i, ai: /^Marco de gobernanza de IA:/ },

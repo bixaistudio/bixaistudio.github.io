@@ -217,9 +217,10 @@ export const es = {
       eyebrow: "Diagnóstico de valor en IA",
       title: "¿No sabes por dónde empezar con IA? Empieza por una respuesta clara.",
       lead: "Un diagnóstico de alcance fijo, de 2 a 3 semanas, que convierte el \"deberíamos hacer algo con IA\" en una lista priorizada de casos de uso, un caso de negocio para los mejores y una hoja de ruta que puedes defender ante tu equipo directivo.",
-      note: "Alcance fijo. Cotización bajo solicitud. Puede incluir una revisión de visibilidad para agentes.",
+      note: "Alcance fijo. Cotización bajo solicitud.",
     },
     getTitle: "Lo que recibes",
+    getExtra: "También puede incluir una revisión de visibilidad para agentes: si los asistentes de IA encuentran tu empresa y la describen bien.",
     get: [
       { title: "Un mapa de tus procesos candidatos", body: "Revisamos dónde se van hoy el tiempo y el dinero, y qué datos ya existen para apoyar la IA." },
       { title: "Casos de uso puntuados por valor, factibilidad y riesgo", body: "Una lista priorizada para que el primer proyecto sea el correcto, no el que más ruido hace." },
@@ -532,10 +533,12 @@ export const es = {
     foundations: [
       {
         title: "Gobernanza de datos",
+        service: "data-governance",
         body: "Quién responde por cada dato, qué calidad debe tener, quién puede usarlo y cómo se protege, para que tu IA trabaje con información confiable."
       },
       {
         title: "Arquitectura empresarial",
+        service: "enterprise-architecture",
         body: "Un mapa de tus procesos, sistemas y datos, la arquitectura a la que quieres llegar y las reglas para decidir sobre tecnología. Si lo necesitas, con un marco formal como TOGAF."
       }
     ],
@@ -603,7 +606,7 @@ export const es = {
   meta: {
     whatsapp: { title: "Asistente de WhatsApp: ¿se paga? | BixAI Studio", description: "Ingresa una cotización y mira qué proporción de contactos de WhatsApp y chat debe resolver un asistente de IA para pagarse. Pruébalo con un piloto." },
     home: { title: "BixAI Studio | Soluciones de IA y estrategia, gobernanza y madurez de IA", description: "Construimos agentes de IA, aprendizaje automático y soluciones de datos, y ayudamos a planear, gobernar y hacer crecer tu IA, en Colombia y Latinoamérica." },
-    solutions: { title: "Servicios | BixAI Studio", description: "Cuatro pasos hacia la IA en producción: arquitectura empresarial, gobernanza de datos, estrategia y gobernanza de IA, y soluciones y productos de IA." },
+    solutions: { title: "Servicios | BixAI Studio", description: "Arquitectura empresarial, gobernanza de datos, estrategia, gobernanza y madurez de IA, y soluciones de IA: empieza en el paso que necesites." },
     assessment: { title: "Diagnóstico de valor en IA | BixAI Studio", description: "Un diagnóstico de alcance fijo, de 2 a 3 semanas, que identifica los casos de uso de IA que se pagan, con caso de negocio y hoja de ruta." },
     conversaiq: { title: "ConversaIQ | Llamadas, chat y correo | BixAI Studio", description: "Audita automáticamente el cumplimiento y la calidad de llamadas, chats y correos, con una matriz propia por campaña y cola de revisión humana." },
     cases: { title: "Casos de uso | BixAI Studio", description: "Proyectos de IA para Maver, Passport Technology y Convatec Colombia: agentes conversacionales, auditoría de llamadas, analítica y asistentes." },

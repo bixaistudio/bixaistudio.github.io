@@ -292,8 +292,10 @@ describe("AI Strategy, Governance & Maturity page", () => {
       const md = read(join(DIST, u, "index.md"));
       for (const x of titles) {
         expect(section).toContain(x);
-        expect(md).toMatch(new RegExp(`^#+ ${x}$`, "m"));
+        expect(md).toMatch(new RegExp(`^#+ \\[?${x}(\\]|$)`, "m"));
       }
+      const services = u.startsWith("es") ? "/es/servicios/" : "/en/services/";
+      for (const id of ["data-governance", "enterprise-architecture"]) expect(section).toContain(`href="${services}#${id}"`);
     });
     it(`${u}: links to the assessment`, () => {
       expect(read(file)).toContain(`href="${assess}"`);
@@ -401,6 +403,17 @@ describe("four-step flow on the built site", () => {
         expect(at.every((x) => x >= 0), u).toBe(true);
         expect([...at].sort((a, b) => a - b), u).toEqual(at);
       }
+    });
+    it(`${home}: home shows what we do before how to start`, () => {
+      const html = read(join(DIST, home, "index.html"));
+      expect(html.indexOf('id="flow"')).toBeGreaterThan(0);
+      expect(html.indexOf('id="flow"')).toBeLessThan(html.indexOf('id="start"'));
+    });
+    it(`${home}: every service in the structured data points at a real section`, () => {
+      const html = read(join(DIST, services, "index.html"));
+      const urls = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1])).filter((x: any) => x["@type"] === "Service").map((x: any) => x.url as string);
+      expect(urls).toHaveLength(8);
+      for (const u of urls) expect(html).toContain(`id="${u.split("#")[1]}"`);
     });
     it(`${home}: every in-page target of the flow exists once on Services`, () => {
       const html = read(join(DIST, services, "index.html"));
