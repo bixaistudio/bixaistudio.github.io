@@ -286,6 +286,15 @@ describe("AI Strategy, Governance & Maturity page", () => {
       expect(svc?.name).toBe(name);
       expect(JSON.stringify(ld)).not.toMatch(/"offers"|"price"/);
     });
+    it(`${u}: data governance and enterprise architecture have their own section, in the Markdown copy too`, () => {
+      const titles = u.startsWith("es") ? ["Sobre qué se apoya tu IA", "Gobernanza de datos", "Arquitectura empresarial"] : ["What your AI stands on", "Data governance", "Enterprise architecture"];
+      const section = read(file).match(/<section[^>]*id="foundations"[\s\S]*?<\/section>/)?.[0] ?? "";
+      const md = read(join(DIST, u, "index.md"));
+      for (const x of titles) {
+        expect(section).toContain(x);
+        expect(md).toMatch(new RegExp(`^#+ ${x}$`, "m"));
+      }
+    });
     it(`${u}: links to the assessment`, () => {
       expect(read(file)).toContain(`href="${assess}"`);
     });

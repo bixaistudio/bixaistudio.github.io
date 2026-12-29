@@ -8,7 +8,7 @@ Two pillars: AI solutions we build and run, and AI strategy, governance & maturi
 
 [Not sure which service you need? Start with the AI Value Assessment.](https://bixaistudio.com/en/ai-assessment/)
 
-[AI SolutionsAgents, multi-agent systems, machine learning, data & MLOps and AEO: we build them and run them with you.See services](https://bixaistudio.com/en/services/#ai-solutions) [AI Strategy, Governance & MaturityStrategy, governance, maturity and assessment: know where AI pays back, use it with clear rules and know where you stand.See services](https://bixaistudio.com/en/services/#governance-maturity)
+[AI SolutionsAgents, multi-agent systems, machine learning, data & MLOps and AEO: we build them and run them with you.See services](https://bixaistudio.com/en/services/#ai-solutions) [AI Strategy, Governance & MaturityStrategy, governance, maturity and assessment, plus the data governance and enterprise architecture that AI needs.See services](https://bixaistudio.com/en/services/#governance-maturity)
 
 ## AI Solutions
 
@@ -100,7 +100,9 @@ We turn data and AI into reliable inputs for your organization's planning. We he
 -   Data and AI maturity assessment and prioritized opportunity map
 -   Data, ML and AI strategy and roadmap aligned to business goals
 -   Operating model: roles, teams, processes and change management
--   Data and AI governance framework: policies, owners, data quality, risk management and responsible use
+-   AI governance framework: policies, owners, risk management and responsible use
+-   Data governance framework: owners, quality, access, privacy and a data catalog
+-   Enterprise architecture: current map, target architecture, principles and roadmap
 -   Indicators and dashboards to plan and track initiatives
 
 [See AI Strategy, Governance & Maturity](https://bixaistudio.com/en/ai-governance/)

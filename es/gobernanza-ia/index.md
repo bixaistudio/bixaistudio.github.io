@@ -16,18 +16,32 @@ Prioridades, un modelo operativo e indicadores para planear y dar seguimiento a 
 
 ### Marco de gobernanza de IA
 
-Políticas, responsables, calidad de datos, gestión de riesgos y uso responsable, pensados para cómo funciona tu empresa en realidad.
+Políticas, responsables, gestión de riesgos y uso responsable, pensados para cómo funciona tu empresa en realidad.
 
 ### Diagnóstico de madurez en IA
 
 Dónde estás en datos, personas, procesos y tecnología, paso a paso, para que sepas qué fortalecer primero.
+
+## Sobre qué se apoya tu IA
+
+Un proyecto de IA se frena cuando nadie responde por los datos o cuando los sistemas no se comunican entre sí. Por eso trabajamos también en esa base.
+
+### Gobernanza de datos
+
+Quién responde por cada dato, qué calidad debe tener, quién puede usarlo y cómo se protege, para que tu IA trabaje con información confiable.
+
+### Arquitectura empresarial
+
+Un mapa de tus procesos, sistemas y datos, la arquitectura a la que quieres llegar y las reglas para decidir sobre tecnología. Si lo necesitas, con un marco formal como TOGAF.
 
 ## Entregables típicos
 
 -   Diagnóstico de madurez en datos e IA y mapa de oportunidades priorizadas
 -   Estrategia y hoja de ruta de datos, ML e IA alineada a los objetivos del negocio
 -   Modelo operativo: roles, equipos, procesos y gestión del cambio
--   Marco de gobernanza de datos e IA: políticas, responsables, calidad de datos, gestión de riesgos y uso responsable
+-   Marco de gobernanza de IA: políticas, responsables, gestión de riesgos y uso responsable
+-   Marco de gobernanza de datos: responsables, calidad, acceso, privacidad y catálogo de datos
+-   Arquitectura empresarial: mapa actual, arquitectura objetivo, principios y hoja de ruta
 -   Indicadores y tableros para planear y dar seguimiento a las iniciativas
 
 ## Práctico, no solo en papel
@@ -36,7 +50,7 @@ Como el mismo equipo construye y opera sistemas de IA y datos, cada política y 
 
 ## Cómo empezar
 
-El primer paso habitual es el Diagnóstico de valor en IA: de 2 a 3 semanas para encontrar los casos de uso que se pagan, con una revisión rápida de gobernanza incluida. Desde ahí, ampliamos a un trabajo completo de gobernanza y madurez si lo necesitas.
+El primer paso habitual es el Diagnóstico de valor en IA: de 2 a 3 semanas para encontrar los casos de uso que se pagan, con una revisión rápida de gobernanza incluida. Desde ahí, ampliamos a un trabajo completo de gobernanza, madurez, datos o arquitectura si lo necesitas.
 
 [Ver el diagnóstico de valor en IA](https://bixaistudio.com/es/diagnostico-ia/)
 

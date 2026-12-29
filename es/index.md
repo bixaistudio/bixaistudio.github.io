@@ -113,6 +113,13 @@ El mismo equipo que construye tu IA te ayuda a gobernarla, de modo que los conse
     ](https://bixaistudio.com/es/gobernanza-ia/)
 -   [
 
+    #### Datos y arquitectura para la IA
+
+    Gobernanza de datos y arquitectura empresarial: la base que tu IA necesita para funcionar.
+
+    ](https://bixaistudio.com/es/gobernanza-ia/#foundations)
+-   [
+
     #### Diagnóstico de IA
 
     Un diagnóstico de 2 a 3 semanas que encuentra los casos de uso que se pagan. Puede incluir una revisión de visibilidad para agentes.

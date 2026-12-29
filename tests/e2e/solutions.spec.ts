@@ -35,13 +35,21 @@ for (const c of cases) {
 
     test("home pillar links reach existing anchors", async ({ page }) => {
       await page.goto(c.home);
-      expect(await page.locator("#pillars a").count()).toBe(9);
+      expect(await page.locator("#pillars a").count()).toBe(10);
       for (let i = 0; i < 5; i++) {
         await page.goto(c.home);
         await page.locator("#pillars a").nth(i).click();
         await expect(page).toHaveURL(new RegExp(`${c.path}#${ids[i]}$`));
         await expect(page.locator(`#${ids[i]}`)).toBeVisible();
       }
+    });
+
+    test("home line for data and architecture lands on its section", async ({ page }) => {
+      await page.goto(c.home);
+      await page.locator('#pillars a[href$="#foundations"]').click();
+      await expect(page).toHaveURL(/\/(gobernanza-ia|ai-governance)\/#foundations$/);
+      await expect(page.locator("#foundations h2")).toBeInViewport();
+      await expect(page.locator("#foundations h3")).toHaveCount(2);
     });
 
     test("nav marks only the current page with aria-current", async ({ page }) => {
