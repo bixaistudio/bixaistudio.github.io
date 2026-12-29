@@ -50,6 +50,8 @@ When each department buys its own technology, systems stop understanding each ot
 -   Principles and standards for technology decisions
 -   A review process so new systems fit in
 
+[See Enterprise architecture](https://bixaistudio.com/en/enterprise-architecture/)
+
 How it works
 
 We start from your business goals and talk to the people who use the systems. First we draw what exists, then we agree on the destination. If your company needs a formal framework, we work with one such as TOGAF.
@@ -64,6 +66,8 @@ If two reports give different figures for the same question, AI will inherit the
 -   Owners and rules for access, privacy and use
 -   Data catalog with shared definitions
 -   Quality controls and a tracking dashboard
+
+[See Data strategy and governance](https://bixaistudio.com/en/data-governance/)
 
 How it works
 
@@ -170,6 +174,6 @@ We put your key facts in plain text, add structured data, publish an llms.txt su
 
 ## Let's talk about your project
 
-Book a call and tell us what you'd like to automate or predict.
+Book a call and tell us what you want to solve.
 
 [Book a call](https://bixaistudio.com/en/contact/)[Message us on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)
