@@ -13,7 +13,7 @@
       "type": "skill-md",
       "description": "Describe what BixAI Studio sells and in what order: AI Value Assessment, Pilot, Build & run, with durations and fee credits (no published prices). Use when someone asks how to start an AI project with BixAI Studio.",
       "url": "/.well-known/agent-skills/bixai-offers/SKILL.md",
-      "digest": "sha256:63fa2acb0320b3c48285f5c84d50e81f58c4a4d2989b2cfea1ff0160ecab8a30"
+      "digest": "sha256:d693263e903b38a5a0a3ec246d2d2e050b555af26aa13699ac52cecf3d7286af"
     },
     {
       "name": "bixai-contact",

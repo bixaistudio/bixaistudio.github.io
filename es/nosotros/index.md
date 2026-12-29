@@ -4,7 +4,7 @@ Source: https://bixaistudio.com/es/nosotros/ (language: es). Markdown copy of th
 
 # Un solo equipo construye tu IA y te ayuda a gobernarla
 
-En BixAI Studio creemos que la inteligencia artificial debe dar resultados medibles en la operación diaria. Estamos en Bogotá. Construimos soluciones de IA y aprendizaje automático, y ayudamos a las empresas a gobernar su IA y a crecer en madurez, en Colombia y Latinoamérica, de forma práctica y adaptada a su realidad.
+En BixAI Studio creemos que la inteligencia artificial debe dar resultados medibles en la operación diaria. Estamos en Bogotá. Ayudamos a las empresas a ordenar su arquitectura y sus datos, a definir la estrategia y la gobernanza de su IA, y a construir y operar las soluciones, en Colombia y Latinoamérica, de forma práctica y adaptada a su realidad.
 
 ## Por qué BixAI Studio
 
