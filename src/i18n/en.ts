@@ -91,7 +91,7 @@ export const en = {
     },
     ctaBand: {
       title: "Let's talk about your project",
-      body: "Book a call and tell us what you'd like to automate or predict.",
+      body: "Book a call and tell us what you want to solve.",
     },
   },
   whatsappPage: {
@@ -578,7 +578,7 @@ export const en = {
         ],
       },
       facts: [
-        { title: "A public case", body: "In 2022, the video game software company Unity said bad data from a large customer had damaged the training data for its advertising system. It estimated the impact at about $110 million that year.", source: "Unity earnings call, May 2022", url: "https://equibles.com/stocks/u/calls/2022-q1" },
+        { title: "A public case", body: "In 2022, the video game software company Unity reported two problems in its advertising system: a platform fault, and training data that lost value, in part because of bad data from a large customer. It estimated the impact at about $110 million that year.", source: "Unity earnings call, May 2022", url: "https://equibles.com/stocks/u/calls/2022-q1" },
         { title: "The rule in Colombia", body: "Since 2024, Colombia's data protection authority has instructed that personal data used in AI must be truthful, complete, accurate and up to date.", source: "Circular Externa 002 of 2024 (in Spanish)", url: "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=161918" },
       ],
     },

@@ -91,7 +91,7 @@ export const es = {
     },
     ctaBand: {
       title: "Hablemos de tu proyecto",
-      body: "Agenda una llamada y cuéntanos qué te gustaría automatizar o predecir.",
+      body: "Agenda una llamada y cuéntanos qué quieres resolver.",
     },
   },
   whatsappPage: {
@@ -578,7 +578,7 @@ export const es = {
         ],
       },
       facts: [
-        { title: "Un caso público", body: "En 2022, Unity, la empresa de software para videojuegos, contó que había usado datos defectuosos de un cliente grande para entrenar su sistema de publicidad. Estimó el impacto en unos 110 millones de dólares ese año.", source: "presentación de resultados de Unity, mayo de 2022 (en inglés)", url: "https://equibles.com/stocks/u/calls/2022-q1" },
+        { title: "Un caso público", body: "En 2022, Unity, la empresa de software para videojuegos, informó de dos problemas en su sistema de publicidad: una falla de la plataforma y datos de entrenamiento que perdieron valor, en parte por datos defectuosos de un cliente grande. Estimó el impacto en unos 110 millones de dólares ese año.", source: "presentación de resultados de Unity, mayo de 2022 (en inglés)", url: "https://equibles.com/stocks/u/calls/2022-q1" },
         { title: "La regla en Colombia", body: "Desde 2024, la Superintendencia de Industria y Comercio instruye que los datos personales usados en IA sean veraces, completos, exactos y actualizados.", source: "Circular Externa 002 de 2024", url: "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=161918" },
       ],
     },

@@ -245,6 +245,24 @@ describe("pages for the first two steps: copy", () => {
   });
 });
 
+describe("public cases say no more than their source", () => {
+  it("Unity named two causes, and the customer's data was only part of one", () => {
+    expect(es.stepPages.data.facts[0].body).toMatch(/dos problemas.*falla de la plataforma.*en parte por datos defectuosos/);
+    expect(en.stepPages.data.facts[0].body).toMatch(/two problems.*platform fault.*in part because of bad data/);
+  });
+  it("TSB was fined for how it ran the migration, by more than one regulator", () => {
+    expect(es.stepPages.architecture.facts[0].body).toMatch(/Los reguladores lo multaron con 48,65 millones de libras por no organizar ni controlar/);
+    expect(en.stepPages.architecture.facts[0].body).toMatch(/Regulators fined it £48\.65 million for failing to organize and control/);
+  });
+});
+
+describe("closing call to action", () => {
+  it("fits every step, not only automation", () => {
+    expect(es.home.ctaBand.body).toBe("Agenda una llamada y cuéntanos qué quieres resolver.");
+    expect(en.home.ctaBand.body).toBe("Book a call and tell us what you want to solve.");
+  });
+});
+
 describe("four-step flow: search text and assessment extra", () => {
   it("home description and About intro cover architecture, data, AI governance and solutions", () => {
     for (const s of [es.meta.home.description, es.about.intro]) for (const w of [/arquitectura/, /datos/, /gobernanza de (tu|su) IA/, /soluciones/]) expect(s).toMatch(w);
