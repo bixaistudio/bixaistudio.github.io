@@ -16,6 +16,41 @@ Medimos lo que le importa al área financiera: periodo de recuperación, costo p
 | Auditoría de calidad de llamadas | Alto | Media | Bajo | Media |
 | Aprobación automática de créditosGobierna primero | Alto | Baja | Alto | Lenta |
 
+## Cuatro pasos, un solo equipo
+
+De la arquitectura a la IA en producción. Empieza en el paso que necesites: no todas las empresas tienen que recorrerlos todos.
+
+1.  [
+
+    ### Arquitectura empresarial
+
+    Cómo encajan tus procesos, sistemas y datos, y qué hay que cambiar.
+
+    ](https://bixaistudio.com/es/servicios/#enterprise-architecture)
+2.  [
+
+    ### Estrategia y gobernanza de datos
+
+    Qué datos importan, quién responde por ellos y si puedes confiar en ellos.
+
+    ](https://bixaistudio.com/es/servicios/#data-governance)
+3.  [
+
+    ### Estrategia, gobernanza y madurez de IA
+
+    Dónde se paga la IA, con qué reglas y qué tan lista está tu empresa.
+
+    ](https://bixaistudio.com/es/servicios/#governance-maturity)
+4.  [
+
+    ### Soluciones y productos de IA
+
+    Agentes, aprendizaje automático, AEO y ConversaIQ, construidos y funcionando.
+
+    ](https://bixaistudio.com/es/servicios/#ai-solutions)
+
+¿No sabes en qué paso estás? [Empieza con el diagnóstico de valor en IA.](https://bixaistudio.com/es/diagnostico-ia/)
+
 ## Empieza aquí, no con un proyecto grande
 
 La mayoría de las empresas no necesita un gran programa de IA el primer día. Necesita saber qué caso de uso se paga primero.
@@ -45,86 +80,6 @@ La mayoría de las empresas no necesita un gran programa de IA el primer día. N
 [¿Piensas en un asistente de WhatsApp? Haz las cuentas.](https://bixaistudio.com/es/asistente-whatsapp/)
 
 [Ver cómo funciona el diagnóstico](https://bixaistudio.com/es/diagnostico-ia/)
-
-## Dos pilares, un solo equipo
-
-El mismo equipo que construye tu IA te ayuda a gobernarla, de modo que los consejos son prácticos y cada sistema tiene responsables claros.
-
-### Soluciones de IA
-
--   [
-
-    #### Agentes de IA
-
-    Asistentes que atienden clientes y ejecutan tareas dentro de tus sistemas.
-
-    ](https://bixaistudio.com/es/servicios/#ai-agents)
--   [
-
-    #### Sistemas multiagente
-
-    Equipos de agentes que se reparten el trabajo, se verifican entre sí y escalan a una persona cuando hace falta.
-
-    ](https://bixaistudio.com/es/servicios/#multi-agent)
--   [
-
-    #### Aprendizaje automático
-
-    Modelos que pronostican demanda, segmentan clientes y detectan anomalías.
-
-    ](https://bixaistudio.com/es/servicios/#machine-learning)
--   [
-
-    #### Datos y MLOps
-
-    Pipelines, seguimiento de experimentos y despliegue continuo para que los modelos sigan funcionando en producción.
-
-    ](https://bixaistudio.com/es/servicios/#data-mlops)
--   [
-
-    #### Optimización para motores agénticos (AEO)
-
-    Haz que tu sitio web sea legible y útil para los agentes de IA, y mide si los asistentes te encuentran.
-
-    ](https://bixaistudio.com/es/servicios/#aeo)
-
-### Estrategia, gobernanza y madurez de IA
-
--   [
-
-    #### Estrategia de IA
-
-    Prioridades, un portafolio de casos de uso y una hoja de ruta ligados a los objetivos de tu negocio.
-
-    ](https://bixaistudio.com/es/gobernanza-ia/)
--   [
-
-    #### Gobernanza de IA
-
-    Políticas, responsables, gestión de riesgos y uso responsable, para que tu IA tenga responsables claros desde el inicio.
-
-    ](https://bixaistudio.com/es/gobernanza-ia/)
--   [
-
-    #### Madurez en IA
-
-    Dónde estás en datos, personas, procesos y tecnología, y la hoja de ruta para el siguiente nivel.
-
-    ](https://bixaistudio.com/es/gobernanza-ia/)
--   [
-
-    #### Datos y arquitectura para la IA
-
-    Gobernanza de datos y arquitectura empresarial: la base que tu IA necesita para funcionar.
-
-    ](https://bixaistudio.com/es/gobernanza-ia/#foundations)
--   [
-
-    #### Diagnóstico de IA
-
-    Un diagnóstico de 2 a 3 semanas que encuentra los casos de uso que se pagan. Puede incluir una revisión de visibilidad para agentes.
-
-    ](https://bixaistudio.com/es/diagnostico-ia/)
 
 Nuevo
 

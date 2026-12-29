@@ -38,6 +38,8 @@ Fixed scope. Quote on request.
 
     A working session to present the findings and agree the next step, including the option of not proceeding.
 
+It can also include an agent-visibility review: whether AI assistants find your company and describe it correctly.
+
 ## How the assessment runs
 
 1.  Week 1
