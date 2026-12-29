@@ -94,15 +94,15 @@ describe("visibleText self-test", () => {
 });
 
 describe("page set", () => {
-  it("has exactly the 24 site pages, the 2 blog indexes, one page per post and one per used topic", () => {
-    const es = ["", "servicios/", "casos-de-uso/", "casos-de-uso/maver/", "casos-de-uso/passport/", "casos-de-uso/convatec/", "productos/conversaiq/", "nosotros/", "contacto/", "diagnostico-ia/", "asistente-whatsapp/", "gobernanza-ia/", "blog/"].map((s) => "/es/" + s);
-    const en = ["", "services/", "use-cases/", "use-cases/maver/", "use-cases/passport/", "use-cases/convatec/", "products/conversaiq/", "about/", "contact/", "ai-assessment/", "whatsapp-assistant/", "ai-governance/", "blog/"].map((s) => "/en/" + s);
+  it("has exactly the 28 site pages, the 2 blog indexes, one page per post and one per used topic", () => {
+    const es = ["", "servicios/", "casos-de-uso/", "casos-de-uso/maver/", "casos-de-uso/passport/", "casos-de-uso/convatec/", "productos/conversaiq/", "nosotros/", "contacto/", "diagnostico-ia/", "asistente-whatsapp/", "gobernanza-ia/", "arquitectura-empresarial/", "gobernanza-datos/", "blog/"].map((s) => "/es/" + s);
+    const en = ["", "services/", "use-cases/", "use-cases/maver/", "use-cases/passport/", "use-cases/convatec/", "products/conversaiq/", "about/", "contact/", "ai-assessment/", "whatsapp-assistant/", "ai-governance/", "enterprise-architecture/", "data-governance/", "blog/"].map((s) => "/en/" + s);
     // Posts come from the content folder, so a new article needs no edit here.
     const meta = readPostsMeta("src/content/blog");
     const posts = meta.map((p) => `/${p.locale}/blog/${p.slug}/`);
     const topics = (["es", "en"] as const).flatMap((l) => topicsWithPosts(meta, l).map((t) => topicPath(t, l)));
     expect(pages.map(urlOf).sort()).toEqual([...es, ...en, ...posts, ...topics].sort());
-    expect(pages).toHaveLength(26 + posts.length + topics.length);
+    expect(pages).toHaveLength(30 + posts.length + topics.length);
   });
 });
 
@@ -294,8 +294,7 @@ describe("AI Strategy, Governance & Maturity page", () => {
         expect(section).toContain(x);
         expect(md).toMatch(new RegExp(`^#+ \\[?${x}(\\]|$)`, "m"));
       }
-      const services = u.startsWith("es") ? "/es/servicios/" : "/en/services/";
-      for (const id of ["data-governance", "enterprise-architecture"]) expect(section).toContain(`href="${services}#${id}"`);
+      for (const href of u.startsWith("es") ? ["/es/gobernanza-datos/", "/es/arquitectura-empresarial/"] : ["/en/data-governance/", "/en/enterprise-architecture/"]) expect(section).toContain(`href="${href}"`);
     });
     it(`${u}: links to the assessment`, () => {
       expect(read(file)).toContain(`href="${assess}"`);
@@ -420,4 +419,55 @@ describe("four-step flow on the built site", () => {
       for (const id of ["enterprise-architecture", "data-governance", "governance-maturity", "ai-solutions"]) expect(html.split(`id="${id}"`).length - 1, id).toBe(1);
     });
   }
+});
+
+describe("pages for the first two steps", () => {
+  const FCA = "https://www.fca.org.uk/news/press-releases/tsb-fined-48m-operational-resilience-failings";
+  const UNITY = "https://equibles.com/stocks/u/calls/2022-q1";
+  const SIC = "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=161918";
+  for (const [u, h1, example, sources, assess] of [
+    ["es/arquitectura-empresarial", "Arquitectura empresarial", "Ejemplo ilustrativo: el pedido que se escribe tres veces", [FCA], "/es/diagnostico-ia/"],
+    ["en/enterprise-architecture", "Enterprise architecture", "Illustrative example: the order that gets typed three times", [FCA], "/en/ai-assessment/"],
+    ["es/gobernanza-datos", "Estrategia y gobernanza de datos", "Ejemplo ilustrativo: ¿qué es un cliente activo?", [UNITY, SIC], "/es/diagnostico-ia/"],
+    ["en/data-governance", "Data strategy and governance", "Illustrative example: what is an active customer?", [UNITY, SIC], "/en/ai-assessment/"],
+  ] as const) {
+    const html = () => read(join(DIST, u, "index.html"));
+    it(`${u}: names the service, and labels the invented company as an example`, () => {
+      const text = (re: RegExp) => [...html().matchAll(re)].map((m) => decodeEntities(m[1].replace(/<[^>]+>/g, "").trim()));
+      expect(text(/<h1[^>]*>([\s\S]*?)<\/h1>/g)).toEqual([h1]);
+      expect(text(/<h2[^>]*>([\s\S]*?)<\/h2>/g)).toContain(example);
+    });
+    it(`${u}: every public fact links to its source, in the Markdown copy too`, () => {
+      const md = read(join(DIST, u, "index.md"));
+      for (const s of sources) {
+        expect(decodeEntities(html())).toContain(`href="${s}"`);
+        expect(md).toContain(s);
+      }
+    });
+    it(`${u}: leads to the assessment, and has Service structured data for this page`, () => {
+      expect(html()).toContain(`href="${assess}"`);
+      const ld = [...html().matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1]));
+      expect(ld.find((x: any) => x["@type"] === "Service")).toMatchObject({ name: h1, url: `https://bixaistudio.com/${u}/` });
+    });
+  }
+  it("each step's page ends with a link to the next step", () => {
+    for (const [u, href, label] of [
+      ["es/arquitectura-empresarial", "/es/gobernanza-datos/", "Siguiente paso: Estrategia y gobernanza de datos"],
+      ["es/gobernanza-datos", "/es/gobernanza-ia/", "Siguiente paso: Estrategia, gobernanza y madurez de IA"],
+      ["es/gobernanza-ia", "/es/servicios/#ai-solutions", "Siguiente paso: Soluciones y productos de IA"],
+      ["en/enterprise-architecture", "/en/data-governance/", "Next step: Data strategy and governance"],
+      ["en/data-governance", "/en/ai-governance/", "Next step: AI Strategy, Governance & Maturity"],
+      ["en/ai-governance", "/en/services/#ai-solutions", "Next step: AI solutions and products"],
+    ] as const) {
+      const link = read(join(DIST, u, "index.html")).match(/<p class="next-step"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? "";
+      expect(link, u).toContain(`href="${href}"`);
+      expect(decodeEntities(link.replace(/<span aria-hidden="true"[^>]*>→<\/span>/, "").replace(/<[^>]+>/g, "")).trim(), u).toBe(label);
+    }
+  });
+  it("each Services section links to its step's page", () => {
+    for (const [s, hrefs] of [["es/servicios", ["/es/arquitectura-empresarial/", "/es/gobernanza-datos/", "/es/gobernanza-ia/"]], ["en/services", ["/en/enterprise-architecture/", "/en/data-governance/", "/en/ai-governance/"]]] as const) {
+      const main = read(join(DIST, s, "index.html")).match(/<main[\s\S]*<\/main>/)![0];
+      for (const h of hrefs) expect(main, h).toContain(`href="${h}"`);
+    }
+  });
 });

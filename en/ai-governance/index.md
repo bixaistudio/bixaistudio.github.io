@@ -26,11 +26,11 @@ Where you stand on data, people, processes and technology, step by step, so you 
 
 An AI project stalls when nobody owns the data or when the systems don't talk to each other. So we work on that base too.
 
-### [Data governance](https://bixaistudio.com/en/services/#data-governance)
+### [Data governance](https://bixaistudio.com/en/data-governance/)
 
 Who owns each piece of data, how good it must be, who can use it and how it is protected, so your AI works with information you can trust.
 
-### [Enterprise architecture](https://bixaistudio.com/en/services/#enterprise-architecture)
+### [Enterprise architecture](https://bixaistudio.com/en/enterprise-architecture/)
 
 A map of your processes, systems and data, the architecture you want to reach, and the rules for technology decisions. If you need it, with a formal framework such as TOGAF.
 
@@ -52,8 +52,10 @@ The usual first step is the AI Value Assessment: 2 to 3 weeks that find the use 
 
 [See the AI Value Assessment](https://bixaistudio.com/en/ai-assessment/)
 
+Next step: [AI solutions and products](https://bixaistudio.com/en/services/#ai-solutions)
+
 ## Let's talk about your project
 
-Book a call and tell us what you'd like to automate or predict.
+Book a call and tell us what you want to solve.
 
 [Book a call](https://bixaistudio.com/en/contact/)[Message us on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)

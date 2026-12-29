@@ -26,11 +26,11 @@ Dónde estás en datos, personas, procesos y tecnología, paso a paso, para que 
 
 Un proyecto de IA se frena cuando nadie responde por los datos o cuando los sistemas no se comunican entre sí. Por eso trabajamos también en esa base.
 
-### [Gobernanza de datos](https://bixaistudio.com/es/servicios/#data-governance)
+### [Gobernanza de datos](https://bixaistudio.com/es/gobernanza-datos/)
 
 Quién responde por cada dato, qué calidad debe tener, quién puede usarlo y cómo se protege, para que tu IA trabaje con información confiable.
 
-### [Arquitectura empresarial](https://bixaistudio.com/es/servicios/#enterprise-architecture)
+### [Arquitectura empresarial](https://bixaistudio.com/es/arquitectura-empresarial/)
 
 Un mapa de tus procesos, sistemas y datos, la arquitectura a la que quieres llegar y las reglas para decidir sobre tecnología. Si lo necesitas, con un marco formal como TOGAF.
 
@@ -52,8 +52,10 @@ El primer paso habitual es el Diagnóstico de valor en IA: de 2 a 3 semanas para
 
 [Ver el diagnóstico de valor en IA](https://bixaistudio.com/es/diagnostico-ia/)
 
+Siguiente paso: [Soluciones y productos de IA](https://bixaistudio.com/es/servicios/#ai-solutions)
+
 ## Hablemos de tu proyecto
 
-Agenda una llamada y cuéntanos qué te gustaría automatizar o predecir.
+Agenda una llamada y cuéntanos qué quieres resolver.
 
 [Agenda una llamada](https://bixaistudio.com/es/contacto/)[Escríbenos por WhatsApp](https://wa.me/573166182161?text=Hola%20BixAI%20Studio%2C%20quiero%20hablar%20sobre%20IA%20para%20mi%20negocio.)

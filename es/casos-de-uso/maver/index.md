@@ -59,6 +59,6 @@ Analítica de conversaciones para llamadas, chat y correo.
 
 ## Hablemos de tu proyecto
 
-Agenda una llamada y cuéntanos qué te gustaría automatizar o predecir.
+Agenda una llamada y cuéntanos qué quieres resolver.
 
 [Agenda una llamada](https://bixaistudio.com/es/contacto/)[Escríbenos por WhatsApp](https://wa.me/573166182161?text=Hola%20BixAI%20Studio%2C%20quiero%20hablar%20sobre%20IA%20para%20mi%20negocio.)

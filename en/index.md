@@ -26,21 +26,21 @@ From architecture to AI in production. Start at the step you need: not every com
 
     How your processes, systems and data fit together, and what needs to change.
 
-    ](https://bixaistudio.com/en/services/#enterprise-architecture)
+    ](https://bixaistudio.com/en/enterprise-architecture/)
 2.  [
 
     ### Data strategy and governance
 
     Which data matters, who owns it and whether you can trust it.
 
-    ](https://bixaistudio.com/en/services/#data-governance)
+    ](https://bixaistudio.com/en/data-governance/)
 3.  [
 
     ### AI Strategy, Governance & Maturity
 
     Where AI pays back, under which rules, and how ready your company is.
 
-    ](https://bixaistudio.com/en/services/#governance-maturity)
+    ](https://bixaistudio.com/en/ai-governance/)
 4.  [
 
     ### AI solutions and products
@@ -171,6 +171,6 @@ We use the measures a finance team already trusts (payback period, return on inv
 
 ## Let's talk about your project
 
-Book a call and tell us what you'd like to automate or predict.
+Book a call and tell us what you want to solve.
 
 [Book a call](https://bixaistudio.com/en/contact/)[Message us on WhatsApp](https://wa.me/573166182161?text=Hi%20BixAI%20Studio%2C%20I%27d%20like%20to%20talk%20about%20AI%20for%20my%20business.)

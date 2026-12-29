@@ -26,21 +26,21 @@ De la arquitectura a la IA en producción. Empieza en el paso que necesites: no 
 
     Cómo encajan tus procesos, sistemas y datos, y qué hay que cambiar.
 
-    ](https://bixaistudio.com/es/servicios/#enterprise-architecture)
+    ](https://bixaistudio.com/es/arquitectura-empresarial/)
 2.  [
 
     ### Estrategia y gobernanza de datos
 
     Qué datos importan, quién responde por ellos y si puedes confiar en ellos.
 
-    ](https://bixaistudio.com/es/servicios/#data-governance)
+    ](https://bixaistudio.com/es/gobernanza-datos/)
 3.  [
 
     ### Estrategia, gobernanza y madurez de IA
 
     Dónde se paga la IA, con qué reglas y qué tan lista está tu empresa.
 
-    ](https://bixaistudio.com/es/servicios/#governance-maturity)
+    ](https://bixaistudio.com/es/gobernanza-ia/)
 4.  [
 
     ### Soluciones y productos de IA
@@ -171,6 +171,6 @@ Usamos las medidas que un equipo financiero ya acepta (periodo de recuperación,
 
 ## Hablemos de tu proyecto
 
-Agenda una llamada y cuéntanos qué te gustaría automatizar o predecir.
+Agenda una llamada y cuéntanos qué quieres resolver.
 
 [Agenda una llamada](https://bixaistudio.com/es/contacto/)[Escríbenos por WhatsApp](https://wa.me/573166182161?text=Hola%20BixAI%20Studio%2C%20quiero%20hablar%20sobre%20IA%20para%20mi%20negocio.)

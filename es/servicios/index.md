@@ -50,6 +50,8 @@ Cuando cada área compra su propia tecnología, los sistemas dejan de entenderse
 -   Principios y estándares para las decisiones de tecnología
 -   Proceso de revisión para que los sistemas nuevos encajen
 
+[Ver Arquitectura empresarial](https://bixaistudio.com/es/arquitectura-empresarial/)
+
 Cómo funciona
 
 Partimos de los objetivos del negocio y hablamos con quienes usan los sistemas. Primero dibujamos lo que existe, luego acordamos el destino. Si tu empresa necesita un marco formal, trabajamos con uno como TOGAF.
@@ -64,6 +66,8 @@ Si dos informes dan cifras distintas para la misma pregunta, la IA heredará el 
 -   Responsables y reglas de acceso, privacidad y uso
 -   Catálogo de datos con definiciones compartidas
 -   Controles de calidad y tablero de seguimiento
+
+[Ver Estrategia y gobernanza de datos](https://bixaistudio.com/es/gobernanza-datos/)
 
 Cómo funciona
 
@@ -170,6 +174,6 @@ Ponemos tu información clave en texto claro, agregamos datos estructurados, pub
 
 ## Hablemos de tu proyecto
 
-Agenda una llamada y cuéntanos qué te gustaría automatizar o predecir.
+Agenda una llamada y cuéntanos qué quieres resolver.
 
 [Agenda una llamada](https://bixaistudio.com/es/contacto/)[Escríbenos por WhatsApp](https://wa.me/573166182161?text=Hola%20BixAI%20Studio%2C%20quiero%20hablar%20sobre%20IA%20para%20mi%20negocio.)
