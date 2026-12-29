@@ -31,6 +31,8 @@ En 2018, el banco británico TSB cambió de plataforma y muchos de sus 5,2 millo
 
 Fuente: [Financial Conduct Authority, 2022 (en inglés)](https://www.fca.org.uk/news/press-releases/tsb-fined-48m-operational-resilience-failings)
 
+Siguiente paso: [Estrategia y gobernanza de datos](https://bixaistudio.com/es/gobernanza-datos/)
+
 ¿No sabes en qué paso estás? [Empieza con el diagnóstico de valor en IA.](https://bixaistudio.com/es/diagnostico-ia/)
 
 ## Hablemos de tu proyecto

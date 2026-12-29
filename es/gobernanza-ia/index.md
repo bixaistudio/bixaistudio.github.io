@@ -52,6 +52,8 @@ El primer paso habitual es el Diagnóstico de valor en IA: de 2 a 3 semanas para
 
 [Ver el diagnóstico de valor en IA](https://bixaistudio.com/es/diagnostico-ia/)
 
+Siguiente paso: [Soluciones y productos de IA](https://bixaistudio.com/es/servicios/#ai-solutions)
+
 ## Hablemos de tu proyecto
 
 Agenda una llamada y cuéntanos qué quieres resolver.

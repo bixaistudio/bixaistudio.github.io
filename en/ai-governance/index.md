@@ -52,6 +52,8 @@ The usual first step is the AI Value Assessment: 2 to 3 weeks that find the use 
 
 [See the AI Value Assessment](https://bixaistudio.com/en/ai-assessment/)
 
+Next step: [AI solutions and products](https://bixaistudio.com/en/services/#ai-solutions)
+
 ## Let's talk about your project
 
 Book a call and tell us what you want to solve.

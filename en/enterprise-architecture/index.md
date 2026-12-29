@@ -31,6 +31,8 @@ In 2018, the British bank TSB moved to a new platform, and many of its 5.2 milli
 
 Source: [Financial Conduct Authority, 2022](https://www.fca.org.uk/news/press-releases/tsb-fined-48m-operational-resilience-failings)
 
+Next step: [Data strategy and governance](https://bixaistudio.com/en/data-governance/)
+
 Not sure which step you're at? [Start with the AI Value Assessment.](https://bixaistudio.com/en/ai-assessment/)
 
 ## Let's talk about your project

@@ -37,6 +37,8 @@ Desde 2024, la Superintendencia de Industria y Comercio instruye que los datos p
 
 Fuente: [Circular Externa 002 de 2024](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=161918)
 
+Siguiente paso: [Estrategia, gobernanza y madurez de IA](https://bixaistudio.com/es/gobernanza-ia/)
+
 ¿No sabes en qué paso estás? [Empieza con el diagnóstico de valor en IA.](https://bixaistudio.com/es/diagnostico-ia/)
 
 ## Hablemos de tu proyecto

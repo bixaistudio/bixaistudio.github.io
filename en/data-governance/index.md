@@ -37,6 +37,8 @@ Since 2024, Colombia's data protection authority has instructed that personal da
 
 Source: [Circular Externa 002 of 2024 (in Spanish)](https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=161918)
 
+Next step: [AI Strategy, Governance & Maturity](https://bixaistudio.com/en/ai-governance/)
+
 Not sure which step you're at? [Start with the AI Value Assessment.](https://bixaistudio.com/en/ai-assessment/)
 
 ## Let's talk about your project
