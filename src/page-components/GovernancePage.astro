@@ -61,7 +61,7 @@ const jsonLd = [
         <Card>
           <div class="inner">
             <span class="icon"><Icon name={foundationIcons[i]} size={28} /></span>
-            <h3><a href={`${localePath("solutions", locale)}#${f.service}`}>{f.title}</a></h3>
+            <h3><a href={localePath(f.page, locale)}>{f.title}</a></h3>
             <p>{f.body}</p>
           </div>
         </Card>

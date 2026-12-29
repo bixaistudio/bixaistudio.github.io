@@ -24,9 +24,9 @@ export const en = {
     title: "Four steps, one team",
     intro: "From architecture to AI in production. Start at the step you need: not every company has to take them all.",
     steps: [
-      { id: "enterprise-architecture", name: "Enterprise architecture", body: "How your processes, systems and data fit together, and what needs to change.", services: ["enterprise-architecture"] },
-      { id: "data-governance", name: "Data strategy and governance", body: "Which data matters, who owns it and whether you can trust it.", services: ["data-governance"] },
-      { id: "governance-maturity", name: "AI Strategy, Governance & Maturity", body: "Where AI pays back, under which rules, and how ready your company is.", services: ["ai-governance-maturity"] },
+      { id: "enterprise-architecture", name: "Enterprise architecture", body: "How your processes, systems and data fit together, and what needs to change.", services: ["enterprise-architecture"], page: "architecture" as const },
+      { id: "data-governance", name: "Data strategy and governance", body: "Which data matters, who owns it and whether you can trust it.", services: ["data-governance"], page: "data" as const },
+      { id: "governance-maturity", name: "AI Strategy, Governance & Maturity", body: "Where AI pays back, under which rules, and how ready your company is.", services: ["ai-governance-maturity"], page: "governance" as const },
       { id: "ai-solutions", name: "AI solutions and products", body: "Agents, machine learning, AEO and ConversaIQ, built and running.", services: ["ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"] },
     ],
     help: { question: "Not sure which step you're at?", link: "Start with the AI Value Assessment." },
@@ -138,6 +138,7 @@ export const en = {
       {
         id: "enterprise-architecture",
         title: "Enterprise architecture",
+        pageLink: "See Enterprise architecture",
         outcome: "When each department buys its own technology, systems stop understanding each other and every new project costs more. We show you how your company is put together today, where to take it and in what order.",
         how: "We start from your business goals and talk to the people who use the systems. First we draw what exists, then we agree on the destination. If your company needs a formal framework, we work with one such as TOGAF.",
         deliverables: [
@@ -150,6 +151,7 @@ export const en = {
       {
         id: "data-governance",
         title: "Data strategy and governance",
+        pageLink: "See Data strategy and governance",
         outcome: "If two reports give different figures for the same question, AI will inherit the problem. We help you decide which data the business needs, who owns it and how to keep it reliable.",
         how: "We start with the data behind one important decision or process, not all of it at once. We set owners and rules, test them there, and then extend them to the rest.",
         deliverables: [
@@ -533,12 +535,12 @@ export const en = {
     foundations: [
       {
         title: "Data governance",
-        service: "data-governance",
+        page: "data" as const,
         body: "Who owns each piece of data, how good it must be, who can use it and how it is protected, so your AI works with information you can trust."
       },
       {
         title: "Enterprise architecture",
-        service: "enterprise-architecture",
+        page: "architecture" as const,
         body: "A map of your processes, systems and data, the architecture you want to reach, and the rules for technology decisions. If you need it, with a formal framework such as TOGAF."
       }
     ],
@@ -548,6 +550,38 @@ export const en = {
     startTitle: "How to start",
     startBody: "The usual first step is the AI Value Assessment: 2 to 3 weeks that find the use cases that pay back, with a quick governance check included. From there, we extend into a full engagement on governance, maturity, data or architecture if you need it.",
     startCta: "See the AI Value Assessment"
+  },
+  stepPages: {
+    source: "Source",
+    architecture: {
+      service: "enterprise-architecture",
+      example: {
+        title: "Illustrative example: the order that gets typed three times",
+        body: [
+          "Picture a distributor that grew fast. Sales takes orders in one app, the warehouse copies them into another, and billing types them again into a third. When a customer calls about an order, there are three possible answers.",
+          "Management wants an AI assistant to take that call. But which of the three systems should it believe?",
+          "That's where we'd start: draw the order's path, agree which system has the final word, and connect the other two. The assistant comes next, and it already knows who to ask.",
+        ],
+      },
+      facts: [
+        { title: "A public case", body: "In 2018, the British bank TSB moved to a new platform, and many of its 5.2 million customers had problems. Regulators fined it £48.65 million for failing to organize and control the migration properly.", source: "Financial Conduct Authority, 2022", url: "https://www.fca.org.uk/news/press-releases/tsb-fined-48m-operational-resilience-failings" },
+      ],
+    },
+    data: {
+      service: "data-governance",
+      example: {
+        title: "Illustrative example: what is an active customer?",
+        body: [
+          "Picture a chain of stores that wants to predict which customers it's about to lose. For marketing, an active customer is anyone who bought in the past year. For finance, anyone who bought in the past three months. Nobody is wrong, but nobody has talked about it.",
+          "If a model learns from both lists, it will write off customers who are still buying.",
+          "That's where we'd start: one definition, one person who owns it, and a check that warns when the data doesn't meet it. Only then is the model worth training.",
+        ],
+      },
+      facts: [
+        { title: "A public case", body: "In 2022, the video game software company Unity said bad data from a large customer had damaged the training data for its advertising system. It estimated the impact at about $110 million that year.", source: "Unity earnings call, May 2022", url: "https://equibles.com/stocks/u/calls/2022-q1" },
+        { title: "The rule in Colombia", body: "Since 2024, Colombia's data protection authority has instructed that personal data used in AI must be truthful, complete, accurate and up to date.", source: "Circular Externa 002 of 2024 (in Spanish)", url: "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=161918" },
+      ],
+    },
   },
   footer: {
     tagline: "Practical AI for real businesses.",
@@ -616,6 +650,8 @@ export const en = {
     about: { title: "About | BixAI Studio", description: "Meet the BixAI Studio team and the practical approach we take to putting AI, machine learning and data into real operations." },
     blog: { title: "Blog | BixAI Studio", description: "Stories and practical guides on AI agents, agentic engine optimization and data for businesses in Colombia and Latin America." },
     governance: { title: "AI Strategy, Governance & Maturity | BixAI Studio", description: "AI strategy, governance and maturity consulting in Colombia, plus the data governance and enterprise architecture that AI needs to work." },
+    architecture: { title: "Enterprise architecture | BixAI Studio", description: "Enterprise architecture consulting in Colombia: a map of your processes, systems and data, a target architecture and a roadmap, so AI can work." },
+    data: { title: "Data strategy and governance | BixAI Studio", description: "Data strategy and governance consulting in Colombia: owners, rules, a data catalog and quality controls, for reliable data that is ready for AI." },
     contact: { title: "Contact | BixAI Studio", description: "Contact BixAI Studio by WhatsApp, email or form. Tell us about your business and what you want to automate with artificial intelligence." },
   },
 } satisfies Dictionary;

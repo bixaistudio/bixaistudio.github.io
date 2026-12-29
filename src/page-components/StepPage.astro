@@ -1,0 +1,85 @@
+---
+// Page for one step of the flow (enterprise architecture; data strategy and governance).
+// The service text is the same entry the Services page shows, so the two never disagree.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaBand from "../components/ui/CtaBand.astro";
+import { localePath, site, t, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+  routeKey: "architecture" | "data";
+}
+const { locale, routeKey } = Astro.props;
+const dict = t(locale);
+const page = dict.stepPages[routeKey];
+const service = dict.solutions.pillars.find((p) => p.id === page.service)!;
+const meta = dict.meta[routeKey];
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    description: meta.description,
+    url: `${site.url}${localePath(routeKey, locale)}`,
+    areaServed: { "@type": "Country", name: "Colombia" },
+    provider: { "@type": "Organization", name: "BixAI Studio", url: site.url },
+  },
+];
+---
+
+<BaseLayout locale={locale} routeKey={routeKey} title={meta.title} description={meta.description} jsonLd={jsonLd}>
+  <header class="page-head container">
+    <h1>{service.title}</h1>
+    <p class="lead">{service.outcome}</p>
+  </header>
+
+  <section class="block container" aria-labelledby="step-example">
+    <div class="example">
+      <h2 id="step-example">{page.example.title}</h2>
+      {page.example.body.map((p) => <p>{p}</p>)}
+    </div>
+  </section>
+
+  <section class="block container" aria-labelledby="step-deliverables">
+    <h2 id="step-deliverables">{dict.solutions.deliverablesLabel}</h2>
+    <ul class="deliverables">{service.deliverables.map((d) => <li>{d}</li>)}</ul>
+  </section>
+
+  <section class="block container" aria-labelledby="step-how">
+    <h2 id="step-how">{dict.solutions.howLabel}</h2>
+    <p>{service.how}</p>
+  </section>
+
+  {page.facts.map((f, i) => (
+    <section class="block container" aria-labelledby={`step-fact-${i}`}>
+      <h2 id={`step-fact-${i}`}>{f.title}</h2>
+      <p>{f.body}</p>
+      <p class="source">{dict.stepPages.source}: <a href={f.url} rel="noopener">{f.source}</a></p>
+    </section>
+  ))}
+
+  <section class="block container" aria-label={dict.nav.start}>
+    <p>{dict.flow.help.question} <a class="strong" href={localePath("assessment", locale)}>{dict.flow.help.link}</a></p>
+  </section>
+
+  <CtaBand locale={locale}
+    heading={dict.home.ctaBand.title}
+    body={dict.home.ctaBand.body}
+    href={localePath("contact", locale)}
+    label={dict.cta.primary}
+  />
+</BaseLayout>
+
+<style>
+  .page-head { padding-block: var(--space-8) var(--space-4); display: grid; gap: var(--space-3); }
+  .page-head > *, .block > * { max-width: 48rem; }
+  h1, h2, p { margin: 0; }
+  h1 { overflow-wrap: anywhere; }
+  .lead { color: var(--text-muted); font-size: var(--step-1); }
+  .block { padding-block: var(--space-5); display: grid; gap: var(--space-4); }
+  h2 { font-size: var(--step-2); }
+  .example { display: grid; gap: var(--space-4); padding: var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+  .deliverables { margin: 0; padding-inline-start: var(--space-5); display: grid; gap: var(--space-2); }
+  .source { color: var(--text-muted); font-size: var(--step--1); }
+  .source a, .strong { color: var(--accent-a); font-weight: 600; }
+</style>

@@ -4,11 +4,12 @@ import { localePath, t, type Locale } from "../i18n";
 
 interface Props {
   locale: Locale;
-  /** Page that holds the step sections; empty when they are on this same page. */
+  /** Services page address, given from other pages: a step with its own page opens it, the rest open their Services section. Empty on Services itself, where every card jumps down. */
   base?: string;
 }
 const { locale, base = "" } = Astro.props;
 const f = t(locale).flow;
+const href = (s: (typeof f.steps)[number]) => (base && "page" in s && s.page ? localePath(s.page, locale) : `${base}#${s.id}`);
 ---
 
 <section id="flow" class="flow container" aria-labelledby="flow-title">
@@ -20,7 +21,7 @@ const f = t(locale).flow;
   <ol role="list">
     {f.steps.map((s, i) => (
       <li>
-        <a href={`${base}#${s.id}`}>
+        <a href={href(s)}>
           <span class="num" aria-hidden="true">{i + 1}</span>
           <h3>{s.name}</h3>
           <p>{s.body}</p>

@@ -12,7 +12,8 @@
         "http://127.0.0.1:4322/en/blog/agentic-engine-optimization/",
         "http://127.0.0.1:4322/en/blog/how-to-measure-aeo/",
         "http://127.0.0.1:4322/en/blog/money-laundering-with-ai/",
-        "http://127.0.0.1:4322/en/ai-governance/"
+        "http://127.0.0.1:4322/en/ai-governance/",
+        "http://127.0.0.1:4322/es/arquitectura-empresarial/"
       ],
       "numberOfRuns": 3,
       "settings": {

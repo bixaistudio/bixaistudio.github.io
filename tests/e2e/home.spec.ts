@@ -4,6 +4,7 @@ const data = {
   en: {
     steps: ["Enterprise architecture", "Data strategy and governance", "AI Strategy, Governance & Maturity", "AI solutions and products"],
     services: "/en/services/",
+    pages: ["/en/enterprise-architecture/", "/en/data-governance/", "/en/ai-governance/"],
     cta: "Book a call",
     contact: "/en/contact/",
     assessment: "/en/ai-assessment/",
@@ -15,6 +16,7 @@ const data = {
   es: {
     steps: ["Arquitectura empresarial", "Estrategia y gobernanza de datos", "Estrategia, gobernanza y madurez de IA", "Soluciones y productos de IA"],
     services: "/es/servicios/",
+    pages: ["/es/arquitectura-empresarial/", "/es/gobernanza-datos/", "/es/gobernanza-ia/"],
     cta: "Agenda una llamada",
     contact: "/es/contacto/",
     assessment: "/es/diagnostico-ia/",
@@ -37,11 +39,11 @@ for (const locale of ["en", "es"] as const) {
       await expect(page.locator("h1")).toHaveCount(1);
     });
 
-    test("four numbered steps in order, each linking to its Services section", async ({ page }) => {
+    test("four numbered steps in order; each opens its page, and solutions its Services section", async ({ page }) => {
       const cards = page.locator("#flow ol > li a");
       await expect(page.locator("#flow ol > li h3")).toHaveText([...d.steps]);
       const hrefs = await cards.evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-      expect(hrefs).toEqual(["enterprise-architecture", "data-governance", "governance-maturity", "ai-solutions"].map((id) => `${d.services}#${id}`));
+      expect(hrefs).toEqual([...d.pages, `${d.services}#ai-solutions`]);
     });
 
     test("the flow offers the assessment to visitors who don't know their step", async ({ page }) => {

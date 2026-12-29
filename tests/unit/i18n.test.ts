@@ -227,6 +227,24 @@ describe("design phase 2 copy", () => {
   });
 });
 
+describe("pages for the first two steps: copy", () => {
+  it("routes", () => {
+    expect(localePath("architecture", "es")).toBe("/es/arquitectura-empresarial/");
+    expect(localePath("architecture", "en")).toBe("/en/enterprise-architecture/");
+    expect(localePath("data", "es")).toBe("/es/gobernanza-datos/");
+    expect(localePath("data", "en")).toBe("/en/data-governance/");
+  });
+  it("examples are labelled as illustrative and never claim a client", () => {
+    for (const [d, label, open, client] of [[es, /^Ejemplo ilustrativo: /, /^Imagina /, /nuestro cliente|un cliente nuestro/i], [en, /^Illustrative example: /, /^Picture /, /our client|a client of ours/i]] as const)
+      for (const p of [d.stepPages.architecture, d.stepPages.data]) {
+        expect(p.example.title).toMatch(label);
+        expect(p.example.body[0]).toMatch(open);
+        expect(p.example.body).toHaveLength(3);
+        expect(JSON.stringify(p)).not.toMatch(client);
+      }
+  });
+});
+
 describe("four-step flow: search text and assessment extra", () => {
   it("home description and About intro cover architecture, data, AI governance and solutions", () => {
     for (const s of [es.meta.home.description, es.about.intro]) for (const w of [/arquitectura/, /datos/, /gobernanza de (tu|su) IA/, /soluciones/]) expect(s).toMatch(w);

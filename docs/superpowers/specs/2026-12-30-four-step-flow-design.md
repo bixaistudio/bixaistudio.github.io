@@ -14,4 +14,7 @@
 
 **Approaches.** One path with four cards (chosen); a third pillar (rejected: sells data and architecture apart from AI); keeping two pillars with extra links (rejected: doesn't fix the structure).
 
-**Next (PR 2).** Own pages for Enterprise Architecture and for Data Strategy & Governance; home cards then open each step's page.
+**PR 2: own pages for steps 1 and 2.** `/es/arquitectura-empresarial/`, `/en/enterprise-architecture/`, `/es/gobernanza-datos/`, `/en/data-governance/`, all from `src/page-components/StepPage.astro`.
+- Home cards 1 to 3 open the step's page; card 4 opens the Services section. On Services every card still jumps to its section, and sections 1 to 3 link to their page.
+- Each page has an invented example, approved by the owner on condition that it is labelled "Ejemplo ilustrativo" / "Illustrative example" and never presented as a client.
+- Public facts link to the source that was read: FCA press release (TSB, 2022), Unity's earnings call (May 2022), SIC Circular Externa 002 of 2024. Gartner's "60% of AI projects" was left out because its page could not be read.

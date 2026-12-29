@@ -35,10 +35,10 @@ for (const c of cases) {
     });
 
     for (const width of [1280, 390]) {
-      test(`${width}px: home steps land on their Services section, clear of the sticky header`, async ({ page }) => {
+      test(`${width}px: the step cards land on their section, clear of the sticky header`, async ({ page }) => {
         await page.setViewportSize({ width, height: 800 });
         for (const [i, id] of steps.entries()) {
-          await page.goto(c.home);
+          await page.goto(c.path);
           await page.locator("#flow ol a").nth(i).click();
           await expect(page).toHaveURL(new RegExp(`${c.path}#${id}$`));
           const gap = () => page.evaluate((n) => {

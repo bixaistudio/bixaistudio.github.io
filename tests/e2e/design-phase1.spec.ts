@@ -57,6 +57,7 @@ const aligned = [
   { path: "/en/use-cases/", content: "main ul.grid > li" },
   { path: "/es/gobernanza-ia/", content: "main .grid > *" },
   { path: "/es/servicios/", content: "main #flow ol > li" },
+  { path: "/es/arquitectura-empresarial/", content: "main section h2" },
   { path: "/en/services/", content: "main section.pillar" },
 ] as const;
 for (const a of aligned) {

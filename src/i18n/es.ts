@@ -24,9 +24,9 @@ export const es = {
     title: "Cuatro pasos, un solo equipo",
     intro: "De la arquitectura a la IA en producción. Empieza en el paso que necesites: no todas las empresas tienen que recorrerlos todos.",
     steps: [
-      { id: "enterprise-architecture", name: "Arquitectura empresarial", body: "Cómo encajan tus procesos, sistemas y datos, y qué hay que cambiar.", services: ["enterprise-architecture"] },
-      { id: "data-governance", name: "Estrategia y gobernanza de datos", body: "Qué datos importan, quién responde por ellos y si puedes confiar en ellos.", services: ["data-governance"] },
-      { id: "governance-maturity", name: "Estrategia, gobernanza y madurez de IA", body: "Dónde se paga la IA, con qué reglas y qué tan lista está tu empresa.", services: ["ai-governance-maturity"] },
+      { id: "enterprise-architecture", name: "Arquitectura empresarial", body: "Cómo encajan tus procesos, sistemas y datos, y qué hay que cambiar.", services: ["enterprise-architecture"], page: "architecture" as const },
+      { id: "data-governance", name: "Estrategia y gobernanza de datos", body: "Qué datos importan, quién responde por ellos y si puedes confiar en ellos.", services: ["data-governance"], page: "data" as const },
+      { id: "governance-maturity", name: "Estrategia, gobernanza y madurez de IA", body: "Dónde se paga la IA, con qué reglas y qué tan lista está tu empresa.", services: ["ai-governance-maturity"], page: "governance" as const },
       { id: "ai-solutions", name: "Soluciones y productos de IA", body: "Agentes, aprendizaje automático, AEO y ConversaIQ, construidos y funcionando.", services: ["ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"] },
     ],
     help: { question: "¿No sabes en qué paso estás?", link: "Empieza con el diagnóstico de valor en IA." },
@@ -138,6 +138,7 @@ export const es = {
       {
         id: "enterprise-architecture",
         title: "Arquitectura empresarial",
+        pageLink: "Ver Arquitectura empresarial",
         outcome: "Cuando cada área compra su propia tecnología, los sistemas dejan de entenderse y cada proyecto nuevo cuesta más. Te mostramos cómo está armada tu empresa hoy, a dónde conviene llevarla y en qué orden.",
         how: "Partimos de los objetivos del negocio y hablamos con quienes usan los sistemas. Primero dibujamos lo que existe, luego acordamos el destino. Si tu empresa necesita un marco formal, trabajamos con uno como TOGAF.",
         deliverables: [
@@ -150,6 +151,7 @@ export const es = {
       {
         id: "data-governance",
         title: "Estrategia y gobernanza de datos",
+        pageLink: "Ver Estrategia y gobernanza de datos",
         outcome: "Si dos informes dan cifras distintas para la misma pregunta, la IA heredará el problema. Te ayudamos a decidir qué datos necesita el negocio, quién responde por ellos y cómo mantenerlos confiables.",
         how: "Empezamos por los datos de una decisión o un proceso importante, no por todos a la vez. Definimos responsables y reglas, los ponemos a prueba allí y luego los extendemos al resto.",
         deliverables: [
@@ -533,12 +535,12 @@ export const es = {
     foundations: [
       {
         title: "Gobernanza de datos",
-        service: "data-governance",
+        page: "data" as const,
         body: "Quién responde por cada dato, qué calidad debe tener, quién puede usarlo y cómo se protege, para que tu IA trabaje con información confiable."
       },
       {
         title: "Arquitectura empresarial",
-        service: "enterprise-architecture",
+        page: "architecture" as const,
         body: "Un mapa de tus procesos, sistemas y datos, la arquitectura a la que quieres llegar y las reglas para decidir sobre tecnología. Si lo necesitas, con un marco formal como TOGAF."
       }
     ],
@@ -548,6 +550,38 @@ export const es = {
     startTitle: "Cómo empezar",
     startBody: "El primer paso habitual es el Diagnóstico de valor en IA: de 2 a 3 semanas para encontrar los casos de uso que se pagan, con una revisión rápida de gobernanza incluida. Desde ahí, ampliamos a un trabajo completo de gobernanza, madurez, datos o arquitectura si lo necesitas.",
     startCta: "Ver el diagnóstico de valor en IA"
+  },
+  stepPages: {
+    source: "Fuente",
+    architecture: {
+      service: "enterprise-architecture",
+      example: {
+        title: "Ejemplo ilustrativo: el pedido que se escribe tres veces",
+        body: [
+          "Imagina una distribuidora que creció rápido. Ventas toma los pedidos en una aplicación, bodega los copia en otra y facturación los vuelve a escribir en una tercera. Cuando un cliente llama a preguntar por su pedido, hay tres respuestas posibles.",
+          "La gerencia quiere un asistente de IA que responda esa llamada. Pero ¿a cuál de los tres sistemas le va a creer?",
+          "Por ahí empezaríamos: dibujar el recorrido del pedido, acordar qué sistema tiene la última palabra y conectar los otros dos. El asistente viene después, y ya sabe a quién preguntarle.",
+        ],
+      },
+      facts: [
+        { title: "Un caso público", body: "En 2018, el banco británico TSB cambió de plataforma y muchos de sus 5,2 millones de clientes tuvieron problemas. Los reguladores lo multaron con 48,65 millones de libras por no organizar ni controlar bien la migración.", source: "Financial Conduct Authority, 2022 (en inglés)", url: "https://www.fca.org.uk/news/press-releases/tsb-fined-48m-operational-resilience-failings" },
+      ],
+    },
+    data: {
+      service: "data-governance",
+      example: {
+        title: "Ejemplo ilustrativo: ¿qué es un cliente activo?",
+        body: [
+          "Imagina una cadena de tiendas que quiere predecir qué clientes está por perder. Para mercadeo, un cliente activo es quien compró en el último año. Para finanzas, quien compró en los últimos tres meses. Nadie se equivoca, pero nadie lo ha hablado.",
+          "Si un modelo aprende de las dos listas, dará por perdidos a clientes que siguen comprando.",
+          "Por ahí empezaríamos: una sola definición, una persona responsable de ella y un control que avise cuando los datos no la cumplan. Solo entonces vale la pena entrenar el modelo.",
+        ],
+      },
+      facts: [
+        { title: "Un caso público", body: "En 2022, Unity, la empresa de software para videojuegos, contó que había usado datos defectuosos de un cliente grande para entrenar su sistema de publicidad. Estimó el impacto en unos 110 millones de dólares ese año.", source: "presentación de resultados de Unity, mayo de 2022 (en inglés)", url: "https://equibles.com/stocks/u/calls/2022-q1" },
+        { title: "La regla en Colombia", body: "Desde 2024, la Superintendencia de Industria y Comercio instruye que los datos personales usados en IA sean veraces, completos, exactos y actualizados.", source: "Circular Externa 002 de 2024", url: "https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=161918" },
+      ],
+    },
   },
   footer: {
     tagline: "IA práctica para negocios reales.",
@@ -616,6 +650,8 @@ export const es = {
     about: { title: "Nosotros | BixAI Studio", description: "Conoce al equipo de BixAI Studio y el enfoque práctico con el que llevamos la IA, el machine learning y los datos a operaciones reales." },
     blog: { title: "Blog | BixAI Studio", description: "Historias y guías prácticas sobre agentes de IA, optimización agéntica y datos para empresas de Colombia y Latinoamérica." },
     governance: { title: "Estrategia, gobernanza y madurez de IA | BixAI Studio", description: "Consultoría en estrategia, gobernanza y madurez de IA en Colombia, con gobernanza de datos y arquitectura empresarial para que la IA funcione." },
+    architecture: { title: "Arquitectura empresarial | BixAI Studio", description: "Consultoría en arquitectura empresarial en Colombia: mapa de procesos, sistemas y datos, arquitectura objetivo y hoja de ruta para que la IA funcione." },
+    data: { title: "Estrategia y gobernanza de datos | BixAI Studio", description: "Consultoría en estrategia y gobernanza de datos en Colombia: responsables, reglas, catálogo y controles de calidad para datos confiables y listos para la IA." },
     contact: { title: "Contacto | BixAI Studio", description: "Contacta a BixAI Studio por WhatsApp, correo o formulario. Cuéntanos sobre tu negocio y qué quieres automatizar con inteligencia artificial." },
   } as Record<RouteKey, { title: string; description: string }>,
 };

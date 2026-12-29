@@ -12,7 +12,9 @@ export type RouteKey =
   | "about"
   | "contact"
   | "blog"
-  | "governance";
+  | "governance"
+  | "architecture"
+  | "data";
 
 export const locales: Locale[] = ["es", "en"];
 export const defaultLocale: Locale = "es";
@@ -54,6 +56,8 @@ export const routes: Record<RouteKey, Record<Locale, string>> = {
   contact: { es: "contacto", en: "contact" },
   blog: { es: "blog", en: "blog" },
   governance: { es: "gobernanza-ia", en: "ai-governance" },
+  architecture: { es: "arquitectura-empresarial", en: "enterprise-architecture" },
+  data: { es: "gobernanza-datos", en: "data-governance" },
 };
 
 export function localePath(key: RouteKey, locale: Locale): string {
