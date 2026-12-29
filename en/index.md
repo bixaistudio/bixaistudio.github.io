@@ -113,6 +113,13 @@ The team that builds your AI also helps you govern it, so the advice is practica
     ](https://bixaistudio.com/en/ai-governance/)
 -   [
 
+    #### Data and architecture for AI
+
+    Data governance and enterprise architecture: the base your AI needs to work.
+
+    ](https://bixaistudio.com/en/ai-governance/#foundations)
+-   [
+
     #### AI assessment
 
     A 2 to 3 week assessment that finds the use cases that pay back. It can include an agent-visibility review.

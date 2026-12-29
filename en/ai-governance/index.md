@@ -16,18 +16,32 @@ Priorities, an operating model and indicators to plan and track your AI initiati
 
 ### AI governance framework
 
-Policies, owners, data quality, risk management and responsible use, written for how your company actually works.
+Policies, owners, risk management and responsible use, written for how your company actually works.
 
 ### AI maturity assessment
 
 Where you stand on data, people, processes and technology, step by step, so you know what to strengthen first.
+
+## What your AI stands on
+
+An AI project stalls when nobody owns the data or the systems don't talk to each other. So we work on that base too.
+
+### Data governance
+
+Who owns each piece of data, how good it must be, who can use it and how it is protected, so your AI works with information you can trust.
+
+### Enterprise architecture
+
+A map of your processes, systems and data, the architecture you want to reach, and the rules for technology decisions. If you need it, with a formal framework such as TOGAF.
 
 ## Typical deliverables
 
 -   Data and AI maturity assessment and prioritized opportunity map
 -   Data, ML and AI strategy and roadmap aligned to business goals
 -   Operating model: roles, teams, processes and change management
--   Data and AI governance framework: policies, owners, data quality, risk management and responsible use
+-   AI governance framework: policies, owners, risk management and responsible use
+-   Data governance framework: owners, quality, access, privacy and a data catalog
+-   Enterprise architecture: current map, target architecture, principles and roadmap
 -   Indicators and dashboards to plan and track initiatives
 
 ## Practical, not just on paper

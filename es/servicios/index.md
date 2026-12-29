@@ -8,7 +8,7 @@ Dos pilares: soluciones de IA que construimos y operamos, y consultoría en estr
 
 [¿No sabes qué servicio necesitas? Empieza con el diagnóstico de valor en IA.](https://bixaistudio.com/es/diagnostico-ia/)
 
-[Soluciones de IAAgentes, sistemas multiagente, aprendizaje automático, datos y MLOps, y AEO: los construimos y los operamos contigo.Ver servicios](https://bixaistudio.com/es/servicios/#ai-solutions) [Estrategia, gobernanza y madurez de IAEstrategia, gobernanza, madurez y diagnóstico: descubre dónde se paga la IA, úsala con reglas claras y conoce en qué nivel estás.Ver servicios](https://bixaistudio.com/es/servicios/#governance-maturity)
+[Soluciones de IAAgentes, sistemas multiagente, aprendizaje automático, datos y MLOps, y AEO: los construimos y los operamos contigo.Ver servicios](https://bixaistudio.com/es/servicios/#ai-solutions) [Estrategia, gobernanza y madurez de IAEstrategia, gobernanza, madurez y diagnóstico, más la gobernanza de datos y la arquitectura empresarial que la IA necesita.Ver servicios](https://bixaistudio.com/es/servicios/#governance-maturity)
 
 ## Soluciones de IA
 
@@ -100,7 +100,9 @@ Convertimos los datos y la IA en insumos confiables para la planeación de tu or
 -   Diagnóstico de madurez en datos e IA y mapa de oportunidades priorizadas
 -   Estrategia y hoja de ruta de datos, ML e IA alineada a los objetivos del negocio
 -   Modelo operativo: roles, equipos, procesos y gestión del cambio
--   Marco de gobernanza de datos e IA: políticas, responsables, calidad de datos, gestión de riesgos y uso responsable
+-   Marco de gobernanza de IA: políticas, responsables, gestión de riesgos y uso responsable
+-   Marco de gobernanza de datos: responsables, calidad, acceso, privacidad y catálogo de datos
+-   Arquitectura empresarial: mapa actual, arquitectura objetivo, principios y hoja de ruta
 -   Indicadores y tableros para planear y dar seguimiento a las iniciativas
 
 [Ver Estrategia, gobernanza y madurez de IA](https://bixaistudio.com/es/gobernanza-ia/)

@@ -18,7 +18,7 @@ Spanish summary: Construimos agentes de IA, aprendizaje automático y soluciones
 - [About](https://bixaistudio.com/en/about/index.md): Meet the BixAI Studio team and the practical approach we take to putting AI, machine learning and data into real operations.
 - [Contact](https://bixaistudio.com/en/contact/index.md): Contact BixAI Studio by WhatsApp, email or form. Tell us about your business and what you want to automate with artificial intelligence.
 - [Blog](https://bixaistudio.com/en/blog/index.md): Stories and practical guides on AI agents, agentic engine optimization and data for businesses in Colombia and Latin America.
-- [AI Strategy, Governance & Maturity](https://bixaistudio.com/en/ai-governance/index.md): AI strategy, governance and maturity consulting in Colombia: a roadmap, policies, owners, risk and responsible use, and a maturity assessment.
+- [AI Strategy, Governance & Maturity](https://bixaistudio.com/en/ai-governance/index.md): AI strategy, governance and maturity consulting in Colombia, plus the data governance and enterprise architecture that AI needs to work.
 
 ### Blog
 
@@ -40,7 +40,7 @@ Spanish summary: Construimos agentes de IA, aprendizaje automático y soluciones
 - [Nosotros](https://bixaistudio.com/es/nosotros/index.md): Conoce al equipo de BixAI Studio y el enfoque práctico con el que llevamos la IA, el machine learning y los datos a operaciones reales.
 - [Contacto](https://bixaistudio.com/es/contacto/index.md): Contacta a BixAI Studio por WhatsApp, correo o formulario. Cuéntanos sobre tu negocio y qué quieres automatizar con inteligencia artificial.
 - [Blog](https://bixaistudio.com/es/blog/index.md): Historias y guías prácticas sobre agentes de IA, optimización agéntica y datos para empresas de Colombia y Latinoamérica.
-- [Estrategia, gobernanza y madurez de IA](https://bixaistudio.com/es/gobernanza-ia/index.md): Consultoría en estrategia, gobernanza y madurez de IA en Colombia: hoja de ruta, políticas, responsables, riesgos y un diagnóstico de madurez.
+- [Estrategia, gobernanza y madurez de IA](https://bixaistudio.com/es/gobernanza-ia/index.md): Consultoría en estrategia, gobernanza y madurez de IA en Colombia, con gobernanza de datos y arquitectura empresarial para que la IA funcione.
 
 ### Blog
 
