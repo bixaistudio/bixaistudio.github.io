@@ -228,6 +228,10 @@ describe("design phase 2 copy", () => {
 });
 
 describe("four-step flow: search text and assessment extra", () => {
+  it("home description and About intro cover architecture, data, AI governance and solutions", () => {
+    for (const s of [es.meta.home.description, es.about.intro]) for (const w of [/arquitectura/, /datos/, /gobernanza de (tu|su) IA/, /soluciones/]) expect(s).toMatch(w);
+    for (const s of [en.meta.home.description, en.about.intro]) for (const w of [/architecture/, /data/, /AI strategy and governance/, /solutions/]) expect(s).toMatch(w);
+  });
   it("the Services description names every step, in both languages, and says where to start", () => {
     for (const w of ["Arquitectura empresarial", "gobernanza de datos", "madurez de IA", "soluciones de IA", "empieza en el paso que necesites"]) expect(es.meta.solutions.description).toContain(w);
     for (const w of ["Enterprise architecture", "data governance", "AI strategy, governance & maturity", "AI solutions", "start at the step you need"]) expect(en.meta.solutions.description).toContain(w);

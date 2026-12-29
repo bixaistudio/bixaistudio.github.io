@@ -467,7 +467,7 @@ export const es = {
   about: {
     title: "Nosotros",
     heading: "Un solo equipo construye tu IA y te ayuda a gobernarla",
-    intro: "En BixAI Studio creemos que la inteligencia artificial debe dar resultados medibles en la operación diaria. Estamos en Bogotá. Construimos soluciones de IA y aprendizaje automático, y ayudamos a las empresas a gobernar su IA y a crecer en madurez, en Colombia y Latinoamérica, de forma práctica y adaptada a su realidad.",
+    intro: "En BixAI Studio creemos que la inteligencia artificial debe dar resultados medibles en la operación diaria. Estamos en Bogotá. Ayudamos a las empresas a ordenar su arquitectura y sus datos, a definir la estrategia y la gobernanza de su IA, y a construir y operar las soluciones, en Colombia y Latinoamérica, de forma práctica y adaptada a su realidad.",
     values: [
       { title: "Experiencia real", body: "Hemos implementado soluciones de IA para clientes de centros de contacto, fintech y educación en línea, no solo demos de laboratorio." },
       { title: "Respaldo tecnológico", body: "Construimos sobre infraestructura de AWS, con las prácticas de seguridad y escalabilidad que exige una operación real." },
@@ -605,7 +605,7 @@ export const es = {
   },
   meta: {
     whatsapp: { title: "Asistente de WhatsApp: ¿se paga? | BixAI Studio", description: "Ingresa una cotización y mira qué proporción de contactos de WhatsApp y chat debe resolver un asistente de IA para pagarse. Pruébalo con un piloto." },
-    home: { title: "BixAI Studio | Soluciones de IA y estrategia, gobernanza y madurez de IA", description: "Construimos agentes de IA, aprendizaje automático y soluciones de datos, y ayudamos a planear, gobernar y hacer crecer tu IA, en Colombia y Latinoamérica." },
+    home: { title: "BixAI Studio | Soluciones de IA y estrategia, gobernanza y madurez de IA", description: "Ordenamos tu arquitectura y tus datos, definimos la estrategia y gobernanza de tu IA, y construimos las soluciones, en Colombia y Latinoamérica." },
     solutions: { title: "Servicios | BixAI Studio", description: "Arquitectura empresarial, gobernanza de datos, estrategia, gobernanza y madurez de IA, y soluciones de IA: empieza en el paso que necesites." },
     assessment: { title: "Diagnóstico de valor en IA | BixAI Studio", description: "Un diagnóstico de alcance fijo, de 2 a 3 semanas, que identifica los casos de uso de IA que se pagan, con caso de negocio y hoja de ruta." },
     conversaiq: { title: "ConversaIQ | Llamadas, chat y correo | BixAI Studio", description: "Audita automáticamente el cumplimiento y la calidad de llamadas, chats y correos, con una matriz propia por campaña y cola de revisión humana." },

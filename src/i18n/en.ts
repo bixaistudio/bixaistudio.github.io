@@ -467,7 +467,7 @@ export const en = {
   about: {
     title: "About",
     heading: "One team builds your AI and helps you govern it",
-    intro: "At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We are based in Bogotá. We build AI and machine learning solutions and help companies govern their AI and grow their AI maturity, across Colombia and Latin America, in a way that is practical and fits their reality.",
+    intro: "At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We are based in Bogotá. We help companies organize their architecture and data, set their AI strategy and governance, and build and run the solutions, across Colombia and Latin America, in a way that is practical and fits their reality.",
     values: [
       { title: "Real experience", body: "We've implemented AI solutions for contact center, fintech and e-learning clients, not just lab demos." },
       { title: "Technology backing", body: "We build on AWS infrastructure, with the security and scalability practices a real operation demands." },
@@ -605,7 +605,7 @@ export const en = {
   },
   meta: {
     whatsapp: { title: "WhatsApp assistant: does it pay off? | BixAI Studio", description: "Enter a quote and see what share of WhatsApp and chat contacts an AI assistant must resolve to pay off. Then test it with a 4 to 6 week pilot." },
-    home: { title: "BixAI Studio | AI solutions and AI strategy, governance & maturity", description: "We build AI agents, machine learning and data solutions, and help companies plan, govern and mature their AI, in Colombia and Latin America." },
+    home: { title: "BixAI Studio | AI solutions and AI strategy, governance & maturity", description: "We organize your architecture and data, set your AI strategy and governance, and build the AI solutions, in Colombia and Latin America." },
     solutions: { title: "Services | BixAI Studio", description: "Enterprise architecture, data governance, AI strategy, governance & maturity, and AI solutions: start at the step you need." },
     assessment: { title: "AI Value Assessment | BixAI Studio", description: "A fixed-scope assessment of 2 to 3 weeks that finds the AI use cases that pay back, with a business case and a roadmap." },
     conversaiq: { title: "ConversaIQ | Calls, chat and email | BixAI Studio", description: "ConversaIQ automatically audits compliance and quality on calls, chats and emails, with a matrix for each campaign and a human review queue." },
