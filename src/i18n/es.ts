@@ -29,6 +29,7 @@ export const es = {
       { id: "governance-maturity", name: "Estrategia, gobernanza y madurez de IA", body: "Dónde se paga la IA, con qué reglas y qué tan lista está tu empresa.", services: ["ai-governance-maturity"], page: "governance" as const },
       { id: "ai-solutions", name: "Soluciones y productos de IA", body: "Agentes, aprendizaje automático, AEO y ConversaIQ, construidos y funcionando.", services: ["ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"] },
     ],
+    next: "Siguiente paso",
     help: { question: "¿No sabes en qué paso estás?", link: "Empieza con el diagnóstico de valor en IA." },
   },
   home: {

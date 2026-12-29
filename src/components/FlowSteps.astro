@@ -1,15 +1,16 @@
 ---
 // The client's path in four steps. Shown on the home page and at the top of Services, so both always agree.
 import { localePath, t, type Locale } from "../i18n";
+import { stepHref } from "../lib/flow";
 
 interface Props {
   locale: Locale;
-  /** Services page address, given from other pages: a step with its own page opens it, the rest open their Services section. Empty on Services itself, where every card jumps down. */
-  base?: string;
+  /** On Services itself every card jumps down to its section; elsewhere it opens the step's page. */
+  onServices?: boolean;
 }
-const { locale, base = "" } = Astro.props;
+const { locale, onServices = false } = Astro.props;
 const f = t(locale).flow;
-const href = (s: (typeof f.steps)[number]) => (base && "page" in s && s.page ? localePath(s.page, locale) : `${base}#${s.id}`);
+const href = (s: (typeof f.steps)[number]) => (onServices ? `#${s.id}` : stepHref(s, locale));
 ---
 
 <section id="flow" class="flow container" aria-labelledby="flow-title">
@@ -25,7 +26,7 @@ const href = (s: (typeof f.steps)[number]) => (base && "page" in s && s.page ? l
           <span class="num" aria-hidden="true">{i + 1}</span>
           <h3>{s.name}</h3>
           <p>{s.body}</p>
-          <span aria-hidden="true" class="go">{base ? "→" : "↓"}</span>
+          <span aria-hidden="true" class="go">{onServices ? "↓" : "→"}</span>
         </a>
       </li>
     ))}

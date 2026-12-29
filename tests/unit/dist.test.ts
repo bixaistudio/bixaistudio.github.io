@@ -450,6 +450,20 @@ describe("pages for the first two steps", () => {
       expect(ld.find((x: any) => x["@type"] === "Service")).toMatchObject({ name: h1, url: `https://bixaistudio.com/${u}/` });
     });
   }
+  it("each step's page ends with a link to the next step", () => {
+    for (const [u, href, label] of [
+      ["es/arquitectura-empresarial", "/es/gobernanza-datos/", "Siguiente paso: Estrategia y gobernanza de datos"],
+      ["es/gobernanza-datos", "/es/gobernanza-ia/", "Siguiente paso: Estrategia, gobernanza y madurez de IA"],
+      ["es/gobernanza-ia", "/es/servicios/#ai-solutions", "Siguiente paso: Soluciones y productos de IA"],
+      ["en/enterprise-architecture", "/en/data-governance/", "Next step: Data strategy and governance"],
+      ["en/data-governance", "/en/ai-governance/", "Next step: AI Strategy, Governance & Maturity"],
+      ["en/ai-governance", "/en/services/#ai-solutions", "Next step: AI solutions and products"],
+    ] as const) {
+      const link = read(join(DIST, u, "index.html")).match(/<p class="next-step"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? "";
+      expect(link, u).toContain(`href="${href}"`);
+      expect(decodeEntities(link.replace(/<span aria-hidden="true"[^>]*>→<\/span>/, "").replace(/<[^>]+>/g, "")).trim(), u).toBe(label);
+    }
+  });
   it("each Services section links to its step's page", () => {
     for (const [s, hrefs] of [["es/servicios", ["/es/arquitectura-empresarial/", "/es/gobernanza-datos/", "/es/gobernanza-ia/"]], ["en/services", ["/en/enterprise-architecture/", "/en/data-governance/", "/en/ai-governance/"]]] as const) {
       const main = read(join(DIST, s, "index.html")).match(/<main[\s\S]*<\/main>/)![0];

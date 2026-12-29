@@ -29,6 +29,7 @@ export const en = {
       { id: "governance-maturity", name: "AI Strategy, Governance & Maturity", body: "Where AI pays back, under which rules, and how ready your company is.", services: ["ai-governance-maturity"], page: "governance" as const },
       { id: "ai-solutions", name: "AI solutions and products", body: "Agents, machine learning, AEO and ConversaIQ, built and running.", services: ["ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"] },
     ],
+    next: "Next step",
     help: { question: "Not sure which step you're at?", link: "Start with the AI Value Assessment." },
   },
   home: {

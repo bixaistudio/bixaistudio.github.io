@@ -1,0 +1,19 @@
+---
+// Link from one step's page to the next one, so visitors can follow the flow without going back.
+import { t, type Locale, type RouteKey } from "../i18n";
+import { nextStep } from "../lib/flow";
+
+interface Props {
+  locale: Locale;
+  page: RouteKey;
+}
+const { locale, page } = Astro.props;
+const next = nextStep(page, locale);
+---
+
+{next && <p class="next-step">{t(locale).flow.next}: <a href={next.href}>{next.name} <span aria-hidden="true">→</span></a></p>}
+
+<style>
+  .next-step { margin: 0; font-size: var(--step-1); }
+  a { color: var(--accent-a); font-weight: 600; }
+</style>

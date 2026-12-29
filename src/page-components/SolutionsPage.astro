@@ -39,7 +39,7 @@ const jsonLd = s.pillars.map((p) => ({
   <header class="page-head container">
     <h1>{s.title}</h1>
   </header>
-  <FlowSteps locale={locale} />
+  <FlowSteps locale={locale} onServices />
   {dict.flow.steps.map((step, i) => {
     const services = step.services.map((id) => byId.get(id)!);
     // A step with one service is headed by the step itself; only the last step groups several.
