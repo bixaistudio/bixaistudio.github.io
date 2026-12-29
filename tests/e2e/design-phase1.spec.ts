@@ -36,7 +36,7 @@ for (const h of homes) {
 
     test("pillar rows have no repeated 'see detail' labels", async ({ page }) => {
       await expect(page.locator("#pillars .more")).toHaveCount(0);
-      await expect(page.locator("#pillars a")).toHaveCount(9);
+      await expect(page.locator("#pillars a")).toHaveCount(10);
     });
   });
 }
@@ -78,7 +78,7 @@ for (const [path, title] of [["/es/nosotros/", "Un solo equipo construye tu IA y
 for (const h of homes) {
   test(`${h.path}: pillar rows show a visible link cue and use valid block markup`, async ({ page }) => {
     await page.goto(h.path);
-    await expect(page.locator("#pillars a.row .go")).toHaveCount(9);
+    await expect(page.locator("#pillars a.row .go")).toHaveCount(10);
     await expect(page.locator("#pillars a.row span h4")).toHaveCount(0);
   });
 }

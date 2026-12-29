@@ -69,7 +69,7 @@ describe("dictionaries", () => {
   });
   it("has required list lengths in both locales", () => {
     for (const d of [es, en]) {
-      expect(d.home.pillars.groups.flatMap((g) => g.items)).toHaveLength(9);
+      expect(d.home.pillars.groups.flatMap((g) => g.items)).toHaveLength(10);
       expect(d.solutions.pillars).toHaveLength(6);
       expect(d.about.team).toHaveLength(4);
       expect(d.home.faq.items.length).toBeGreaterThanOrEqual(4);
@@ -136,7 +136,7 @@ describe("two pillars", () => {
   for (const [locale, d] of [["en", en], ["es", es]] as const) {
     it(`${locale}: homepage groups services under the two pillar names`, () => {
       expect(d.home.pillars.groups.map((g) => g.name)).toEqual(names[locale]);
-      expect(d.home.pillars.groups.map((g) => g.items.length)).toEqual([5, 4]);
+      expect(d.home.pillars.groups.map((g) => g.items.length)).toEqual([5, 5]);
       expect(d.home.pillars.groups[1].items[0].title).toMatch(/^(AI strategy|Estrategia de IA)$/);
       expect(d.home.pillars.groups[0].items.at(-1)!.title).toContain("AEO");
     });
@@ -225,5 +225,40 @@ describe("design phase 2 copy", () => {
     const norm = (s: string) => s.toLowerCase().replace(/[^a-záéíóúñ ]/g, "").trim();
     expect(norm(es.about.heading)).not.toBe(norm(es.footer.tagline));
     expect(norm(en.about.heading)).not.toBe(norm(en.footer.tagline));
+  });
+});
+
+describe("data governance and enterprise architecture: what the AI stands on", () => {
+  const cases = [
+    { d: es, title: "Sobre qué se apoya tu IA", cards: ["Gobernanza de datos", "Arquitectura empresarial"], quality: /calidad/i, home: "Datos y arquitectura para la IA", ai: /^Marco de gobernanza de IA:/, data: /^Marco de gobernanza de datos:/, ea: /^Arquitectura empresarial:/ },
+    { d: en, title: "What your AI stands on", cards: ["Data governance", "Enterprise architecture"], quality: /quality/i, home: "Data and architecture for AI", ai: /^AI governance framework:/, data: /^Data governance framework:/, ea: /^Enterprise architecture:/ },
+  ] as const;
+  for (const c of cases) {
+    it(`${c.title}: two cards of their own, after the three services`, () => {
+      expect(c.d.governance.foundationsTitle).toBe(c.title);
+      expect(c.d.governance.foundations.map((f) => f.title)).toEqual([...c.cards]);
+      expect(c.d.governance.foundations[1].body).toContain("TOGAF");
+      expect(c.d.governance.what).toHaveLength(3);
+    });
+    it(`${c.title}: data quality is explained once, under data governance`, () => {
+      expect(c.d.governance.what[1].body).not.toMatch(c.quality);
+    });
+    it(`${c.title}: deliverables name AI governance, data governance and architecture`, () => {
+      const list = c.d.solutions.pillars.find((p) => p.id === "ai-governance-maturity")!.deliverables;
+      for (const re of [c.ai, c.data, c.ea]) expect(list.filter((x) => re.test(x)), String(re)).toHaveLength(1);
+    });
+    it(`${c.title}: home line sits before the assessment and points at the section`, () => {
+      const item = c.d.home.pillars.groups[1].items[3];
+      expect(item.title).toBe(c.home);
+      expect(item.to).toBe("governance#foundations");
+      expect(c.d.home.pillars.groups[1].items[4].to).toBe("assessment");
+    });
+    it(`${c.title}: overview card and search description name both`, () => {
+      for (const text of [c.d.solutions.groups[1].summary, c.d.meta.governance.description])
+        for (const name of c.cards) expect(text.toLowerCase()).toContain(name.toLowerCase());
+    });
+  }
+  it("Spanish says gobernanza de datos, never gobierno de datos", () => {
+    expect(JSON.stringify(es)).not.toMatch(/gobierno de datos/i);
   });
 });

@@ -17,6 +17,7 @@ const name = dict.home.pillars.groups[1].name;
 // Deliverables are the governance service's own list, so the two pages never disagree.
 const deliverables = dict.solutions.pillars.find((p) => p.id === "ai-governance-maturity")!.deliverables;
 const icons: IconName[] = ["compass", "shield-check", "gauge"];
+const foundationIcons: IconName[] = ["database", "network"];
 const jsonLd = [
   {
     "@context": "https://schema.org",
@@ -46,6 +47,22 @@ const jsonLd = [
             <span class="icon"><Icon name={icons[i]} size={28} /></span>
             <h3>{w.title}</h3>
             <p>{w.body}</p>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </section>
+
+  <section id="foundations" class="container block" aria-labelledby="gov-foundations">
+    <h2 id="gov-foundations">{g.foundationsTitle}</h2>
+    <p class="intro">{g.foundationsLead}</p>
+    <div class="grid pair">
+      {g.foundations.map((f, i) => (
+        <Card>
+          <div class="inner">
+            <span class="icon"><Icon name={foundationIcons[i]} size={28} /></span>
+            <h3>{f.title}</h3>
+            <p>{f.body}</p>
           </div>
         </Card>
       ))}
@@ -87,6 +104,7 @@ const jsonLd = [
   .narrow > * { max-width: 48rem; }
   .block h2 { margin: 0; }
   .block p { margin: 0; }
+  .intro { max-width: 48rem; color: var(--text-muted); }
   .grid { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
   .grid > :global(.card) { height: 100%; }
   .inner { display: grid; gap: var(--space-3); align-content: start; }
@@ -97,5 +115,6 @@ const jsonLd = [
   .start-link { color: var(--accent-a); font-weight: 600; }
   @media (min-width: 64rem) {
     .grid { grid-template-columns: repeat(3, 1fr); }
+    .grid.pair { grid-template-columns: repeat(2, 1fr); }
   }
 </style>

@@ -67,6 +67,7 @@ export const en = {
             { title: "AI strategy", body: "Priorities, a use-case portfolio and a roadmap tied to your business goals.", to: "governance" },
             { title: "AI governance", body: "Policies, owners, risk management and responsible use, so your AI is accountable from the start.", to: "governance" },
             { title: "AI maturity", body: "Where you stand on data, people, processes and technology, and the roadmap to the next level.", to: "governance" },
+            { title: "Data and architecture for AI", body: "Data governance and enterprise architecture: the base your AI needs to work.", to: "governance#foundations" },
             { title: "AI assessment", body: "A 2 to 3 week assessment that finds the use cases that pay back. It can include an agent-visibility review.", to: "assessment" },
           ],
         },
@@ -151,7 +152,7 @@ export const en = {
     howLabel: "How it works",
     groups: [
       { id: "ai-solutions", name: "AI Solutions", summary: "Agents, multi-agent systems, machine learning, data & MLOps and AEO: we build them and run them with you.", ids: ["ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"] },
-      { id: "governance-maturity", name: "AI Strategy, Governance & Maturity", summary: "Strategy, governance, maturity and assessment: know where AI pays back, use it with clear rules and know where you stand.", ids: ["ai-governance-maturity"] },
+      { id: "governance-maturity", name: "AI Strategy, Governance & Maturity", summary: "Strategy, governance, maturity and assessment, plus the data governance and enterprise architecture that AI needs.", ids: ["ai-governance-maturity"] },
     ],
     jumpLabel: "See services",
     deliverablesLabel: "Typical deliverables",
@@ -202,7 +203,9 @@ export const en = {
           "Data and AI maturity assessment and prioritized opportunity map",
           "Data, ML and AI strategy and roadmap aligned to business goals",
           "Operating model: roles, teams, processes and change management",
-          "Data and AI governance framework: policies, owners, data quality, risk management and responsible use",
+          "AI governance framework: policies, owners, risk management and responsible use",
+          "Data governance framework: owners, quality, access, privacy and a data catalog",
+          "Enterprise architecture: current map, target architecture, principles and roadmap",
           "Indicators and dashboards to plan and track initiatives",
         ],
       },
@@ -517,11 +520,23 @@ export const en = {
       },
       {
         title: "AI governance framework",
-        body: "Policies, owners, data quality, risk management and responsible use, written for how your company actually works."
+        body: "Policies, owners, risk management and responsible use, written for how your company actually works."
       },
       {
         title: "AI maturity assessment",
         body: "Where you stand on data, people, processes and technology, step by step, so you know what to strengthen first."
+      }
+    ],
+    foundationsTitle: "What your AI stands on",
+    foundationsLead: "An AI project stalls when nobody owns the data or the systems don't talk to each other. So we work on that base too.",
+    foundations: [
+      {
+        title: "Data governance",
+        body: "Who owns each piece of data, how good it must be, who can use it and how it is protected, so your AI works with information you can trust."
+      },
+      {
+        title: "Enterprise architecture",
+        body: "A map of your processes, systems and data, the architecture you want to reach, and the rules for technology decisions. If you need it, with a formal framework such as TOGAF."
       }
     ],
     deliverablesTitle: "Typical deliverables",
@@ -597,7 +612,7 @@ export const en = {
     "case-convatec": { title: "Convatec Colombia: learning assistant | BixAI Studio", description: "How BixAI built an assistant on Convatec Colombia's e-learning platform that answers learners' questions about the courses offered." },
     about: { title: "About | BixAI Studio", description: "Meet the BixAI Studio team and the practical approach we take to putting AI, machine learning and data into real operations." },
     blog: { title: "Blog | BixAI Studio", description: "Stories and practical guides on AI agents, agentic engine optimization and data for businesses in Colombia and Latin America." },
-    governance: { title: "AI Strategy, Governance & Maturity | BixAI Studio", description: "AI strategy, governance and maturity consulting in Colombia: a roadmap, policies, owners, risk and responsible use, and a maturity assessment." },
+    governance: { title: "AI Strategy, Governance & Maturity | BixAI Studio", description: "AI strategy, governance and maturity consulting in Colombia, plus the data governance and enterprise architecture that AI needs to work." },
     contact: { title: "Contact | BixAI Studio", description: "Contact BixAI Studio by WhatsApp, email or form. Tell us about your business and what you want to automate with artificial intelligence." },
   },
 } satisfies Dictionary;

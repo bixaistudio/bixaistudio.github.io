@@ -3,7 +3,7 @@ import { expect, test } from "./fixtures";
 const data = {
   en: {
     groups: ["AI Solutions", "AI Strategy, Governance & Maturity"],
-    pillarHrefs: ["/en/services/#ai-agents", "/en/services/#multi-agent", "/en/services/#machine-learning", "/en/services/#data-mlops", "/en/services/#aeo", "/en/ai-governance/", "/en/ai-governance/", "/en/ai-governance/", "/en/ai-assessment/"],
+    pillarHrefs: ["/en/services/#ai-agents", "/en/services/#multi-agent", "/en/services/#machine-learning", "/en/services/#data-mlops", "/en/services/#aeo", "/en/ai-governance/", "/en/ai-governance/", "/en/ai-governance/", "/en/ai-governance/#foundations", "/en/ai-assessment/"],
     cta: "Book a call",
     contact: "/en/contact/",
     assessment: "/en/ai-assessment/",
@@ -14,7 +14,7 @@ const data = {
   },
   es: {
     groups: ["Soluciones de IA", "Estrategia, gobernanza y madurez de IA"],
-    pillarHrefs: ["/es/servicios/#ai-agents", "/es/servicios/#multi-agent", "/es/servicios/#machine-learning", "/es/servicios/#data-mlops", "/es/servicios/#aeo", "/es/gobernanza-ia/", "/es/gobernanza-ia/", "/es/gobernanza-ia/", "/es/diagnostico-ia/"],
+    pillarHrefs: ["/es/servicios/#ai-agents", "/es/servicios/#multi-agent", "/es/servicios/#machine-learning", "/es/servicios/#data-mlops", "/es/servicios/#aeo", "/es/gobernanza-ia/", "/es/gobernanza-ia/", "/es/gobernanza-ia/", "/es/gobernanza-ia/#foundations", "/es/diagnostico-ia/"],
     cta: "Agenda una llamada",
     contact: "/es/contacto/",
     assessment: "/es/diagnostico-ia/",
@@ -39,7 +39,7 @@ for (const locale of ["en", "es"] as const) {
 
     test("two pillar groups with nine cards", async ({ page }) => {
       await expect(page.locator("#pillars h3")).toHaveText([...d.groups]);
-      await expect(page.locator("#pillars h4")).toHaveCount(9);
+      await expect(page.locator("#pillars h4")).toHaveCount(10);
     });
 
     test("pillar cards link to services anchors, the governance page and the assessment", async ({ page }) => {

@@ -9,8 +9,12 @@ interface Props {
 const { locale } = Astro.props;
 const p = t(locale).home.pillars;
 const services = localePath("solutions", locale);
-/** Card link: "#anchor" points at a section of the Services page; anything else is a route key. */
-const href = (to: string) => (to.startsWith("#") ? `${services}${to}` : localePath(to as RouteKey, locale));
+/** Card link: "#anchor" points at a section of the Services page; otherwise a route key, optionally with its own "#anchor". */
+const href = (to: string) => {
+  if (to.startsWith("#")) return `${services}${to}`;
+  const [route, anchor] = to.split("#");
+  return localePath(route as RouteKey, locale) + (anchor ? `#${anchor}` : "");
+};
 const icons: Record<string, IconName> = {
   "#ai-agents": "bot",
   "#multi-agent": "network",
@@ -18,8 +22,8 @@ const icons: Record<string, IconName> = {
   "#data-mlops": "database",
   "#aeo": "scan-search",
 };
-// Governance group cards, in order: strategy, governance, maturity, assessment.
-const govIcons: IconName[] = ["compass", "shield-check", "gauge", "clipboard-check"];
+// Governance group cards, in order: strategy, governance, maturity, data and architecture, assessment.
+const govIcons: IconName[] = ["compass", "shield-check", "gauge", "layers", "clipboard-check"];
 ---
 
 <section id="pillars" class="section container" aria-labelledby="pillars-title">

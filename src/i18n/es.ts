@@ -67,6 +67,7 @@ export const es = {
             { title: "Estrategia de IA", body: "Prioridades, un portafolio de casos de uso y una hoja de ruta ligados a los objetivos de tu negocio.", to: "governance" },
             { title: "Gobernanza de IA", body: "Políticas, responsables, gestión de riesgos y uso responsable, para que tu IA tenga responsables claros desde el inicio.", to: "governance" },
             { title: "Madurez en IA", body: "Dónde estás en datos, personas, procesos y tecnología, y la hoja de ruta para el siguiente nivel.", to: "governance" },
+            { title: "Datos y arquitectura para la IA", body: "Gobernanza de datos y arquitectura empresarial: la base que tu IA necesita para funcionar.", to: "governance#foundations" },
             { title: "Diagnóstico de IA", body: "Un diagnóstico de 2 a 3 semanas que encuentra los casos de uso que se pagan. Puede incluir una revisión de visibilidad para agentes.", to: "assessment" },
           ],
         },
@@ -151,7 +152,7 @@ export const es = {
     howLabel: "Cómo funciona",
     groups: [
       { id: "ai-solutions", name: "Soluciones de IA", summary: "Agentes, sistemas multiagente, aprendizaje automático, datos y MLOps, y AEO: los construimos y los operamos contigo.", ids: ["ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"] },
-      { id: "governance-maturity", name: "Estrategia, gobernanza y madurez de IA", summary: "Estrategia, gobernanza, madurez y diagnóstico: descubre dónde se paga la IA, úsala con reglas claras y conoce en qué nivel estás.", ids: ["ai-governance-maturity"] },
+      { id: "governance-maturity", name: "Estrategia, gobernanza y madurez de IA", summary: "Estrategia, gobernanza, madurez y diagnóstico, más la gobernanza de datos y la arquitectura empresarial que la IA necesita.", ids: ["ai-governance-maturity"] },
     ],
     jumpLabel: "Ver servicios",
     deliverablesLabel: "Entregables típicos",
@@ -202,7 +203,9 @@ export const es = {
           "Diagnóstico de madurez en datos e IA y mapa de oportunidades priorizadas",
           "Estrategia y hoja de ruta de datos, ML e IA alineada a los objetivos del negocio",
           "Modelo operativo: roles, equipos, procesos y gestión del cambio",
-          "Marco de gobernanza de datos e IA: políticas, responsables, calidad de datos, gestión de riesgos y uso responsable",
+          "Marco de gobernanza de IA: políticas, responsables, gestión de riesgos y uso responsable",
+          "Marco de gobernanza de datos: responsables, calidad, acceso, privacidad y catálogo de datos",
+          "Arquitectura empresarial: mapa actual, arquitectura objetivo, principios y hoja de ruta",
           "Indicadores y tableros para planear y dar seguimiento a las iniciativas",
         ],
       },
@@ -517,11 +520,23 @@ export const es = {
       },
       {
         title: "Marco de gobernanza de IA",
-        body: "Políticas, responsables, calidad de datos, gestión de riesgos y uso responsable, pensados para cómo funciona tu empresa en realidad."
+        body: "Políticas, responsables, gestión de riesgos y uso responsable, pensados para cómo funciona tu empresa en realidad."
       },
       {
         title: "Diagnóstico de madurez en IA",
         body: "Dónde estás en datos, personas, procesos y tecnología, paso a paso, para que sepas qué fortalecer primero."
+      }
+    ],
+    foundationsTitle: "Sobre qué se apoya tu IA",
+    foundationsLead: "Un proyecto de IA se frena cuando nadie responde por los datos o cuando los sistemas no se comunican entre sí. Por eso trabajamos también en esa base.",
+    foundations: [
+      {
+        title: "Gobernanza de datos",
+        body: "Quién responde por cada dato, qué calidad debe tener, quién puede usarlo y cómo se protege, para que tu IA trabaje con información confiable."
+      },
+      {
+        title: "Arquitectura empresarial",
+        body: "Un mapa de tus procesos, sistemas y datos, la arquitectura a la que quieres llegar y las reglas para decidir sobre tecnología. Si lo necesitas, con un marco formal como TOGAF."
       }
     ],
     deliverablesTitle: "Entregables típicos",
@@ -597,7 +612,7 @@ export const es = {
     "case-convatec": { title: "Convatec Colombia: asistente de aprendizaje | BixAI Studio", description: "Cómo BixAI creó un asistente en la plataforma de e-learning de Convatec Colombia que responde las preguntas de los alumnos sobre los cursos." },
     about: { title: "Nosotros | BixAI Studio", description: "Conoce al equipo de BixAI Studio y el enfoque práctico con el que llevamos la IA, el machine learning y los datos a operaciones reales." },
     blog: { title: "Blog | BixAI Studio", description: "Historias y guías prácticas sobre agentes de IA, optimización agéntica y datos para empresas de Colombia y Latinoamérica." },
-    governance: { title: "Estrategia, gobernanza y madurez de IA | BixAI Studio", description: "Consultoría en estrategia, gobernanza y madurez de IA en Colombia: hoja de ruta, políticas, responsables, riesgos y un diagnóstico de madurez." },
+    governance: { title: "Estrategia, gobernanza y madurez de IA | BixAI Studio", description: "Consultoría en estrategia, gobernanza y madurez de IA en Colombia, con gobernanza de datos y arquitectura empresarial para que la IA funcione." },
     contact: { title: "Contacto | BixAI Studio", description: "Contacta a BixAI Studio por WhatsApp, correo o formulario. Cuéntanos sobre tu negocio y qué quieres automatizar con inteligencia artificial." },
   } as Record<RouteKey, { title: string; description: string }>,
 };
