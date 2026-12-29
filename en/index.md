@@ -16,6 +16,41 @@ We measure what finance cares about: payback period, cost per task and time to v
 | Call quality auditing | High | Medium | Low | Medium |
 | Automated credit approvalGovern first | High | Low | High | Slow |
 
+## Four steps, one team
+
+From architecture to AI in production. Start at the step you need: not every company has to take them all.
+
+1.  [
+
+    ### Enterprise architecture
+
+    How your processes, systems and data fit together, and what needs to change.
+
+    ](https://bixaistudio.com/en/services/#enterprise-architecture)
+2.  [
+
+    ### Data strategy and governance
+
+    Which data matters, who owns it and whether you can trust it.
+
+    ](https://bixaistudio.com/en/services/#data-governance)
+3.  [
+
+    ### AI Strategy, Governance & Maturity
+
+    Where AI pays back, under which rules, and how ready your company is.
+
+    ](https://bixaistudio.com/en/services/#governance-maturity)
+4.  [
+
+    ### AI solutions and products
+
+    Agents, machine learning, AEO and ConversaIQ, built and running.
+
+    ](https://bixaistudio.com/en/services/#ai-solutions)
+
+Not sure which step you're at? [Start with the AI Value Assessment.](https://bixaistudio.com/en/ai-assessment/)
+
 ## Start here, not with a big project
 
 Most companies do not need a large AI program on day one. They need to know which use case pays back first.
@@ -45,86 +80,6 @@ Most companies do not need a large AI program on day one. They need to know whic
 [Thinking of a WhatsApp assistant? Run the numbers.](https://bixaistudio.com/en/whatsapp-assistant/)
 
 [See how the assessment works](https://bixaistudio.com/en/ai-assessment/)
-
-## Two pillars, one team
-
-The team that builds your AI also helps you govern it, so the advice is practical and the systems are accountable.
-
-### AI Solutions
-
--   [
-
-    #### AI Agents
-
-    Assistants that serve customers and carry out tasks inside your systems.
-
-    ](https://bixaistudio.com/en/services/#ai-agents)
--   [
-
-    #### Multi-Agent Systems
-
-    Teams of agents that split the work, check each other and escalate to a person when needed.
-
-    ](https://bixaistudio.com/en/services/#multi-agent)
--   [
-
-    #### Machine Learning
-
-    Models that forecast demand, segment customers and detect anomalies.
-
-    ](https://bixaistudio.com/en/services/#machine-learning)
--   [
-
-    #### Data & MLOps
-
-    Pipelines, experiment tracking and continuous deployment so models keep working in production.
-
-    ](https://bixaistudio.com/en/services/#data-mlops)
--   [
-
-    #### Agentic Engine Optimization (AEO)
-
-    Make your website readable and usable by AI agents, and measure whether assistants find you.
-
-    ](https://bixaistudio.com/en/services/#aeo)
-
-### AI Strategy, Governance & Maturity
-
--   [
-
-    #### AI strategy
-
-    Priorities, a use-case portfolio and a roadmap tied to your business goals.
-
-    ](https://bixaistudio.com/en/ai-governance/)
--   [
-
-    #### AI governance
-
-    Policies, owners, risk management and responsible use, so your AI is accountable from the start.
-
-    ](https://bixaistudio.com/en/ai-governance/)
--   [
-
-    #### AI maturity
-
-    Where you stand on data, people, processes and technology, and the roadmap to the next level.
-
-    ](https://bixaistudio.com/en/ai-governance/)
--   [
-
-    #### Data and architecture for AI
-
-    Data governance and enterprise architecture: the base your AI needs to work.
-
-    ](https://bixaistudio.com/en/ai-governance/#foundations)
--   [
-
-    #### AI assessment
-
-    A 2 to 3 week assessment that finds the use cases that pay back. It can include an agent-visibility review.
-
-    ](https://bixaistudio.com/en/ai-assessment/)
 
 New
 

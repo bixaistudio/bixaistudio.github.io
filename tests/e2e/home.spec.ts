@@ -2,8 +2,8 @@ import { expect, test } from "./fixtures";
 
 const data = {
   en: {
-    groups: ["AI Solutions", "AI Strategy, Governance & Maturity"],
-    pillarHrefs: ["/en/services/#ai-agents", "/en/services/#multi-agent", "/en/services/#machine-learning", "/en/services/#data-mlops", "/en/services/#aeo", "/en/ai-governance/", "/en/ai-governance/", "/en/ai-governance/", "/en/ai-governance/#foundations", "/en/ai-assessment/"],
+    steps: ["Enterprise architecture", "Data strategy and governance", "AI Strategy, Governance & Maturity", "AI solutions and products"],
+    services: "/en/services/",
     cta: "Book a call",
     contact: "/en/contact/",
     assessment: "/en/ai-assessment/",
@@ -13,8 +13,8 @@ const data = {
     cases: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"],
   },
   es: {
-    groups: ["Soluciones de IA", "Estrategia, gobernanza y madurez de IA"],
-    pillarHrefs: ["/es/servicios/#ai-agents", "/es/servicios/#multi-agent", "/es/servicios/#machine-learning", "/es/servicios/#data-mlops", "/es/servicios/#aeo", "/es/gobernanza-ia/", "/es/gobernanza-ia/", "/es/gobernanza-ia/", "/es/gobernanza-ia/#foundations", "/es/diagnostico-ia/"],
+    steps: ["Arquitectura empresarial", "Estrategia y gobernanza de datos", "Estrategia, gobernanza y madurez de IA", "Soluciones y productos de IA"],
+    services: "/es/servicios/",
     cta: "Agenda una llamada",
     contact: "/es/contacto/",
     assessment: "/es/diagnostico-ia/",
@@ -37,14 +37,15 @@ for (const locale of ["en", "es"] as const) {
       await expect(page.locator("h1")).toHaveCount(1);
     });
 
-    test("two pillar groups with nine cards", async ({ page }) => {
-      await expect(page.locator("#pillars h3")).toHaveText([...d.groups]);
-      await expect(page.locator("#pillars h4")).toHaveCount(10);
+    test("four numbered steps in order, each linking to its Services section", async ({ page }) => {
+      const cards = page.locator("#flow ol > li a");
+      await expect(page.locator("#flow ol > li h3")).toHaveText([...d.steps]);
+      const hrefs = await cards.evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+      expect(hrefs).toEqual(["enterprise-architecture", "data-governance", "governance-maturity", "ai-solutions"].map((id) => `${d.services}#${id}`));
     });
 
-    test("pillar cards link to services anchors, the governance page and the assessment", async ({ page }) => {
-      const hrefs = await page.locator("#pillars a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-      expect(hrefs).toEqual([...d.pillarHrefs]);
+    test("the flow offers the assessment to visitors who don't know their step", async ({ page }) => {
+      await expect(page.locator("#flow .help a")).toHaveAttribute("href", d.assessment);
     });
 
     test("primary CTA links to contact", async ({ page }) => {

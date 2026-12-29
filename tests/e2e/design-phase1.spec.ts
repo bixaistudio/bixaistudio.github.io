@@ -34,9 +34,9 @@ for (const h of homes) {
       expect(await m.innerText()).not.toMatch(/\d/);
     });
 
-    test("pillar rows have no repeated 'see detail' labels", async ({ page }) => {
-      await expect(page.locator("#pillars .more")).toHaveCount(0);
-      await expect(page.locator("#pillars a")).toHaveCount(10);
+    test("flow cards have no repeated 'see detail' labels", async ({ page }) => {
+      await expect(page.locator("#flow .more")).toHaveCount(0);
+      await expect(page.locator("#flow ol a")).toHaveCount(4);
     });
   });
 }
@@ -56,6 +56,8 @@ const aligned = [
   { path: "/es/nosotros/", content: "main .block .grid > *" },
   { path: "/en/use-cases/", content: "main ul.grid > li" },
   { path: "/es/gobernanza-ia/", content: "main .grid > *" },
+  { path: "/es/servicios/", content: "main #flow ol > li" },
+  { path: "/en/services/", content: "main section.pillar" },
 ] as const;
 for (const a of aligned) {
   test(`${a.path}: title and content share one left edge`, async ({ page }) => {
@@ -76,10 +78,10 @@ for (const [path, title] of [["/es/nosotros/", "Un solo equipo construye tu IA y
 }
 
 for (const h of homes) {
-  test(`${h.path}: pillar rows show a visible link cue and use valid block markup`, async ({ page }) => {
+  test(`${h.path}: flow cards show a visible link cue and use valid block markup`, async ({ page }) => {
     await page.goto(h.path);
-    await expect(page.locator("#pillars a.row .go")).toHaveCount(10);
-    await expect(page.locator("#pillars a.row span h4")).toHaveCount(0);
+    await expect(page.locator("#flow ol a .go")).toHaveCount(4);
+    await expect(page.locator("#flow ol a span h3")).toHaveCount(0);
   });
 }
 

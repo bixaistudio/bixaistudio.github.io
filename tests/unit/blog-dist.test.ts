@@ -257,7 +257,7 @@ describe("round 9 polish: built blog", () => {
   }
 });
 
-describe("two pillars on the built site", () => {
+describe("services and governance links on the built site", () => {
   for (const locale of ["es", "en"] as const) {
     it(`${locale}: services page links to both AEO posts and the governance page`, () => {
       const html = page(localePath("solutions", locale));

@@ -69,8 +69,8 @@ describe("dictionaries", () => {
   });
   it("has required list lengths in both locales", () => {
     for (const d of [es, en]) {
-      expect(d.home.pillars.groups.flatMap((g) => g.items)).toHaveLength(10);
-      expect(d.solutions.pillars).toHaveLength(6);
+      expect(d.flow.steps).toHaveLength(4);
+      expect(d.solutions.pillars).toHaveLength(8);
       expect(d.about.team).toHaveLength(4);
       expect(d.home.faq.items.length).toBeGreaterThanOrEqual(4);
       expect(d.offers.steps.map((s) => s.key)).toEqual(["assess", "pilot", "build"]);
@@ -131,18 +131,28 @@ describe("round 9 polish: copy", () => {
   });
 });
 
-describe("two pillars", () => {
-  const names = { en: ["AI Solutions", "AI Strategy, Governance & Maturity"], es: ["Soluciones de IA", "Estrategia, gobernanza y madurez de IA"] };
+describe("four steps, one team", () => {
+  const flow = {
+    en: { title: "Four steps, one team", names: ["Enterprise architecture", "Data strategy and governance", "AI Strategy, Governance & Maturity", "AI solutions and products"], optional: /not every company has to take them all/ },
+    es: { title: "Cuatro pasos, un solo equipo", names: ["Arquitectura empresarial", "Estrategia y gobernanza de datos", "Estrategia, gobernanza y madurez de IA", "Soluciones y productos de IA"], optional: /no todas las empresas tienen que recorrerlos todos/ },
+  };
   for (const [locale, d] of [["en", en], ["es", es]] as const) {
-    it(`${locale}: homepage groups services under the two pillar names`, () => {
-      expect(d.home.pillars.groups.map((g) => g.name)).toEqual(names[locale]);
-      expect(d.home.pillars.groups.map((g) => g.items.length)).toEqual([5, 5]);
-      expect(d.home.pillars.groups[1].items[0].title).toMatch(/^(AI strategy|Estrategia de IA)$/);
-      expect(d.home.pillars.groups[0].items.at(-1)!.title).toContain("AEO");
+    it(`${locale}: architecture, data, AI strategy, solutions, in that order`, () => {
+      expect(d.flow.title).toBe(flow[locale].title);
+      expect(d.flow.steps.map((s) => s.id)).toEqual(["enterprise-architecture", "data-governance", "governance-maturity", "ai-solutions"]);
+      expect(d.flow.steps.map((s) => s.name)).toEqual(flow[locale].names);
+      for (const s of d.flow.steps) expect(s.body.length).toBeGreaterThan(20);
     });
-    it(`${locale}: services page lists AEO and the renamed governance service`, () => {
-      expect(d.solutions.pillars.map((p) => p.id)).toEqual(["ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo", "ai-governance-maturity"]);
-      expect(d.solutions.groups.map((g) => g.name)).toEqual(names[locale]);
+    it(`${locale}: the flow is not presented as mandatory`, () => {
+      expect(d.flow.intro).toMatch(flow[locale].optional);
+    });
+    it(`${locale}: every service belongs to exactly one step, in the same order`, () => {
+      expect(d.flow.steps.flatMap((s) => s.services)).toEqual(d.solutions.pillars.map((p) => p.id));
+      expect(d.solutions.pillars.map((p) => p.id)).toEqual(["enterprise-architecture", "data-governance", "ai-governance-maturity", "ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"]);
+    });
+    it(`${locale}: no two-pillar wording left, and Open Finance stays out of the flow and services`, () => {
+      expect(JSON.stringify(d)).not.toMatch(/two pillars|dos pilares/i);
+      expect(JSON.stringify([d.flow, d.solutions, d.home, d.meta])).not.toMatch(/open finance/i);
     });
     it(`${locale}: no answer-engine wording`, () => {
       expect(JSON.stringify(d)).not.toMatch(/answer engine|motor(es)? de respuesta/i);
@@ -152,7 +162,7 @@ describe("two pillars", () => {
     expect(localePath("governance", "es")).toBe("/es/gobernanza-ia/");
     expect(localePath("governance", "en")).toBe("/en/ai-governance/");
   });
-  it("hero and home titles name both pillars", () => {
+  it("hero and home titles", () => {
     expect(en.home.hero.title).toBe("AI that pays back, governed from day one.");
     expect(es.home.hero.title).toBe("IA que se paga, gobernada desde el primer día.");
     expect(en.meta.home.title).toBe("BixAI Studio | AI solutions and AI strategy, governance & maturity");
@@ -183,17 +193,6 @@ describe("Spanish copy: consistent terms", () => {
   it("agent-visibility review is 'para agentes', as in the blog", () => {
     expect(text).not.toMatch(/visibilidad ante agentes/);
     expect(text).toMatch(/visibilidad para agentes/);
-  });
-});
-
-describe("Services overview cards", () => {
-  it("each group has an anchor id and a one-line summary in both languages", () => {
-    for (const d of [es, en]) {
-      expect(d.solutions.groups.map((g) => g.id)).toEqual(["ai-solutions", "governance-maturity"]);
-      for (const g of d.solutions.groups) expect(g.summary.length).toBeGreaterThan(20);
-      expect(d.solutions.jumpLabel.length).toBeGreaterThan(3);
-    }
-    expect(es.solutions.groups[0].summary).not.toEqual(en.solutions.groups[0].summary);
   });
 });
 
@@ -228,10 +227,27 @@ describe("design phase 2 copy", () => {
   });
 });
 
-describe("data governance and enterprise architecture: what the AI stands on", () => {
+describe("four-step flow: search text and assessment extra", () => {
+  it("home description and About intro cover architecture, data, AI governance and solutions", () => {
+    for (const s of [es.meta.home.description, es.about.intro]) for (const w of [/arquitectura/, /datos/, /gobernanza de (tu|su) IA/, /soluciones/]) expect(s).toMatch(w);
+    for (const s of [en.meta.home.description, en.about.intro]) for (const w of [/architecture/, /data/, /AI strategy and governance/, /solutions/]) expect(s).toMatch(w);
+  });
+  it("the Services description names every step, in both languages, and says where to start", () => {
+    for (const w of ["Arquitectura empresarial", "gobernanza de datos", "madurez de IA", "soluciones de IA", "empieza en el paso que necesites"]) expect(es.meta.solutions.description).toContain(w);
+    for (const w of ["Enterprise architecture", "data governance", "AI strategy, governance & maturity", "AI solutions", "start at the step you need"]) expect(en.meta.solutions.description).toContain(w);
+  });
+  it("the optional visibility review is explained below what you get, not squeezed into the quote note", () => {
+    expect(es.assessment.hero.note).toBe("Alcance fijo. Cotización bajo solicitud.");
+    expect(en.assessment.hero.note).toBe("Fixed scope. Quote on request.");
+    expect(es.assessment.getExtra).toMatch(/asistentes de IA encuentran tu empresa/);
+    expect(en.assessment.getExtra).toMatch(/AI assistants find your company/);
+  });
+});
+
+describe("data and architecture on the AI pillar page", () => {
   const cases = [
-    { d: es, title: "Sobre qué se apoya tu IA", cards: ["Gobernanza de datos", "Arquitectura empresarial"], quality: /calidad/i, home: "Datos y arquitectura para la IA", ai: /^Marco de gobernanza de IA:/, data: /^Marco de gobernanza de datos:/, ea: /^Arquitectura empresarial:/ },
-    { d: en, title: "What your AI stands on", cards: ["Data governance", "Enterprise architecture"], quality: /quality/i, home: "Data and architecture for AI", ai: /^AI governance framework:/, data: /^Data governance framework:/, ea: /^Enterprise architecture:/ },
+    { d: es, title: "Sobre qué se apoya tu IA", cards: ["Gobernanza de datos", "Arquitectura empresarial"], quality: /calidad/i, ai: /^Marco de gobernanza de IA:/ },
+    { d: en, title: "What your AI stands on", cards: ["Data governance", "Enterprise architecture"], quality: /quality/i, ai: /^AI governance framework:/ },
   ] as const;
   for (const c of cases) {
     it(`${c.title}: two cards of their own, after the three services`, () => {
@@ -239,23 +255,19 @@ describe("data governance and enterprise architecture: what the AI stands on", (
       expect(c.d.governance.foundations.map((f) => f.title)).toEqual([...c.cards]);
       expect(c.d.governance.foundations[1].body).toContain("TOGAF");
       expect(c.d.governance.what).toHaveLength(3);
-    });
-    it(`${c.title}: data quality is explained once, under data governance`, () => {
       expect(c.d.governance.what[1].body).not.toMatch(c.quality);
     });
-    it(`${c.title}: deliverables name AI governance, data governance and architecture`, () => {
-      const list = c.d.solutions.pillars.find((p) => p.id === "ai-governance-maturity")!.deliverables;
-      for (const re of [c.ai, c.data, c.ea]) expect(list.filter((x) => re.test(x)), String(re)).toHaveLength(1);
+    it(`${c.title}: the search description names both`, () => {
+      for (const name of c.cards) expect(c.d.meta.governance.description.toLowerCase()).toContain(name.toLowerCase());
     });
-    it(`${c.title}: home line sits before the assessment and points at the section`, () => {
-      const item = c.d.home.pillars.groups[1].items[3];
-      expect(item.title).toBe(c.home);
-      expect(item.to).toBe("governance#foundations");
-      expect(c.d.home.pillars.groups[1].items[4].to).toBe("assessment");
-    });
-    it(`${c.title}: overview card and search description name both`, () => {
-      for (const text of [c.d.solutions.groups[1].summary, c.d.meta.governance.description])
-        for (const name of c.cards) expect(text.toLowerCase()).toContain(name.toLowerCase());
+    it(`${c.title}: AI deliverables cover AI only; data and architecture have their own services`, () => {
+      const by = (id: string) => c.d.solutions.pillars.find((p) => p.id === id)!;
+      const ai = by("ai-governance-maturity").deliverables;
+      expect(ai.filter((x) => c.ai.test(x))).toHaveLength(1);
+      expect(ai.join(" ")).not.toMatch(/\bdatos\b|\bdata\b|arquitectura|architecture/i);
+      expect(by("enterprise-architecture").deliverables).toHaveLength(4);
+      expect(by("enterprise-architecture").how).toContain("TOGAF");
+      expect(by("data-governance").deliverables).toHaveLength(4);
     });
   }
   it("the next step after the assessment includes data and architecture", () => {

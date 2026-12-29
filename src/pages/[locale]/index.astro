@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Hero from "../../components/home/Hero.astro";
-import Pillars from "../../components/home/Pillars.astro";
+import FlowSteps from "../../components/FlowSteps.astro";
 import StartHere from "../../components/home/StartHere.astro";
 import FeaturedProduct from "../../components/home/FeaturedProduct.astro";
 import ClientWork from "../../components/home/ClientWork.astro";
@@ -22,8 +22,8 @@ const jsonLd = [organization(locale), website(locale), faqPage(dict.home.faq.ite
 
 <BaseLayout locale={locale} routeKey="home" title={meta.title} description={meta.description} jsonLd={jsonLd}>
   <Hero locale={locale} />
+  <FlowSteps locale={locale} base={localePath("solutions", locale)} />
   <StartHere locale={locale} />
-  <Pillars locale={locale} />
   <FeaturedProduct locale={locale} />
   <ClientWork locale={locale} />
   <StackStrip locale={locale} />

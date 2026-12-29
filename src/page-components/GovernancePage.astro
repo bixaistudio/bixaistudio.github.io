@@ -13,7 +13,7 @@ const { locale } = Astro.props;
 const dict = t(locale);
 const g = dict.governance;
 const meta = dict.meta.governance;
-const name = dict.home.pillars.groups[1].name;
+const name = dict.flow.steps.find((s) => s.id === "governance-maturity")!.name;
 // Deliverables are the governance service's own list, so the two pages never disagree.
 const deliverables = dict.solutions.pillars.find((p) => p.id === "ai-governance-maturity")!.deliverables;
 const icons: IconName[] = ["compass", "shield-check", "gauge"];
@@ -61,7 +61,7 @@ const jsonLd = [
         <Card>
           <div class="inner">
             <span class="icon"><Icon name={foundationIcons[i]} size={28} /></span>
-            <h3>{f.title}</h3>
+            <h3><a href={`${localePath("solutions", locale)}#${f.service}`}>{f.title}</a></h3>
             <p>{f.body}</p>
           </div>
         </Card>
@@ -109,6 +109,7 @@ const jsonLd = [
   .grid > :global(.card) { height: 100%; }
   .inner { display: grid; gap: var(--space-3); align-content: start; }
   .inner h3 { margin: 0; font-size: var(--step-1); }
+  .inner h3 a { color: var(--accent-a); }
   .inner p { color: var(--text-muted); }
   .icon { display: inline-grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--radius-md); background: var(--surface-2); color: var(--accent-a); }
   .deliverables { margin: 0; padding-inline-start: var(--space-5); display: grid; gap: var(--space-2); }

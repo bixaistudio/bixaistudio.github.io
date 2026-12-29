@@ -26,22 +26,20 @@ Dónde estás en datos, personas, procesos y tecnología, paso a paso, para que 
 
 Un proyecto de IA se frena cuando nadie responde por los datos o cuando los sistemas no se comunican entre sí. Por eso trabajamos también en esa base.
 
-### Gobernanza de datos
+### [Gobernanza de datos](https://bixaistudio.com/es/servicios/#data-governance)
 
 Quién responde por cada dato, qué calidad debe tener, quién puede usarlo y cómo se protege, para que tu IA trabaje con información confiable.
 
-### Arquitectura empresarial
+### [Arquitectura empresarial](https://bixaistudio.com/es/servicios/#enterprise-architecture)
 
 Un mapa de tus procesos, sistemas y datos, la arquitectura a la que quieres llegar y las reglas para decidir sobre tecnología. Si lo necesitas, con un marco formal como TOGAF.
 
 ## Entregables típicos
 
--   Diagnóstico de madurez en datos e IA y mapa de oportunidades priorizadas
--   Estrategia y hoja de ruta de datos, ML e IA alineada a los objetivos del negocio
+-   Diagnóstico de madurez en IA y mapa de oportunidades priorizadas
+-   Estrategia y hoja de ruta de IA alineada a los objetivos del negocio
 -   Modelo operativo: roles, equipos, procesos y gestión del cambio
 -   Marco de gobernanza de IA: políticas, responsables, gestión de riesgos y uso responsable
--   Marco de gobernanza de datos: responsables, calidad, acceso, privacidad y catálogo de datos
--   Arquitectura empresarial: mapa actual, arquitectura objetivo, principios y hoja de ruta
 -   Indicadores y tableros para planear y dar seguimiento a las iniciativas
 
 ## Práctico, no solo en papel

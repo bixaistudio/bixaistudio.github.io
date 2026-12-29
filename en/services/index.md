@@ -4,13 +4,92 @@ Source: https://bixaistudio.com/en/services/ (language: en). Markdown copy of th
 
 # Services
 
-Two pillars: AI solutions we build and run, and AI strategy, governance & maturity consulting.
+## Four steps, one team
 
-[Not sure which service you need? Start with the AI Value Assessment.](https://bixaistudio.com/en/ai-assessment/)
+From architecture to AI in production. Start at the step you need: not every company has to take them all.
 
-[AI SolutionsAgents, multi-agent systems, machine learning, data & MLOps and AEO: we build them and run them with you.See services](https://bixaistudio.com/en/services/#ai-solutions) [AI Strategy, Governance & MaturityStrategy, governance, maturity and assessment, plus the data governance and enterprise architecture that AI needs.See services](https://bixaistudio.com/en/services/#governance-maturity)
+1.  [
 
-## AI Solutions
+    ### Enterprise architecture
+
+    How your processes, systems and data fit together, and what needs to change.
+
+    ](https://bixaistudio.com/en/services/#enterprise-architecture)
+2.  [
+
+    ### Data strategy and governance
+
+    Which data matters, who owns it and whether you can trust it.
+
+    ](https://bixaistudio.com/en/services/#data-governance)
+3.  [
+
+    ### AI Strategy, Governance & Maturity
+
+    Where AI pays back, under which rules, and how ready your company is.
+
+    ](https://bixaistudio.com/en/services/#governance-maturity)
+4.  [
+
+    ### AI solutions and products
+
+    Agents, machine learning, AEO and ConversaIQ, built and running.
+
+    ](https://bixaistudio.com/en/services/#ai-solutions)
+
+Not sure which step you're at? [Start with the AI Value Assessment.](https://bixaistudio.com/en/ai-assessment/)
+
+## 1\. Enterprise architecture
+
+When each department buys its own technology, systems stop understanding each other and every new project costs more. We show you how your company is put together today, where to take it and in what order.
+
+### Typical deliverables
+
+-   Current map of processes, systems, data and integrations
+-   Target architecture and a phased roadmap
+-   Principles and standards for technology decisions
+-   A review process so new systems fit in
+
+How it works
+
+We start from your business goals and talk to the people who use the systems. First we draw what exists, then we agree on the destination. If your company needs a formal framework, we work with one such as TOGAF.
+
+## 2\. Data strategy and governance
+
+If two reports give different figures for the same question, AI will inherit the problem. We help you decide which data the business needs, who owns it and how to keep it reliable.
+
+### Typical deliverables
+
+-   Data strategy: priorities tied to business decisions
+-   Owners and rules for access, privacy and use
+-   Data catalog with shared definitions
+-   Quality controls and a tracking dashboard
+
+How it works
+
+We start with the data behind one important decision or process, not all of it at once. We set owners and rules, test them there, and then extend them to the rest.
+
+## 3\. AI Strategy, Governance & Maturity
+
+We turn data and AI into reliable inputs for your organization's planning. We help you decide what to prioritize, how to organize and how to govern it, so your initiatives get delivered. This is a larger engagement than the AI Value Assessment, which is the usual first step.
+
+### Typical deliverables
+
+-   AI maturity assessment and prioritized opportunity map
+-   AI strategy and roadmap aligned to business goals
+-   Operating model: roles, teams, processes and change management
+-   AI governance framework: policies, owners, risk management and responsible use
+-   Indicators and dashboards to plan and track initiatives
+
+[See AI Strategy, Governance & Maturity](https://bixaistudio.com/en/ai-governance/)
+
+How it works
+
+We start with a diagnosis, define the strategy and its governance, and support the implementation. Because the same team builds and runs AI and data systems, the recommendations are technically feasible and not just on paper.
+
+## 4\. AI solutions and products
+
+[See ConversaIQ, our product for auditing calls, chats and emails.](https://bixaistudio.com/en/products/conversaiq/)
 
 ### AI Agents
 
@@ -88,28 +167,6 @@ How we do it on our own site: read our AEO articles
 How it works
 
 We put your key facts in plain text, add structured data, publish an llms.txt summary and a Markdown copy of every page, and add agent skills and browser tools where they help. Then, every month, we ask the assistants your customers use and track whether they find and describe you correctly.
-
-## AI Strategy, Governance & Maturity
-
-### AI Strategy, Governance & Maturity consulting
-
-We turn data and AI into reliable inputs for your organization's planning. We help you decide what to prioritize, how to organize and how to govern it, so your initiatives get delivered. This is a larger engagement than the AI Value Assessment, which is the usual first step.
-
-#### Typical deliverables
-
--   Data and AI maturity assessment and prioritized opportunity map
--   Data, ML and AI strategy and roadmap aligned to business goals
--   Operating model: roles, teams, processes and change management
--   AI governance framework: policies, owners, risk management and responsible use
--   Data governance framework: owners, quality, access, privacy and a data catalog
--   Enterprise architecture: current map, target architecture, principles and roadmap
--   Indicators and dashboards to plan and track initiatives
-
-[See AI Strategy, Governance & Maturity](https://bixaistudio.com/en/ai-governance/)
-
-How it works
-
-We start with a diagnosis, define the strategy and its governance, and support the implementation. Because the same team builds and runs AI and data systems, the recommendations are technically feasible and not just on paper.
 
 ## Let's talk about your project
 

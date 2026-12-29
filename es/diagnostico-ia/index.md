@@ -38,6 +38,8 @@ Alcance fijo. Cotización bajo solicitud.
 
     Una sesión de trabajo para presentar los hallazgos y acordar el siguiente paso, incluida la opción de no avanzar.
 
+También puede incluir una revisión de visibilidad para agentes: si los asistentes de IA encuentran tu empresa y la describen bien.
+
 ## Cómo se desarrolla el diagnóstico
 
 1.  Semana 1
