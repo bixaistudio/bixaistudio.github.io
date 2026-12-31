@@ -91,3 +91,23 @@ for (const path of ["/es/servicios/", "/en/services/"]) {
     await expect(page.locator("main h2.group").first()).toBeInViewport();
   });
 }
+
+for (const path of ["/es/servicios/", "/en/services/"]) {
+  test(`${path}: wide screens use both columns, phones stack in reading order`, async ({ page }) => {
+    const box = async (sel: string) => (await page.locator(sel).boundingBox())!;
+    const step1 = "section[aria-labelledby=enterprise-architecture]";
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(path);
+    const [outcome, list] = [await box(`${step1} .outcome`), await box(`${step1} .list`)];
+    expect(list.x).toBeGreaterThanOrEqual(outcome.x + outcome.width);
+    expect(Math.abs(list.y - outcome.y)).toBeLessThan(12);
+    const [agents, multi] = [await box("#ai-agents"), await box("#multi-agent")];
+    expect(multi.x).toBeGreaterThan(agents.x + agents.width);
+    expect(Math.abs(multi.y - agents.y)).toBeLessThan(2);
+    await page.setViewportSize({ width: 390, height: 844 });
+    const [o, l, h] = [await box(`${step1} .outcome`), await box(`${step1} .list`), await box(`${step1} .how`)];
+    expect(l.y).toBeGreaterThanOrEqual(o.y + o.height);
+    expect(h.y).toBeGreaterThanOrEqual(l.y + l.height);
+    expect((await box("#multi-agent")).y).toBeGreaterThan((await box("#ai-agents")).y);
+  });
+}
