@@ -21,6 +21,7 @@ const icons: Record<string, IconName> = {
   "machine-learning": "brain",
   "data-mlops": "database",
   aeo: "scan-search",
+  "adoption-training": "graduation-cap",
 };
 const byId = new Map(s.pillars.map((p) => [p.id, p]));
 // The AEO service links to our own AEO articles, newest first.
@@ -42,7 +43,7 @@ const jsonLd = s.pillars.map((p) => ({
   <FlowSteps locale={locale} onServices />
   {dict.flow.steps.map((step, i) => {
     const services = step.services.map((id) => byId.get(id)!);
-    // A step with one service is headed by the step itself; only the last step groups several.
+    // A step with one service is headed by the step itself; the last two steps group several.
     const single = services.length === 1;
     const heading = `${i + 1}. ${step.name}`;
     return (
@@ -58,10 +59,12 @@ const jsonLd = s.pillars.map((p) => ({
             </div>
           )}
           <p class="outcome">{p.outcome}</p>
-          {single ? <h3 class="label">{s.deliverablesLabel}</h3> : <h4 class="label">{s.deliverablesLabel}</h4>}
-          <ul class="deliverables">
-            {p.deliverables.map((d) => <li>{d}</li>)}
-          </ul>
+          <div class="list">
+            {single ? <h3 class="label">{s.deliverablesLabel}</h3> : <h4 class="label">{s.deliverablesLabel}</h4>}
+            <ul class="deliverables">
+              {p.deliverables.map((d) => <li>{d}</li>)}
+            </ul>
+          </div>
           {p.id === "ai-agents" && <p class="landing-link"><a href={localePath("whatsapp", locale)}>{s.agentsLandingLink}</a></p>}
           {p.postsLink && (
             <div class="landing-link">
@@ -70,10 +73,12 @@ const jsonLd = s.pillars.map((p) => ({
             </div>
           )}
           {p.pageLink && "page" in step && step.page && <p class="landing-link"><a href={localePath(step.page, locale)}>{p.pageLink}</a></p>}
-          <details class="how">
-            <summary>{s.howLabel}</summary>
-            <p>{p.how}</p>
-          </details>
+          {p.how && (
+            <details class="how">
+              <summary>{s.howLabel}</summary>
+              <p>{p.how}</p>
+            </details>
+          )}
         </section>
       ))}
     </div>
@@ -93,7 +98,7 @@ const jsonLd = s.pillars.map((p) => ({
   .posts { margin: 0; padding-inline-start: var(--space-5); display: grid; gap: var(--space-1); }
   .posts a { color: var(--accent-a); font-weight: 600; }
   .step { padding-block: var(--space-6); border-top: 1px solid var(--border); display: grid; gap: var(--space-4); }
-  .step > * { max-width: 48rem; }
+  .step > * { min-width: 0; }
   .group { margin: 0; font-size: var(--step-3); overflow-wrap: anywhere; }
   .landing-link a { font-weight: 600; color: var(--accent-a); }
   .page-head { padding-block: var(--space-8) 0; }
@@ -104,9 +109,19 @@ const jsonLd = s.pillars.map((p) => ({
   .icon { display: inline-grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: var(--radius-md); background: var(--surface-2); color: var(--accent-a); }
   h3 { margin: 0; overflow-wrap: anywhere; font-size: var(--step-2); }
   .outcome { margin: 0; font-size: var(--step-1); }
+  .list { display: grid; gap: var(--space-3); align-content: start; }
   .label { margin: 0; font-size: var(--step-0); font-weight: 600; color: var(--text-muted); }
   .deliverables { margin: 0; padding-inline-start: var(--space-5); display: grid; gap: var(--space-2); }
   .how { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
   .how summary { cursor: pointer; padding: var(--space-3) var(--space-4); font-weight: 600; }
   .how p { margin: 0; padding: 0 var(--space-4) var(--space-4); color: var(--text-muted); overflow-wrap: anywhere; }
+  @media (min-width: 64rem) {
+    .step { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-7); }
+    .step > :not(.pillar), .pillar.single { grid-column: 1 / -1; }
+    .pillar { align-content: start; }
+    /* A step's only service: text on the left, deliverables on the right. */
+    .pillar.single { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-7); }
+    .pillar.single > * { grid-column: 1; }
+    .pillar.single > .list { grid-column: 2; grid-row: 1 / span 4; }
+  }
 </style>

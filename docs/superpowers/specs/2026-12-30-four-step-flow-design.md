@@ -18,3 +18,9 @@
 - Home cards 1 to 3 open the step's page; card 4 opens the Services section. On Services every card still jumps to its section, and sections 1 to 3 link to their page.
 - Each page has an invented example, approved by the owner on condition that it is labelled "Ejemplo ilustrativo" / "Illustrative example" and never presented as a client.
 - Public facts link to the source that was read: FCA press release (TSB, 2022), Unity's earnings call (May 2022), SIC Circular Externa 002 of 2024. Gartner's "60% of AI projects" was left out because its page could not be read.
+
+**Fifth step: adoption and operations (2026-12-31).** Approved by the owner, who confirmed that BixAI Studio offers training.
+- Why: Microsoft's AI guidance starts from business results and use cases, and other consultancies close with "Scale & Operate" (HCLTech) or change management and training (NTT DATA). Our path stopped at building.
+- The title becomes "Cinco pasos, un solo equipo" / "Five steps, one team", and the intro starts from a business goal. The order of steps 1 to 4 stays, and any step can still be the first.
+- Step 5 has two services: adoption and training (new, no "how it works" text yet) and data & MLOps (moved from step 4).
+- Services uses two columns on wide screens; phones keep one column in reading order.

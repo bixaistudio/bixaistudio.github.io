@@ -69,8 +69,8 @@ describe("dictionaries", () => {
   });
   it("has required list lengths in both locales", () => {
     for (const d of [es, en]) {
-      expect(d.flow.steps).toHaveLength(4);
-      expect(d.solutions.pillars).toHaveLength(8);
+      expect(d.flow.steps).toHaveLength(5);
+      expect(d.solutions.pillars).toHaveLength(9);
       expect(d.about.team).toHaveLength(4);
       expect(d.home.faq.items.length).toBeGreaterThanOrEqual(4);
       expect(d.offers.steps.map((s) => s.key)).toEqual(["assess", "pilot", "build"]);
@@ -131,15 +131,15 @@ describe("round 9 polish: copy", () => {
   });
 });
 
-describe("four steps, one team", () => {
+describe("five steps, one team", () => {
   const flow = {
-    en: { title: "Four steps, one team", names: ["Enterprise architecture", "Data strategy and governance", "AI Strategy, Governance & Maturity", "AI solutions and products"], optional: /not every company has to take them all/ },
-    es: { title: "Cuatro pasos, un solo equipo", names: ["Arquitectura empresarial", "Estrategia y gobernanza de datos", "Estrategia, gobernanza y madurez de IA", "Soluciones y productos de IA"], optional: /no todas las empresas tienen que recorrerlos todos/ },
+    en: { title: "Five steps, one team", names: ["Enterprise architecture", "Data strategy and governance", "AI Strategy, Governance & Maturity", "AI solutions and products", "Adoption and operations"], optional: /not every company has to take them all/ },
+    es: { title: "Cinco pasos, un solo equipo", names: ["Arquitectura empresarial", "Estrategia y gobernanza de datos", "Estrategia, gobernanza y madurez de IA", "Soluciones y productos de IA", "Adopción y operación"], optional: /no todas las empresas tienen que recorrerlos todos/ },
   };
   for (const [locale, d] of [["en", en], ["es", es]] as const) {
-    it(`${locale}: architecture, data, AI strategy, solutions, in that order`, () => {
+    it(`${locale}: architecture, data, AI strategy, solutions, adoption, in that order`, () => {
       expect(d.flow.title).toBe(flow[locale].title);
-      expect(d.flow.steps.map((s) => s.id)).toEqual(["enterprise-architecture", "data-governance", "governance-maturity", "ai-solutions"]);
+      expect(d.flow.steps.map((s) => s.id)).toEqual(["enterprise-architecture", "data-governance", "governance-maturity", "ai-solutions", "adoption-operations"]);
       expect(d.flow.steps.map((s) => s.name)).toEqual(flow[locale].names);
       for (const s of d.flow.steps) expect(s.body.length).toBeGreaterThan(20);
     });
@@ -147,12 +147,24 @@ describe("four steps, one team", () => {
       expect(d.flow.intro).toMatch(flow[locale].optional);
     });
     it(`${locale}: every service belongs to exactly one step, in the same order`, () => {
+      expect(d.flow.steps.map((s) => s.services.length)).toEqual([1, 1, 1, 4, 2]);
+      expect(d.flow.steps[4].services).toEqual(["adoption-training", "data-mlops"]);
       expect(d.flow.steps.flatMap((s) => s.services)).toEqual(d.solutions.pillars.map((p) => p.id));
-      expect(d.solutions.pillars.map((p) => p.id)).toEqual(["enterprise-architecture", "data-governance", "ai-governance-maturity", "ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"]);
+      expect(d.solutions.pillars.map((p) => p.id)).toEqual(["enterprise-architecture", "data-governance", "ai-governance-maturity", "ai-agents", "multi-agent", "machine-learning", "aeo", "adoption-training", "data-mlops"]);
     });
     it(`${locale}: no two-pillar wording left, and Open Finance stays out of the flow and services`, () => {
       expect(JSON.stringify(d)).not.toMatch(/two pillars|dos pilares/i);
       expect(JSON.stringify([d.flow, d.solutions, d.home, d.meta])).not.toMatch(/open finance/i);
+    });
+    it(`${locale}: the intro starts from a business goal`, () => {
+      expect(d.flow.intro).toMatch(/^It all starts with a business goal\.|^Todo parte de un objetivo de negocio\./);
+    });
+    it(`${locale}: adoption promises training by role and measures use`, () => {
+      const p = d.solutions.pillars.find((x) => x.id === "adoption-training")!;
+      expect(p.title).toMatch(/^(Adoption and training|Adopción y capacitación)$/);
+      expect(p.deliverables).toHaveLength(4);
+      expect(p.deliverables[0]).toMatch(/^(Training by role|Capacitación por rol)$/);
+      expect(p.deliverables[3]).toMatch(/^(Tracking of use and results|Medición de uso y resultados)$/);
     });
     it(`${locale}: no answer-engine wording`, () => {
       expect(JSON.stringify(d)).not.toMatch(/answer engine|motor(es)? de respuesta/i);
@@ -256,6 +268,17 @@ describe("public cases say no more than their source", () => {
   });
 });
 
+describe("one story: assess first, then build and run", () => {
+  it("the home description does not stop at building", () => {
+    expect(es.meta.home.description).toContain("construimos y operamos las soluciones");
+    expect(en.meta.home.description).toContain("build and run the AI solutions");
+  });
+  it("the first-project answer starts after the assessment", () => {
+    expect(es.home.faq.items.map((i) => i.a)).toContain("Después del diagnóstico, construimos un prototipo sobre datos reales. El plazo depende de la integración y de la calidad de los datos.");
+    expect(en.home.faq.items.map((i) => i.a)).toContain("After the assessment, we build a prototype on real data. The timeline depends on integration and data quality.");
+  });
+});
+
 describe("closing call to action", () => {
   it("fits every step, not only automation", () => {
     expect(es.home.ctaBand.body).toBe("Agenda una llamada y cuéntanos qué quieres resolver.");
@@ -269,8 +292,8 @@ describe("four-step flow: search text and assessment extra", () => {
     for (const s of [en.meta.home.description, en.about.intro]) for (const w of [/architecture/, /data/, /AI strategy and governance/, /solutions/]) expect(s).toMatch(w);
   });
   it("the Services description names every step, in both languages, and says where to start", () => {
-    for (const w of ["Arquitectura empresarial", "gobernanza de datos", "madurez de IA", "soluciones de IA", "empieza en el paso que necesites"]) expect(es.meta.solutions.description).toContain(w);
-    for (const w of ["Enterprise architecture", "data governance", "AI strategy, governance & maturity", "AI solutions", "start at the step you need"]) expect(en.meta.solutions.description).toContain(w);
+    for (const w of ["Arquitectura empresarial", "gobernanza de datos", "madurez de IA", "soluciones de IA", "adopción y operación", "empieza en el paso que necesites"]) expect(es.meta.solutions.description).toContain(w);
+    for (const w of ["Enterprise architecture", "data governance", "AI strategy, governance & maturity", "AI solutions", "adoption and operations", "start at the step you need"]) expect(en.meta.solutions.description).toContain(w);
   });
   it("the optional visibility review is explained below what you get, not squeezed into the quote note", () => {
     expect(es.assessment.hero.note).toBe("Alcance fijo. Cotización bajo solicitud.");

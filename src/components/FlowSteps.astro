@@ -1,5 +1,5 @@
 ---
-// The client's path in four steps. Shown on the home page and at the top of Services, so both always agree.
+// The client's path in five steps. Shown on the home page and at the top of Services, so both always agree.
 import { localePath, t, type Locale } from "../i18n";
 import { stepHref } from "../lib/flow";
 
@@ -52,8 +52,8 @@ const href = (s: (typeof f.steps)[number]) => (onServices ? `#${s.id}` : stepHre
   .go { grid-area: 1 / 3 / span 2; align-self: center; justify-self: end; color: var(--accent-a); font-size: var(--step-1); font-weight: 600; }
   .help a { color: var(--accent-a); font-weight: 600; }
   @media (min-width: 64rem) {
-    ol { grid-template-columns: repeat(4, 1fr); gap: var(--space-5); }
-    li:not(:last-child)::after { left: 100%; top: calc(var(--space-4) + 1.25rem); width: var(--space-5); height: 2px; }
+    ol { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); }
+    li:not(:last-child)::after { left: 100%; top: calc(var(--space-4) + 1.25rem); width: var(--space-4); height: 2px; }
     li > a { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto; row-gap: var(--space-3); }
     .num { grid-row: auto; }
     li p { grid-column: 1; }

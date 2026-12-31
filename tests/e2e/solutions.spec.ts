@@ -1,7 +1,7 @@
 import { expect, test } from "./fixtures";
 
-const steps = ["enterprise-architecture", "data-governance", "governance-maturity", "ai-solutions"];
-const ids = ["enterprise-architecture", "data-governance", "ai-governance-maturity", "ai-agents", "multi-agent", "machine-learning", "data-mlops", "aeo"];
+const steps = ["enterprise-architecture", "data-governance", "governance-maturity", "ai-solutions", "adoption-operations"];
+const ids = ["enterprise-architecture", "data-governance", "ai-governance-maturity", "ai-agents", "multi-agent", "machine-learning", "aeo", "adoption-training", "data-mlops"];
 const cases = [
   { locale: "es", home: "/es/", path: "/es/servicios/", assessment: "/es/diagnostico-ia/", how: "Cómo funciona", product: "/es/productos/conversaiq/" },
   { locale: "en", home: "/en/", path: "/en/services/", assessment: "/en/ai-assessment/", how: "How it works", product: "/en/products/conversaiq/" },
@@ -9,12 +9,12 @@ const cases = [
 
 for (const c of cases) {
   test.describe(`solutions ${c.locale}`, () => {
-    test("eight services under four step headings, single h1", async ({ page }) => {
+    test("nine services under five step headings, single h1", async ({ page }) => {
       await page.goto(c.path);
       for (const id of ids) await expect(page.locator(`main #${id}`)).toHaveCount(1);
       await expect(page.locator("h1")).toHaveCount(1);
-      await expect(page.locator("main h2.group")).toHaveCount(4);
-      await expect(page.locator("main section.pillar .head h3")).toHaveCount(5); // single-service steps use the step heading
+      await expect(page.locator("main h2.group")).toHaveCount(5);
+      await expect(page.locator("main section.pillar .head h3")).toHaveCount(6); // single-service steps use the step heading
     });
 
     test("services page points to the assessment", async ({ page }) => {
@@ -24,8 +24,8 @@ for (const c of cases) {
 
     test("each How it works opens with keyboard Enter", async ({ page }) => {
       await page.goto(c.path);
-      await expect(page.locator("main details")).toHaveCount(ids.length);
-      for (let i = 0; i < ids.length; i++) {
+      await expect(page.locator("main details")).toHaveCount(ids.length - 1); // adoption has no "how it works" text
+      for (let i = 0; i < ids.length - 1; i++) {
         const d = page.locator("main details").nth(i);
         await d.locator("summary").focus();
         await expect(d.locator("summary")).toContainText(c.how);
@@ -82,12 +82,35 @@ for (const c of cases) {
 }
 
 for (const path of ["/es/servicios/", "/en/services/"]) {
-  test(`${path} opens with the four steps, each one click from its section`, async ({ page }) => {
+  test(`${path} opens with the five steps, each one click from its section`, async ({ page }) => {
     await page.goto(path);
     const cards = page.locator("main #flow ol a");
     expect(await cards.evaluateAll((as) => as.map((a) => a.getAttribute("href")))).toEqual(steps.map((id) => `#${id}`));
     await cards.nth(0).click();
     await expect(page).toHaveURL(/#enterprise-architecture$/);
     await expect(page.locator("main h2.group").first()).toBeInViewport();
+  });
+}
+
+for (const path of ["/es/servicios/", "/en/services/"]) {
+  test(`${path}: wide screens use both columns, phones stack in reading order`, async ({ page }) => {
+    const box = async (sel: string) => (await page.locator(sel).boundingBox())!;
+    const step1 = "section[aria-labelledby=enterprise-architecture]";
+    await page.setViewportSize({ width: 1024, height: 900 });
+    await page.goto(path);
+    const [training, mlops] = [await box("#adoption-training"), await box("#data-mlops")];
+    expect(mlops.x).toBeGreaterThan(training.x + training.width);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const [outcome, list] = [await box(`${step1} .outcome`), await box(`${step1} .list`)];
+    expect(list.x).toBeGreaterThanOrEqual(outcome.x + outcome.width);
+    expect(Math.abs(list.y - outcome.y)).toBeLessThan(12);
+    const [agents, multi] = [await box("#ai-agents"), await box("#multi-agent")];
+    expect(multi.x).toBeGreaterThan(agents.x + agents.width);
+    expect(Math.abs(multi.y - agents.y)).toBeLessThan(2);
+    await page.setViewportSize({ width: 390, height: 844 });
+    const [o, l, h] = [await box(`${step1} .outcome`), await box(`${step1} .list`), await box(`${step1} .how`)];
+    expect(l.y).toBeGreaterThanOrEqual(o.y + o.height);
+    expect(h.y).toBeGreaterThanOrEqual(l.y + l.height);
+    expect((await box("#multi-agent")).y).toBeGreaterThan((await box("#ai-agents")).y);
   });
 }

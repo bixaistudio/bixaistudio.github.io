@@ -2,7 +2,7 @@ import { expect, test } from "./fixtures";
 
 const data = {
   en: {
-    steps: ["Enterprise architecture", "Data strategy and governance", "AI Strategy, Governance & Maturity", "AI solutions and products"],
+    steps: ["Enterprise architecture", "Data strategy and governance", "AI Strategy, Governance & Maturity", "AI solutions and products", "Adoption and operations"],
     services: "/en/services/",
     pages: ["/en/enterprise-architecture/", "/en/data-governance/", "/en/ai-governance/"],
     cta: "Book a call",
@@ -14,7 +14,7 @@ const data = {
     cases: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"],
   },
   es: {
-    steps: ["Arquitectura empresarial", "Estrategia y gobernanza de datos", "Estrategia, gobernanza y madurez de IA", "Soluciones y productos de IA"],
+    steps: ["Arquitectura empresarial", "Estrategia y gobernanza de datos", "Estrategia, gobernanza y madurez de IA", "Soluciones y productos de IA", "Adopción y operación"],
     services: "/es/servicios/",
     pages: ["/es/arquitectura-empresarial/", "/es/gobernanza-datos/", "/es/gobernanza-ia/"],
     cta: "Agenda una llamada",
@@ -39,11 +39,11 @@ for (const locale of ["en", "es"] as const) {
       await expect(page.locator("h1")).toHaveCount(1);
     });
 
-    test("four numbered steps in order; each opens its page, and solutions its Services section", async ({ page }) => {
+    test("five numbered steps in order; each opens its page, or its Services section", async ({ page }) => {
       const cards = page.locator("#flow ol > li a");
       await expect(page.locator("#flow ol > li h3")).toHaveText([...d.steps]);
       const hrefs = await cards.evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-      expect(hrefs).toEqual([...d.pages, `${d.services}#ai-solutions`]);
+      expect(hrefs).toEqual([...d.pages, `${d.services}#ai-solutions`, `${d.services}#adoption-operations`]);
     });
 
     test("the flow offers the assessment to visitors who don't know their step", async ({ page }) => {

@@ -4,9 +4,9 @@ Source: https://bixaistudio.com/en/services/ (language: en). Markdown copy of th
 
 # Services
 
-## Four steps, one team
+## Five steps, one team
 
-From architecture to AI in production. Start at the step you need: not every company has to take them all.
+It all starts with a business goal. Start at the step you need: not every company has to take them all.
 
 1.  [
 
@@ -36,6 +36,13 @@ From architecture to AI in production. Start at the step you need: not every com
     Agents, machine learning, AEO and ConversaIQ, built and running.
 
     ](https://bixaistudio.com/en/services/#ai-solutions)
+5.  [
+
+    ### Adoption and operations
+
+    Your team uses it, it keeps working, and it shows in the results.
+
+    ](https://bixaistudio.com/en/services/#adoption-operations)
 
 Not sure which step you're at? [Start with the AI Value Assessment.](https://bixaistudio.com/en/ai-assessment/)
 
@@ -139,20 +146,6 @@ How it works
 
 Feature engineering and supervised and unsupervised models (for example XGBoost, KMeans, N-BEATS, BERT) validated against business-linked metrics.
 
-### Data & MLOps
-
-Models that keep working and keep improving after launch.
-
-#### Typical deliverables
-
--   Reproducible data pipelines
--   Model registry and versioning
--   Monitoring and retraining
-
-How it works
-
-Data pipelines, versioning with DVC, tracking with MLflow, and continuous deployment and monitoring on AWS.
-
 ### Agentic Engine Optimization (AEO)
 
 Make your website readable and usable by AI agents: clear facts, structured data, a summary for language models and tools agents can use. We measure whether assistants find you.
@@ -171,6 +164,33 @@ How we do it on our own site: read our AEO articles
 How it works
 
 We put your key facts in plain text, add structured data, publish an llms.txt summary and a Markdown copy of every page, and add agent skills and browser tools where they help. Then, every month, we ask the assistants your customers use and track whether they find and describe you correctly.
+
+## 5\. Adoption and operations
+
+### Adoption and training
+
+A tool nobody uses doesn't pay back. We prepare your team to work with AI and adjust the process with the people who live it every day.
+
+#### Typical deliverables
+
+-   Training by role
+-   Responsible-use guides
+-   Process adjusted with the team
+-   Tracking of use and results
+
+### Data & MLOps
+
+Models that keep working and keep improving after launch.
+
+#### Typical deliverables
+
+-   Reproducible data pipelines
+-   Model registry and versioning
+-   Monitoring and retraining
+
+How it works
+
+Data pipelines, versioning with DVC, tracking with MLflow, and continuous deployment and monitoring on AWS.
 
 ## Let's talk about your project
 

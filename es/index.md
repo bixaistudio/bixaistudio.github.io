@@ -16,9 +16,9 @@ Medimos lo que le importa al área financiera: periodo de recuperación, costo p
 | Auditoría de calidad de llamadas | Alto | Media | Bajo | Media |
 | Aprobación automática de créditosGobierna primero | Alto | Baja | Alto | Lenta |
 
-## Cuatro pasos, un solo equipo
+## Cinco pasos, un solo equipo
 
-De la arquitectura a la IA en producción. Empieza en el paso que necesites: no todas las empresas tienen que recorrerlos todos.
+Todo parte de un objetivo de negocio. Empieza en el paso que necesites: no todas las empresas tienen que recorrerlos todos.
 
 1.  [
 
@@ -48,6 +48,13 @@ De la arquitectura a la IA en producción. Empieza en el paso que necesites: no 
     Agentes, aprendizaje automático, AEO y ConversaIQ, construidos y funcionando.
 
     ](https://bixaistudio.com/es/servicios/#ai-solutions)
+5.  [
+
+    ### Adopción y operación
+
+    Que tu equipo la use, que siga funcionando y que se note en los resultados.
+
+    ](https://bixaistudio.com/es/servicios/#adoption-operations)
 
 ¿No sabes en qué paso estás? [Empieza con el diagnóstico de valor en IA.](https://bixaistudio.com/es/diagnostico-ia/)
 
@@ -147,7 +154,7 @@ Equipos que quieren IA, aprendizaje automático y datos aplicados de forma prác
 
 ¿Cuánto tarda un primer proyecto?
 
-Empezamos con un prototipo sobre datos reales. El plazo depende de la integración y de la calidad de los datos.
+Después del diagnóstico, construimos un prototipo sobre datos reales. El plazo depende de la integración y de la calidad de los datos.
 
 ¿Mis datos están seguros?
 
