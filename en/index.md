@@ -16,9 +16,9 @@ We measure what finance cares about: payback period, cost per task and time to v
 | Call quality auditing | High | Medium | Low | Medium |
 | Automated credit approvalGovern first | High | Low | High | Slow |
 
-## Four steps, one team
+## Five steps, one team
 
-From architecture to AI in production. Start at the step you need: not every company has to take them all.
+It all starts with a business goal. Start at the step you need: not every company has to take them all.
 
 1.  [
 
@@ -48,6 +48,13 @@ From architecture to AI in production. Start at the step you need: not every com
     Agents, machine learning, AEO and ConversaIQ, built and running.
 
     ](https://bixaistudio.com/en/services/#ai-solutions)
+5.  [
+
+    ### Adoption and operations
+
+    Your team uses it, it keeps working, and it shows in the results.
+
+    ](https://bixaistudio.com/en/services/#adoption-operations)
 
 Not sure which step you're at? [Start with the AI Value Assessment.](https://bixaistudio.com/en/ai-assessment/)
 

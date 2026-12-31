@@ -4,9 +4,9 @@ Source: https://bixaistudio.com/es/servicios/ (language: es). Markdown copy of t
 
 # Servicios
 
-## Cuatro pasos, un solo equipo
+## Cinco pasos, un solo equipo
 
-De la arquitectura a la IA en producción. Empieza en el paso que necesites: no todas las empresas tienen que recorrerlos todos.
+Todo parte de un objetivo de negocio. Empieza en el paso que necesites: no todas las empresas tienen que recorrerlos todos.
 
 1.  [
 
@@ -36,6 +36,13 @@ De la arquitectura a la IA en producción. Empieza en el paso que necesites: no 
     Agentes, aprendizaje automático, AEO y ConversaIQ, construidos y funcionando.
 
     ](https://bixaistudio.com/es/servicios/#ai-solutions)
+5.  [
+
+    ### Adopción y operación
+
+    Que tu equipo la use, que siga funcionando y que se note en los resultados.
+
+    ](https://bixaistudio.com/es/servicios/#adoption-operations)
 
 ¿No sabes en qué paso estás? [Empieza con el diagnóstico de valor en IA.](https://bixaistudio.com/es/diagnostico-ia/)
 
@@ -139,20 +146,6 @@ Cómo funciona
 
 Ingeniería de variables, modelos supervisados y no supervisados (por ejemplo XGBoost, KMeans, N-BEATS, BERT) validados con métricas ligadas al negocio.
 
-### Datos y MLOps
-
-Modelos que siguen funcionando y mejorando después del lanzamiento.
-
-#### Entregables típicos
-
--   Pipelines de datos reproducibles
--   Registro y versionado de modelos
--   Monitoreo y reentrenamiento
-
-Cómo funciona
-
-Pipelines de datos, versionado con DVC, seguimiento con MLflow, despliegue y monitoreo continuos sobre AWS.
-
 ### Optimización para motores agénticos (AEO)
 
 Haz que tu sitio web sea legible y útil para los agentes de IA: información clara, datos estructurados, un resumen para modelos de lenguaje y herramientas que los agentes pueden usar. Medimos si los asistentes te encuentran.
@@ -171,6 +164,33 @@ Cómo lo hacemos en nuestro propio sitio: lee nuestros artículos sobre AEO
 Cómo funciona
 
 Ponemos tu información clave en texto claro, agregamos datos estructurados, publicamos un resumen llms.txt y una copia en Markdown de cada página, y sumamos habilidades para agentes y herramientas del navegador donde ayudan. Luego, cada mes, les preguntamos a los asistentes que usan tus clientes y medimos si te encuentran y te describen bien.
+
+## 5\. Adopción y operación
+
+### Adopción y capacitación
+
+Una herramienta que nadie usa no se paga. Preparamos a tu equipo para trabajar con la IA y ajustamos el proceso con quienes lo viven cada día.
+
+#### Entregables típicos
+
+-   Capacitación por rol
+-   Guías de uso responsable
+-   Proceso ajustado con el equipo
+-   Medición de uso y resultados
+
+### Datos y MLOps
+
+Modelos que siguen funcionando y mejorando después del lanzamiento.
+
+#### Entregables típicos
+
+-   Pipelines de datos reproducibles
+-   Registro y versionado de modelos
+-   Monitoreo y reentrenamiento
+
+Cómo funciona
+
+Pipelines de datos, versionado con DVC, seguimiento con MLflow, despliegue y monitoreo continuos sobre AWS.
 
 ## Hablemos de tu proyecto
 
