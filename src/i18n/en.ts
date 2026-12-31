@@ -210,6 +210,7 @@ export const en = {
         id: "adoption-training",
         title: "Adoption and training",
         outcome: "A tool nobody uses doesn't pay back. We prepare your team to work with AI and adjust the process with the people who live it every day.",
+        how: "We run sessions in person or online, whichever suits your team, and practice with real tasks from each role. After launch we stay with you: we see who is using it and who isn't, answer questions and fix what gets in the way.",
         deliverables: ["Training by role", "Responsible-use guides", "Process adjusted with the team", "Tracking of use and results"],
       },
       {
