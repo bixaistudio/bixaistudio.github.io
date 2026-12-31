@@ -154,7 +154,7 @@ Equipos que quieren IA, aprendizaje automático y datos aplicados de forma prác
 
 ¿Cuánto tarda un primer proyecto?
 
-Empezamos con un prototipo sobre datos reales. El plazo depende de la integración y de la calidad de los datos.
+Después del diagnóstico, construimos un prototipo sobre datos reales. El plazo depende de la integración y de la calidad de los datos.
 
 ¿Mis datos están seguros?
 

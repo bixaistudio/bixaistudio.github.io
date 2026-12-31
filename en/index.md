@@ -154,7 +154,7 @@ Teams that want practical AI, machine learning and data work, from a first proto
 
 How long does a first project take?
 
-We start with a prototype on real data. The timeline depends on integration and data quality.
+After the assessment, we build a prototype on real data. The timeline depends on integration and data quality.
 
 Is my data safe?
 
