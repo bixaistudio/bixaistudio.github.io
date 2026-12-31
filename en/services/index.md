@@ -178,6 +178,10 @@ A tool nobody uses doesn't pay back. We prepare your team to work with AI and ad
 -   Process adjusted with the team
 -   Tracking of use and results
 
+How it works
+
+We run sessions in person or online, whichever suits your team, and practice with real tasks from each role. After launch we stay with you: we see who is using it and who isn't, answer questions and fix what gets in the way.
+
 ### Data & MLOps
 
 Models that keep working and keep improving after launch.

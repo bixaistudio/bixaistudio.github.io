@@ -178,6 +178,10 @@ Una herramienta que nadie usa no se paga. Preparamos a tu equipo para trabajar c
 -   Proceso ajustado con el equipo
 -   Medición de uso y resultados
 
+Cómo funciona
+
+Hacemos las sesiones presenciales o en línea, según le convenga a tu equipo, y practicamos con tareas reales de cada rol. Después del lanzamiento seguimos contigo: vemos quién la usa y quién no, resolvemos dudas y corregimos lo que estorba.
+
 ### Datos y MLOps
 
 Modelos que siguen funcionando y mejorando después del lanzamiento.
