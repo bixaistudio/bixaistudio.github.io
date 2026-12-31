@@ -36,7 +36,7 @@ for (const h of homes) {
 
     test("flow cards have no repeated 'see detail' labels", async ({ page }) => {
       await expect(page.locator("#flow .more")).toHaveCount(0);
-      await expect(page.locator("#flow ol a")).toHaveCount(4);
+      await expect(page.locator("#flow ol a")).toHaveCount(5);
     });
   });
 }
@@ -81,7 +81,7 @@ for (const [path, title] of [["/es/nosotros/", "Un solo equipo construye tu IA y
 for (const h of homes) {
   test(`${h.path}: flow cards show a visible link cue and use valid block markup`, async ({ page }) => {
     await page.goto(h.path);
-    await expect(page.locator("#flow ol a .go")).toHaveCount(4);
+    await expect(page.locator("#flow ol a .go")).toHaveCount(5);
     await expect(page.locator("#flow ol a span h3")).toHaveCount(0);
   });
 }

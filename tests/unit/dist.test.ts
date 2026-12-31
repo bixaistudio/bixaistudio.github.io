@@ -390,12 +390,12 @@ describe("Fraud & AML post", () => {
   });
 });
 
-describe("four-step flow on the built site", () => {
+describe("five-step flow on the built site", () => {
   for (const [home, services, names] of [
-    ["es", "es/servicios", ["Arquitectura empresarial", "Estrategia y gobernanza de datos", "Estrategia, gobernanza y madurez de IA", "Soluciones y productos de IA"]],
-    ["en", "en/services", ["Enterprise architecture", "Data strategy and governance", "AI Strategy, Governance & Maturity", "AI solutions and products"]],
+    ["es", "es/servicios", ["Arquitectura empresarial", "Estrategia y gobernanza de datos", "Estrategia, gobernanza y madurez de IA", "Soluciones y productos de IA", "Adopción y operación"]],
+    ["en", "en/services", ["Enterprise architecture", "Data strategy and governance", "AI Strategy, Governance & Maturity", "AI solutions and products", "Adoption and operations"]],
   ] as const) {
-    it(`${home}: Markdown copies list the four steps in order`, () => {
+    it(`${home}: Markdown copies list the five steps in order`, () => {
       for (const u of [home, services]) {
         const md = read(join(DIST, u, "index.md"));
         const at = names.map((n) => md.indexOf(n));
@@ -411,12 +411,12 @@ describe("four-step flow on the built site", () => {
     it(`${home}: every service in the structured data points at a real section`, () => {
       const html = read(join(DIST, services, "index.html"));
       const urls = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1])).filter((x: any) => x["@type"] === "Service").map((x: any) => x.url as string);
-      expect(urls).toHaveLength(8);
+      expect(urls).toHaveLength(9);
       for (const u of urls) expect(html).toContain(`id="${u.split("#")[1]}"`);
     });
     it(`${home}: every in-page target of the flow exists once on Services`, () => {
       const html = read(join(DIST, services, "index.html"));
-      for (const id of ["enterprise-architecture", "data-governance", "governance-maturity", "ai-solutions"]) expect(html.split(`id="${id}"`).length - 1, id).toBe(1);
+      for (const id of ["enterprise-architecture", "data-governance", "governance-maturity", "ai-solutions", "adoption-operations"]) expect(html.split(`id="${id}"`).length - 1, id).toBe(1);
     });
   }
 });

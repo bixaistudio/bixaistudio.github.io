@@ -39,11 +39,11 @@ for (const locale of ["en", "es"] as const) {
       await expect(page.locator("h1")).toHaveCount(1);
     });
 
-    test("four numbered steps in order; each opens its page, and solutions its Services section", async ({ page }) => {
+    test("five numbered steps in order; each opens its page, or its Services section", async ({ page }) => {
       const cards = page.locator("#flow ol > li a");
       await expect(page.locator("#flow ol > li h3")).toHaveText([...d.steps]);
       const hrefs = await cards.evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-      expect(hrefs).toEqual([...d.pages, `${d.services}#ai-solutions`]);
+      expect(hrefs).toEqual([...d.pages, `${d.services}#ai-solutions`, `${d.services}#adoption-operations`]);
     });
 
     test("the flow offers the assessment to visitors who don't know their step", async ({ page }) => {

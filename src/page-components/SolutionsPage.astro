@@ -21,6 +21,7 @@ const icons: Record<string, IconName> = {
   "machine-learning": "brain",
   "data-mlops": "database",
   aeo: "scan-search",
+  "adoption-training": "graduation-cap",
 };
 const byId = new Map(s.pillars.map((p) => [p.id, p]));
 // The AEO service links to our own AEO articles, newest first.
@@ -42,7 +43,7 @@ const jsonLd = s.pillars.map((p) => ({
   <FlowSteps locale={locale} onServices />
   {dict.flow.steps.map((step, i) => {
     const services = step.services.map((id) => byId.get(id)!);
-    // A step with one service is headed by the step itself; only the last step groups several.
+    // A step with one service is headed by the step itself; the last two steps group several.
     const single = services.length === 1;
     const heading = `${i + 1}. ${step.name}`;
     return (
@@ -72,10 +73,12 @@ const jsonLd = s.pillars.map((p) => ({
             </div>
           )}
           {p.pageLink && "page" in step && step.page && <p class="landing-link"><a href={localePath(step.page, locale)}>{p.pageLink}</a></p>}
-          <details class="how">
-            <summary>{s.howLabel}</summary>
-            <p>{p.how}</p>
-          </details>
+          {p.how && (
+            <details class="how">
+              <summary>{s.howLabel}</summary>
+              <p>{p.how}</p>
+            </details>
+          )}
         </section>
       ))}
     </div>
