@@ -73,12 +73,10 @@ const jsonLd = s.pillars.map((p) => ({
             </div>
           )}
           {p.pageLink && "page" in step && step.page && <p class="landing-link"><a href={localePath(step.page, locale)}>{p.pageLink}</a></p>}
-          {p.how && (
-            <details class="how">
-              <summary>{s.howLabel}</summary>
-              <p>{p.how}</p>
-            </details>
-          )}
+          <details class="how">
+            <summary>{s.howLabel}</summary>
+            <p>{p.how}</p>
+          </details>
         </section>
       ))}
     </div>

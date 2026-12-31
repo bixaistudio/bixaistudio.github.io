@@ -162,6 +162,7 @@ describe("five steps, one team", () => {
     it(`${locale}: adoption promises training by role and measures use`, () => {
       const p = d.solutions.pillars.find((x) => x.id === "adoption-training")!;
       expect(p.title).toMatch(/^(Adoption and training|Adopción y capacitación)$/);
+      expect(p.how).toMatch(/in person or online.*After launch we stay with you|presenciales o en línea.*Después del lanzamiento seguimos contigo/);
       expect(p.deliverables).toHaveLength(4);
       expect(p.deliverables[0]).toMatch(/^(Training by role|Capacitación por rol)$/);
       expect(p.deliverables[3]).toMatch(/^(Tracking of use and results|Medición de uso y resultados)$/);

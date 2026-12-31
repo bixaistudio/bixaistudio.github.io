@@ -22,5 +22,5 @@
 **Fifth step: adoption and operations (2026-12-31).** Approved by the owner, who confirmed that BixAI Studio offers training.
 - Why: Microsoft's AI guidance starts from business results and use cases, and other consultancies close with "Scale & Operate" (HCLTech) or change management and training (NTT DATA). Our path stopped at building.
 - The title becomes "Cinco pasos, un solo equipo" / "Five steps, one team", and the intro starts from a business goal. The order of steps 1 to 4 stays, and any step can still be the first.
-- Step 5 has two services: adoption and training (new, no "how it works" text yet) and data & MLOps (moved from step 4).
+- Step 5 has two services: adoption and training (new; sessions in person or online, and the team stays after launch, as the owner confirmed) and data & MLOps (moved from step 4).
 - Services uses two columns on wide screens; phones keep one column in reading order.

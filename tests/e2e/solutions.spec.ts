@@ -24,8 +24,8 @@ for (const c of cases) {
 
     test("each How it works opens with keyboard Enter", async ({ page }) => {
       await page.goto(c.path);
-      await expect(page.locator("main details")).toHaveCount(ids.length - 1); // adoption has no "how it works" text
-      for (let i = 0; i < ids.length - 1; i++) {
+      await expect(page.locator("main details")).toHaveCount(ids.length);
+      for (let i = 0; i < ids.length; i++) {
         const d = page.locator("main details").nth(i);
         await d.locator("summary").focus();
         await expect(d.locator("summary")).toContainText(c.how);
