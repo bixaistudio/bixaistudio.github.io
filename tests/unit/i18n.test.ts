@@ -268,6 +268,17 @@ describe("public cases say no more than their source", () => {
   });
 });
 
+describe("one story: assess first, then build and run", () => {
+  it("the home description does not stop at building", () => {
+    expect(es.meta.home.description).toContain("construimos y operamos las soluciones");
+    expect(en.meta.home.description).toContain("build and run the AI solutions");
+  });
+  it("the first-project answer starts after the assessment", () => {
+    expect(es.home.faq.items.map((i) => i.a)).toContain("Después del diagnóstico, construimos un prototipo sobre datos reales. El plazo depende de la integración y de la calidad de los datos.");
+    expect(en.home.faq.items.map((i) => i.a)).toContain("After the assessment, we build a prototype on real data. The timeline depends on integration and data quality.");
+  });
+});
+
 describe("closing call to action", () => {
   it("fits every step, not only automation", () => {
     expect(es.home.ctaBand.body).toBe("Agenda una llamada y cuéntanos qué quieres resolver.");

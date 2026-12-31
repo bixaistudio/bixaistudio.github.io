@@ -83,7 +83,7 @@ export const es = {
       title: "Preguntas frecuentes",
       items: [
         { q: "¿Con quién trabajan?", a: "Equipos que quieren IA, aprendizaje automático y datos aplicados de forma práctica, desde un primer prototipo hasta sistemas que deben funcionar de manera confiable." },
-        { q: "¿Cuánto tarda un primer proyecto?", a: "Empezamos con un prototipo sobre datos reales. El plazo depende de la integración y de la calidad de los datos." },
+        { q: "¿Cuánto tarda un primer proyecto?", a: "Después del diagnóstico, construimos un prototipo sobre datos reales. El plazo depende de la integración y de la calidad de los datos." },
         { q: "¿Mis datos están seguros?", a: "Diseñamos el manejo de datos junto contigo según tu caso. Los detalles los vemos en una conversación durante la llamada." },
         { q: "¿Trabajan con nuestro equipo técnico?", a: "Sí. Podemos entregar la solución completa o trabajar junto a tu equipo, documentando la arquitectura y los modelos." },
         { q: "¿Cómo se mide el resultado?", a: "Definimos desde el inicio el indicador de negocio que queremos mover y lo medimos en producción, no solo en pruebas." },
@@ -647,7 +647,7 @@ export const es = {
   },
   meta: {
     whatsapp: { title: "Asistente de WhatsApp: ¿se paga? | BixAI Studio", description: "Ingresa una cotización y mira qué proporción de contactos de WhatsApp y chat debe resolver un asistente de IA para pagarse. Pruébalo con un piloto." },
-    home: { title: "BixAI Studio | Soluciones de IA y estrategia, gobernanza y madurez de IA", description: "Ordenamos tu arquitectura y tus datos, definimos la estrategia y gobernanza de tu IA, y construimos las soluciones, en Colombia y Latinoamérica." },
+    home: { title: "BixAI Studio | Soluciones de IA y estrategia, gobernanza y madurez de IA", description: "Ordenamos tu arquitectura y tus datos, definimos la estrategia y gobernanza de tu IA, y construimos y operamos las soluciones, en Colombia y Latinoamérica." },
     solutions: { title: "Servicios | BixAI Studio", description: "Arquitectura empresarial, gobernanza de datos, estrategia, gobernanza y madurez de IA, soluciones de IA, adopción y operación: empieza en el paso que necesites." },
     assessment: { title: "Diagnóstico de valor en IA | BixAI Studio", description: "Un diagnóstico de alcance fijo, de 2 a 3 semanas, que identifica los casos de uso de IA que se pagan, con caso de negocio y hoja de ruta." },
     conversaiq: { title: "ConversaIQ | Llamadas, chat y correo | BixAI Studio", description: "Audita automáticamente el cumplimiento y la calidad de llamadas, chats y correos, con una matriz propia por campaña y cola de revisión humana." },
