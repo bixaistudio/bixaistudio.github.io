@@ -96,8 +96,11 @@ for (const path of ["/es/servicios/", "/en/services/"]) {
   test(`${path}: wide screens use both columns, phones stack in reading order`, async ({ page }) => {
     const box = async (sel: string) => (await page.locator(sel).boundingBox())!;
     const step1 = "section[aria-labelledby=enterprise-architecture]";
-    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.setViewportSize({ width: 1024, height: 900 });
     await page.goto(path);
+    const [training, mlops] = [await box("#adoption-training"), await box("#data-mlops")];
+    expect(mlops.x).toBeGreaterThan(training.x + training.width);
+    await page.setViewportSize({ width: 1280, height: 900 });
     const [outcome, list] = [await box(`${step1} .outcome`), await box(`${step1} .list`)];
     expect(list.x).toBeGreaterThanOrEqual(outcome.x + outcome.width);
     expect(Math.abs(list.y - outcome.y)).toBeLessThan(12);

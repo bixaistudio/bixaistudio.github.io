@@ -147,6 +147,8 @@ describe("five steps, one team", () => {
       expect(d.flow.intro).toMatch(flow[locale].optional);
     });
     it(`${locale}: every service belongs to exactly one step, in the same order`, () => {
+      expect(d.flow.steps.map((s) => s.services.length)).toEqual([1, 1, 1, 4, 2]);
+      expect(d.flow.steps[4].services).toEqual(["adoption-training", "data-mlops"]);
       expect(d.flow.steps.flatMap((s) => s.services)).toEqual(d.solutions.pillars.map((p) => p.id));
       expect(d.solutions.pillars.map((p) => p.id)).toEqual(["enterprise-architecture", "data-governance", "ai-governance-maturity", "ai-agents", "multi-agent", "machine-learning", "aeo", "adoption-training", "data-mlops"]);
     });
@@ -279,8 +281,8 @@ describe("four-step flow: search text and assessment extra", () => {
     for (const s of [en.meta.home.description, en.about.intro]) for (const w of [/architecture/, /data/, /AI strategy and governance/, /solutions/]) expect(s).toMatch(w);
   });
   it("the Services description names every step, in both languages, and says where to start", () => {
-    for (const w of ["Arquitectura empresarial", "gobernanza de datos", "madurez de IA", "soluciones de IA", "empieza en el paso que necesites"]) expect(es.meta.solutions.description).toContain(w);
-    for (const w of ["Enterprise architecture", "data governance", "AI strategy, governance & maturity", "AI solutions", "start at the step you need"]) expect(en.meta.solutions.description).toContain(w);
+    for (const w of ["Arquitectura empresarial", "gobernanza de datos", "madurez de IA", "soluciones de IA", "adopción y operación", "empieza en el paso que necesites"]) expect(es.meta.solutions.description).toContain(w);
+    for (const w of ["Enterprise architecture", "data governance", "AI strategy, governance & maturity", "AI solutions", "adoption and operations", "start at the step you need"]) expect(en.meta.solutions.description).toContain(w);
   });
   it("the optional visibility review is explained below what you get, not squeezed into the quote note", () => {
     expect(es.assessment.hero.note).toBe("Alcance fijo. Cotización bajo solicitud.");

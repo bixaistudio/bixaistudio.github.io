@@ -119,9 +119,9 @@ const jsonLd = s.pillars.map((p) => ({
     .step { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-7); }
     .step > :not(.pillar), .pillar.single { grid-column: 1 / -1; }
     .pillar { align-content: start; }
-    /* A step's only service, or the odd one out in a group: text on the left, deliverables on the right. */
-    .pillar.single, .pillar:nth-last-child(1 of .pillar):nth-child(odd of .pillar) { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: var(--space-7); }
-    .pillar.single > *, .pillar:nth-last-child(1 of .pillar):nth-child(odd of .pillar) > * { grid-column: 1; }
-    .pillar.single > .list, .pillar:nth-last-child(1 of .pillar):nth-child(odd of .pillar) > .list { grid-column: 2; grid-row: 1 / span 4; }
+    /* A step's only service: text on the left, deliverables on the right. */
+    .pillar.single { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-7); }
+    .pillar.single > * { grid-column: 1; }
+    .pillar.single > .list { grid-column: 2; grid-row: 1 / span 4; }
   }
 </style>

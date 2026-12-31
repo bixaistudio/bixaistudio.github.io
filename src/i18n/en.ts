@@ -648,7 +648,7 @@ export const en = {
   meta: {
     whatsapp: { title: "WhatsApp assistant: does it pay off? | BixAI Studio", description: "Enter a quote and see what share of WhatsApp and chat contacts an AI assistant must resolve to pay off. Then test it with a 4 to 6 week pilot." },
     home: { title: "BixAI Studio | AI solutions and AI strategy, governance & maturity", description: "We organize your architecture and data, set your AI strategy and governance, and build the AI solutions, in Colombia and Latin America." },
-    solutions: { title: "Services | BixAI Studio", description: "Enterprise architecture, data governance, AI strategy, governance & maturity, solutions, adoption and operations: start at the step you need." },
+    solutions: { title: "Services | BixAI Studio", description: "Enterprise architecture, data governance, AI strategy, governance & maturity, AI solutions, adoption and operations: start at the step you need." },
     assessment: { title: "AI Value Assessment | BixAI Studio", description: "A fixed-scope assessment of 2 to 3 weeks that finds the AI use cases that pay back, with a business case and a roadmap." },
     conversaiq: { title: "ConversaIQ | Calls, chat and email | BixAI Studio", description: "ConversaIQ automatically audits compliance and quality on calls, chats and emails, with a matrix for each campaign and a human review queue." },
     cases: { title: "Use cases | BixAI Studio", description: "AI projects for Maver, Passport Technology and Convatec Colombia: conversational agents, call auditing, analytics and learning assistants." },

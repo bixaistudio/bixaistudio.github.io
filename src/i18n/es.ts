@@ -648,7 +648,7 @@ export const es = {
   meta: {
     whatsapp: { title: "Asistente de WhatsApp: ¿se paga? | BixAI Studio", description: "Ingresa una cotización y mira qué proporción de contactos de WhatsApp y chat debe resolver un asistente de IA para pagarse. Pruébalo con un piloto." },
     home: { title: "BixAI Studio | Soluciones de IA y estrategia, gobernanza y madurez de IA", description: "Ordenamos tu arquitectura y tus datos, definimos la estrategia y gobernanza de tu IA, y construimos las soluciones, en Colombia y Latinoamérica." },
-    solutions: { title: "Servicios | BixAI Studio", description: "Arquitectura empresarial, gobernanza de datos, estrategia, gobernanza y madurez de IA, soluciones, adopción y operación: empieza en el paso que necesites." },
+    solutions: { title: "Servicios | BixAI Studio", description: "Arquitectura empresarial, gobernanza de datos, estrategia, gobernanza y madurez de IA, soluciones de IA, adopción y operación: empieza en el paso que necesites." },
     assessment: { title: "Diagnóstico de valor en IA | BixAI Studio", description: "Un diagnóstico de alcance fijo, de 2 a 3 semanas, que identifica los casos de uso de IA que se pagan, con caso de negocio y hoja de ruta." },
     conversaiq: { title: "ConversaIQ | Llamadas, chat y correo | BixAI Studio", description: "Audita automáticamente el cumplimiento y la calidad de llamadas, chats y correos, con una matriz propia por campaña y cola de revisión humana." },
     cases: { title: "Casos de uso | BixAI Studio", description: "Proyectos de IA para Maver, Passport Technology y Convatec Colombia: agentes conversacionales, auditoría de llamadas, analítica y asistentes." },

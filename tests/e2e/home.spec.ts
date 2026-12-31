@@ -2,7 +2,7 @@ import { expect, test } from "./fixtures";
 
 const data = {
   en: {
-    steps: ["Enterprise architecture", "Data strategy and governance", "AI Strategy, Governance & Maturity", "AI solutions and products"],
+    steps: ["Enterprise architecture", "Data strategy and governance", "AI Strategy, Governance & Maturity", "AI solutions and products", "Adoption and operations"],
     services: "/en/services/",
     pages: ["/en/enterprise-architecture/", "/en/data-governance/", "/en/ai-governance/"],
     cta: "Book a call",
@@ -14,7 +14,7 @@ const data = {
     cases: ["/en/use-cases/maver/", "/en/use-cases/passport/", "/en/use-cases/convatec/"],
   },
   es: {
-    steps: ["Arquitectura empresarial", "Estrategia y gobernanza de datos", "Estrategia, gobernanza y madurez de IA", "Soluciones y productos de IA"],
+    steps: ["Arquitectura empresarial", "Estrategia y gobernanza de datos", "Estrategia, gobernanza y madurez de IA", "Soluciones y productos de IA", "Adopción y operación"],
     services: "/es/servicios/",
     pages: ["/es/arquitectura-empresarial/", "/es/gobernanza-datos/", "/es/gobernanza-ia/"],
     cta: "Agenda una llamada",
