@@ -137,7 +137,7 @@ describe("get_bixai_contact", () => {
 });
 
 describe("tool descriptions", () => {
-  // Ora's browser audit reads negative statements in a description as instructions to the agent.
+  // Ora's browser audit read "it sends nothing" in this description as an instruction to the agent.
   it.each([["en", en], ["es", es]] as const)("describe the contact tool without saying what it does not do (%s)", (l, d) => {
     const { description } = contactTool(offersOf(d).contact!, l);
     expect(description).toBe(
