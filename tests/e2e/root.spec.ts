@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./fixtures";
 
 test("root without JS shows both language links", async ({ browser }) => {
@@ -9,6 +10,22 @@ test("root without JS shows both language links", async ({ browser }) => {
   await expect(page.getByRole("link", { name: "English" })).toHaveAttribute("href", "/en/");
   await ctx.close();
 });
+
+for (const width of [320, 1280]) {
+  test(`root without JS reads well at ${width}px: no overflow, no accessibility problems`, async ({ page }) => {
+    // Same page with the language redirect removed, so axe can run on it.
+    await page.route("**/", async (route) => {
+      const res = await route.fetch();
+      await route.fulfill({ response: res, body: (await res.text()).replace(/location\.replace\([^;]*;/, "") });
+    });
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    await expect(page).toHaveURL(/4321\/$/);
+    await expect(page.locator("h1")).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+    expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
+  });
+}
 
 test("root redirects en-US browsers to /en/", async ({ browser }) => {
   const ctx = await browser.newContext({ locale: "en-US" });

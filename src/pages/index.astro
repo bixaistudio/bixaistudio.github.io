@@ -1,11 +1,17 @@
 ---
 import "../styles/global.css";
 import { INLINE_THEME_SNIPPET } from "../scripts/theme";
-import { es, site } from "../i18n";
+import { es, localePath, locales, site, t, type RouteKey } from "../i18n";
+import { stepHref } from "../lib/flow";
+import { organization } from "../lib/schema";
+import { serializeJsonLd } from "../lib/jsonld";
 import Logo from "../components/brand/Logo.astro";
 import AgentTools from "../components/AgentTools.astro";
 
+// Browsers leave at once for /es/ or /en/. AI agents and anyone without JavaScript stay here, so this page
+// says what the company does and where to go, in both languages. All text comes from src/i18n.
 const { title, description } = es.meta.home;
+const caseKeys: RouteKey[] = ["case-maver", "case-passport", "case-convatec"];
 const ogImage = `${site.url}/img/og-default.png`;
 const redirect = `var l=(navigator.language||"").toLowerCase();location.replace(l.indexOf("en")===0?"/en/":"/es/");`;
 ---
@@ -23,6 +29,7 @@ const redirect = `var l=(navigator.language||"").toLowerCase();location.replace(
     <link rel="alternate" hreflang="es" href={`${site.url}/es/`} />
     <link rel="alternate" hreflang="en" href={`${site.url}/en/`} />
     <link rel="alternate" hreflang="x-default" href={`${site.url}/es/`} />
+    <link rel="alternate" type="text/markdown" href="/index.md" />
     <link rel="ard" href="/.well-known/ard.json" />
     <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
     <meta property="og:type" content="website" />
@@ -39,17 +46,49 @@ const redirect = `var l=(navigator.language||"").toLowerCase();location.replace(
     <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png" />
     <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <script is:inline type="application/ld+json" set:html={serializeJsonLd(organization("es"))} />
     <script is:inline set:html={redirect}></script>
   </head>
   <body>
     <main class="root-choice">
       <Logo variant="mark" height={96} idPrefix="root-logo" />
       <h1>BixAI Studio</h1>
-      <p>{description}</p>
       <nav aria-label="Idioma / Language">
         <a class="root-link" href="/es/" hreflang="es" lang="es">Español</a>
         <a class="root-link" href="/en/" hreflang="en" lang="en">English</a>
       </nav>
+      {locales.map((l) => {
+        const d = t(l);
+        return (
+          <section lang={l} aria-labelledby={`door-${l}`}>
+            <p class="lead">{d.meta.home.description}</p>
+            <h2 id={`door-${l}`}>{d.flow.title}</h2>
+            <p>{d.flow.intro}</p>
+            <ol>
+              {d.flow.steps.map((s) => <li><a href={stepHref(s, l)}>{s.name}</a>: {s.body}</li>)}
+            </ol>
+            <p>{d.flow.help.question} <a href={localePath("assessment", l)}>{d.flow.help.link}</a></p>
+            <h3>{d.home.clients.title}</h3>
+            <ul>
+              {d.home.clients.items.map((c, i) => <li><a href={localePath(caseKeys[i], l)}>{c.client}</a>: {c.outcome}</li>)}
+            </ul>
+            <h3>{d.nav.contact}</h3>
+            <ul>
+              <li><a href={localePath("contact", l)}>{d.cta.primary}</a></li>
+              <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+              <li>WhatsApp: <a href={`https://wa.me/${site.whatsapp}`}>{site.whatsappDisplay}</a></li>
+              <li><a href={site.linkedin}>LinkedIn</a></li>
+              <li>{site.location.city}, {site.location.country}</li>
+            </ul>
+            <p class="more">
+              <a href={localePath("solutions", l)}>{d.nav.solutions}</a>
+              <a href={localePath("conversaiq", l)}>ConversaIQ</a>
+              <a href={localePath("about", l)}>{d.nav.about}</a>
+              <a href={localePath("blog", l)}>{d.nav.blog}</a>
+            </p>
+          </section>
+        );
+      })}
     </main>
     <AgentTools locale="es" />
   </body>
@@ -57,26 +96,26 @@ const redirect = `var l=(navigator.language||"").toLowerCase();location.replace(
 
 <style>
   .root-choice {
-    min-height: 100vh;
     display: grid;
-    place-content: center;
-    justify-items: center;
+    justify-items: start;
     gap: var(--space-5);
-    padding: var(--space-6) var(--space-4);
-    text-align: center;
+    max-width: 48rem;
+    margin-inline: auto;
+    padding: var(--space-7) var(--space-4);
   }
   .root-choice img {
     border-radius: var(--radius-md);
   }
-  .root-choice p {
-    max-width: 40ch;
-    color: var(--text-muted);
-  }
+  h1, h2, h3, p, ol, ul { margin: 0; }
+  section { display: grid; gap: var(--space-4); padding-top: var(--space-6); border-top: 1px solid var(--border); }
+  section a { color: var(--accent-a); font-weight: 600; overflow-wrap: anywhere; }
+  .lead { font-size: var(--step-1); }
+  ol, ul { padding-inline-start: var(--space-5); display: grid; gap: var(--space-2); }
+  .more { display: flex; flex-wrap: wrap; gap: var(--space-4); }
   .root-choice nav {
     display: flex;
     gap: var(--space-4);
     flex-wrap: wrap;
-    justify-content: center;
   }
   .root-link {
     padding: var(--space-3) var(--space-6);

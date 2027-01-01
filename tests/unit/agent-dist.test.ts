@@ -62,8 +62,11 @@ describe("agent: markdown copies", () => {
     expect(read(p)).toContain(`<link rel="alternate" type="text/markdown" href="${pathOf(p)}index.md"`);
   });
 
-  it("root chooser has no markdown link", () => {
-    expect(read(join(DIST, "index.html"))).not.toContain('type="text/markdown"');
+  it("the front door has a markdown copy too, with both languages", () => {
+    expect(read(join(DIST, "index.html"))).toContain('<link rel="alternate" type="text/markdown" href="/index.md"');
+    const md = read(join(DIST, "index.md"));
+    expect(md.startsWith("# ")).toBe(true);
+    for (const s of ["Cinco pasos, un solo equipo", "Five steps, one team", `${SITE}/es/servicios/`, `${SITE}/en/services/`]) expect(md).toContain(s);
   });
 
   it.each(contentPages.map((p) => [rel(p), p]))("%s has a clean markdown copy", (_r, p) => {

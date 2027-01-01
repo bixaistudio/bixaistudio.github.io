@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readPostsMeta } from "../../src/lib/blog/readPosts";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { en, es } from "../../src/i18n";
 import { TOPICS, topicPath, topicsWithPosts } from "../../src/lib/blog/topics";
 
 // Runs against the built site. Use `npm run test:dist` (builds first).
@@ -208,6 +209,30 @@ describe("root page", () => {
     expect(html).toContain(`rel="canonical" href="${SITE}/"`);
     expect(html).toContain("location.replace");
     expect(html).not.toMatch(/http-equiv="refresh"/i);
+  });
+  const html = () => read(join(DIST, "index.html"));
+  it("says what the company does without JavaScript, in both languages", () => {
+    const text = decodeEntities(visibleText(html())).replace(/\s+/g, " ");
+    expect(text.length).toBeGreaterThan(1500);
+    for (const d of [es, en]) {
+      expect(text).toContain(d.meta.home.description);
+      for (const s of d.flow.steps) expect(text).toContain(s.name);
+      for (const c of d.home.clients.items) expect(text).toContain(c.client);
+    }
+    expect(text).toContain("Bogotá, Colombia");
+    expect(html().match(/<h1[\s>]/g)).toHaveLength(1);
+    expect(violations(visibleText(html()))).toEqual([]);
+  });
+  it("links every step, the assessment, cases, team and contact in both languages", () => {
+    for (const href of ["/es/arquitectura-empresarial/", "/es/gobernanza-datos/", "/es/gobernanza-ia/", "/es/servicios/#ai-solutions", "/es/servicios/#adoption-operations", "/es/diagnostico-ia/", "/es/casos-de-uso/maver/", "/es/nosotros/", "/es/contacto/",
+      "/en/enterprise-architecture/", "/en/data-governance/", "/en/ai-governance/", "/en/services/#ai-solutions", "/en/services/#adoption-operations", "/en/ai-assessment/", "/en/use-cases/maver/", "/en/about/", "/en/contact/"]) expect(html()).toContain(`href="${href}"`);
+    expect(html()).toContain('href="mailto:eduardo.toledo@bixaistudio.com"');
+  });
+  it("carries the company data: contact, city and profiles", () => {
+    const ld = jsonLdBlocks(html()).flatMap((b) => JSON.parse(b));
+    const org = ld.find((x: any) => x["@type"] === "Organization");
+    expect(org).toMatchObject({ name: "BixAI Studio", email: "eduardo.toledo@bixaistudio.com", address: { addressLocality: "Bogotá", addressCountry: "CO" } });
+    expect(org.sameAs).toContain("https://www.linkedin.com/company/bixaistudio");
   });
 });
 
