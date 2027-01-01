@@ -4,7 +4,7 @@ Source: https://bixaistudio.com/en/about/ (language: en). Markdown copy of the p
 
 # One team builds your AI and helps you govern it
 
-At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We are based in Bogotá. We help companies organize their architecture and data, set their AI strategy and governance, and build and run the solutions, across Colombia and Latin America, in a way that is practical and fits their reality.
+At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We started in 2023 and are based in Bogotá. We help companies organize their architecture and data, set their AI strategy and governance, and build and run the solutions, across Colombia and Latin America, in a way that is practical and fits their reality.
 
 ## Why BixAI Studio
 
