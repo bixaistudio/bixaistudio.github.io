@@ -208,6 +208,7 @@ describe("root page", () => {
     expect(html).toContain(`hreflang="x-default" href="${SITE}/es/"`);
     expect(html).toContain(`rel="canonical" href="${SITE}/"`);
     expect(html).toContain("location.replace");
+    expect(html.indexOf("location.replace"), "redirect runs before the body").toBeLessThan(html.indexOf("<body"));
     expect(html).not.toMatch(/http-equiv="refresh"/i);
   });
   const html = () => read(join(DIST, "index.html"));

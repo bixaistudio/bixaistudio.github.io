@@ -59,7 +59,7 @@ export function writeMarkdownCopies(distDir: string): number {
   // The front door (/) is what an agent gets from the bare domain, so it has a copy too.
   const door = join(distDir, "index.html");
   if (existsSync(door)) {
-    writeText(join(distDir, "index.md"), pageToMarkdown(readFileSync(door, "utf8"), `${site.url}/`));
+    writeText(join(distDir, "index.md"), pageToMarkdown(readFileSync(door, "utf8"), `${site.url}/`, "es, en"));
     n++;
   }
   return n;

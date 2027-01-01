@@ -13,7 +13,8 @@ import AgentTools from "../components/AgentTools.astro";
 const { title, description } = es.meta.home;
 const caseKeys: RouteKey[] = ["case-maver", "case-passport", "case-convatec"];
 const ogImage = `${site.url}/img/og-default.png`;
-const redirect = `var l=(navigator.language||"").toLowerCase();location.replace(l.indexOf("en")===0?"/en/":"/es/");`;
+// Hidden while the browser leaves, so the page does not flash; shown again if the redirect never happens.
+const redirect = `var l=(navigator.language||"").toLowerCase();var d=document.documentElement;d.style.visibility="hidden";setTimeout(function(){d.style.visibility=""},3000);location.replace(l.indexOf("en")===0?"/en/":"/es/");`;
 ---
 
 <!doctype html>
@@ -54,15 +55,18 @@ const redirect = `var l=(navigator.language||"").toLowerCase();location.replace(
       <Logo variant="mark" height={96} idPrefix="root-logo" />
       <h1>BixAI Studio</h1>
       <nav aria-label="Idioma / Language">
-        <a class="root-link" href="/es/" hreflang="es" lang="es">Español</a>
-        <a class="root-link" href="/en/" hreflang="en" lang="en">English</a>
+        <ul class="row">
+          <li><a class="root-link" href="/es/" hreflang="es" lang="es">Español</a></li>
+          <li><a class="root-link" href="/en/" hreflang="en" lang="en">English</a></li>
+        </ul>
       </nav>
       {locales.map((l) => {
         const d = t(l);
         return (
           <section lang={l} aria-labelledby={`door-${l}`}>
+            <h2 id={`door-${l}`}>{d.home.hero.title}</h2>
             <p class="lead">{d.meta.home.description}</p>
-            <h2 id={`door-${l}`}>{d.flow.title}</h2>
+            <h3>{d.flow.title}</h3>
             <p>{d.flow.intro}</p>
             <ol>
               {d.flow.steps.map((s) => <li><a href={stepHref(s, l)}>{s.name}</a>: {s.body}</li>)}
@@ -80,12 +84,12 @@ const redirect = `var l=(navigator.language||"").toLowerCase();location.replace(
               <li><a href={site.linkedin}>LinkedIn</a></li>
               <li>{site.location.city}, {site.location.country}</li>
             </ul>
-            <p class="more">
-              <a href={localePath("solutions", l)}>{d.nav.solutions}</a>
-              <a href={localePath("conversaiq", l)}>ConversaIQ</a>
-              <a href={localePath("about", l)}>{d.nav.about}</a>
-              <a href={localePath("blog", l)}>{d.nav.blog}</a>
-            </p>
+            <ul class="row">
+              <li><a href={localePath("solutions", l)}>{d.nav.solutions}</a></li>
+              <li><a href={localePath("conversaiq", l)}>ConversaIQ</a></li>
+              <li><a href={localePath("about", l)}>{d.nav.about}</a></li>
+              <li><a href={localePath("blog", l)}>{d.nav.blog}</a></li>
+            </ul>
           </section>
         );
       })}
@@ -103,21 +107,14 @@ const redirect = `var l=(navigator.language||"").toLowerCase();location.replace(
     margin-inline: auto;
     padding: var(--space-7) var(--space-4);
   }
-  .root-choice img {
-    border-radius: var(--radius-md);
-  }
   h1, h2, h3, p, ol, ul { margin: 0; }
   section { display: grid; gap: var(--space-4); padding-top: var(--space-6); border-top: 1px solid var(--border); }
   section a { color: var(--accent-a); font-weight: 600; overflow-wrap: anywhere; }
   .lead { font-size: var(--step-1); }
   ol, ul { padding-inline-start: var(--space-5); display: grid; gap: var(--space-2); }
-  .more { display: flex; flex-wrap: wrap; gap: var(--space-4); }
-  .root-choice nav {
-    display: flex;
-    gap: var(--space-4);
-    flex-wrap: wrap;
-  }
+  .row { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4); }
   .root-link {
+    display: inline-block;
     padding: var(--space-3) var(--space-6);
     border: 1px solid var(--accent-a);
     border-radius: var(--radius-pill);
