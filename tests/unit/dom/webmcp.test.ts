@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ROI_PRESETS, breakEven, costPerContact, minShareLabel } from "../../../src/content/roiExample";
 import { en, es } from "../../../src/i18n";
-import { breakEvenTool, findModelContext, offersTool, readOffers, registerAgentTools, type OffersData } from "../../../src/scripts/webmcp";
+import { breakEvenTool, offersTool, readOffers, registerAgentTools, type OffersData } from "../../../src/scripts/webmcp";
 
 const FORBIDDEN = ["10–12", "10-12", "15%", "30%", "80%", "$0.09", "0.09"];
 const offersOf = (d: typeof en | typeof es): OffersData => ({ title: d.offers.title, intro: d.offers.intro, steps: d.offers.steps.map((s) => ({ ...s })) });
@@ -14,6 +14,7 @@ function nonFinite(v: unknown, path = "$"): string[] {
 const run = async (tool: { execute: (i: object) => unknown }, input: object) => JSON.parse(JSON.stringify(await tool.execute(input)));
 
 afterEach(() => {
+  delete (window as any).toolManager;
   delete (document as any).modelContext;
   delete (navigator as any).modelContext;
   document.body.innerHTML = "";
@@ -96,41 +97,112 @@ describe("registerAgentTools", () => {
     document.body.innerHTML = `<script type="application/json" id="bixai-offers">${JSON.stringify(offersOf(en))}</script>`;
   };
 
-  it("registers both tools on document.modelContext", () => {
+  it("registers both tools on window.toolManager, in the December 2026 draft's shape", () => {
+    embed();
+    const registerTool = vi.fn();
+    (window as any).toolManager = { registerTool };
+    registerAgentTools("en");
+    const tools = registerTool.mock.calls.map((c) => c[0]);
+    expect(tools.map((x) => x.name)).toEqual(["bixai_break_even", "bixai_offers"]);
+    for (const tool of tools) {
+      expect(Object.keys(tool).sort()).toEqual(["execute", "name", "naturalLanguageProperties"]);
+      const p = tool.naturalLanguageProperties;
+      expect(p.title.length).toBeGreaterThan(0);
+      expect(p.description.length).toBeGreaterThan(0);
+      expect(p.inputSchema.type).toBe("object");
+      expect(p.outputSchema.type).toBe("object");
+      expect(p.annotations).toEqual({ effectHint: "none" });
+    }
+  });
+
+  it("registers once, on the new object only, when a browser has old and new", () => {
+    embed();
+    const [now, doc, nav] = [vi.fn(), vi.fn(), vi.fn()];
+    (window as any).toolManager = { registerTool: now };
+    (document as any).modelContext = { registerTool: doc };
+    (navigator as any).modelContext = { registerTool: nav };
+    registerAgentTools("en");
+    expect([now, doc, nav].map((f) => f.mock.calls.length)).toEqual([2, 0, 0]);
+  });
+
+  it("keeps the older shape on document.modelContext", () => {
     embed();
     const registerTool = vi.fn();
     (document as any).modelContext = { registerTool };
-    registerAgentTools(document, navigator, "en");
+    registerAgentTools("en");
+    expect(registerTool.mock.calls[0][0]).toMatchObject({ inputSchema: { type: "object" }, annotations: { readOnlyHint: true } });
+    expect(registerTool.mock.calls[0][0].description.length).toBeGreaterThan(0);
     expect(registerTool.mock.calls.map((c) => c[0].name)).toEqual(["bixai_break_even", "bixai_offers"]);
   });
 
   it("falls back to navigator.modelContext and prefers document when both exist", () => {
-    const nav = { registerTool: vi.fn() };
-    (navigator as any).modelContext = nav;
-    expect(findModelContext(document, navigator)).toBe(nav);
-    const doc = { registerTool: vi.fn() };
-    (document as any).modelContext = doc;
-    expect(findModelContext(document, navigator)).toBe(doc);
+    embed();
+    const [doc, nav] = [vi.fn(), vi.fn()];
+    (navigator as any).modelContext = { registerTool: nav };
+    registerAgentTools("en");
+    expect(nav).toHaveBeenCalledTimes(2);
+    (document as any).modelContext = { registerTool: doc };
+    registerAgentTools("en");
+    expect([doc.mock.calls.length, nav.mock.calls.length]).toEqual([2, 2]);
+  });
+
+  it("skips an object that has no registerTool method", () => {
+    embed();
+    const registerTool = vi.fn();
+    (window as any).toolManager = {};
+    (document as any).modelContext = { registerTool };
+    registerAgentTools("en");
+    expect(registerTool).toHaveBeenCalledTimes(2);
   });
 
   it("does nothing without a model context", () => {
-    expect(findModelContext(document, navigator)).toBeNull();
-    expect(() => registerAgentTools(document, navigator, "en")).not.toThrow();
+    expect(() => registerAgentTools("en")).not.toThrow();
   });
 
-  it("never throws when registerTool throws or rejects", () => {
+  it.each([["toolManager", () => window], ["modelContext", () => document]])("never throws when %s.registerTool throws or rejects", (key, host) => {
     embed();
-    (document as any).modelContext = { registerTool: () => { throw new Error("boom"); } };
-    expect(() => registerAgentTools(document, navigator, "en")).not.toThrow();
-    (document as any).modelContext = { registerTool: () => Promise.reject(new Error("boom")) };
-    expect(() => registerAgentTools(document, navigator, "en")).not.toThrow();
+    (host() as any)[key] = { registerTool: () => { throw new Error("boom"); } };
+    expect(() => registerAgentTools("en")).not.toThrow();
+    (host() as any)[key] = { registerTool: () => Promise.reject(new Error("boom")) };
+    expect(() => registerAgentTools("en")).not.toThrow();
   });
 
   it("registers only the break-even tool when the page has no offers data", () => {
     const registerTool = vi.fn();
     (document as any).modelContext = { registerTool };
-    registerAgentTools(document, navigator, "en");
+    registerAgentTools("en");
     expect(registerTool.mock.calls.map((c) => c[0].name)).toEqual(["bixai_break_even"]);
+  });
+});
+
+/** Where a value departs from a JSON Schema; covers only the keywords our schemas use. */
+function mismatches(schema: any, v: any, path = "$"): string[] {
+  const type = v === null ? "null" : Array.isArray(v) ? "array" : typeof v;
+  if (![schema.type].flat().includes(type)) return [`${path}: ${type}`];
+  if (type === "array") return v.flatMap((x: any, i: number) => mismatches(schema.items, x, `${path}[${i}]`));
+  if (type !== "object") return [];
+  return [
+    ...(schema.required ?? []).filter((k: string) => !(k in v)).map((k: string) => `${path}.${k}: missing`),
+    ...Object.entries(v).flatMap(([k, x]) => (schema.properties[k] ? mismatches(schema.properties[k], x, `${path}.${k}`) : [`${path}.${k}: undeclared`])),
+  ];
+}
+
+describe("output schemas describe what the tools return", () => {
+  it.each([
+    ["a result", ROI_PRESETS.small.cop],
+    ["a result with no payback", { ...ROI_PRESETS.small.cop, runningCostPerYear: 1e12 }],
+    ["an invalid input", {}],
+    ["no break-even", { ...ROI_PRESETS.small.cop, tasksPerMonth: 0 }],
+    ["an overflow", { ...ROI_PRESETS.small.cop, tasksPerMonth: 1e308 }],
+  ])("break-even: %s", async (_n, input) => {
+    const tool = breakEvenTool("en");
+    expect(mismatches(tool.outputSchema, await run(tool, input))).toEqual([]);
+  });
+  it("offers, in both languages", async () => {
+    for (const [d, l] of [[en, "en"], [es, "es"]] as const) {
+      const tool = offersTool(offersOf(d), l);
+      expect(mismatches(tool.outputSchema, await run(tool, {}))).toEqual([]);
+    }
   });
 });
 

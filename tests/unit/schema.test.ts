@@ -10,7 +10,7 @@ describe("schema: organization", () => {
       expect(o.name).toBe("BixAI Studio");
       expect(o.url).toBe(site.url);
       expect(o.email).toBe(site.email);
-      expect(o.sameAs).toContain(site.linkedin);
+      expect(o.sameAs).toEqual(["https://www.linkedin.com/company/bixaistudio", "https://github.com/bixaistudio"]);
       expect(o.description).toBe(dict.meta.home.description);
       expect(JSON.stringify(o.areaServed)).toContain("Colombia");
       expect(o.areaServed).toHaveLength(2);

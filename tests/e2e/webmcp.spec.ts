@@ -1,12 +1,24 @@
 import { expect, test } from "./fixtures";
 
-// Stub of the WebMCP API (document.modelContext), installed before any page script runs.
+// Stubs of the WebMCP API, installed before any page script runs: the older document.modelContext, and the
+// December 2026 draft's window.toolManager.
 const STUB = () => {
   const tools: Record<string, { execute: (i: object) => Promise<unknown> }> = {};
   (window as any).__tools = tools;
   (document as any).modelContext = {
     registerTool(t: { name: string; execute: (i: object) => Promise<unknown> }) {
       tools[t.name] = t;
+    },
+  };
+};
+
+const STUB_NEW = () => {
+  const tools: Record<string, unknown> = {};
+  (window as any).__tools = tools;
+  (window as any).toolManager = {
+    registerTool(t: { name: string; naturalLanguageProperties: { outputSchema: object } }) {
+      if (t.naturalLanguageProperties.outputSchema) tools[t.name] = t;
+      return Promise.resolve();
     },
   };
 };
@@ -20,6 +32,14 @@ for (const path of ["/en/", "/es/asistente-whatsapp/", "/en/contact/"]) {
     await expect.poll(() => toolNames(page)).toEqual(["bixai_break_even", "bixai_offers"]);
   });
 }
+
+test("registers both agent tools on window.toolManager, and they answer", async ({ page }) => {
+  await page.addInitScript(STUB_NEW);
+  await page.goto("/en/");
+  await expect.poll(() => toolNames(page)).toEqual(["bixai_break_even", "bixai_offers"]);
+  const out: any = await page.evaluate(() => (window as any).__tools.bixai_offers.execute({}, { signal: new AbortController().signal }));
+  expect(out.steps.length).toBeGreaterThan(0);
+});
 
 test("root page registers the tools on the page the visitor lands on", async ({ browser }) => {
   const ctx = await browser.newContext({ locale: "es-CO" });
