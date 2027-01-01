@@ -233,7 +233,11 @@ describe("root page", () => {
     const ld = jsonLdBlocks(html()).flatMap((b) => JSON.parse(b));
     const org = ld.find((x: any) => x["@type"] === "Organization");
     expect(org).toMatchObject({ name: "BixAI Studio", email: "eduardo.toledo@bixaistudio.com", address: { addressLocality: "Bogotá", addressCountry: "CO" } });
-    expect(org.sameAs).toContain("https://www.linkedin.com/company/bixaistudio");
+    expect(org.sameAs).toEqual(["https://www.linkedin.com/company/bixaistudio", "https://github.com/bixaistudio"]);
+  });
+  it.each(["es/nosotros", "en/about"])("gives the same profiles on %s", (path) => {
+    const ld = jsonLdBlocks(readFileSync(`dist/${path}/index.html`, "utf8")).flatMap((b) => JSON.parse(b));
+    expect(ld.find((x: any) => x["@type"] === "AboutPage").about.sameAs).toEqual(["https://www.linkedin.com/company/bixaistudio", "https://github.com/bixaistudio"]);
   });
 });
 

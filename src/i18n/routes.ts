@@ -23,6 +23,8 @@ export const site = {
   url: "https://bixaistudio.com",
   email: "eduardo.toledo@bixaistudio.com",
   linkedin: "https://www.linkedin.com/company/bixaistudio",
+  /** The company's GitHub account; used only in structured data. */
+  github: "https://github.com/bixaistudio",
   /** WhatsApp number in wa.me format (country code, no plus or spaces). */
   whatsapp: "573166182161",
   whatsappDisplay: "+57 316 6182161",

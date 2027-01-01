@@ -1,12 +1,25 @@
-// WebMCP: read-only tools an in-browser agent can call (W3C WebML CG draft, document.modelContext).
+// WebMCP: read-only tools an in-browser agent can call. The W3C WebML CG draft of 29 December 2026 registers them on
+// window.toolManager; earlier drafts used document.modelContext, then navigator.modelContext, with another shape.
 // Imports only the calculator math; the offer ladder is read from JSON embedded in the page, so the
 // dictionaries are not bundled.
 import { ROI_YIELDS, breakEven, costPerContact, minShareLabel, roiScenario, type RoiInputs } from "../content/roiExample";
 
 type Locale = "es" | "en";
 
-export interface ModelContextLike {
-  registerTool(tool: object, options?: object): unknown;
+interface ToolRegistry {
+  registerTool(tool: object): unknown;
+}
+
+declare global {
+  interface Window {
+    toolManager?: ToolRegistry;
+  }
+  interface Document {
+    modelContext?: ToolRegistry;
+  }
+  interface Navigator {
+    modelContext?: ToolRegistry;
+  }
 }
 
 export interface OffersData {
@@ -20,6 +33,7 @@ export interface ToolDefinition {
   title: string;
   description: string;
   inputSchema: { type: "object"; properties: Record<string, object>; required: string[] };
+  outputSchema: { type: "object"; properties: Record<string, object>; required: string[] };
   annotations: { readOnlyHint: boolean };
   execute(input: object): Promise<unknown>;
 }
@@ -71,6 +85,50 @@ const TEXT = {
   },
 } as const;
 
+const STRING = { type: "string" };
+const NUMBER = { type: "number" };
+
+const BREAK_EVEN_OUTPUT: ToolDefinition["outputSchema"] = {
+  type: "object",
+  properties: {
+    costPerContact: NUMBER,
+    breakEven: {
+      type: ["object", "null"],
+      properties: { year1Percent: NUMBER, runningCostsPercent: NUMBER, threeYearPercent: NUMBER },
+      required: ["year1Percent", "runningCostsPercent", "threeYearPercent"],
+    },
+    scenarios: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: { name: STRING, sharePercent: NUMBER, paybackMonths: { type: ["number", "null"] }, firstYearRoiPercent: NUMBER },
+        required: ["name", "sharePercent", "paybackMonths", "firstYearRoiPercent"],
+      },
+    },
+    message: STRING,
+    note: STRING,
+  },
+  required: ["breakEven", "message", "note"],
+};
+
+const OFFERS_OUTPUT: ToolDefinition["outputSchema"] = {
+  type: "object",
+  properties: {
+    title: STRING,
+    intro: STRING,
+    steps: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: { key: STRING, name: STRING, duration: STRING, body: STRING, credit: STRING },
+        required: ["name", "duration", "body"],
+      },
+    },
+    prices: STRING,
+  },
+  required: ["title", "intro", "steps", "prices"],
+};
+
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
 /** True when every number anywhere in the value is finite (overflow turns products into Infinity or NaN). */
@@ -90,6 +148,7 @@ export function breakEvenTool(locale: Locale, offers?: OffersData | null): ToolD
     title: tx.title,
     description: tx.description,
     inputSchema: { type: "object", properties, required: [...FIELDS] },
+    outputSchema: BREAK_EVEN_OUTPUT,
     annotations: { readOnlyHint: true },
     async execute(input: object) {
       const raw = (input ?? {}) as Record<string, unknown>;
@@ -132,6 +191,7 @@ export function offersTool(offers: OffersData, locale: Locale = "en"): ToolDefin
     title: tx.offersTitle,
     description: tx.offersDescription,
     inputSchema: { type: "object", properties: {}, required: [] },
+    outputSchema: OFFERS_OUTPUT,
     annotations: { readOnlyHint: true },
     async execute() {
       return { title: offers.title, intro: offers.intro, steps: offers.steps, prices: tx.noPrices };
@@ -149,26 +209,30 @@ export function readOffers(doc: Document): OffersData | null {
   }
 }
 
-/** document.modelContext (current draft), then navigator.modelContext (older drafts), else null. */
-export function findModelContext(doc: Document, nav: Navigator): ModelContextLike | null {
-  const pick = (o: unknown) => {
-    const mc = (o as { modelContext?: ModelContextLike } | undefined)?.modelContext;
-    return mc && typeof mc.registerTool === "function" ? mc : null;
-  };
-  return pick(doc) ?? pick(nav);
+/** The tool as the December 2026 draft describes it: texts and schemas in one group, and "no effect" for read-only. */
+function currentShape({ name, title, description, inputSchema, outputSchema, execute }: ToolDefinition): object {
+  return { name, naturalLanguageProperties: { title, description, inputSchema, outputSchema, annotations: { effectHint: "none" } }, execute };
+}
+
+/**
+ * Registers the tool once, on the newest API the browser has; without one, does nothing. The calls are written out
+ * in full, not through a helper, so that scanners that only read the code can see them.
+ */
+function register(tool: ToolDefinition): unknown {
+  if (typeof window.toolManager?.registerTool === "function") return window.toolManager.registerTool(currentShape(tool));
+  if (typeof document.modelContext?.registerTool === "function") return document.modelContext.registerTool(tool);
+  if (typeof navigator.modelContext?.registerTool === "function") return navigator.modelContext.registerTool(tool);
 }
 
 /** Registers the tools when the browser supports WebMCP; otherwise, or on any error, does nothing. */
-export function registerAgentTools(doc: Document, nav: Navigator, locale: Locale): void {
+export function registerAgentTools(locale: Locale): void {
   try {
-    const mc = findModelContext(doc, nav);
-    if (!mc) return;
-    const offers = readOffers(doc);
+    const offers = readOffers(document);
     const tools = [breakEvenTool(locale, offers)];
     if (offers) tools.push(offersTool(offers, locale));
     for (const tool of tools) {
       try {
-        const r = mc.registerTool(tool);
+        const r = register(tool);
         if (r && typeof (r as Promise<unknown>).catch === "function") (r as Promise<unknown>).catch(() => {});
       } catch {
         /* a failing registration must never break the page */

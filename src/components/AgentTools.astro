@@ -16,5 +16,5 @@ const offers = { title: o.title, intro: o.intro, steps: o.steps.map((s) => ({ ke
 
 <script>
   import { registerAgentTools } from "../scripts/webmcp";
-  registerAgentTools(document, navigator, document.documentElement.lang === "en" ? "en" : "es");
+  registerAgentTools(document.documentElement.lang === "en" ? "en" : "es");
 </script>

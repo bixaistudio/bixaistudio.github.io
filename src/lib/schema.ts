@@ -19,7 +19,7 @@ export function organization(locale: Locale): object {
     email: site.email,
     foundingDate: site.foundingYear,
     address: { "@type": "PostalAddress", addressLocality: site.location.city, addressCountry: site.location.countryCode },
-    sameAs: [site.linkedin],
+    sameAs: [site.linkedin, site.github],
     areaServed: [
       { "@type": "Country", name: "Colombia" },
       { "@type": "Place", name: locale === "es" ? "Latinoamérica" : "Latin America" },
