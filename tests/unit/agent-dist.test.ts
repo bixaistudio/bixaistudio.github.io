@@ -62,8 +62,21 @@ describe("agent: markdown copies", () => {
     expect(read(p)).toContain(`<link rel="alternate" type="text/markdown" href="${pathOf(p)}index.md"`);
   });
 
-  it("root chooser has no markdown link", () => {
-    expect(read(join(DIST, "index.html"))).not.toContain('type="text/markdown"');
+  it("the front door has a markdown copy too, with both languages", () => {
+    expect(read(join(DIST, "index.html"))).toContain('<link rel="alternate" type="text/markdown" href="/index.md"');
+    const md = read(join(DIST, "index.md"));
+    expect(md.startsWith("# ")).toBe(true);
+    for (const s of ["Cinco pasos, un solo equipo", "Five steps, one team", `${SITE}/es/servicios/`, `${SITE}/en/services/`]) expect(md).toContain(s);
+    expect(md).toContain("(language: es, en)");
+    expect(md, "links stuck together").not.toMatch(/\)\[/);
+  });
+  it("the front door files each language's summary under its own heading", async () => {
+    const { en, es } = await import("../../src/i18n");
+    const md = read(join(DIST, "index.md"));
+    for (const d of [es, en]) {
+      const heading = md.lastIndexOf("\n#", md.indexOf(d.meta.home.description));
+      expect(md.slice(heading)).toMatch(new RegExp(`^\\n## ${d.home.hero.title.replace(/[.?]/g, "\\$&")}`));
+    }
   });
 
   it.each(contentPages.map((p) => [rel(p), p]))("%s has a clean markdown copy", (_r, p) => {

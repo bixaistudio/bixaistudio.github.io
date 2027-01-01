@@ -10,7 +10,7 @@ export function isRedirectStub(html: string): boolean {
 }
 
 /** Markdown copy of a built page's <main>, for agents. The HTML page stays authoritative. */
-export function pageToMarkdown(html: string, pageUrl: string): string {
+export function pageToMarkdown(html: string, pageUrl: string, languages?: string): string {
   const { document } = new JSDOM(html).window;
   const main = document.querySelector("main");
   if (!main) throw new Error(`no <main> in ${pageUrl}`);
@@ -35,7 +35,7 @@ export function pageToMarkdown(html: string, pageUrl: string): string {
   });
   const body = td.turndown(main.innerHTML);
   const title = document.querySelector("title")?.textContent?.trim() ?? "BixAI Studio";
-  const lang = document.documentElement.lang || "es";
+  const lang = languages ?? (document.documentElement.lang || "es");
   const head = `# ${title}\n\nSource: ${pageUrl} (language: ${lang}). Markdown copy of the page for agents; the HTML page is authoritative.\n`;
   return `${head}\n${body}\n`.replace(/\r\n?/g, "\n").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n");
 }
