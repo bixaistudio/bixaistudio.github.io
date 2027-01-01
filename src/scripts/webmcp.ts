@@ -26,6 +26,19 @@ export interface OffersData {
   title: string;
   intro: string;
   steps: { key?: string; name: string; duration: string; body: string; credit?: string }[];
+  services?: string[];
+  servicesPage?: string;
+  quoting?: { title: string; intro: string; steps: string[]; factors: string };
+  contact?: ContactData;
+}
+
+export interface ContactData {
+  message: string;
+  email: string;
+  whatsapp: string;
+  whatsappUrl: string;
+  contactPage: string;
+  location: string;
 }
 
 export interface ToolDefinition {
@@ -59,8 +72,10 @@ const TEXT = {
     tooLarge: "The inputs are too large to calculate. Use realistic yearly amounts in one currency.",
     noBreakEven: "No break-even: with these inputs today's contacts cost nothing, so no share can pay anything back.",
     offersTitle: "BixAI Studio offers",
-    offersDescription: "BixAI Studio's offer ladder: Assess, Pilot, Build & run, with durations and fee credits. No published prices.",
-    noPrices: "No published prices: every step is quoted on request.",
+    offersDescription: "BixAI Studio's service areas, its three steps (Assess, Pilot, Build & run) with durations and fee credits, and how it quotes. No published prices.",
+    noPrices: "No published prices.",
+    contactTitle: "Contact BixAI Studio",
+    contactDescription: "How to contact BixAI Studio or arrange a call: email, WhatsApp, contact page and city. Only returns the details; it sends nothing.",
   },
   es: {
     title: "Punto de equilibrio de un asistente de WhatsApp",
@@ -80,8 +95,10 @@ const TEXT = {
     tooLarge: "Los datos son demasiado grandes para calcular. Usa montos anuales realistas en una sola moneda.",
     noBreakEven: "Sin punto de equilibrio: con estos datos los contactos de hoy no cuestan nada, así que ninguna proporción paga algo.",
     offersTitle: "Oferta de BixAI Studio",
-    offersDescription: "Los pasos para trabajar con BixAI Studio: Evaluar, Piloto, Construir y operar, con duraciones y abonos. Sin precios publicados.",
-    noPrices: "Sin precios publicados: cada paso se cotiza a solicitud.",
+    offersDescription: "Áreas de servicio de BixAI Studio, sus tres pasos (Evaluar, Piloto, Construir y operar) con duraciones y abonos, y cómo cotiza. Sin precios publicados.",
+    noPrices: "Sin precios publicados.",
+    contactTitle: "Contactar a BixAI Studio",
+    contactDescription: "Cómo contactar a BixAI Studio o agendar una llamada: correo, WhatsApp, página de contacto y ciudad. Solo entrega los datos; no envía nada.",
   },
 } as const;
 
@@ -114,6 +131,8 @@ const BREAK_EVEN_OUTPUT: ToolDefinition["outputSchema"] = {
 const OFFERS_OUTPUT: ToolDefinition["outputSchema"] = {
   type: "object",
   properties: {
+    services: { type: "array", items: STRING },
+    servicesPage: STRING,
     title: STRING,
     intro: STRING,
     steps: {
@@ -125,8 +144,19 @@ const OFFERS_OUTPUT: ToolDefinition["outputSchema"] = {
       },
     },
     prices: STRING,
+    quoting: {
+      type: "object",
+      properties: { title: STRING, intro: STRING, steps: { type: "array", items: STRING }, factors: STRING },
+      required: ["title", "intro", "steps", "factors"],
+    },
   },
   required: ["title", "intro", "steps", "prices"],
+};
+
+const CONTACT_OUTPUT: ToolDefinition["outputSchema"] = {
+  type: "object",
+  properties: { message: STRING, email: STRING, whatsapp: STRING, whatsappUrl: STRING, contactPage: STRING, location: STRING },
+  required: ["message", "email", "whatsapp", "whatsappUrl", "contactPage", "location"],
 };
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
@@ -144,7 +174,7 @@ export function breakEvenTool(locale: Locale, offers?: OffersData | null): ToolD
   const properties: Record<string, object> = {};
   for (const f of FIELDS) properties[f] = { type: "number", minimum: 0, description: tx.fields[f] };
   return {
-    name: "bixai_break_even",
+    name: "calculate_whatsapp_break_even",
     title: tx.title,
     description: tx.description,
     inputSchema: { type: "object", properties, required: [...FIELDS] },
@@ -187,19 +217,35 @@ export function breakEvenTool(locale: Locale, offers?: OffersData | null): ToolD
 export function offersTool(offers: OffersData, locale: Locale = "en"): ToolDefinition {
   const tx = TEXT[locale];
   return {
-    name: "bixai_offers",
+    name: "get_bixai_services",
     title: tx.offersTitle,
     description: tx.offersDescription,
     inputSchema: { type: "object", properties: {}, required: [] },
     outputSchema: OFFERS_OUTPUT,
     annotations: { readOnlyHint: true },
     async execute() {
-      return { title: offers.title, intro: offers.intro, steps: offers.steps, prices: tx.noPrices };
+      const { contact, ...rest } = offers;
+      return { ...rest, prices: tx.noPrices };
     },
   };
 }
 
-/** The offer ladder the layout embeds as <script type="application/json" id="bixai-offers">. */
+export function contactTool(contact: ContactData, locale: Locale = "en"): ToolDefinition {
+  const tx = TEXT[locale];
+  return {
+    name: "get_bixai_contact",
+    title: tx.contactTitle,
+    description: tx.contactDescription,
+    inputSchema: { type: "object", properties: {}, required: [] },
+    outputSchema: CONTACT_OUTPUT,
+    annotations: { readOnlyHint: true },
+    async execute() {
+      return { ...contact };
+    },
+  };
+}
+
+/** The offers, quoting and contact details (src/lib/agent/toolData.ts) the layout embeds as <script type="application/json" id="bixai-offers">. */
 export function readOffers(doc: Document): OffersData | null {
   try {
     const el = doc.getElementById("bixai-offers");
@@ -230,6 +276,7 @@ export function registerAgentTools(locale: Locale): void {
     const offers = readOffers(document);
     const tools = [breakEvenTool(locale, offers)];
     if (offers) tools.push(offersTool(offers, locale));
+    if (offers?.contact) tools.push(contactTool(offers.contact, locale));
     for (const tool of tools) {
       try {
         const r = register(tool);

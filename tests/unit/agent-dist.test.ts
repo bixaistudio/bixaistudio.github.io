@@ -208,7 +208,7 @@ describe("agent: webmcp bundle", () => {
   });
 
   it("the webmcp chunk stays small (no dictionaries bundled)", () => {
-    const chunks = allFiles.filter((f) => f.endsWith(".js") && read(f).includes("bixai_break_even"));
+    const chunks = allFiles.filter((f) => f.endsWith(".js") && read(f).includes("calculate_whatsapp_break_even"));
     expect(chunks.length).toBeGreaterThan(0);
     for (const c of chunks) {
       expect(statSync(c).size, rel(c)).toBeLessThan(8 * 1024);

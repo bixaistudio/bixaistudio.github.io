@@ -148,6 +148,8 @@ Entry fields follow ARD v0.91 §4.2; the builder validates the file against `spe
 
 ### 7. WebMCP tools (R4)
 
+> Updated 2027-01-01: tools register on `window.toolManager` first, then `modelContext`; they are now `calculate_whatsapp_break_even`, `get_bixai_services` and `get_bixai_contact`, with data from `src/lib/agent/toolData.ts`. The code is the reference; what follows is the original design.
+
 New module `src/scripts/webmcp.ts`, loaded as a module script from `BaseLayout.astro` and from the root `index.astro`.
 
 ```ts

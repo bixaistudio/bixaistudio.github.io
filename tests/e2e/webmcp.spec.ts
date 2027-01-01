@@ -26,19 +26,21 @@ const STUB_NEW = () => {
 const toolNames = (page: import("@playwright/test").Page) => page.evaluate(() => Object.keys((window as any).__tools ?? {}).sort());
 
 for (const path of ["/en/", "/es/asistente-whatsapp/", "/en/contact/"]) {
-  test(`registers both agent tools on ${path}`, async ({ page }) => {
+  test(`registers the three agent tools on ${path}`, async ({ page }) => {
     await page.addInitScript(STUB);
     await page.goto(path);
-    await expect.poll(() => toolNames(page)).toEqual(["bixai_break_even", "bixai_offers"]);
+    await expect.poll(() => toolNames(page)).toEqual(["calculate_whatsapp_break_even", "get_bixai_contact", "get_bixai_services"]);
   });
 }
 
-test("registers both agent tools on window.toolManager, and they answer", async ({ page }) => {
+test("registers the three agent tools on window.toolManager, and they answer", async ({ page }) => {
   await page.addInitScript(STUB_NEW);
   await page.goto("/en/");
-  await expect.poll(() => toolNames(page)).toEqual(["bixai_break_even", "bixai_offers"]);
-  const out: any = await page.evaluate(() => (window as any).__tools.bixai_offers.execute({}, { signal: new AbortController().signal }));
+  await expect.poll(() => toolNames(page)).toEqual(["calculate_whatsapp_break_even", "get_bixai_contact", "get_bixai_services"]);
+  const out: any = await page.evaluate(() => (window as any).__tools.get_bixai_services.execute({}, { signal: new AbortController().signal }));
   expect(out.steps.length).toBeGreaterThan(0);
+  const contact: any = await page.evaluate(() => (window as any).__tools.get_bixai_contact.execute({}));
+  expect(contact.contactPage).toBe("https://bixaistudio.com/en/contact/");
 });
 
 test("root page registers the tools on the page the visitor lands on", async ({ browser }) => {
@@ -47,17 +49,17 @@ test("root page registers the tools on the page the visitor lands on", async ({ 
   await page.addInitScript(STUB);
   await page.goto("/");
   await expect(page).toHaveURL(/\/es\/$/);
-  await expect.poll(() => toolNames(page)).toEqual(["bixai_break_even", "bixai_offers"]);
+  await expect.poll(() => toolNames(page)).toEqual(["calculate_whatsapp_break_even", "get_bixai_contact", "get_bixai_services"]);
   await ctx.close();
 });
 
 test("break-even tool agrees with the on-page calculator (Small COP preset)", async ({ page }) => {
   await page.addInitScript(STUB);
   await page.goto("/es/asistente-whatsapp/");
-  await expect.poll(() => toolNames(page)).toContain("bixai_break_even");
+  await expect.poll(() => toolNames(page)).toContain("calculate_whatsapp_break_even");
   const headline = await page.locator('[data-out="be-headline"]').first().textContent();
   const out: any = await page.evaluate(() =>
-    (window as any).__tools.bixai_break_even.execute({
+    (window as any).__tools.calculate_whatsapp_break_even.execute({
       tasksPerMonth: 5000, minutesPerTask: 8, ratePerHour: 22000, projectCost: 40000000,
       runningCostPerYear: 12000000, whatsappCostPerYear: 3000000, reviewCostPerYear: 6000000,
     }),

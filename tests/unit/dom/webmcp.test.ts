@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ROI_PRESETS, breakEven, costPerContact, minShareLabel } from "../../../src/content/roiExample";
-import { en, es } from "../../../src/i18n";
-import { breakEvenTool, offersTool, readOffers, registerAgentTools, type OffersData } from "../../../src/scripts/webmcp";
+import { en, es, localePath, site } from "../../../src/i18n";
+import { toolData } from "../../../src/lib/agent/toolData";
+import { breakEvenTool, contactTool, offersTool, readOffers, registerAgentTools, type OffersData } from "../../../src/scripts/webmcp";
 
 const FORBIDDEN = ["10–12", "10-12", "15%", "30%", "80%", "$0.09", "0.09"];
-const offersOf = (d: typeof en | typeof es): OffersData => ({ title: d.offers.title, intro: d.offers.intro, steps: d.offers.steps.map((s) => ({ ...s })) });
+const offersOf = (d: typeof en | typeof es): OffersData => toolData(d === es ? "es" : "en");
 /** Paths of every number in a value that is NaN or ±Infinity (JSON.stringify would hide them as null). */
 function nonFinite(v: unknown, path = "$"): string[] {
   if (typeof v === "number") return Number.isFinite(v) ? [] : [path];
@@ -20,7 +21,7 @@ afterEach(() => {
   document.body.innerHTML = "";
 });
 
-describe("bixai_break_even", () => {
+describe("calculate_whatsapp_break_even", () => {
   it.each([
     ["small", "cop"],
     ["small", "usd"],
@@ -64,7 +65,7 @@ describe("bixai_break_even", () => {
 
   it("declares a 7-number input schema and is read-only", () => {
     const tool = breakEvenTool("en");
-    expect(tool.name).toBe("bixai_break_even");
+    expect(tool.name).toBe("calculate_whatsapp_break_even");
     expect(tool.inputSchema.type).toBe("object");
     const fields = ["tasksPerMonth", "minutesPerTask", "ratePerHour", "projectCost", "runningCostPerYear", "whatsappCostPerYear", "reviewCostPerYear"];
     expect(tool.inputSchema.required).toEqual(fields);
@@ -73,7 +74,7 @@ describe("bixai_break_even", () => {
   });
 });
 
-describe("bixai_offers", () => {
+describe("get_bixai_services", () => {
   it("returns the three steps in the page's language, no prices", async () => {
     for (const d of [en, es]) {
       const out = await run(offersTool(offersOf(d)), {});
@@ -84,6 +85,21 @@ describe("bixai_offers", () => {
     expect(offersTool(offersOf(en)).annotations.readOnlyHint).toBe(true);
   });
 
+  it.each([["en", en], ["es", es]] as const)("lists the service areas and where to read about them (%s)", async (l, d) => {
+    const out = await run(offersTool(offersOf(d), l), {});
+    expect(out.services).toEqual(d.solutions.pillars.map((p) => p.title));
+    expect(out.servicesPage).toBe(`${site.url}${localePath("solutions", l)}`);
+  });
+
+  it.each([["en", en], ["es", es]] as const)("explains quoting with the approved text, not as quotes on request (%s)", async (l, d) => {
+    const q = d.assessment.quote;
+    const tool = offersTool(offersOf(d), l);
+    const out = await run(tool, {});
+    expect(out.quoting).toEqual({ title: q.title, intro: q.intro, steps: q.steps.map((s) => s.lead + s.rest), factors: `${q.factorsTitle} ${q.factors}` });
+    expect(out.prices).toBe(l === "es" ? "Sin precios publicados." : "No published prices.");
+    expect(JSON.stringify(out) + tool.description).not.toMatch(/on request|a solicitud/);
+  });
+
   it("reads the offers embedded in the page", () => {
     document.body.innerHTML = `<script type="application/json" id="bixai-offers">${JSON.stringify(offersOf(es))}</script>`;
     expect(readOffers(document)?.steps[0].name).toBe(es.offers.steps[0].name);
@@ -92,18 +108,46 @@ describe("bixai_offers", () => {
   });
 });
 
+describe("get_bixai_contact", () => {
+  it.each([["en", en], ["es", es]] as const)("gives the site's own contact details and is read-only (%s)", async (l, d) => {
+    const tool = contactTool(offersOf(d).contact!, l);
+    expect(tool.inputSchema).toEqual({ type: "object", properties: {}, required: [] });
+    expect(tool.annotations.readOnlyHint).toBe(true);
+    const out = await run(tool, {});
+    expect(out).toEqual({
+      message: l === "es"
+        ? "No se ha enviado nada. Para agendar una llamada, escribe por WhatsApp o correo, o usa la página de contacto."
+        : "Nothing has been sent. To arrange a call, write by WhatsApp or email, or use the contact page.",
+      email: site.email,
+      whatsapp: site.whatsappDisplay,
+      whatsappUrl: `https://wa.me/${site.whatsapp}`,
+      contactPage: `${site.url}${localePath("contact", l)}`,
+      location: "Bogotá, Colombia",
+    });
+    expect(mismatches(tool.outputSchema, out)).toEqual([]);
+  });
+  it("is left out when the page has no contact data", () => {
+    const { contact, ...rest } = offersOf(en);
+    document.body.innerHTML = `<script type="application/json" id="bixai-offers">${JSON.stringify(rest)}</script>`;
+    const registerTool = vi.fn();
+    (document as any).modelContext = { registerTool };
+    registerAgentTools("en");
+    expect(registerTool.mock.calls.map((c) => c[0].name)).toEqual(["calculate_whatsapp_break_even", "get_bixai_services"]);
+  });
+});
+
 describe("registerAgentTools", () => {
   const embed = () => {
     document.body.innerHTML = `<script type="application/json" id="bixai-offers">${JSON.stringify(offersOf(en))}</script>`;
   };
 
-  it("registers both tools on window.toolManager, in the December 2026 draft's shape", () => {
+  it("registers the three tools on window.toolManager, in the December 2026 draft's shape", () => {
     embed();
     const registerTool = vi.fn();
     (window as any).toolManager = { registerTool };
     registerAgentTools("en");
     const tools = registerTool.mock.calls.map((c) => c[0]);
-    expect(tools.map((x) => x.name)).toEqual(["bixai_break_even", "bixai_offers"]);
+    expect(tools.map((x) => x.name)).toEqual(["calculate_whatsapp_break_even", "get_bixai_services", "get_bixai_contact"]);
     for (const tool of tools) {
       expect(Object.keys(tool).sort()).toEqual(["execute", "name", "naturalLanguageProperties"]);
       const p = tool.naturalLanguageProperties;
@@ -122,7 +166,7 @@ describe("registerAgentTools", () => {
     (document as any).modelContext = { registerTool: doc };
     (navigator as any).modelContext = { registerTool: nav };
     registerAgentTools("en");
-    expect([now, doc, nav].map((f) => f.mock.calls.length)).toEqual([2, 0, 0]);
+    expect([now, doc, nav].map((f) => f.mock.calls.length)).toEqual([3, 0, 0]);
   });
 
   it("keeps the older shape on document.modelContext", () => {
@@ -132,7 +176,7 @@ describe("registerAgentTools", () => {
     registerAgentTools("en");
     expect(registerTool.mock.calls[0][0]).toMatchObject({ inputSchema: { type: "object" }, annotations: { readOnlyHint: true } });
     expect(registerTool.mock.calls[0][0].description.length).toBeGreaterThan(0);
-    expect(registerTool.mock.calls.map((c) => c[0].name)).toEqual(["bixai_break_even", "bixai_offers"]);
+    expect(registerTool.mock.calls.map((c) => c[0].name)).toEqual(["calculate_whatsapp_break_even", "get_bixai_services", "get_bixai_contact"]);
   });
 
   it("falls back to navigator.modelContext and prefers document when both exist", () => {
@@ -140,10 +184,10 @@ describe("registerAgentTools", () => {
     const [doc, nav] = [vi.fn(), vi.fn()];
     (navigator as any).modelContext = { registerTool: nav };
     registerAgentTools("en");
-    expect(nav).toHaveBeenCalledTimes(2);
+    expect(nav).toHaveBeenCalledTimes(3);
     (document as any).modelContext = { registerTool: doc };
     registerAgentTools("en");
-    expect([doc.mock.calls.length, nav.mock.calls.length]).toEqual([2, 2]);
+    expect([doc.mock.calls.length, nav.mock.calls.length]).toEqual([3, 3]);
   });
 
   it("skips an object that has no registerTool method", () => {
@@ -152,7 +196,7 @@ describe("registerAgentTools", () => {
     (window as any).toolManager = {};
     (document as any).modelContext = { registerTool };
     registerAgentTools("en");
-    expect(registerTool).toHaveBeenCalledTimes(2);
+    expect(registerTool).toHaveBeenCalledTimes(3);
   });
 
   it("does nothing without a model context", () => {
@@ -171,7 +215,7 @@ describe("registerAgentTools", () => {
     const registerTool = vi.fn();
     (document as any).modelContext = { registerTool };
     registerAgentTools("en");
-    expect(registerTool.mock.calls.map((c) => c[0].name)).toEqual(["bixai_break_even"]);
+    expect(registerTool.mock.calls.map((c) => c[0].name)).toEqual(["calculate_whatsapp_break_even"]);
   });
 });
 
