@@ -32,6 +32,8 @@ export function buildLlmsTxt(posts: readonly PostMeta[] = []): string {
     "",
     `Spanish summary: ${es.meta.home.description}`,
     "",
+    `Front page, in both languages: [BixAI Studio](${site.url}/index.md)`,
+    "",
     ...locales.slice().reverse().map((l) => section(l) + "\n"),
     "## For agents",
     "",
@@ -68,10 +70,11 @@ const QUERIES: Record<string, string[]> = {
   ],
 };
 
-/** ARD v0.91 manifest: the skills index, each skill, and llms.txt. */
-export function buildArd(skills: Skill[]): { entries: ArdEntry[] } {
+/** ARD manifest in the AI Catalog format (release candidate, specVersion "0.9"): the skills index, each skill, and llms.txt. */
+export function buildArd(skills: Skill[]): { specVersion: string; entries: ArdEntry[] } {
   const urn = (name: string) => `urn:air:bixaistudio.com:${name}`;
   return {
+    specVersion: "0.9",
     entries: [
       {
         identifier: urn("skills/index"),

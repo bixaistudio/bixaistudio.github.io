@@ -32,6 +32,8 @@ export const es = {
     ],
     next: "Siguiente paso",
     help: { question: "¿No sabes en qué paso estás?", link: "Empieza con el diagnóstico de valor en IA." },
+    /** Front door (/) link to llms.txt. */
+    agentSummary: "Resumen para agentes de IA",
   },
   home: {
     hero: {

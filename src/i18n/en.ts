@@ -32,6 +32,8 @@ export const en = {
     ],
     next: "Next step",
     help: { question: "Not sure which step you're at?", link: "Start with the AI Value Assessment." },
+    /** Front door (/) link to llms.txt. */
+    agentSummary: "Summary for AI agents",
   },
   home: {
     hero: {

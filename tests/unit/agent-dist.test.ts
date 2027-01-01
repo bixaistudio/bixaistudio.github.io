@@ -70,6 +70,13 @@ describe("agent: markdown copies", () => {
     expect(md).toContain("(language: es, en)");
     expect(md, "links stuck together").not.toMatch(/\)\[/);
   });
+  it("the front door links llms.txt in both languages, and llms.txt lists the front door's copy", () => {
+    const html = read(join(DIST, "index.html"));
+    const links = [...html.matchAll(/<a[^>]*href="\/llms\.txt"[^>]*>([^<]+)<\/a>/g)].map((m) => m[1].trim());
+    expect(links).toEqual(["Resumen para agentes de IA", "Summary for AI agents"]);
+    expect(read(join(DIST, "index.md"))).toContain(`[Summary for AI agents](${SITE}/llms.txt)`);
+    expect(read(join(DIST, "llms.txt"))).toContain(`](${SITE}/index.md)`);
+  });
   it("the front door files each language's summary under its own heading", async () => {
     const { en, es } = await import("../../src/i18n");
     const md = read(join(DIST, "index.md"));
@@ -147,6 +154,12 @@ describe("agent: catalogs and llms.txt", () => {
     expect(existsSync(ardPath) && existsSync(legacyPath)).toBe(true);
     const ard = JSON.parse(read(ardPath));
     expect(Array.isArray(ard.entries)).toBe(true);
+    // AI Catalog format: specVersion is required; each entry has an identifier, a type and exactly one of url or data.
+    expect(ard.specVersion).toBe("0.9");
+    for (const e of ard.entries) {
+      expect(e.identifier && e.type, e.identifier).toBeTruthy();
+      expect(["url", "data"].filter((k) => k in e), e.identifier).toHaveLength(1);
+    }
     expect(read(legacyPath)).toBe(read(ardPath));
   });
 
