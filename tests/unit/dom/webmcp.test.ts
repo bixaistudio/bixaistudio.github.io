@@ -136,6 +136,18 @@ describe("get_bixai_contact", () => {
   });
 });
 
+describe("tool descriptions", () => {
+  // Ora's browser audit read "it sends nothing" in this description as an instruction to the agent.
+  it.each([["en", en], ["es", es]] as const)("describe the contact tool without saying what it does not do (%s)", (l, d) => {
+    const { description } = contactTool(offersOf(d).contact!, l);
+    expect(description).toBe(
+      l === "en"
+        ? "How to contact BixAI Studio or arrange a call: email, WhatsApp, contact page and city."
+        : "Cómo contactar a BixAI Studio o agendar una llamada: correo, WhatsApp, página de contacto y ciudad.",
+    );
+  });
+});
+
 describe("registerAgentTools", () => {
   const embed = () => {
     document.body.innerHTML = `<script type="application/json" id="bixai-offers">${JSON.stringify(offersOf(en))}</script>`;
