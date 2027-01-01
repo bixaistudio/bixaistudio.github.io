@@ -89,7 +89,7 @@ const redirect = `var l=(navigator.language||"").toLowerCase();var d=document.do
               <li><a href={localePath("conversaiq", l)}>ConversaIQ</a></li>
               <li><a href={localePath("about", l)}>{d.nav.about}</a></li>
               <li><a href={localePath("blog", l)}>{d.nav.blog}</a></li>
-              <li><a href="/llms.txt">{d.flow.agentSummary}</a></li>
+              <li><a href="/llms.txt" hreflang="en">{d.flow.agentSummary}</a></li>
             </ul>
           </section>
         );

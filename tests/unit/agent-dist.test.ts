@@ -74,6 +74,7 @@ describe("agent: markdown copies", () => {
     const html = read(join(DIST, "index.html"));
     const links = [...html.matchAll(/<a[^>]*href="\/llms\.txt"[^>]*>([^<]+)<\/a>/g)].map((m) => m[1].trim());
     expect(links).toEqual(["Resumen para agentes de IA", "Summary for AI agents"]);
+    expect(html.match(/<a[^>]*href="\/llms\.txt"[^>]*hreflang="en"/g), "the file is mostly in English").toHaveLength(2);
     expect(read(join(DIST, "index.md"))).toContain(`[Summary for AI agents](${SITE}/llms.txt)`);
     expect(read(join(DIST, "llms.txt"))).toContain(`](${SITE}/index.md)`);
   });
@@ -122,6 +123,13 @@ describe("agent: how we quote", () => {
     const md = read(join(DIST, path, "index.md"));
     expect(md).toContain(`## ${title}`);
     for (const p of parts) expect(md).toContain(p);
+  });
+  it.each([["es", "/es/diagnostico-ia/"], ["en", "/en/ai-assessment/"]])("%s copy keeps the full text as numbered steps", async (locale, path) => {
+    const { t } = await import("../../src/i18n");
+    const q = t(locale as "es" | "en").assessment.quote;
+    const md = read(join(DIST, path, "index.md"));
+    q.steps.forEach((s, i) => expect(md).toContain(`${i + 1}.  **${s.lead}**${s.rest}`));
+    expect(md).toContain(`**${q.factorsTitle}** ${q.factors}`);
   });
 });
 
