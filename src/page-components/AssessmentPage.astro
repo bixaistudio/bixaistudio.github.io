@@ -101,6 +101,15 @@ const jsonLd = [
     <OfferLadder locale={locale} />
   </section>
 
+  <section id="quote" class="block container" aria-labelledby="quote-title">
+    <h2 id="quote-title">{a.quote.title}</h2>
+    <p class="intro">{a.quote.intro}</p>
+    <ol class="quote">
+      {a.quote.steps.map((s) => <li><strong>{s.lead}</strong>{s.rest}</li>)}
+    </ol>
+    <p><strong>{a.quote.factorsTitle}</strong> {a.quote.factors}</p>
+  </section>
+
   <section id="method" class="block container" aria-labelledby="method-title">
     <h2 id="method-title">{a.method.title}</h2>
     <p class="intro">{a.method.intro}</p>
@@ -219,6 +228,7 @@ const jsonLd = [
   .when { color: var(--accent-a); font-size: var(--step--1); font-weight: 600; }
   .timeline p { color: var(--text-muted); }
 
+  .quote { margin: 0; padding-inline-start: var(--space-5); display: grid; gap: var(--space-2); }
   .intro { color: var(--text-muted); font-size: var(--step-1); }
   .formulas { margin: 0; display: grid; gap: var(--space-3); }
   .formulas div { display: grid; gap: var(--space-1); padding: var(--space-3) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
