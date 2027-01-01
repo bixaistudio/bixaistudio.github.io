@@ -1,6 +1,6 @@
 # BixAI Studio
 
-> We organize your architecture and data, set your AI strategy and governance, and build and run the AI solutions, in Colombia and Latin America. At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We are based in Bogotá. We help companies organize their architecture and data, set their AI strategy and governance, and build and run the solutions, across Colombia and Latin America, in a way that is practical and fits their reality. Assess, pilot, then build and run; no published prices. Figures on the site are illustrative.
+> We organize your architecture and data, set your AI strategy and governance, and build and run the AI solutions, in Colombia and Latin America. At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We started in 2023 and are based in Bogotá. We help companies organize their architecture and data, set their AI strategy and governance, and build and run the solutions, across Colombia and Latin America, in a way that is practical and fits their reality. Assess, pilot, then build and run; no published prices. Figures on the site are illustrative.
 
 Spanish summary: Ordenamos tu arquitectura y tus datos, definimos la estrategia y gobernanza de tu IA, y construimos y operamos las soluciones, en Colombia y Latinoamérica.
 

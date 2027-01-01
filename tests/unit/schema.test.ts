@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { blog, blogPosting, breadcrumbs, collectionPage, faqPage, organization, person, website } from "../../src/lib/schema";
-import { en, es, site } from "../../src/i18n";
+import { en, es, site, t } from "../../src/i18n";
 
 describe("schema: organization", () => {
   for (const [locale, dict] of [["en", en], ["es", es]] as const) {
@@ -113,6 +113,13 @@ describe("schema: blog", () => {
     expect(b["@type"]).toBe("Blog");
     expect(b.url).toBe(`${site.url}/en/blog/`);
     expect(b.blogPost.map((p: any) => p.url)).toEqual([`${site.url}/en/blog/x-post/`]);
+  });
+});
+
+describe("schema: founding year", () => {
+  it.each([["es", "Nacimos en 2023 y estamos en Bogotá."], ["en", "We started in 2023 and are based in Bogotá."]] as const)("%s: company data and the About intro agree", (locale, sentence) => {
+    expect((organization(locale) as any).foundingDate).toBe("2023");
+    expect(t(locale).about.intro).toContain(sentence);
   });
 });
 

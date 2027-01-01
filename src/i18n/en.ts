@@ -491,7 +491,7 @@ export const en = {
   about: {
     title: "About",
     heading: "One team builds your AI and helps you govern it",
-    intro: "At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We are based in Bogotá. We help companies organize their architecture and data, set their AI strategy and governance, and build and run the solutions, across Colombia and Latin America, in a way that is practical and fits their reality.",
+    intro: "At BixAI Studio we believe artificial intelligence should deliver measurable results in daily operations. We started in 2023 and are based in Bogotá. We help companies organize their architecture and data, set their AI strategy and governance, and build and run the solutions, across Colombia and Latin America, in a way that is practical and fits their reality.",
     values: [
       { title: "Real experience", body: "We've implemented AI solutions for contact center, fintech and e-learning clients, not just lab demos." },
       { title: "Technology backing", body: "We build on AWS infrastructure, with the security and scalability practices a real operation demands." },
