@@ -86,6 +86,16 @@ Empieza pequeño y avanza solo cuando las cifras lo respalden. Si continúas den
 
     Lo llevamos a producción, lo conectamos con tus sistemas, lo operamos mes a mes y seguimos midiendo el retorno.
 
+## Cómo cotizamos
+
+No publicamos precios porque cada proyecto es distinto. Así llegas a una cifra:
+
+1.  **Nos cuentas qué quieres resolver**, en una llamada o por WhatsApp.
+2.  **Cotizamos solo el primer paso**, casi siempre el diagnóstico, con alcance fijo y de 2 a 3 semanas.
+3.  **Cotizamos el piloto y la construcción después**, cuando ya conocemos tus datos y tus sistemas.
+
+**Qué cambia el valor:** los sistemas que hay que conectar, el estado de tus datos, los canales y el volumen. Las tarifas de terceros, como las de WhatsApp, van en una línea aparte.
+
 ## Cómo calculamos el retorno
 
 Partimos de los números que un equipo financiero ya acepta y mostramos cada supuesto para que puedas cuestionarlo.

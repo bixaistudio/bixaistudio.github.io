@@ -41,6 +41,7 @@ Todo parte de un objetivo de negocio. Empieza en el paso que necesites: no todas
 -   [ConversaIQ](https://bixaistudio.com/es/productos/conversaiq/)
 -   [Nosotros](https://bixaistudio.com/es/nosotros/)
 -   [Blog](https://bixaistudio.com/es/blog/)
+-   [Resumen para agentes de IA](https://bixaistudio.com/llms.txt)
 
 ## AI that pays back, governed from day one.
 
@@ -76,3 +77,4 @@ Not sure which step you're at? [Start with the AI Value Assessment.](https://bix
 -   [ConversaIQ](https://bixaistudio.com/en/products/conversaiq/)
 -   [About](https://bixaistudio.com/en/about/)
 -   [Blog](https://bixaistudio.com/en/blog/)
+-   [Summary for AI agents](https://bixaistudio.com/llms.txt)

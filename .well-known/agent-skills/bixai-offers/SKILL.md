@@ -15,7 +15,17 @@ Start small and only go further when the numbers say so. If you continue within 
 2. **Pilot** (4 to 6 weeks): One channel and your most frequent questions, with real customers. We measure the share resolved against your break-even and end with a clear go or no-go. Fee credited to the build if you continue within 3 months.
 3. **Build & run** (Ongoing): We take it to production, connect it to your systems, run it month to month and keep measuring the return.
 
-There are no published prices: every step is quoted on request after a first call.
+There are no published prices.
+
+### How we quote
+
+We don't publish prices because every project is different. This is how you get a figure:
+
+1. **You tell us what you want to solve**, on a call or by WhatsApp.
+2. **We quote only the first step**, almost always the assessment, with a fixed scope and 2 to 3 weeks.
+3. **We quote the pilot and the build later**, once we know your data and systems.
+
+**What changes the price:** the systems to connect, the state of your data, the channels and the volume. Third-party fees, such as WhatsApp's, go on a separate line.
 
 ## En español: Cómo trabajar con nosotros: tres pasos
 
@@ -24,6 +34,16 @@ Empieza pequeño y avanza solo cuando las cifras lo respalden. Si continúas den
 1. **Evaluar** (2 a 3 semanas): Puntuamos tus casos de uso por valor, viabilidad y riesgo, y armamos el caso de negocio y la hoja de ruta. El valor se abona al piloto si continúas dentro de 3 meses.
 2. **Piloto** (4 a 6 semanas): Un canal y tus preguntas más frecuentes, con clientes reales. Medimos la proporción resuelta frente a tu punto de equilibrio y cerramos con un sí o un no claro. El valor se abona a la construcción si continúas dentro de 3 meses.
 3. **Construir y operar** (Continuo): Lo llevamos a producción, lo conectamos con tus sistemas, lo operamos mes a mes y seguimos midiendo el retorno.
+
+### Cómo cotizamos
+
+No publicamos precios porque cada proyecto es distinto. Así llegas a una cifra:
+
+1. **Nos cuentas qué quieres resolver**, en una llamada o por WhatsApp.
+2. **Cotizamos solo el primer paso**, casi siempre el diagnóstico, con alcance fijo y de 2 a 3 semanas.
+3. **Cotizamos el piloto y la construcción después**, cuando ya conocemos tus datos y tus sistemas.
+
+**Qué cambia el valor:** los sistemas que hay que conectar, el estado de tus datos, los canales y el volumen. Las tarifas de terceros, como las de WhatsApp, van en una línea aparte.
 
 ## Pages
 
