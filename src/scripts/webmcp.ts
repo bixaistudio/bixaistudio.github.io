@@ -26,6 +26,8 @@ export interface OffersData {
   title: string;
   intro: string;
   steps: { key?: string; name: string; duration: string; body: string; credit?: string }[];
+  services?: string[];
+  servicesPage?: string;
   quoting?: { title: string; intro: string; steps: string[]; factors: string };
   contact?: ContactData;
 }
@@ -70,7 +72,7 @@ const TEXT = {
     tooLarge: "The inputs are too large to calculate. Use realistic yearly amounts in one currency.",
     noBreakEven: "No break-even: with these inputs today's contacts cost nothing, so no share can pay anything back.",
     offersTitle: "BixAI Studio offers",
-    offersDescription: "What BixAI Studio sells and how it quotes: Assess, Pilot, Build & run, with durations and fee credits. No published prices.",
+    offersDescription: "BixAI Studio's service areas, its three steps (Assess, Pilot, Build & run) with durations and fee credits, and how it quotes. No published prices.",
     noPrices: "No published prices.",
     contactTitle: "Contact BixAI Studio",
     contactDescription: "How to contact BixAI Studio or arrange a call: email, WhatsApp, contact page and city. Only returns the details; it sends nothing.",
@@ -93,7 +95,7 @@ const TEXT = {
     tooLarge: "Los datos son demasiado grandes para calcular. Usa montos anuales realistas en una sola moneda.",
     noBreakEven: "Sin punto de equilibrio: con estos datos los contactos de hoy no cuestan nada, así que ninguna proporción paga algo.",
     offersTitle: "Oferta de BixAI Studio",
-    offersDescription: "Qué ofrece BixAI Studio y cómo cotiza: Evaluar, Piloto, Construir y operar, con duraciones y abonos. Sin precios publicados.",
+    offersDescription: "Áreas de servicio de BixAI Studio, sus tres pasos (Evaluar, Piloto, Construir y operar) con duraciones y abonos, y cómo cotiza. Sin precios publicados.",
     noPrices: "Sin precios publicados.",
     contactTitle: "Contactar a BixAI Studio",
     contactDescription: "Cómo contactar a BixAI Studio o agendar una llamada: correo, WhatsApp, página de contacto y ciudad. Solo entrega los datos; no envía nada.",
@@ -129,6 +131,8 @@ const BREAK_EVEN_OUTPUT: ToolDefinition["outputSchema"] = {
 const OFFERS_OUTPUT: ToolDefinition["outputSchema"] = {
   type: "object",
   properties: {
+    services: { type: "array", items: STRING },
+    servicesPage: STRING,
     title: STRING,
     intro: STRING,
     steps: {
@@ -220,7 +224,8 @@ export function offersTool(offers: OffersData, locale: Locale = "en"): ToolDefin
     outputSchema: OFFERS_OUTPUT,
     annotations: { readOnlyHint: true },
     async execute() {
-      return { title: offers.title, intro: offers.intro, steps: offers.steps, prices: tx.noPrices, ...(offers.quoting ? { quoting: offers.quoting } : {}) };
+      const { contact, ...rest } = offers;
+      return { ...rest, prices: tx.noPrices };
     },
   };
 }

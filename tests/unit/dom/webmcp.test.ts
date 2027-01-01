@@ -85,6 +85,12 @@ describe("get_bixai_services", () => {
     expect(offersTool(offersOf(en)).annotations.readOnlyHint).toBe(true);
   });
 
+  it.each([["en", en], ["es", es]] as const)("lists the service areas and where to read about them (%s)", async (l, d) => {
+    const out = await run(offersTool(offersOf(d), l), {});
+    expect(out.services).toEqual(d.solutions.pillars.map((p) => p.title));
+    expect(out.servicesPage).toBe(`${site.url}${localePath("solutions", l)}`);
+  });
+
   it.each([["en", en], ["es", es]] as const)("explains quoting with the approved text, not as quotes on request (%s)", async (l, d) => {
     const q = d.assessment.quote;
     const tool = offersTool(offersOf(d), l);
@@ -109,7 +115,9 @@ describe("get_bixai_contact", () => {
     expect(tool.annotations.readOnlyHint).toBe(true);
     const out = await run(tool, {});
     expect(out).toEqual({
-      message: d.contact.intro,
+      message: l === "es"
+        ? "No se ha enviado nada. Para agendar una llamada, escribe por WhatsApp o correo, o usa la página de contacto."
+        : "Nothing has been sent. To arrange a call, write by WhatsApp or email, or use the contact page.",
       email: site.email,
       whatsapp: site.whatsappDisplay,
       whatsappUrl: `https://wa.me/${site.whatsapp}`,
