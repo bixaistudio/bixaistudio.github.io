@@ -61,9 +61,9 @@ Acceptance criteria:
 **User story:** As an AI agent running in the visitor's browser, I want to call the site's calculations directly, so that I can answer "would an assistant pay off for me?" without scraping the page.
 
 Acceptance criteria:
-1. WHEN any page loads in a browser that supports WebMCP, THE SYSTEM SHALL register two read-only tools: `bixai_break_even` and `bixai_offers`. This includes the root language chooser.
-2. WHEN `bixai_break_even` is called with the calculator's seven inputs, THE SYSTEM SHALL return the same break-even, cost-per-contact and payback figures the on-page calculator shows, labelled illustrative.
-3. WHEN `bixai_offers` is called, THE SYSTEM SHALL return the offer ladder in the page's language, with no prices.
+1. WHEN any page loads in a browser that supports WebMCP, THE SYSTEM SHALL register three read-only tools: `calculate_whatsapp_break_even`, `get_bixai_services` and `get_bixai_contact`. This includes the root language chooser.
+2. WHEN `calculate_whatsapp_break_even` is called with the calculator's seven inputs, THE SYSTEM SHALL return the same break-even, cost-per-contact and payback figures the on-page calculator shows, labelled illustrative.
+3. WHEN `get_bixai_services` is called, THE SYSTEM SHALL return the offer ladder and how BixAI quotes in the page's language, with no prices. WHEN `get_bixai_contact` is called, it SHALL return the site's contact details and send nothing.
 4. WHEN the browser does not support WebMCP, THE SYSTEM SHALL do nothing: no errors, no visible change.
 
 ### Requirement 5: Readable content for agents
