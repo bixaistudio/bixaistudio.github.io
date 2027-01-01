@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { en, site } from "../../src/i18n";
+import { en, es, site } from "../../src/i18n";
 import { ROI_PRESETS, breakEven, minShareLabel } from "../../src/content/roiExample";
 import { buildSkills, formatMoney, sha256Digest, skillMd, skillsIndex } from "../../src/lib/agent/skills";
 
@@ -114,6 +114,18 @@ describe("review fix: claims come from the site's own text", () => {
     const body = byName("bixai-whatsapp-break-even").body;
     expect(body).toContain(`pilot (${pilot.duration.toLowerCase()})`);
     expect(body).not.toContain("4 to 6 week pilot");
+  });
+});
+
+describe("offers skill: how we quote", () => {
+  it("gives the same quoting steps as the assessment page, in both languages", () => {
+    const body = byName("bixai-offers").body;
+    for (const q of [en.assessment.quote, es.assessment.quote]) {
+      expect(body).toContain(q.intro);
+      q.steps.forEach((s, i) => expect(body).toContain(`${i + 1}. **${s.lead}**${s.rest}`));
+      expect(body).toContain(`**${q.factorsTitle}** ${q.factors}`);
+    }
+    expect(body).not.toContain("after a first call");
   });
 });
 

@@ -32,6 +32,8 @@ export const en = {
     ],
     next: "Next step",
     help: { question: "Not sure which step you're at?", link: "Start with the AI Value Assessment." },
+    /** Front door (/) link to llms.txt. */
+    agentSummary: "Summary for AI agents",
   },
   home: {
     hero: {
@@ -247,6 +249,17 @@ export const en = {
         { when: "Week 2", title: "Score and size", body: "We score the use cases and build the business case with you." },
         { when: "Week 3 (or sooner)", title: "Decide", body: "Readout, roadmap and a clear recommendation." },
       ],
+    },
+    quote: {
+      title: "How we quote",
+      intro: "We don't publish prices because every project is different. This is how you get a figure:",
+      steps: [
+        { lead: "You tell us what you want to solve", rest: ", on a call or by WhatsApp." },
+        { lead: "We quote only the first step", rest: ", almost always the assessment, with a fixed scope and 2 to 3 weeks." },
+        { lead: "We quote the pilot and the build later", rest: ", once we know your data and systems." },
+      ],
+      factorsTitle: "What changes the price:",
+      factors: "the systems to connect, the state of your data, the channels and the volume. Third-party fees, such as WhatsApp's, go on a separate line.",
     },
     method: {
       title: "How we calculate return",

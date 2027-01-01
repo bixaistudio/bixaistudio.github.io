@@ -32,6 +32,8 @@ export const es = {
     ],
     next: "Siguiente paso",
     help: { question: "¿No sabes en qué paso estás?", link: "Empieza con el diagnóstico de valor en IA." },
+    /** Front door (/) link to llms.txt. */
+    agentSummary: "Resumen para agentes de IA",
   },
   home: {
     hero: {
@@ -247,6 +249,17 @@ export const es = {
         { when: "Semana 2", title: "Puntuar y dimensionar", body: "Puntuamos los casos de uso y armamos contigo el caso de negocio." },
         { when: "Semana 3 (o antes)", title: "Decidir", body: "Presentación, hoja de ruta y una recomendación clara." },
       ],
+    },
+    quote: {
+      title: "Cómo cotizamos",
+      intro: "No publicamos precios porque cada proyecto es distinto. Así llegas a una cifra:",
+      steps: [
+        { lead: "Nos cuentas qué quieres resolver", rest: ", en una llamada o por WhatsApp." },
+        { lead: "Cotizamos solo el primer paso", rest: ", casi siempre el diagnóstico, con alcance fijo y de 2 a 3 semanas." },
+        { lead: "Cotizamos el piloto y la construcción después", rest: ", cuando ya conocemos tus datos y tus sistemas." },
+      ],
+      factorsTitle: "Qué cambia el valor:",
+      factors: "los sistemas que hay que conectar, el estado de tus datos, los canales y el volumen. Las tarifas de terceros, como las de WhatsApp, van en una línea aparte.",
     },
     method: {
       title: "Cómo calculamos el retorno",

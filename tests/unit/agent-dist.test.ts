@@ -70,6 +70,14 @@ describe("agent: markdown copies", () => {
     expect(md).toContain("(language: es, en)");
     expect(md, "links stuck together").not.toMatch(/\)\[/);
   });
+  it("the front door links llms.txt in both languages, and llms.txt lists the front door's copy", () => {
+    const html = read(join(DIST, "index.html"));
+    const links = [...html.matchAll(/<a[^>]*href="\/llms\.txt"[^>]*>([^<]+)<\/a>/g)].map((m) => m[1].trim());
+    expect(links).toEqual(["Resumen para agentes de IA", "Summary for AI agents"]);
+    expect(html.match(/<a[^>]*href="\/llms\.txt"[^>]*hreflang="en"/g), "the file is mostly in English").toHaveLength(2);
+    expect(read(join(DIST, "index.md"))).toContain(`[Summary for AI agents](${SITE}/llms.txt)`);
+    expect(read(join(DIST, "llms.txt"))).toContain(`](${SITE}/index.md)`);
+  });
   it("the front door files each language's summary under its own heading", async () => {
     const { en, es } = await import("../../src/i18n");
     const md = read(join(DIST, "index.md"));
@@ -99,6 +107,29 @@ describe("agent: markdown copies", () => {
     const md = read(join(DIST, path, "index.md"));
     for (const label of Object.values(t(locale as "es" | "en").assessment.calculator.fields)) expect(md).toContain(label);
     expect(md).toContain("/.well-known/agent-skills/bixai-whatsapp-break-even/SKILL.md");
+  });
+});
+
+describe("agent: how we quote", () => {
+  // Agents asked "how does it quote a project?" read the visible page, so the answer lives there.
+  it.each([
+    ["es", "/es/diagnostico-ia/", "Cómo cotizamos", ["No publicamos precios porque cada proyecto es distinto.", "Nos cuentas qué quieres resolver", "Cotizamos solo el primer paso", "Cotizamos el piloto y la construcción después", "Qué cambia el valor", "van en una línea aparte"]],
+    ["en", "/en/ai-assessment/", "How we quote", ["We don't publish prices because every project is different.", "You tell us what you want to solve", "We quote only the first step", "We quote the pilot and the build later", "What changes the price", "go on a separate line"]],
+  ])("%s assessment page explains it after the three steps, on the page and in its copy", (_l, path, title, parts) => {
+    const html = read(join(DIST, path, "index.html"));
+    expect(html).toMatch(new RegExp(`<h2 id="quote-title"[^>]*>${title}</h2>`));
+    expect(html.indexOf('id="quote"')).toBeGreaterThan(html.indexOf('id="offers"'));
+    expect(html.indexOf('id="quote"')).toBeLessThan(html.indexOf('id="method"'));
+    const md = read(join(DIST, path, "index.md"));
+    expect(md).toContain(`## ${title}`);
+    for (const p of parts) expect(md).toContain(p);
+  });
+  it.each([["es", "/es/diagnostico-ia/"], ["en", "/en/ai-assessment/"]])("%s copy keeps the full text as numbered steps", async (locale, path) => {
+    const { t } = await import("../../src/i18n");
+    const q = t(locale as "es" | "en").assessment.quote;
+    const md = read(join(DIST, path, "index.md"));
+    q.steps.forEach((s, i) => expect(md).toContain(`${i + 1}.  **${s.lead}**${s.rest}`));
+    expect(md).toContain(`**${q.factorsTitle}** ${q.factors}`);
   });
 });
 
@@ -147,6 +178,12 @@ describe("agent: catalogs and llms.txt", () => {
     expect(existsSync(ardPath) && existsSync(legacyPath)).toBe(true);
     const ard = JSON.parse(read(ardPath));
     expect(Array.isArray(ard.entries)).toBe(true);
+    // AI Catalog format: specVersion is required; each entry has an identifier, a type and exactly one of url or data.
+    expect(ard.specVersion).toBe("0.9");
+    for (const e of ard.entries) {
+      expect(e.identifier && e.type, e.identifier).toBeTruthy();
+      expect(["url", "data"].filter((k) => k in e), e.identifier).toHaveLength(1);
+    }
     expect(read(legacyPath)).toBe(read(ardPath));
   });
 

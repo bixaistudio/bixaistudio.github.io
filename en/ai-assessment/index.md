@@ -86,6 +86,16 @@ Start small and only go further when the numbers say so. If you continue within 
 
     We take it to production, connect it to your systems, run it month to month and keep measuring the return.
 
+## How we quote
+
+We don't publish prices because every project is different. This is how you get a figure:
+
+1.  **You tell us what you want to solve**, on a call or by WhatsApp.
+2.  **We quote only the first step**, almost always the assessment, with a fixed scope and 2 to 3 weeks.
+3.  **We quote the pilot and the build later**, once we know your data and systems.
+
+**What changes the price:** the systems to connect, the state of your data, the channels and the volume. Third-party fees, such as WhatsApp's, go on a separate line.
+
 ## How we calculate return
 
 We start with the numbers a finance team already trusts, and show every assumption so you can challenge it.

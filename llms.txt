@@ -4,6 +4,8 @@
 
 Spanish summary: Ordenamos tu arquitectura y tus datos, definimos la estrategia y gobernanza de tu IA, y construimos y operamos las soluciones, en Colombia y Latinoamérica.
 
+Front page, in both languages: [BixAI Studio](https://bixaistudio.com/index.md)
+
 ## English
 
 - [BixAI Studio | AI solutions and AI strategy, governance & maturity](https://bixaistudio.com/en/index.md): We organize your architecture and data, set your AI strategy and governance, and build and run the AI solutions, in Colombia and Latin America.

@@ -87,6 +87,9 @@ function offersSkill(): Skill {
     dict.offers.steps
       .map((s, i) => `${i + 1}. **${s.name}** (${s.duration}): ${s.body}${"credit" in s ? ` ${s.credit}` : ""}`)
       .join("\n");
+  // Same text as the "How we quote" section of the assessment page.
+  const quote = ({ assessment: { quote: q } }: typeof en | typeof es) =>
+    `### ${q.title}\n\n${q.intro}\n\n${q.steps.map((s, i) => `${i + 1}. **${s.lead}**${s.rest}`).join("\n")}\n\n**${q.factorsTitle}** ${q.factors}`;
   const body = `# BixAI Studio offers
 
 Use this when someone asks what BixAI Studio sells, how to start, or how an engagement is structured. ${en.about.intro}
@@ -97,13 +100,17 @@ ${en.offers.intro}
 
 ${steps(en)}
 
-There are no published prices: every step is quoted on request after a first call.
+There are no published prices.
+
+${quote(en)}
 
 ## En español: ${es.offers.title}
 
 ${es.offers.intro}
 
 ${steps(es)}
+
+${quote(es)}
 
 ## Pages
 
