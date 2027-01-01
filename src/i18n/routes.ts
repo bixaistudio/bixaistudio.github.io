@@ -28,6 +28,8 @@ export const site = {
   whatsappDisplay: "+57 316 6182161",
   /** Where the company is based; shown in the footer and contact page, and in structured data. */
   location: { city: "Bogotá", country: "Colombia", countryCode: "CO" },
+  /** Year the company started; shown in the About intro and in structured data. */
+  foundingYear: "2023",
   /** Public profiles of team members, by the name on the About page; used as schema.org sameAs.
    *  Eduardo Toledo's are his etechoptimist brand, as listed on github.com/etechoptimist. */
   profiles: {

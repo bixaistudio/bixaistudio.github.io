@@ -491,7 +491,7 @@ export const es = {
   about: {
     title: "Nosotros",
     heading: "Un solo equipo construye tu IA y te ayuda a gobernarla",
-    intro: "En BixAI Studio creemos que la inteligencia artificial debe dar resultados medibles en la operación diaria. Estamos en Bogotá. Ayudamos a las empresas a ordenar su arquitectura y sus datos, a definir la estrategia y la gobernanza de su IA, y a construir y operar las soluciones, en Colombia y Latinoamérica, de forma práctica y adaptada a su realidad.",
+    intro: "En BixAI Studio creemos que la inteligencia artificial debe dar resultados medibles en la operación diaria. Nacimos en 2023 y estamos en Bogotá. Ayudamos a las empresas a ordenar su arquitectura y sus datos, a definir la estrategia y la gobernanza de su IA, y a construir y operar las soluciones, en Colombia y Latinoamérica, de forma práctica y adaptada a su realidad.",
     values: [
       { title: "Experiencia real", body: "Hemos implementado soluciones de IA para clientes de centros de contacto, fintech y educación en línea, no solo demos de laboratorio." },
       { title: "Respaldo tecnológico", body: "Construimos sobre infraestructura de AWS, con las prácticas de seguridad y escalabilidad que exige una operación real." },
