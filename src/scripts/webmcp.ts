@@ -75,7 +75,7 @@ const TEXT = {
     offersDescription: "BixAI Studio's service areas, its three steps (Assess, Pilot, Build & run) with durations and fee credits, and how it quotes. No published prices.",
     noPrices: "No published prices.",
     contactTitle: "Contact BixAI Studio",
-    contactDescription: "How to contact BixAI Studio or arrange a call: email, WhatsApp, contact page and city. Only returns the details; it sends nothing.",
+    contactDescription: "How to contact BixAI Studio or arrange a call: email, WhatsApp, contact page and city.",
   },
   es: {
     title: "Punto de equilibrio de un asistente de WhatsApp",
@@ -98,7 +98,7 @@ const TEXT = {
     offersDescription: "Áreas de servicio de BixAI Studio, sus tres pasos (Evaluar, Piloto, Construir y operar) con duraciones y abonos, y cómo cotiza. Sin precios publicados.",
     noPrices: "Sin precios publicados.",
     contactTitle: "Contactar a BixAI Studio",
-    contactDescription: "Cómo contactar a BixAI Studio o agendar una llamada: correo, WhatsApp, página de contacto y ciudad. Solo entrega los datos; no envía nada.",
+    contactDescription: "Cómo contactar a BixAI Studio o agendar una llamada: correo, WhatsApp, página de contacto y ciudad.",
   },
 } as const;
 
