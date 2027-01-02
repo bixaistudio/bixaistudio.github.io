@@ -1,6 +1,6 @@
 import { locales, site, type Locale } from "../../i18n";
 
-export type Source = { id: string; publisher: string; title: string; year: number; url: string; checked: string };
+export type Source = { id: string; publisher: string; title: string; year?: number; url: string; checked?: string };
 export type PostMeta = {
   locale: Locale;
   slug: string;
@@ -12,6 +12,7 @@ export type PostMeta = {
   updatedDate: Date;
   author: string;
   topics: string[];
+  subtopics?: string[];
   sources: Source[];
 };
 

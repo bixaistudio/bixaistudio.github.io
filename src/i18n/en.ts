@@ -630,6 +630,7 @@ export const en = {
       "open-finance": { name: "Open Finance", description: "Open financial data, APIs and new services for the financial sector in Colombia.", metaDescription: "BixAI Studio articles on Open Finance: open financial data, APIs and new services for the financial sector in Colombia and Latin America." },
       cliodynamics: { name: "Cliodynamics", description: "Mathematical models of social, economic and political cycles to anticipate risk.", metaDescription: "BixAI Studio articles on cliodynamics: mathematical models of social, economic and political cycles that help businesses anticipate risk." },
     },
+    subtopics: { "dynamical-systems": "Dynamical systems" },
     breadcrumbLabel: "Breadcrumb",
     authorPrefix: "Author",
     sourcesTitle: "Sources",
@@ -642,6 +643,10 @@ export const en = {
     },
     // Closing box per topic; topics without one use `cta` above.
     topicCta: {
+      cliodynamics: {
+        title: "When did someone last check the assumptions in your plan?",
+        text: "We can review your data and the assumptions behind your long-term decisions, and show you where AI and a model can help.",
+      },
       "fraud-aml": {
         title: "Can your team explain its alerts?",
         text: "We can review your data and your alerts, and show you where to start spotting fraud and money-laundering patterns with AI.",

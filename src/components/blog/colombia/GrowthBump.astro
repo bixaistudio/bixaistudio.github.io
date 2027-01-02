@@ -1,0 +1,36 @@
+---
+import Chart from "./Chart.astro";
+import Plot from "./Plot.astro";
+import type { Locale } from "../../../i18n";
+import { expectedGrowth, realGrowth } from "../../../lib/blog/colombia";
+import { plot } from "../../../lib/blog/plot";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const L = {
+  en: {
+    title: "The years of Venezuelan arrival broke the slowdown",
+    caption: "The orange line is the data, and it goes until 2025. The dashed line is a model that learned only from the years before the migration, until 2014. So the dashed line shows what we could expect without the migration.",
+    legend: ["World Bank data, 2005 to 2025", "expected by a model that only saw data until 2014"],
+    unit: "Population growth, % per year",
+    label: "Population growth per year. The data falls from 1.4% in 2005 to 0.9% in 2015, jumps to 1.9% in 2018 and returns to 1.0% in 2025. The model that only saw data until 2014 falls slowly from 1.5% to 0.9%.",
+  },
+  es: {
+    title: "Los años de la llegada de venezolanos rompieron la desaceleración",
+    caption: "La línea naranja son los datos, y llega hasta 2025. La línea discontinua es un modelo que aprendió solo de los años anteriores a la migración, hasta 2014. Por eso muestra lo que podíamos esperar sin la migración.",
+    legend: ["datos del Banco Mundial, de 2005 a 2025", "lo que esperaba un modelo que solo vio datos hasta 2014"],
+    unit: "Crecimiento de la población, % por año",
+    label: "Crecimiento de la población por año. Los datos bajan de 1,4\u00a0% en 2005 a 0,9\u00a0% en 2015, saltan a 1,9\u00a0% en 2018 y vuelven a 1,0\u00a0% en 2025. El modelo que solo vio datos hasta 2014 baja despacio de 1,5\u00a0% a 0,9\u00a0%.",
+  },
+}[locale];
+const dec = (s: string) => (locale === "es" ? s.replace(".", ",") : s);
+const p = plot({ w: 320, h: 210, x: [2005, 2025], y: [0, 2.1], pad: { l: 32, r: 20, t: 12, b: 30 } });
+---
+
+<Chart kind="colombia-growth-bump" title={L.title} caption={L.caption} legend={[{ name: L.legend[0], color: 3 }, { name: L.legend[1], color: 1, dashed: true }]}>
+  <Plot p={p} label={L.label} unit={L.unit} xTicks={[2005, 2014, 2025]} yTicks={[0, 0.5, 1, 1.5, 2].map((v) => [v, dec(String(v))])}>
+    <line class="ref" x1={p.sx(2014)} x2={p.sx(2014)} y1={p.pad.t} y2={p.sy(0)}></line>
+    <path class="series dashed s1" d={p.line(expectedGrowth(2005))}></path>
+    <path class="series s3" d={p.line(realGrowth(2005))}></path>
+  </Plot>
+</Chart>

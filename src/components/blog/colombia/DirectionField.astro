@@ -1,0 +1,83 @@
+---
+import Chart from "./Chart.astro";
+import Plot from "./Plot.astro";
+import type { Locale } from "../../../i18n";
+import { DIRECT, FIRST_YEAR, POPULATION, logistic, logisticRate, type Point } from "../../../lib/blog/colombia";
+import { plot } from "../../../lib/blog/plot";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const L = {
+  en: {
+    title: "Every start ends at the same level",
+    caption: "Model: logistic fit to World Bank population data, 1960 to 2025. The thin blue lines are imaginary starting points.",
+    legend: ["the model", "Colombia, real data"],
+    phaseUnit: "Phase line: population (millions) against its change per year (millions)",
+    fieldUnit: "Direction field: population, millions",
+    stable: "stable", unstable: "unstable",
+    phase: "Phase line. The speed of change is zero at 0 and at 70 million, and positive between them. The arrows go up between 0 and 70 million and down above 70 million, so 70 million is stable and 0 is unstable.",
+    field: "Direction field from 1960 to 2100. Lines that start at 5, 16, 30 and 88 million all approach 70 million. The real data of Colombia, from 16 million in 1960 to 53 million in 2025, follows the model.",
+  },
+  es: {
+    title: "Todos los comienzos terminan en el mismo nivel",
+    caption: "Modelo: ajuste logístico a los datos de población del Banco Mundial, de 1960 a 2025. Las líneas azules delgadas son puntos de partida imaginarios.",
+    legend: ["el modelo", "Colombia, datos reales"],
+    phaseUnit: "Línea de fase: población (millones) según su cambio por año (millones)",
+    fieldUnit: "Campo de direcciones: población, millones",
+    stable: "estable", unstable: "inestable",
+    phase: "Línea de fase. La velocidad de cambio es cero en 0 y en 70 millones, y positiva entre los dos. Las flechas suben entre 0 y 70 millones y bajan por encima de 70 millones, así que 70 millones es estable y 0 es inestable.",
+    field: "Campo de direcciones de 1960 a 2100. Las líneas que empiezan en 5, 16, 30 y 88 millones se acercan todas a 70 millones. Los datos reales de Colombia, de 16 millones en 1960 a 53 millones en 2025, siguen al modelo.",
+  },
+}[locale];
+const half = locale === "es" ? "0,5" : "0.5";
+
+const a = plot({ w: 200, h: 250, x: [-1, 0.8], y: [0, 90], pad: { l: 26, r: 8, t: 12, b: 30 } });
+const speed: Point[] = Array.from({ length: 46 }, (_, i) => [logisticRate(i * 2), i * 2]);
+const up = [8, 20, 32, 44, 56], down = [88, 80];
+
+const b = plot({ w: 320, h: 250, x: [1960, 2100], y: [0, 90], pad: { l: 28, r: 18, t: 12, b: 30 } });
+const curve = (x0: number): Point[] => Array.from({ length: 36 }, (_, i) => [FIRST_YEAR + i * 4, logistic(i * 4, x0)]);
+const real: Point[] = POPULATION.map((p, i) => [FIRST_YEAR + i, p]);
+// Each arrow is a short segment along the slope, 13 units long on the drawing.
+const arrows = Array.from({ length: 11 }, (_, i) => 1966 + i * 12.5).flatMap((year) =>
+  [5, 15, 25, 35, 45, 55, 65, 76, 86].map((x) => {
+    const dx = b.sx(2000) - b.sx(1999), dy = (b.sy(1) - b.sy(0)) * logisticRate(x);
+    const k = 6.5 / Math.hypot(dx, dy), cx = b.sx(year), cy = b.sy(x);
+    return `M${(cx - dx * k).toFixed(1)} ${(cy - dy * k).toFixed(1)}L${(cx + dx * k).toFixed(1)} ${(cy + dy * k).toFixed(1)}`;
+  }),
+);
+---
+
+<Chart kind="colombia-direction-field" title={L.title} caption={L.caption} legend={[{ name: L.legend[0], color: 1 }, { name: L.legend[1], color: 3 }]}>
+  <div class="pair">
+    <Plot p={a} small label={L.phase} unit={L.phaseUnit} xTicks={[[-0.5, `−${half}`], 0, [0.5, half]]} yTicks={[0, 30, 60, 90]}>
+      <line class="ref" x1={a.sx(0)} x2={a.sx(0)} y1={a.sy(90)} y2={a.sy(0)}></line>
+      <path class="series s1" d={a.line(speed)}></path>
+      {up.map((v) => <path class="f0" d={`M${a.sx(0) - 4} ${a.sy(v)}h8l-4 -8z`}></path>)}
+      {down.map((v) => <path class="f0" d={`M${a.sx(0) - 4} ${a.sy(v)}h8l-4 8z`}></path>)}
+      <circle class="dot f0" cx={a.sx(0)} cy={a.sy(DIRECT.K)} r="6"></circle>
+      <circle class="open" cx={a.sx(0)} cy={a.sy(0)} r="5"></circle>
+      <text x={a.sx(0) + 11} y={a.sy(DIRECT.K) - 6}>{L.stable}</text>
+      <text x={a.sx(0) - 10} y={a.sy(0) - 8} text-anchor="end">{L.unstable}</text>
+    </Plot>
+    <Plot p={b} label={L.field} unit={L.fieldUnit} xTicks={[1960, 2000, 2050, 2100]} yTicks={[0, 30, 60, 90]}>
+      <defs>
+        <marker id="colombia-arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" class="tip"></path></marker>
+      </defs>
+      {arrows.map((d) => <path class="arrow" d={d} marker-end="url(#colombia-arrow)"></path>)}
+      <line class="ref" x1={b.pad.l} x2={b.w - b.pad.r} y1={b.sy(DIRECT.K)} y2={b.sy(DIRECT.K)}></line>
+      {[5, 30, 88].map((s) => <path class="series thin s1" d={b.line(curve(s))}></path>)}
+      <path class="series s1" d={b.line(curve(DIRECT.x0))}></path>
+      <path class="series real s3" d={b.line(real)}></path>
+    </Plot>
+  </div>
+</Chart>
+
+<style>
+  .pair { display: grid; gap: var(--space-5); align-items: end; }
+  @media (min-width: 48rem) { .pair { grid-template-columns: 2fr 3.2fr; gap: var(--space-4); } }
+  .open { fill: var(--surface); stroke: var(--text); stroke-width: 2.5; }
+  .arrow { fill: none; stroke: var(--text-muted); stroke-width: 1; opacity: 0.55; }
+  .tip { fill: var(--text-muted); }
+  .pair :global(svg .series.real) { stroke-width: 4.5; }
+</style>

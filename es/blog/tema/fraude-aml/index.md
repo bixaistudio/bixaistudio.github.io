@@ -13,6 +13,7 @@ Detección de fraude y prevención de lavado de activos con analítica e IA.
 -   [Todos](https://bixaistudio.com/es/blog/)
 -   [Estrategia de IA](https://bixaistudio.com/es/blog/tema/estrategia-ia/)
 -   [Fraude y AML](https://bixaistudio.com/es/blog/tema/fraude-aml/)
+-   [Cliodinámica](https://bixaistudio.com/es/blog/tema/cliodinamica/)
 
 -   [
 

@@ -1,0 +1,44 @@
+---
+import Chart from "./Chart.astro";
+import Plot from "./Plot.astro";
+import type { Locale } from "../../../i18n";
+import { VITAL, type Point } from "../../../lib/blog/colombia";
+import { plot } from "../../../lib/blog/plot";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const L = {
+  en: {
+    title: "Births minus deaths fell 63% in nine years",
+    caption: "Data: DANE, Estadísticas Vitales, final figures 2016 to 2025. Deaths exclude fetal deaths.",
+    legend: ["births", "deaths"],
+    unit: "Thousands per year",
+    label: "Births and deaths in Colombia, in thousands per year. Births fall from 648 in 2016 to 442 in 2025. Deaths rise from 223 to 284, with a peak of 363 in 2021. The gap between them goes from 424 to 157.",
+  },
+  es: {
+    title: "Los nacimientos menos las muertes cayeron 63\u00a0% en nueve años",
+    caption: "Datos: DANE, Estadísticas Vitales, cifras definitivas de 2016 a 2025. Las muertes no incluyen las fetales.",
+    legend: ["nacimientos", "muertes"],
+    unit: "Miles por año",
+    label: "Nacimientos y muertes en Colombia, en miles por año. Los nacimientos bajan de 648 en 2016 a 442 en 2025. Las muertes suben de 223 a 284, con un pico de 363 en 2021. La diferencia pasa de 424 a 157.",
+  },
+}[locale];
+const p = plot({ w: 320, h: 210, x: [2016, 2025], y: [0, 750], pad: { l: 36, r: 20, t: 12, b: 30 } });
+const births: Point[] = VITAL.map((v) => [v[0], v[1] / 1000]);
+const deaths: Point[] = VITAL.map((v) => [v[0], v[2] / 1000]);
+const area = `${p.line(births)}${p.line([...deaths].reverse()).replace("M", "L")}z`;
+const ends = [births[0], births.at(-1)!, deaths[0], deaths.at(-1)!];
+---
+
+<Chart kind="colombia-births-deaths" title={L.title} caption={L.caption} legend={[{ name: L.legend[0], color: 1 }, { name: L.legend[1], color: 3 }]}>
+  <Plot p={p} label={L.label} unit={L.unit} xTicks={[2016, 2019, 2022, 2025]} yTicks={[0, 200, 400, 600]}>
+    <path class="f1 gap" d={area}></path>
+    <path class="series s1" d={p.line(births)}></path>
+    <path class="series s3" d={p.line(deaths)}></path>
+    {ends.map(([x, y]) => <text class="strong" x={p.sx(x) + (x === 2016 ? 3 : 14)} y={p.sy(y) - 8} text-anchor={x === 2016 ? "start" : "end"}>{Math.round(y)}</text>)}
+  </Plot>
+</Chart>
+
+<style>
+  .gap { opacity: 0.1; }
+</style>

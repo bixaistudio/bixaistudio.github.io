@@ -1,0 +1,46 @@
+---
+import Chart from "./Chart.astro";
+import Plot from "./Plot.astro";
+import type { Locale } from "../../../i18n";
+import { FIRST_YEAR, LAST_YEAR, POPULATION, SCENARIOS, pathOf, stableLevel, type Point } from "../../../lib/blog/colombia";
+import { plot } from "../../../lib/blog/plot";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const L = {
+  en: {
+    title: "Same country, same equation, different births and migration",
+    caption: "All the lines start today, with 53 million people. Only the births and the migration are different. The numbers on the right are the levels they approach after 2100. The line until 2025 is World Bank data. The rest are scenarios of a simple model, not a forecast. The vertical axis starts at 30 million.",
+    legend: ["past trend", "births and migration of 2025", "births of 2025, no migration"],
+    unit: "Population, millions",
+    today: "today: 53 M",
+    label: "Population of Colombia until 2025 and three possible futures. From 53 million today, the past trend levels off near 70 million, the births and migration of 2025 near 63 million, and the births of 2025 without migration near 59 million.",
+  },
+  es: {
+    title: "El mismo país y la misma ecuación, con otros nacimientos y otra migración",
+    caption: "Todas las líneas empiezan hoy, con 53 millones de personas. Solo cambian los nacimientos y la migración. Los números de la derecha son los niveles a los que se acercan después de 2100. La línea hasta 2025 son datos del Banco Mundial. El resto son escenarios de un modelo simple, no un pronóstico. El eje vertical empieza en 30 millones.",
+    legend: ["tendencia pasada", "nacimientos y migración de 2025", "nacimientos de 2025, sin migración"],
+    unit: "Población, millones",
+    today: "hoy: 53 M",
+    label: "Población de Colombia hasta 2025 y tres futuros posibles. Desde los 53 millones de hoy, la tendencia pasada se estabiliza cerca de 70 millones, los nacimientos y la migración de 2025 cerca de 63 millones, y los nacimientos de 2025 sin migración cerca de 59 millones.",
+  },
+}[locale];
+const p = plot({ w: 320, h: 260, x: [1990, 2100], y: [30, 74], pad: { l: 28, r: 46, t: 12, b: 30 } });
+const history: Point[] = POPULATION.map((v, i) => [FIRST_YEAR + i, v] as Point).filter(([y]) => y >= 1990);
+const now = history.at(-1)!;
+const futures = SCENARIOS.map((s, i) => ({ path: pathOf(s, 2100), slot: i + 1, level: Math.round(stableLevel(s)) }));
+---
+
+<Chart kind="colombia-futures" title={L.title} caption={L.caption} legend={futures.map((f, i) => ({ name: L.legend[i], color: f.slot as 1 | 2 | 3 }))}>
+  <Plot p={p} label={L.label} unit={L.unit} xTicks={[2000, 2025, 2050, 2075, 2100]} yTicks={[30, 40, 50, 60, 70]}>
+    {futures.map((f) => (
+      <>
+        <path class={`series s${f.slot}`} d={p.line(f.path)}></path>
+        <text class="strong" x={p.sx(2100) + 6} y={p.sy(f.path.at(-1)![1])} dominant-baseline="central">{f.level} M</text>
+      </>
+    ))}
+    <path class="series s0" d={p.line(history)}></path>
+    <circle class="dot f0" cx={p.sx(LAST_YEAR)} cy={p.sy(now[1])} r="5"></circle>
+    <text class="strong" x={p.sx(LAST_YEAR) + 6} y={p.sy(now[1]) + 24}>{L.today}</text>
+  </Plot>
+</Chart>
