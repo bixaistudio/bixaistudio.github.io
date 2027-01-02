@@ -63,8 +63,9 @@ describe("the article", () => {
     expect(es.blog.subtopics["dynamical-systems"]).toBe("Sistemas dinámicos");
   });
   for (const p of posts) {
-    it(`${p.locale}: is the full article: ten sections, six charts, nine tables`, () => {
-      expect(p.body.match(/^## \d+\. /gm)).toHaveLength(10);
+    it(`${p.locale}: keeps the whole study: six charts, nine tables, the code and the formulas`, () => {
+      expect(p.body).toContain("plt.quiver(");
+      expect(p.body).toContain("x* = ( a + √(a² + 4·c·m) ) / (2·c)");
       for (const c of CHARTS) expect(p.body, c).toContain(c);
       expect(p.body.match(/^\| --- /gm)).toHaveLength(9);
     });
@@ -104,6 +105,73 @@ describe("review fixes: the article's framing and sources", () => {
     it(`${p.locale}: lists the two sources we could not open, without a year or a checked date`, () => {
       const undated = p.sources.filter((s) => !s.checked && !s.year).map((s) => new URL(s.url).hostname);
       expect(undated).toEqual(["www.un.org", "www.banrep.gov.co"]);
+    });
+  }
+});
+
+describe("the article is told as a story", () => {
+  for (const p of posts) {
+    const es = p.locale === "es";
+    const text = p.body.replace(/^(import .*\n)+/m, "").trim();
+    const [story, notes] = text.split(es ? "## Notas técnicas" : "## Technical notes");
+    it(`${p.locale}: opens with the two numbers that disagree, before the author`, () => {
+      const first = text.split(/\n\s*\n/).slice(1, 3).join(" ");
+      expect(first).toMatch(/70/);
+      expect(first).toMatch(/56/);
+      expect(first).not.toMatch(/passionate|apasionan/);
+    });
+    it(`${p.locale}: headings carry no section numbers, and no reference points to one`, () => {
+      expect(p.body).not.toMatch(/^## \d/m);
+      expect(p.body).not.toMatch(/section \d|sección \d/);
+    });
+    it(`${p.locale}: the story has no homework and closes by returning to the first number`, () => {
+      expect(p.body).not.toMatch(/^## (Your turn|Tu turno)/m);
+      const last = story.split(/^## /m).at(-1)!;
+      expect(last).toMatch(es ? /^El número con el que empecé/ : /^The number I started with/);
+      expect(last.trim()).toMatch(es ? /el tazón también se mueve\.$/ : /the bowl is moving too\.$/);
+    });
+    it(`${p.locale}: code, derivations and sensitivity tests wait in the technical notes`, () => {
+      for (const s of ["plt.quiver(", "du/dt", "√(a²", "RMSE", "<MovingEquilibrium"]) {
+        expect(story, s).not.toContain(s);
+        expect(notes, s).toContain(s);
+      }
+    });
+    it(`${p.locale}: explains the 157,000 threshold once`, () => {
+      expect(p.body.match(es ? /se van 157\.000 personas más/g : /157,000 more people leave/g)).toHaveLength(1);
+    });
+  }
+});
+
+describe("the story stands without the technical notes", () => {
+  for (const p of posts) {
+    const es = p.locale === "es";
+    const [story, notes] = p.body.split(es ? "## Notas técnicas" : "## Technical notes");
+    it(`${p.locale}: the story never uses the symbol c, which only the notes define`, () => {
+      expect(story).not.toContain("`c`");
+    });
+    it(`${p.locale}: the notes show where the 19 years come from`, () => {
+      expect(notes).toMatch(/ln\(2\) \/ 0[.,]0362 ≈ 19/);
+    });
+    it(`${p.locale}: calls the error typical, not an average`, () => {
+      expect(story).not.toMatch(/million people on average|se equivoca en promedio/);
+    });
+  }
+});
+
+describe("review fixes: the story claims only what the study supports", () => {
+  for (const p of posts) {
+    const es = p.locale === "es";
+    it(`${p.locale}: says the 70 and 56 million belong to different years`, () => {
+      expect(p.body).toContain(es ? "Son de años distintos" : "They belong to different years");
+    });
+    it(`${p.locale}: makes no claim about every school, pension and hospital`, () => {
+      expect(p.body).not.toMatch(/Behind every school|Detrás de cada colegio|changed was the country|había cambiado era el país/);
+    });
+    it(`${p.locale}: gives the 70.2 million result before questioning it, and names the push`, () => {
+      const k = p.body.indexOf(es ? "`K` = 70,2 millones" : "`K` = 70.2 million");
+      expect(k).toBeGreaterThan(0);
+      expect(k).toBeLessThan(p.body.indexOf(es ? "no es un número sólido" : "it is not a solid number"));
+      expect(p.body).toContain(es ? "El empujón fue la migración desde Venezuela." : "The push was the migration from Venezuela.");
     });
   }
 });

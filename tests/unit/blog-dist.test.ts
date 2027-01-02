@@ -318,3 +318,23 @@ describe("review fixes: Colombia article page", () => {
     });
   }
 });
+
+describe("Colombia article: links inside the page", () => {
+  for (const p of posts.filter((x) => x.translationKey === "colombia-population")) {
+    it(`${p.locale}: every in-page link has a target`, () => {
+      const html = page(`${p.locale}/blog/${p.slug}`);
+      const ids = [...p.body.matchAll(/\]\(#([^)]+)\)/g)].map((m) => m[1]);
+      expect(ids.length).toBeGreaterThanOrEqual(3);
+      for (const id of ids) expect(html, id).toContain(`id="${id}"`);
+    });
+  }
+});
+
+describe("Colombia article: agents can read the charts", () => {
+  for (const p of posts.filter((x) => x.translationKey === "colombia-population")) {
+    it(`${p.locale}: the Markdown copy describes all seven drawings`, () => {
+      const md = file(`${p.locale}/blog/${p.slug}/index.md`);
+      expect(md.match(p.locale === "es" ? /^Gráfico: /gm : /^Chart: /gm)).toHaveLength(7);
+    });
+  }
+});

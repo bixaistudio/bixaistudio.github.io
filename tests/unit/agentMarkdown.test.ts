@@ -71,3 +71,17 @@ describe("pageToMarkdown: tables", () => {
     expect(md).toContain("| Who reads | People \\| users | Agents |");
   });
 });
+
+describe("pageToMarkdown: described drawings", () => {
+  it("keeps the description of a labelled drawing, in the page's language", () => {
+    const main = '<h1>Hi</h1><svg role="img" aria-label="Births fall from 648 to 442."><text>AXIS</text></svg>';
+    const en = pageToMarkdown(page(main), URL);
+    expect(en).toContain("Chart: Births fall from 648 to 442.");
+    expect(en).not.toContain("AXIS");
+    expect(pageToMarkdown(page(main).replace('lang="en"', 'lang="es"'), URL)).toContain("Gráfico: Births fall");
+  });
+  it("still drops drawings that are hidden or have no description", () => {
+    const md = pageToMarkdown(page('<h1>Hi</h1><svg><text>PLAIN</text></svg><span aria-hidden="true"><svg role="img" aria-label="SECRET"></svg></span>'), URL);
+    expect(md).not.toMatch(/PLAIN|SECRET|Chart/);
+  });
+});

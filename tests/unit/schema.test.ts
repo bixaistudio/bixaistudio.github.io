@@ -131,3 +131,18 @@ describe("schema: organization location", () => {
     });
   }
 });
+
+describe("schema: what a post is about", () => {
+  const post = (subtopics?: string[]) => ({
+    locale: "es" as const, slug: "x-post", translationKey: "x", title: "Un título suficientemente largo", description: "D", summary: "S",
+    pubDate: new Date("2027-01-01"), updatedDate: new Date("2027-01-01"), author: "Eduardo Toledo", topics: ["cliodynamics"], subtopics, sources: [],
+  });
+  it("names the topics and sub-topics in the post's language", () => {
+    const b = blogPosting(post(["dynamical-systems"])) as any;
+    expect(b.articleSection).toEqual(["Cliodinámica"]);
+    expect(b.about).toEqual([{ "@type": "Thing", name: "Cliodinámica" }, { "@type": "Thing", name: "Sistemas dinámicos" }]);
+  });
+  it("works without sub-topics", () => {
+    expect((blogPosting(post()) as any).about).toEqual([{ "@type": "Thing", name: "Cliodinámica" }]);
+  });
+});

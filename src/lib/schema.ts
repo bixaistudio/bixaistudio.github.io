@@ -1,5 +1,6 @@
 import { localePath, site, t, type Locale } from "../i18n";
 import { blogIndexPath, postPath, type PostMeta } from "./blog/posts";
+import type { Subtopic, Topic } from "./blog/topics";
 
 /** JSON-LD builders. Every fact comes from src/i18n, so structured data and visible text agree. */
 const CTX = "https://schema.org";
@@ -90,6 +91,8 @@ const day = (d: Date) => d.toISOString().slice(0, 10);
 
 export function blogPosting(p: PostMeta): object {
   const url = `${site.url}${postPath(p)}`;
+  const dict = t(p.locale).blog;
+  const topics = p.topics.map((k) => dict.topics[k as Topic].name);
   return {
     "@context": CTX,
     "@type": "BlogPosting",
@@ -102,6 +105,8 @@ export function blogPosting(p: PostMeta): object {
     mainEntityOfPage: url,
     image: `${site.url}/img/og-default.png`,
     author: person(p.author, p.locale),
+    articleSection: topics,
+    about: [...topics, ...(p.subtopics ?? []).map((k) => dict.subtopics[k as Subtopic])].map((name) => ({ "@type": "Thing", name })),
     publisher: { ...orgRef(), logo: { "@type": "ImageObject", url: `${site.url}/img/logo.png` } },
     citation: p.sources.map((s) => ({
       "@type": "CreativeWork",
