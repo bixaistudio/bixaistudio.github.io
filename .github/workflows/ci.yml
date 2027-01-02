@@ -31,7 +31,7 @@ jobs:
         env:
           PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
       - name: Dist content checks and real-HTTP smoke test (reuse the build above)
-        run: npx vitest run --project built tests/unit/dist.test.ts tests/unit/http-smoke.test.ts
+        run: npx vitest run --project built tests/unit/dist.test.ts tests/unit/blog-dist.test.ts tests/unit/http-smoke.test.ts
 
   e2e:
     name: End-to-end and accessibility (Playwright)

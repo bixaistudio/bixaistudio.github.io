@@ -81,6 +81,7 @@ sources:
     url: https://www.banrep.gov.co/en/node/63415
 ---
 
+import "katex/dist/katex.min.css";
 import DirectionField from "../../../components/blog/colombia/DirectionField.astro";
 import GrowthBump from "../../../components/blog/colombia/GrowthBump.astro";
 import BirthsByOrigin from "../../../components/blog/colombia/BirthsByOrigin.astro";
@@ -120,11 +121,11 @@ That is what a differential equation answers: how fast the number changes, depen
 
 The simplest one is:
 
-```
-dx/dt = r · x
-```
+$$
+\frac{dx}{dt} = r\,x
+$$
 
-Here `x` is the population, `dx/dt` is how many people are added per year, and `r` is the growth rate.
+Here $x$ is the population, $dx/dt$ is how many people are added per year, and $r$ is the growth rate.
 
 More people, more babies, more growth. If I take only the first and the last point (15.6 million in 1960 and 53.4 million in 2025), the average rate is 1.9% per year.
 
@@ -132,13 +133,13 @@ But the average hides the story. In 1961 Colombia grew 3.1%. In 2025 it grew 1.0
 
 The logistic model adds a brake:
 
-```
-dx/dt = r · x · (1 − x / K)
-```
+$$
+\frac{dx}{dt} = r\,x\left(1 - \frac{x}{K}\right)
+$$
 
-When `x` is small, the part in parentheses is close to 1 and you have almost exponential growth. When `x` gets close to `K`, it goes to zero and the population levels off. Fitted to the same data, it gives `r` = 3.6% and `K` = 70.2 million, and the typical error drops to 0.27 million.
+When $x$ is small, the part in parentheses is close to 1 and you have almost exponential growth. When $x$ gets close to $K$, it goes to zero and the population levels off. Fitted to the same data, it gives $r$ = 3.6% and $K$ = 70.2 million, and the typical error drops to 0.27 million.
 
-One warning: `K` is often called "carrying capacity", like a physical limit of land or food. I don't read it like that here. People in Colombia don't have fewer kids because the land is full. For me, `K` is only the level where the past trend would level off.
+One warning: $K$ is often called "carrying capacity", like a physical limit of land or food. I don't read it like that here. People in Colombia don't have fewer kids because the land is full. For me, $K$ is only the level where the past trend would level off.
 
 And it is not a solid number. If I fit the same model only with data up to 2000, I get 79 million. With data up to 2019, I get 67 million. So 70 is a good summary of the past, but a weak prediction.
 
@@ -152,7 +153,7 @@ There are two drawings here, and they say the same thing.
 
 **First, the phase line.** The blue curve is the speed of change for each population size. Where the curve is positive, the population grows and the arrow goes up. Where it is negative, the arrow goes down. Where it crosses zero, nothing moves. Those are the equilibrium points.
 
-**Then, the direction field.** At each year and each population, I draw a small arrow with the slope `dx/dt`. A solution is just a line that follows the arrows. The blue lines start in different places, and all of them end at the same level. The orange line is the real data.
+**Then, the direction field.** At each year and each population, I draw a small arrow with the slope $dx/dt$. A solution is just a line that follows the arrows. The blue lines start in different places, and all of them end at the same level. The orange line is the real data.
 
 ## A ball and a bowl
 
@@ -186,15 +187,15 @@ In 2014, the population was 0.46 million *below* that model. In 2019 it was 0.30
 
 I don't use the years after 2019 for this comparison, because the World Bank series is less reliable there. I explain why in [what the model leaves out](#what-the-model-leaves-out).
 
-Now we put migration in the equation, as a number of people `m` that arrive each year:
+Now we put migration in the equation, as a number of people $m$ that arrive each year:
 
-```
-dx/dt = r · x · (1 − x / K) + m
-```
+$$
+\frac{dx}{dt} = r\,x\left(1 - \frac{x}{K}\right) + m
+$$
 
 Here is the part that I find useful:
 
-- **If people arrive once and then no more**, `m` goes back to zero. The ball moved, but the bowl is the same. The stable point doesn't change.
+- **If people arrive once and then no more**, $m$ goes back to zero. The ball moved, but the bowl is the same. The stable point doesn't change.
 - **If people arrive every year**, the bowl itself moves, and the stable point goes up.
 
 So, for long-term planning, the important question is not only how many people came. It is how many will keep coming, or leaving.
@@ -247,13 +248,13 @@ That is why the model still expects a lot of growth. For 2025, it expects 462,00
 
 The births and deaths of 2025 tell a different story. There were 441,537 births and 284,254 deaths, so the country gained only 157,000 people.
 
-Now I update the model with this number. **Only one thing changes inside it: the growth rate `r`.** I lower it until the model gives 157,000 people for 2025. It goes from 3.6% to 3.1% per year. (This is the rate with a lot of space, so it is higher than the real growth of today.)
+Now I update the model with this number. **Only one thing changes inside it: the growth rate $r$.** I lower it until the model gives 157,000 people for 2025. It goes from 3.6% to 3.1% per year. (This is the rate with a lot of space, so it is higher than the real growth of today.)
 
-**The brake stays the same.** In the model, growth gets slower when there are more people, and I don't change that part. In the formula, the brake is `r / K`.
+**The brake stays the same.** In the model, growth gets slower when there are more people, and I don't change that part. In the formula, the brake is $r/K$.
 
-With a lower `r` and the same brake, `K` has to be lower too. The population still grows, but more slowly, and it levels off near **59 million**, not 70.
+With a lower $r$ and the same brake, $K$ has to be lower too. The population still grows, but more slowly, and it levels off near **59 million**, not 70.
 
-Now add migration. Here `r` and the brake don't change. I only add a fixed number of people every year. [The World Bank data for 2025](https://data.worldbank.org/indicator/SM.POP.NETM?locations=CO) says that 129,000 more people arrived than left. With births, deaths and migration together, the country gains 286,000 people. It is more than 157,000, but still less than 462,000. If the same number of migrants comes every year, the population levels off near **63 million**.
+Now add migration. Here $r$ and the brake don't change. I only add a fixed number of people every year. [The World Bank data for 2025](https://data.worldbank.org/indicator/SM.POP.NETM?locations=CO) says that 129,000 more people arrived than left. With births, deaths and migration together, the country gains 286,000 people. It is more than 157,000, but still less than 462,000. If the same number of migrants comes every year, the population levels off near **63 million**.
 
 (The World Bank series says 539,000 people for 2025, not 286,000. I explain the difference in [what the model leaves out](#what-the-model-leaves-out).)
 
@@ -361,46 +362,46 @@ plt.show()
 
 ### Why one point is stable and the other is not
 
-Suppose you are at an equilibrium `x*` and something pushes you a little, a distance `u`. Near that point:
+Suppose you are at an equilibrium $x^*$ and something pushes you a little, a distance $u$. Near that point:
 
-```
-du/dt ≈ f'(x*) · u
-```
+$$
+\frac{du}{dt} \approx f'(x^*)\,u
+$$
 
-If `f'(x*)` is negative, the push gets smaller with time and you come back. If it is positive, the push grows and you leave. For the logistic model:
+If $f'(x^*)$ is negative, the push gets smaller with time and you come back. If it is positive, the push grows and you leave. For the logistic model:
 
-```
-f'(x) = r · (1 − 2x / K)
-```
+$$
+f'(x) = r\left(1 - \frac{2x}{K}\right)
+$$
 
-| Equilibrium | f'(x*) | Result |
+| Equilibrium | $f'(x^*)$ | Result |
 | --- | --- | --- |
-| x* = 0 | +0.0362 | unstable, like a ball on a hill |
-| x* = 70.2 million | −0.0362 | stable, like a ball in a bowl |
+| $x^* = 0$ | +0.0362 | unstable, like a ball on a hill |
+| $x^*$ = 70.2 million | −0.0362 | stable, like a ball in a bowl |
 
-The size of the number is useful too. Near the stable point, half of a push disappears in `ln(2) / 0.0362 ≈ 19 years`.
+The size of the number is useful too. Near the stable point, half of a push disappears in $\ln(2)/0.0362 \approx 19$ years.
 
 ### The equation with migration
 
-The basic model mixes births, deaths and migration in only one `r`. Let's separate them:
+The basic model mixes births, deaths and migration in only one $r$. Let's separate them:
 
-```
-dx/dt = a · x − c · x² + m
-```
+$$
+\frac{dx}{dt} = a\,x - c\,x^2 + m
+$$
 
-- `a` is births minus deaths when there is a lot of space
-- `c` is the brake. I keep it fixed from the first fit, `c = r / K = 0.000516`
-- `m` is net migration, in millions per year
+- $a$ is births minus deaths when there is a lot of space
+- $c$ is the brake. I keep it fixed from the first fit, $c = r/K = 0.000516$
+- $m$ is net migration, in millions per year
 
-The stable point is where this is zero. It does the same job as `K` in the first model:
+The stable point is where this is zero. It does the same job as $K$ in the first model:
 
-```
-x* = ( a + √(a² + 4·c·m) ) / (2·c)
-```
+$$
+x^* = \frac{a + \sqrt{a^2 + 4cm}}{2c}
+$$
 
-When there is no migration, `a` is the same as `r` in the first model. Now I choose `a` so that the model gives the real natural growth of 2025, which is 0.29% of the population. For `m`, I use the 129,139 people of 2025.
+When there is no migration, $a$ is the same as $r$ in the first model. Now I choose $a$ so that the model gives the real natural growth of 2025, which is 0.29% of the population. For $m$, I use the 129,139 people of 2025.
 
-With the old trend, `a` is 3.6% a year. With the births and deaths of 2025, it goes down to 3.1%. It looks like a small change, but it moves the stable point by 11 million people.
+With the old trend, $a$ is 3.6% a year. With the births and deaths of 2025, it goes down to 3.1%. It looks like a small change, but it moves the stable point by 11 million people.
 
 I also tried two more cases, where births fall even more:
 
@@ -426,14 +427,14 @@ I wanted to know how much this number depends on my choices, so I changed them:
 | What I changed | No migration | +129,000 a year |
 | --- | --- | --- |
 | Fit with data up to 1990, 2000, 2010, 2014 or 2019 | 58.6 to 60.2 million | 62.3 to 64.8 million |
-| Brake `c` two times stronger | 56.3 million | 58.4 million |
-| Brake `c` two times weaker | 64.8 million | 71.8 million |
+| Brake $c$ two times stronger | 56.3 million | 58.4 million |
+| Brake $c$ two times weaker | 64.8 million | 71.8 million |
 
 The years that I use for the fit almost don't matter. The brake matters a lot. There is a simple reason. Without migration, the formula becomes:
 
-```
-x* = population today + (natural growth rate today) / c
-```
+$$
+\begin{aligned} x^* = {} & \text{population today} \\ & + \frac{\begin{gathered} \text{natural growth} \\[-0.3em] \text{rate today} \end{gathered}}{c} \end{aligned}
+$$
 
 So the model says: "you are here, and this is the space that you have left". When births fall, that space gets smaller.
 

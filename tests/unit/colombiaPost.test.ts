@@ -65,7 +65,7 @@ describe("the article", () => {
   for (const p of posts) {
     it(`${p.locale}: keeps the whole study: six charts, nine tables, the code and the formulas`, () => {
       expect(p.body).toContain("plt.quiver(");
-      expect(p.body).toContain("x* = ( a + √(a² + 4·c·m) ) / (2·c)");
+      expect(p.body).toContain(String.raw`x^* = \frac{a + \sqrt{a^2 + 4cm}}{2c}`);
       for (const c of CHARTS) expect(p.body, c).toContain(c);
       expect(p.body.match(/^\| --- /gm)).toHaveLength(9);
     });
@@ -131,7 +131,7 @@ describe("the article is told as a story", () => {
       expect(last.trim()).toMatch(es ? /el tazón también se mueve\.$/ : /the bowl is moving too\.$/);
     });
     it(`${p.locale}: code, derivations and sensitivity tests wait in the technical notes`, () => {
-      for (const s of ["plt.quiver(", "du/dt", "√(a²", "RMSE", "<MovingEquilibrium"]) {
+      for (const s of ["plt.quiver(", String.raw`\frac{du}{dt}`, String.raw`\sqrt{a^2`, "RMSE", "<MovingEquilibrium"]) {
         expect(story, s).not.toContain(s);
         expect(notes, s).toContain(s);
       }
@@ -147,10 +147,10 @@ describe("the story stands without the technical notes", () => {
     const es = p.locale === "es";
     const [story, notes] = p.body.split(es ? "## Notas técnicas" : "## Technical notes");
     it(`${p.locale}: the story never uses the symbol c, which only the notes define`, () => {
-      expect(story).not.toContain("`c`");
+      expect(story).not.toContain("$c$");
     });
     it(`${p.locale}: the notes show where the 19 years come from`, () => {
-      expect(notes).toMatch(/ln\(2\) \/ 0[.,]0362 ≈ 19/);
+      expect(notes).toMatch(/\\ln\(2\)\/0(\.|\{,\})0362 \\approx 19\$/);
     });
     it(`${p.locale}: calls the error typical, not an average`, () => {
       expect(story).not.toMatch(/million people on average|se equivoca en promedio/);
@@ -168,10 +168,30 @@ describe("review fixes: the story claims only what the study supports", () => {
       expect(p.body).not.toMatch(/Behind every school|Detrás de cada colegio|changed was the country|había cambiado era el país/);
     });
     it(`${p.locale}: gives the 70.2 million result before questioning it, and names the push`, () => {
-      const k = p.body.indexOf(es ? "`K` = 70,2 millones" : "`K` = 70.2 million");
+      const k = p.body.indexOf(es ? "$K$ = 70,2 millones" : "$K$ = 70.2 million");
       expect(k).toBeGreaterThan(0);
       expect(k).toBeLessThan(p.body.indexOf(es ? "no es un número sólido" : "it is not a solid number"));
       expect(p.body).toContain(es ? "El empujón fue la migración desde Venezuela." : "The push was the migration from Venezuela.");
     });
   }
+});
+
+describe("formulas are written in LaTeX", () => {
+  for (const p of posts) {
+    it(`${p.locale}: eight display formulas, and code marks only what is code`, () => {
+      expect(p.body.match(/^\$\$$/gm)).toHaveLength(16);
+      expect(p.body.match(/^```\w*$/gm)).toEqual(["```python", "```"]);
+      const inline = [...p.body.replace(/```[\s\S]*?```/g, "").matchAll(/`([^`]+)`/g)].map((m) => m[1]);
+      expect(inline).toEqual(["SP.POP.TOTL"]);
+    });
+  }
+  it("both languages show the same formulas", () => {
+    const tex = posts.map((p) => [...p.body.matchAll(/\$\$\n([\s\S]*?)\n\$\$/g)].map((m) => m[1]).slice(0, 7));
+    expect(tex[0]).toEqual(tex[1]);
+    for (const p of posts) {
+      const es = p.locale === "es";
+      expect(p.body).toMatch(es ? /población de hoy\}[\s\S]{0,80}tasa de crecimiento\}[\s\S]{0,40}natural de hoy\}/ : /population today\}[\s\S]{0,80}natural growth\}[\s\S]{0,40}rate today\}/);
+      expect(p.body).toContain(es ? String.raw`$\ln(2)/0{,}0362 \approx 19$ años` : String.raw`$\ln(2)/0.0362 \approx 19$ years`);
+    }
+  });
 });

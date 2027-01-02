@@ -81,6 +81,7 @@ sources:
     url: https://www.banrep.gov.co/en/node/63415
 ---
 
+import "katex/dist/katex.min.css";
 import DirectionField from "../../../components/blog/colombia/DirectionField.astro";
 import GrowthBump from "../../../components/blog/colombia/GrowthBump.astro";
 import BirthsByOrigin from "../../../components/blog/colombia/BirthsByOrigin.astro";
@@ -120,11 +121,11 @@ Eso es lo que responde una ecuación diferencial: qué tan rápido cambia el nú
 
 La más simple es esta:
 
-```
-dx/dt = r · x
-```
+$$
+\frac{dx}{dt} = r\,x
+$$
 
-Aquí `x` es la población, `dx/dt` es cuántas personas se suman por año y `r` es la tasa de crecimiento.
+Aquí $x$ es la población, $dx/dt$ es cuántas personas se suman por año y $r$ es la tasa de crecimiento.
 
 Más personas, más bebés, más crecimiento. Si tomo solo el primer punto y el último (15,6 millones en 1960 y 53,4 millones en 2025), la tasa promedio es 1,9 % por año.
 
@@ -132,13 +133,13 @@ Pero el promedio esconde la historia. En 1961 Colombia creció 3,1 %. En 2025 c
 
 El modelo logístico agrega un freno:
 
-```
-dx/dt = r · x · (1 − x / K)
-```
+$$
+\frac{dx}{dt} = r\,x\left(1 - \frac{x}{K}\right)
+$$
 
-Cuando `x` es pequeño, la parte entre paréntesis está cerca de 1 y el crecimiento es casi exponencial. Cuando `x` se acerca a `K`, esa parte se acerca a cero y la población se estabiliza. Ajustado a los mismos datos, da `r` = 3,6 % y `K` = 70,2 millones, y el error típico baja a 0,27 millones.
+Cuando $x$ es pequeño, la parte entre paréntesis está cerca de 1 y el crecimiento es casi exponencial. Cuando $x$ se acerca a $K$, esa parte se acerca a cero y la población se estabiliza. Ajustado a los mismos datos, da $r$ = 3,6 % y $K$ = 70,2 millones, y el error típico baja a 0,27 millones.
 
-Una advertencia: a `K` se le suele llamar "capacidad de carga", como si fuera un límite físico de tierra o de comida. Aquí no la leo así. En Colombia la gente no tiene menos hijos porque la tierra esté llena. Para mí, `K` es solo el nivel en el que se estabilizaría la tendencia pasada.
+Una advertencia: a $K$ se le suele llamar "capacidad de carga", como si fuera un límite físico de tierra o de comida. Aquí no la leo así. En Colombia la gente no tiene menos hijos porque la tierra esté llena. Para mí, $K$ es solo el nivel en el que se estabilizaría la tendencia pasada.
 
 Y no es un número sólido. Si ajusto el mismo modelo solo con datos hasta 2000, obtengo 79 millones. Con datos hasta 2019, obtengo 67 millones. Así que 70 es un buen resumen del pasado, pero una predicción débil.
 
@@ -152,7 +153,7 @@ Aquí hay dos dibujos, y dicen lo mismo.
 
 **Primero, la línea de fase.** La curva azul es la velocidad de cambio para cada tamaño de población. Donde la curva es positiva, la población crece y la flecha sube. Donde es negativa, la flecha baja. Donde cruza el cero, nada se mueve. Esos son los puntos de equilibrio.
 
-**Después, el campo de direcciones.** En cada año y para cada población, dibujo una flecha pequeña con la pendiente `dx/dt`. Una solución es solo una línea que sigue las flechas. Las líneas azules empiezan en lugares distintos, y todas terminan en el mismo nivel. La línea naranja son los datos reales.
+**Después, el campo de direcciones.** En cada año y para cada población, dibujo una flecha pequeña con la pendiente $dx/dt$. Una solución es solo una línea que sigue las flechas. Las líneas azules empiezan en lugares distintos, y todas terminan en el mismo nivel. La línea naranja son los datos reales.
 
 ## Una pelota y un tazón
 
@@ -186,15 +187,15 @@ En 2014, la población estaba 0,46 millones *por debajo* de ese modelo. En 2019 
 
 No uso los años posteriores a 2019 para esta comparación, porque ahí la serie del Banco Mundial es menos confiable. Explico por qué en [lo que el modelo deja fuera](#lo-que-el-modelo-deja-fuera).
 
-Ahora ponemos la migración en la ecuación, como un número de personas `m` que llegan cada año:
+Ahora ponemos la migración en la ecuación, como un número de personas $m$ que llegan cada año:
 
-```
-dx/dt = r · x · (1 − x / K) + m
-```
+$$
+\frac{dx}{dt} = r\,x\left(1 - \frac{x}{K}\right) + m
+$$
 
 Esta es la parte que me parece útil:
 
-- **Si llegan personas una vez y luego no llegan más**, `m` vuelve a cero. La pelota se movió, pero el tazón es el mismo. El punto estable no cambia.
+- **Si llegan personas una vez y luego no llegan más**, $m$ vuelve a cero. La pelota se movió, pero el tazón es el mismo. El punto estable no cambia.
 - **Si llegan personas todos los años**, se mueve el tazón, y el punto estable sube.
 
 Por eso, para planear a largo plazo, la pregunta importante no es solo cuántas personas llegaron. Es cuántas seguirán llegando, o yéndose.
@@ -247,13 +248,13 @@ Por eso el modelo todavía espera mucho crecimiento. Para 2025, espera 462.000 p
 
 Los nacimientos y las muertes de 2025 cuentan otra historia. Hubo 441.537 nacimientos y 284.254 muertes, así que el país ganó solo 157.000 personas.
 
-Ahora actualizo el modelo con ese número. **Dentro de él cambia una sola cosa: la tasa de crecimiento `r`.** La bajo hasta que el modelo da 157.000 personas para 2025. Pasa de 3,6 % a 3,1 % por año. (Esta es la tasa cuando sobra espacio, por eso es más alta que el crecimiento real de hoy.)
+Ahora actualizo el modelo con ese número. **Dentro de él cambia una sola cosa: la tasa de crecimiento $r$.** La bajo hasta que el modelo da 157.000 personas para 2025. Pasa de 3,6 % a 3,1 % por año. (Esta es la tasa cuando sobra espacio, por eso es más alta que el crecimiento real de hoy.)
 
-**El freno sigue igual.** En el modelo, el crecimiento se hace más lento cuando hay más personas, y esa parte no la cambio. En la fórmula, el freno es `r / K`.
+**El freno sigue igual.** En el modelo, el crecimiento se hace más lento cuando hay más personas, y esa parte no la cambio. En la fórmula, el freno es $r/K$.
 
-Con un `r` menor y el mismo freno, `K` también tiene que ser menor. La población sigue creciendo, pero más despacio, y se estabiliza cerca de **59 millones**, no de 70.
+Con un $r$ menor y el mismo freno, $K$ también tiene que ser menor. La población sigue creciendo, pero más despacio, y se estabiliza cerca de **59 millones**, no de 70.
 
-Ahora agrego la migración. Aquí `r` y el freno no cambian. Solo sumo un número fijo de personas cada año. [Los datos del Banco Mundial para 2025](https://data.worldbank.org/indicator/SM.POP.NETM?locations=CO) dicen que llegaron 129.000 personas más de las que se fueron. Con nacimientos, muertes y migración juntos, el país gana 286.000 personas. Es más que 157.000, pero menos que 462.000. Si cada año llega el mismo número de migrantes, la población se estabiliza cerca de **63 millones**.
+Ahora agrego la migración. Aquí $r$ y el freno no cambian. Solo sumo un número fijo de personas cada año. [Los datos del Banco Mundial para 2025](https://data.worldbank.org/indicator/SM.POP.NETM?locations=CO) dicen que llegaron 129.000 personas más de las que se fueron. Con nacimientos, muertes y migración juntos, el país gana 286.000 personas. Es más que 157.000, pero menos que 462.000. Si cada año llega el mismo número de migrantes, la población se estabiliza cerca de **63 millones**.
 
 (La serie del Banco Mundial dice 539.000 personas para 2025, no 286.000. Explico la diferencia en [lo que el modelo deja fuera](#lo-que-el-modelo-deja-fuera).)
 
@@ -361,46 +362,46 @@ plt.show()
 
 ### Por qué un punto es estable y el otro no
 
-Supón que estás en un equilibrio `x*` y algo te empuja un poco, una distancia `u`. Cerca de ese punto:
+Supón que estás en un equilibrio $x^*$ y algo te empuja un poco, una distancia $u$. Cerca de ese punto:
 
-```
-du/dt ≈ f'(x*) · u
-```
+$$
+\frac{du}{dt} \approx f'(x^*)\,u
+$$
 
-Si `f'(x*)` es negativo, el empujón se hace más pequeño con el tiempo y vuelves. Si es positivo, el empujón crece y te alejas. Para el modelo logístico:
+Si $f'(x^*)$ es negativo, el empujón se hace más pequeño con el tiempo y vuelves. Si es positivo, el empujón crece y te alejas. Para el modelo logístico:
 
-```
-f'(x) = r · (1 − 2x / K)
-```
+$$
+f'(x) = r\left(1 - \frac{2x}{K}\right)
+$$
 
-| Equilibrio | f'(x*) | Resultado |
+| Equilibrio | $f'(x^*)$ | Resultado |
 | --- | --- | --- |
-| x* = 0 | +0,0362 | inestable, como una pelota en una colina |
-| x* = 70,2 millones | −0,0362 | estable, como una pelota en un tazón |
+| $x^* = 0$ | +0,0362 | inestable, como una pelota en una colina |
+| $x^*$ = 70,2 millones | −0,0362 | estable, como una pelota en un tazón |
 
-El tamaño del número también es útil. Cerca del punto estable, la mitad de un empujón desaparece en `ln(2) / 0,0362 ≈ 19 años`.
+El tamaño del número también es útil. Cerca del punto estable, la mitad de un empujón desaparece en $\ln(2)/0{,}0362 \approx 19$ años.
 
 ### La ecuación con la migración
 
-El modelo básico mezcla nacimientos, muertes y migración en un solo `r`. Vamos a separarlos:
+El modelo básico mezcla nacimientos, muertes y migración en un solo $r$. Vamos a separarlos:
 
-```
-dx/dt = a · x − c · x² + m
-```
+$$
+\frac{dx}{dt} = a\,x - c\,x^2 + m
+$$
 
-- `a` son los nacimientos menos las muertes cuando sobra espacio
-- `c` es el freno. Lo dejo fijo desde el primer ajuste, `c = r / K = 0,000516`
-- `m` es la migración neta, en millones por año
+- $a$ son los nacimientos menos las muertes cuando sobra espacio
+- $c$ es el freno. Lo dejo fijo desde el primer ajuste, $c = r/K = 0{,}000516$
+- $m$ es la migración neta, en millones por año
 
-El punto estable es donde esto da cero. Hace el mismo trabajo que `K` en el primer modelo:
+El punto estable es donde esto da cero. Hace el mismo trabajo que $K$ en el primer modelo:
 
-```
-x* = ( a + √(a² + 4·c·m) ) / (2·c)
-```
+$$
+x^* = \frac{a + \sqrt{a^2 + 4cm}}{2c}
+$$
 
-Cuando no hay migración, `a` es lo mismo que `r` en el primer modelo. Ahora elijo `a` para que el modelo dé el crecimiento natural real de 2025, que es 0,29 % de la población. Para `m`, uso las 129.139 personas de 2025.
+Cuando no hay migración, $a$ es lo mismo que $r$ en el primer modelo. Ahora elijo $a$ para que el modelo dé el crecimiento natural real de 2025, que es 0,29 % de la población. Para $m$, uso las 129.139 personas de 2025.
 
-Con la tendencia anterior, `a` es 3,6 % al año. Con los nacimientos y las muertes de 2025, baja a 3,1 %. Parece un cambio pequeño, pero mueve el punto estable 11 millones de personas.
+Con la tendencia anterior, $a$ es 3,6 % al año. Con los nacimientos y las muertes de 2025, baja a 3,1 %. Parece un cambio pequeño, pero mueve el punto estable 11 millones de personas.
 
 También probé dos casos más, en los que los nacimientos caen todavía más:
 
@@ -426,14 +427,14 @@ Quise saber cuánto depende este número de mis decisiones, así que las cambié
 | Qué cambié | Sin migración | +129.000 al año |
 | --- | --- | --- |
 | Ajuste con datos hasta 1990, 2000, 2010, 2014 o 2019 | de 58,6 a 60,2 millones | de 62,3 a 64,8 millones |
-| Freno `c` dos veces más fuerte | 56,3 millones | 58,4 millones |
-| Freno `c` dos veces más débil | 64,8 millones | 71,8 millones |
+| Freno $c$ dos veces más fuerte | 56,3 millones | 58,4 millones |
+| Freno $c$ dos veces más débil | 64,8 millones | 71,8 millones |
 
 Los años que uso para el ajuste casi no importan. El freno importa mucho. Hay una razón simple. Sin migración, la fórmula queda así:
 
-```
-x* = población de hoy + (tasa de crecimiento natural de hoy) / c
-```
+$$
+\begin{aligned} x^* = {} & \text{población de hoy} \\ & + \frac{\begin{gathered} \text{tasa de crecimiento} \\[-0.3em] \text{natural de hoy} \end{gathered}}{c} \end{aligned}
+$$
 
 Es decir, el modelo te dice: "estás aquí, y este es el espacio que te queda". Cuando los nacimientos caen, ese espacio se hace más pequeño.
 

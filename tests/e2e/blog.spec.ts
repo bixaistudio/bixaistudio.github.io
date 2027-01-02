@@ -78,3 +78,15 @@ for (const url of COLOMBIA) {
     });
   }
 }
+
+for (const url of COLOMBIA) {
+  test(`${url}: every formula fits a small phone without sideways scrolling`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto(url);
+    await page.evaluate(() => document.fonts.ready);
+    const formulas = page.locator(".math-display");
+    await expect(formulas).toHaveCount(8);
+    const cut = await formulas.evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth).map((e) => e.querySelector("annotation")?.textContent));
+    expect(cut).toEqual([]);
+  });
+}

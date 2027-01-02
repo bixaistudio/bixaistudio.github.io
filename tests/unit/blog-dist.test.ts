@@ -293,7 +293,7 @@ describe("Colombia population article page", () => {
     it(`${p.locale}: the Markdown copy keeps tables, formulas and the chart captions`, () => {
       const md = file(`${p.locale}/blog/${p.slug}/index.md`);
       expect(md.match(/^\| --- /gm)).toHaveLength(9);
-      expect(md).toContain("dx/dt = r · x · (1 − x / K)");
+      expect(md).toContain(String.raw`\frac{dx}{dt} = r\,x\left(1 - \frac{x}{K}\right)`);
       expect(md).toContain(es ? "El eje vertical empieza en 30 millones" : "The vertical axis starts at 30 million");
     });
   }
@@ -336,5 +336,26 @@ describe("Colombia article: agents can read the charts", () => {
       const md = file(`${p.locale}/blog/${p.slug}/index.md`);
       expect(md.match(p.locale === "es" ? /^Gráfico: /gm : /^Chart: /gm)).toHaveLength(7);
     });
+  }
+});
+
+describe("formulas", () => {
+  for (const p of posts) {
+    const math = p.translationKey === "colombia-population";
+    it(`${p.locale}/${p.slug}: ${math ? "draws its formulas" : "carries no formula styles"}`, () => {
+      const html = page(`${p.locale}/blog/${p.slug}`);
+      expect(html.match(/class="math-display"/g) ?? []).toHaveLength(math ? 8 : 0);
+      expect(html.includes("KaTeX_Main")).toBe(math);
+      expect(html).not.toContain("language-math");
+      expect(strip(html)).not.toContain("$$");
+    });
+    if (math) {
+      it(`${p.locale}: agents get the LaTeX of every formula`, () => {
+        const md = file(`${p.locale}/blog/${p.slug}/index.md`);
+        expect(md.match(/^\$\$$/gm)).toHaveLength(16);
+        expect(md).toContain(p.locale === "es" ? "$c = r/K = 0{,}000516$" : "$c = r/K = 0.000516$");
+        expect(md).toContain(String.raw`x^* = \frac{a + \sqrt{a^2 + 4cm}}{2c}`);
+      });
+    }
   }
 });
