@@ -13,6 +13,7 @@ Fraud detection and anti-money-laundering with analytics and AI.
 -   [All](https://bixaistudio.com/en/blog/)
 -   [AI strategy](https://bixaistudio.com/en/blog/topic/ai-strategy/)
 -   [Fraud & AML](https://bixaistudio.com/en/blog/topic/fraud-aml/)
+-   [Cliodynamics](https://bixaistudio.com/en/blog/topic/cliodynamics/)
 
 -   [
 

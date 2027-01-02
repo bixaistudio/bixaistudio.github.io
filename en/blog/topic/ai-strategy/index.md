@@ -13,6 +13,7 @@ Which AI use cases to prioritise, how AI agents find you and how to tie AI to bu
 -   [All](https://bixaistudio.com/en/blog/)
 -   [AI strategy](https://bixaistudio.com/en/blog/topic/ai-strategy/)
 -   [Fraud & AML](https://bixaistudio.com/en/blog/topic/fraud-aml/)
+-   [Cliodynamics](https://bixaistudio.com/en/blog/topic/cliodynamics/)
 
 -   [
 

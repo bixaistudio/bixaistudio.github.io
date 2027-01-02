@@ -12,7 +12,21 @@ Historias sobre IA en empresas reales: qué está cambiando, por qué importa y 
 -   [Todos](https://bixaistudio.com/es/blog/)
 -   [Estrategia de IA](https://bixaistudio.com/es/blog/tema/estrategia-ia/)
 -   [Fraude y AML](https://bixaistudio.com/es/blog/tema/fraude-aml/)
+-   [Cliodinámica](https://bixaistudio.com/es/blog/tema/cliodinamica/)
 
+-   [
+
+    Cliodinámica Sistemas dinámicos
+
+    ## Sistemas dinámicos en un caso real: la población de Colombia
+
+    1 de enero de 2027 · 20 min de lectura
+
+    Una ecuación simple dice que Colombia se estabiliza cerca de 70 millones de personas a largo plazo. La proyección oficial llega a un máximo de 56 millones en 2043 y luego baja. Menos nacimientos, la migración y la edad son parte de la diferencia, e importan para planear.
+
+    Leer el artículo
+
+    ](https://bixaistudio.com/es/blog/poblacion-colombia-punto-estable/)
 -   [
 
     Fraude y AML
