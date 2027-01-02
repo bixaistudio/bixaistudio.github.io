@@ -93,3 +93,17 @@ describe("the article", () => {
     for (const d of [en, es]) expect(d.blog.topicCta.cliodynamics.title.length).toBeGreaterThan(10);
   });
 });
+
+describe("review fixes: the article's framing and sources", () => {
+  for (const p of posts) {
+    const es = p.locale === "es";
+    it(`${p.locale}: the summary gives each figure its date and calls the causes part of the difference`, () => {
+      expect(p.summary).toContain(es ? "56 millones en 2043" : "56 million in 2043");
+      expect(p.summary).toContain(es ? "son parte de la diferencia" : "are part of the difference");
+    });
+    it(`${p.locale}: lists the two sources we could not open, without a year or a checked date`, () => {
+      const undated = p.sources.filter((s) => !s.checked && !s.year).map((s) => new URL(s.url).hostname);
+      expect(undated).toEqual(["www.un.org", "www.banrep.gov.co"]);
+    });
+  }
+});

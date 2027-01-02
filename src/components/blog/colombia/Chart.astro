@@ -14,17 +14,17 @@ const { kind, title, caption, legend = [] } = Astro.props;
 <Figure kind={kind} caption={caption}>
   <p class="chart-title">{title}</p>
   {legend.length > 0 && (
-    <ul class="legend" aria-hidden="true">
-      {legend.map((l) => <li><span class:list={["key", `k${l.color}`, l.dashed && "dashed"]}></span>{l.name}</li>)}
-    </ul>
+    <div class="legend" aria-hidden="true">
+      {legend.map((l) => <span class="item"><span class:list={["key", `k${l.color}`, l.dashed && "dashed"]}></span>{l.name}</span>)}
+    </div>
   )}
   <div class="plots"><slot /></div>
 </Figure>
 
 <style>
   .chart-title { margin: 0 0 var(--space-3); font-family: var(--font-display); font-weight: 700; }
-  .legend { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font-size: 0.9rem; }
-  .legend li { display: inline-flex; align-items: center; gap: var(--space-2); line-height: 1.4; }
+  .legend { margin: 0 0 var(--space-3); display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font-size: 0.9rem; }
+  .item { display: inline-flex; align-items: center; gap: var(--space-2); line-height: 1.4; }
   .key { flex: none; width: 1.25rem; border-top: 3px solid var(--c); }
   .key.dashed { border-top-style: dashed; }
   /* Checked for contrast and color blindness on each theme's surface. */

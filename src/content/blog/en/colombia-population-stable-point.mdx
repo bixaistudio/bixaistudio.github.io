@@ -1,7 +1,7 @@
 ---
 title: "Dynamical systems applied to a real case: the population of Colombia"
 description: "A simple model says Colombia levels off near 70 million people. Fewer births and migration move that point. What it shows and what it means for policy."
-summary: "A simple equation says Colombia will level off near 70 million people. The official projection says 56. Fewer births, migration and age explain the difference, and change how we should plan."
+summary: "A simple equation says Colombia levels off near 70 million people in the long run. The official projection peaks at 56 million in 2043 and then falls. Fewer births, migration and age are part of the difference, and they matter for planning."
 locale: en
 slug: colombia-population-stable-point
 translationKey: colombia-population
@@ -19,7 +19,7 @@ sources:
     checked: "2027-01-01"
   - id: wb-migration
     publisher: "World Bank"
-    title: "Net migration: Colombia (SM.POP.NETM)"
+    title: "Net migration: Colombia (SM.POP.NETM), based on UN World Population Prospects"
     year: 2026
     url: https://data.worldbank.org/indicator/SM.POP.NETM?locations=CO
     checked: "2027-01-01"
@@ -71,6 +71,14 @@ sources:
     year: 2025
     url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12206145/
     checked: "2027-01-01"
+  - id: un-replacement
+    publisher: "United Nations"
+    title: "Total fertility rate: methodology sheet"
+    url: https://www.un.org/esa/sustdev/natlinfo/indicators/methodology_sheets/demographics/total_fertility_rate.pdf
+  - id: banrep
+    publisher: "Banco de la República"
+    title: "Recent Demographic Changes and Population Aging"
+    url: https://www.banrep.gov.co/en/node/63415
 ---
 
 import DirectionField from "../../../components/blog/colombia/DirectionField.astro";

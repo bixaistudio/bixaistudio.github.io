@@ -7,9 +7,10 @@ const source = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   publisher: z.string(),
   title: z.string(),
-  year: z.number().int(),
+  year: z.number().int().optional(),
   url: z.string().url(),
-  checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  // year and checked are left out when we link a source we could not open ourselves.
+  checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
 });
 
 const blog = defineCollection({

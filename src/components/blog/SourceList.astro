@@ -17,7 +17,7 @@ const dict = t(locale).blog;
       <ol class="sources">
         {sources.map((s) => (
           <li id={`source-${s.id}`}>
-            {s.publisher}, <a href={s.url} rel="noopener">{s.title}</a> ({s.year}). <span class="checked">{dict.checked} {s.checked}</span>
+            {s.publisher}, <a href={s.url} rel="noopener">{s.title}</a>{s.year && ` (${s.year})`}.{s.checked && <>{" "}<span class="checked">{dict.checked} {s.checked}</span></>}
           </li>
         ))}
       </ol>

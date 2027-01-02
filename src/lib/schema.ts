@@ -108,7 +108,7 @@ export function blogPosting(p: PostMeta): object {
       name: s.title,
       url: s.url,
       publisher: { "@type": "Organization", name: s.publisher },
-      datePublished: String(s.year),
+      ...(s.year ? { datePublished: String(s.year) } : {}),
     })),
   };
 }

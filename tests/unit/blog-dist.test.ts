@@ -301,3 +301,20 @@ describe("Colombia population article page", () => {
     expect(page("en/blog/money-laundering-with-ai")).not.toContain("Dynamical systems");
   });
 });
+
+describe("review fixes: Colombia article page", () => {
+  for (const l of ["es", "en"] as const) {
+    it(`${l}: topic and sub-topic stay apart in the Markdown copy`, () => {
+      const md = file(l === "es" ? "es/blog/index.md" : "en/blog/index.md");
+      expect(md).toContain(l === "es" ? "Cliodinámica Sistemas dinámicos" : "Cliodynamics Dynamical systems");
+    });
+    it(`${l}: an undated source shows no checked note; the history line names its source`, () => {
+      const p = posts.find((x) => x.translationKey === "colombia-population" && x.locale === l)!;
+      const html = page(`${l}/blog/${p.slug}`);
+      const li = html.match(/<li id="source-banrep"[\s\S]*?<\/li>/)?.[0] ?? "";
+      expect(li).toContain("banrep.gov.co");
+      expect(li).not.toMatch(/checked|consultada/);
+      expect(strip(html)).toContain(l === "es" ? "La línea hasta 2025 son datos del Banco Mundial" : "The line until 2025 is World Bank data");
+    });
+  }
+});
