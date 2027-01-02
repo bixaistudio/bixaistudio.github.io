@@ -1,0 +1,53 @@
+---
+import Chart from "./Chart.astro";
+import Plot from "./Plot.astro";
+import type { Locale } from "../../../i18n";
+import { POPULATION, SCENARIOS, stableLevel, type Point } from "../../../lib/blog/colombia";
+import { plot } from "../../../lib/blog/plot";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const L = {
+  en: {
+    title: "Less growth today means a lower final level",
+    caption: "Across: population, in millions. Model scenarios, not a forecast or a hard limit. Data: World Bank, DANE. The brake is the same in the three curves.",
+    legend: ["old trend", "births, deaths and migration of 2025", "births and deaths of 2025, no migration"],
+    unit: "People added per year, thousands",
+    today: "today, 53.4 M",
+    label: "People added per year for each population size. Three lines start at today's 53.4 million, with 462, 286 and 157 thousand people added per year, and reach zero at 70, 63 and 59 million.",
+  },
+  es: {
+    title: "Menos crecimiento hoy significa un nivel final más bajo",
+    caption: "En horizontal: población, en millones. Son escenarios de un modelo, no un pronóstico ni un límite fijo. Datos: Banco Mundial y DANE. El freno es el mismo en las tres curvas.",
+    legend: ["tendencia anterior", "nacimientos, muertes y migración de 2025", "nacimientos y muertes de 2025, sin migración"],
+    unit: "Personas que se suman por año, miles",
+    today: "hoy, 53,4 M",
+    label: "Personas que se suman por año para cada tamaño de población. Tres líneas empiezan en los 53,4 millones de hoy, con 462, 286 y 157 mil personas más por año, y llegan a cero en 70, 63 y 59 millones.",
+  },
+}[locale];
+const p = plot({ w: 320, h: 240, x: [51, 73], y: [-70, 560], pad: { l: 36, r: 12, t: 12, b: 30 } });
+const today = POPULATION.at(-1)!;
+const lines = SCENARIOS.map((s, i) => {
+  const end = stableLevel(s);
+  const pts: Point[] = Array.from({ length: 21 }, (_, k) => {
+    const x = today + ((end - today) * k) / 20;
+    return [x, s.rate(x) * 1000];
+  });
+  return { slot: i + 1, end, pts };
+});
+---
+
+<Chart kind="colombia-moving-equilibrium" title={L.title} caption={L.caption} legend={lines.map((l, i) => ({ name: L.legend[i], color: l.slot as 1 | 2 | 3 }))}>
+  <Plot p={p} label={L.label} unit={L.unit} xTicks={[55, 60, 65, 70]} yTicks={[0, 100, 200, 300, 400, 500]}>
+    <line class="ref" x1={p.sx(today)} x2={p.sx(today)} y1={p.pad.t} y2={p.sy(-70)}></line>
+    <text x={p.sx(today) + 6} y={p.pad.t + 11}>{L.today}</text>
+    {lines.map((l) => (
+      <>
+        <path class={`series s${l.slot}`} d={p.line(l.pts)}></path>
+        <circle class={`dot f${l.slot}`} cx={p.sx(today)} cy={p.sy(l.pts[0][1])} r="4"></circle>
+        <circle class={`dot f${l.slot}`} cx={p.sx(l.end)} cy={p.sy(0)} r="5"></circle>
+        <text class="strong" x={p.sx(l.end)} y={p.sy(0) + 20} text-anchor="middle">{Math.round(l.end)} M</text>
+      </>
+    ))}
+  </Plot>
+</Chart>

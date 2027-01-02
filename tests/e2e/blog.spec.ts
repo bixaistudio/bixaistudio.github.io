@@ -51,3 +51,30 @@ for (const [locale, url] of Object.entries(POSTS)) {
     });
   }
 }
+
+const COLOMBIA = readPostsMeta("src/content/blog").filter((p) => p.translationKey === "colombia-population").map((p) => `/${p.locale}/blog/${p.slug}/`);
+for (const url of COLOMBIA) {
+  for (const width of [320, 1280]) {
+    test(`population charts: readable labels, inside, not overlapping at ${width}px: ${url}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(url);
+      const charts = page.locator(".diagram svg[role=img]");
+      expect(await charts.count()).toBeGreaterThanOrEqual(6);
+      const bad = await charts.evaluateAll((svgs) =>
+        (svgs as SVGSVGElement[]).flatMap((el) => {
+          const r = el.getBoundingClientRect();
+          const scale = r.width / el.viewBox.baseVal.width;
+          const ts = [...el.querySelectorAll("text")].map((t) => ({ s: t.textContent ?? "", b: t.getBoundingClientRect(), px: parseFloat(getComputedStyle(t).fontSize) * scale }));
+          const out: string[] = [];
+          ts.forEach((t, i) => {
+            if (t.px < 11.9) out.push(`small ${t.s} ${t.px.toFixed(1)}`);
+            if (t.b.left < r.left - 0.5 || t.b.right > r.right + 0.5 || t.b.top < r.top - 1 || t.b.bottom > r.bottom + 1) out.push(`outside ${t.s}`);
+            for (const u of ts.slice(i + 1)) if (t.b.left < u.b.right - 1 && u.b.left < t.b.right - 1 && t.b.top < u.b.bottom - 3 && u.b.top < t.b.bottom - 3) out.push(`overlap ${t.s} / ${u.s}`);
+          });
+          return out;
+        }),
+      );
+      expect(bad).toEqual([]);
+    });
+  }
+}

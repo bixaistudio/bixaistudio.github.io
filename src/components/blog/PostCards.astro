@@ -3,7 +3,7 @@ import Card from "../ui/Card.astro";
 import { t, type Locale } from "../../i18n";
 import { bodyText, formatDate, postPath, readingMinutes } from "../../lib/blog/posts";
 import type { loadPosts } from "../../lib/blog/collection";
-import type { Topic } from "../../lib/blog/topics";
+import type { Subtopic, Topic } from "../../lib/blog/topics";
 
 interface Props {
   locale: Locale;
@@ -18,7 +18,7 @@ const b = t(locale).blog;
     <li>
       <Card as="a" href={postPath(p)}>
         <article class="card-body">
-          <p class="topics">{p.topics.map((k) => <span class="topic">{b.topics[k as Topic].name}</span>)}</p>
+          <p class="topics">{p.topics.map((k) => <span class="topic">{b.topics[k as Topic].name}</span>)}{p.subtopics?.map((k) => <span class="subtopic">{b.subtopics[k as Subtopic]}</span>)}</p>
           <h2>{p.title}</h2>
           <p class="meta"><time datetime={p.pubDate.toISOString().slice(0, 10)}>{formatDate(p.pubDate, locale)}</time> · {readingMinutes(bodyText(p.entry.body ?? ""))} {b.minRead}</p>
           <p>{p.summary}</p>
@@ -37,5 +37,6 @@ const b = t(locale).blog;
   .meta { font-size: 0.9rem; }
   .topics { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .topic { color: var(--accent-a); font-size: 0.9rem; font-weight: 600; }
+  .subtopic { font-size: 0.9rem; }
   .read { color: var(--accent-a); font-weight: 600; }
 </style>

@@ -1,0 +1,46 @@
+---
+import Chart from "./Chart.astro";
+import Plot from "./Plot.astro";
+import type { Locale } from "../../../i18n";
+import { BIRTHS_BY_ORIGIN } from "../../../lib/blog/colombia";
+import { plot } from "../../../lib/blog/plot";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const L = {
+  en: {
+    title: "Migration hid part of the fall, then added to it",
+    caption: "Data: DANE. Includes mothers who live in Venezuela. 2023 is computed from the published 5.9% share; the 2020 count is preliminary.",
+    legend: ["mothers from Venezuela", "other mothers"],
+    unit: "Births, thousands",
+    label: "Births by origin of the mother, in thousands. 2019: 37 from Venezuela and 605 others. 2020: 67 from Venezuela and 563 others. 2023: 30 from Venezuela and 485 others.",
+  },
+  es: {
+    title: "La migración ocultó parte de la caída y luego la aumentó",
+    caption: "Datos: DANE. Incluye a madres que viven en Venezuela. El dato de 2023 se calcula con la proporción publicada de 5,9\u00a0%; el de 2020 es preliminar.",
+    legend: ["madres de Venezuela", "otras madres"],
+    unit: "Nacimientos, miles",
+    label: "Nacimientos según el origen de la madre, en miles. 2019: 37 de Venezuela y 605 de otras madres. 2020: 67 de Venezuela y 563 de otras madres. 2023: 30 de Venezuela y 485 de otras madres.",
+  },
+}[locale];
+const p = plot({ w: 320, h: 220, x: [0, 3], y: [0, 700], pad: { l: 36, r: 8, t: 12, b: 30 } });
+const W = 34;
+const rows = BIRTHS_BY_ORIGIN.map((r, i) => {
+  const x = p.sx(i + 0.42) - W / 2;
+  const split = p.sy(r.other / 1000), top = p.sy((r.other + r.venezuela) / 1000);
+  return { ...r, x, split, top, k: (n: number) => Math.round(n / 1000) };
+});
+---
+
+<Chart kind="colombia-births-origin" title={L.title} caption={L.caption} legend={[{ name: L.legend[0], color: 3 }, { name: L.legend[1], color: 1 }]}>
+  <Plot p={p} label={L.label} unit={L.unit} xTicks={rows.map((r, i) => [i + 0.42, String(r.year)])} yTicks={[0, 200, 400, 600]}>
+    {rows.map((r) => (
+      <>
+        <rect class="f1" x={r.x} y={r.split} width={W} height={p.sy(0) - r.split}></rect>
+        <path class="f3" d={`M${r.x} ${r.split - 1.5}V${r.top + 3}q0 -3 3 -3h${W - 6}q3 0 3 3V${r.split - 1.5}z`}></path>
+        <text class="strong" x={r.x + W + 5} y={(r.split + r.top) / 2} dominant-baseline="central">{r.k(r.venezuela)}</text>
+        <text x={r.x + W + 5} y={(r.split + p.sy(0)) / 2} dominant-baseline="central">{r.k(r.other)}</text>
+      </>
+    ))}
+  </Plot>
+</Chart>

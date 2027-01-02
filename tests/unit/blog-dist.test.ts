@@ -272,3 +272,32 @@ describe("services and governance links on the built site", () => {
     }
   });
 });
+
+describe("Colombia population article page", () => {
+  for (const p of posts.filter((x) => x.translationKey === "colombia-population")) {
+    const html = page(`${p.locale}/blog/${p.slug}`);
+    const es = p.locale === "es";
+    it(`${p.locale}: six described charts with captions`, () => {
+      const figures = html.match(/<figure class="diagram[\s\S]*?<\/figure>/g) ?? [];
+      expect(figures).toHaveLength(6);
+      for (const f of figures) {
+        expect(f).toMatch(/<svg[^>]*role="img"[^>]*aria-label="[^"]{40,}"|<svg[^>]*aria-label="[^"]{40,}"[^>]*role="img"/);
+        expect(f).toMatch(/<figcaption[\s\S]+?<\/figcaption>/);
+      }
+    });
+    it(`${p.locale}: shows the sub-topic beside the topic, on the post and on its card`, () => {
+      const label = es ? "Sistemas dinámicos" : "Dynamical systems";
+      expect(strip(html.match(/<p class="topics[\s\S]*?<\/p>/)?.[0] ?? "")).toContain(label);
+      expect(page(es ? "es/blog/tema/cliodinamica" : "en/blog/topic/cliodynamics")).toContain(label);
+    });
+    it(`${p.locale}: the Markdown copy keeps tables, formulas and the chart captions`, () => {
+      const md = file(`${p.locale}/blog/${p.slug}/index.md`);
+      expect(md.match(/^\| --- /gm)).toHaveLength(9);
+      expect(md).toContain("dx/dt = r · x · (1 − x / K)");
+      expect(md).toContain(es ? "El eje vertical empieza en 30 millones" : "The vertical axis starts at 30 million");
+    });
+  }
+  it("posts without a sub-topic show none", () => {
+    expect(page("en/blog/money-laundering-with-ai")).not.toContain("Dynamical systems");
+  });
+});

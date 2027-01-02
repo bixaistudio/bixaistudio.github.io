@@ -4,6 +4,10 @@ import type { Locale } from "../../i18n";
 export const TOPICS = ["strategy", "governance", "maturity", "fraud-aml", "open-finance", "cliodynamics"] as const;
 export type Topic = (typeof TOPICS)[number];
 
+/** Narrower labels shown beside the topic. They have no page of their own (one post so far). */
+export const SUBTOPICS = ["dynamical-systems"] as const;
+export type Subtopic = (typeof SUBTOPICS)[number];
+
 const SEGMENT: Record<Locale, string> = { es: "tema", en: "topic" };
 const SLUGS: Record<Topic, Record<Locale, string>> = {
   strategy: { es: "estrategia-ia", en: "ai-strategy" },
