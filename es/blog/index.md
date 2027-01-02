@@ -18,9 +18,9 @@ Historias sobre IA en empresas reales: qué está cambiando, por qué importa y 
 
     Cliodinámica Sistemas dinámicos
 
-    ## Sistemas dinámicos en un caso real: la población de Colombia
+    ## Por qué Colombia quizá nunca llegue a 70 millones de personas
 
-    1 de enero de 2027 · 20 min de lectura
+    1 de enero de 2027 · 21 min de lectura
 
     Una ecuación simple dice que Colombia se estabiliza cerca de 70 millones de personas a largo plazo. La proyección oficial llega a un máximo de 56 millones en 2043 y luego baja. Menos nacimientos, la migración y la edad son parte de la diferencia, e importan para planear.
 

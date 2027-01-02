@@ -18,9 +18,9 @@ Stories about AI in real businesses: what is changing, why it matters and what t
 
     Cliodynamics Dynamical systems
 
-    ## Dynamical systems applied to a real case: the population of Colombia
+    ## Why Colombia may never reach 70 million people
 
-    January 1, 2027 · 20 min read
+    January 1, 2027 · 21 min read
 
     A simple equation says Colombia levels off near 70 million people in the long run. The official projection peaks at 56 million in 2043 and then falls. Fewer births, migration and age are part of the difference, and they matter for planning.
 

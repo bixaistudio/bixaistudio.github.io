@@ -14,6 +14,14 @@ export function pageToMarkdown(html: string, pageUrl: string, languages?: string
   const { document } = new JSDOM(html).window;
   const main = document.querySelector("main");
   if (!main) throw new Error(`no <main> in ${pageUrl}`);
+  const chart = document.documentElement.lang === "en" ? "Chart" : "Gráfico";
+  // A labelled drawing carries its description for screen readers; agents need it too.
+  main.querySelectorAll("svg[role='img'][aria-label]").forEach((svg) => {
+    if (svg.closest("[aria-hidden='true']")) return;
+    const p = document.createElement("p");
+    p.textContent = `${chart}: ${svg.getAttribute("aria-label")}`;
+    svg.replaceWith(p);
+  });
   main.querySelectorAll(NOISE).forEach((el) => el.remove());
   main.querySelectorAll("a[href]").forEach((a) => a.setAttribute("href", new URL(a.getAttribute("href")!, pageUrl).href));
   main.querySelectorAll("img[src]").forEach((i) => i.setAttribute("src", new URL(i.getAttribute("src")!, site.url).href));
