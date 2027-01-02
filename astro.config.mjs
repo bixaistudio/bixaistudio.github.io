@@ -3,6 +3,8 @@ import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
 import agentReady from "./src/integrations/agentReady.ts";
 import { readBlogDates } from "./src/lib/blog/readPosts.ts";
+import { satteri } from "@astrojs/markdown-satteri";
+import { katexWoff2Only, mathPlugin } from "./src/lib/blog/math.ts";
 
 // lastmod only where a real change date exists (blog posts and indexes); no build-date stamps.
 const blogDates = readBlogDates("./src/content/blog");
@@ -21,6 +23,8 @@ export default defineConfig({
     locales: ["es", "en"],
     routing: { prefixDefaultLocale: true },
   },
+  markdown: { processor: satteri({ features: { math: true }, hastPlugins: [mathPlugin] }) },
+  vite: { plugins: [katexWoff2Only] },
   integrations: [
     mdx(),
     sitemap({

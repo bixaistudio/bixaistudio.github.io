@@ -41,6 +41,10 @@ export function pageToMarkdown(html: string, pageUrl: string, languages?: string
       return `\n\n${[line(rows[0]), line(Array(width).fill("---")), ...rows.slice(1).map(line)].join("\n")}\n\n`;
     },
   });
+  // KaTeX keeps the LaTeX source in an annotation; give agents that, once, instead of the drawn symbols.
+  const tex = (node: Node) => (node as Element).querySelector("annotation")?.textContent?.trim() ?? "";
+  td.addRule("displayMath", { filter: (n) => n.classList.contains("math-display"), replacement: (_c, n) => `\n\n$$\n${tex(n)}\n$$\n\n` });
+  td.addRule("inlineMath", { filter: (n) => n.classList.contains("katex"), replacement: (_c, n) => `$${tex(n)}$` });
   const body = td.turndown(main.innerHTML);
   const title = document.querySelector("title")?.textContent?.trim() ?? "BixAI Studio";
   const lang = languages ?? (document.documentElement.lang || "es");

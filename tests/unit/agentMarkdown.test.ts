@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRedirectStub, pageToMarkdown } from "../../src/lib/agent/markdown";
+import { renderMath } from "../../src/lib/blog/math";
 
 const URL = "https://bixaistudio.com/en/services/";
 
@@ -83,5 +84,19 @@ describe("pageToMarkdown: described drawings", () => {
   it("still drops drawings that are hidden or have no description", () => {
     const md = pageToMarkdown(page('<h1>Hi</h1><svg><text>PLAIN</text></svg><span aria-hidden="true"><svg role="img" aria-label="SECRET"></svg></span>'), URL);
     expect(md).not.toMatch(/PLAIN|SECRET|Chart/);
+  });
+});
+
+describe("pageToMarkdown: formulas", () => {
+  const tex = String.raw`x^* = \frac{a_1 + \sqrt{a^2}}{2c}`;
+  it("keeps the LaTeX source once, unescaped", () => {
+    const md = pageToMarkdown(page(`<h1>Hi</h1><p>Here ${renderMath("K_0", false)} is the level.</p>${renderMath(tex, true)}<p>End</p>`), URL);
+    expect(md).toContain("Here $K_0$ is the level.");
+    expect(md).toContain(`\n\n$$\n${tex}\n$$\n\n`);
+    expect(md.split("sqrt")).toHaveLength(2);
+  });
+  it("keeps formulas inside tables", () => {
+    const md = pageToMarkdown(page(`<h1>Hi</h1><table><tr><th>${renderMath("x^* = 0", false)}</th></tr></table>`), URL);
+    expect(md).toContain("| $x^* = 0$ |");
   });
 });
